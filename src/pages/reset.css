@@ -215,3 +215,16 @@
   line-height: 1.5;
 }
 
+/* Worker D mobile polish (<=768px only) */
+@media (max-width: 768px) {
+  .reset-steps { max-width: 100%; margin-bottom: 1.5rem; }
+  .reset-step-label { font-size: 0.75rem; }
+  .reset-step-connector { width: 24px; flex-shrink: 1; min-width: 12px; }
+  .reset-question-block { padding: 1rem; margin-bottom: 1rem; }
+  .reset-question-label { font-size: 0.75rem; }
+  .reset-question-text { font-size: 0.9375rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .reset-expiry-badge { font-size: 0.8125rem; padding: 0.375rem 0.625rem; max-width: 100%; flex-wrap: wrap; }
+  .reset-info-note { font-size: 0.875rem; padding: 0.75rem; overflow-wrap: anywhere; }
+  .pw-strength-label, .pw-req { font-size: 0.8125rem; }
+  .reset-success { padding: 1rem 0 0.5rem; }
+}

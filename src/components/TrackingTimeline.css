@@ -323,3 +323,27 @@
 }
 
 /* ── End of TrackingTimeline.css ────────────────────────────── */
+
+/* Worker D mobile polish (<=768px only) */
+@media (max-width: 768px) {
+  .tt-progress-wrap { padding-bottom: 1.25rem; }
+  .tt-progress-track { top: 18px; }
+  .tt-step { min-width: 56px; gap: 0.375rem; }
+  .tt-step-dot { width: 36px; height: 36px; font-size: 0.9375rem; }
+  .tt-step-label { font-size: 0.75rem; max-width: 64px; line-height: 1.25; }
+  .tt-microcopy { font-size: 0.875rem; line-height: 1.5; padding: 0.75rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+  .tt-microcopy-eta { font-size: 0.8125rem; }
+  .tt-alert { font-size: 0.9375rem; line-height: 1.5; padding: 0.75rem; }
+  .tt-info-bar { gap: 0.75rem 1rem; padding: 1rem; margin-bottom: 1rem; }
+  .tt-info-item { min-width: 0; }
+  .tt-info-label { font-size: 0.75rem; }
+  .tt-info-value { font-size: 0.875rem; overflow-wrap: anywhere; }
+  .tt-info-eta { font-size: 0.8125rem; }
+  .tt-copy-btn { min-width: 40px; min-height: 40px; padding: 0; margin: -0.625rem 0; vertical-align: middle; }
+  .tt-activity { gap: 0.75rem; padding-bottom: 1rem; }
+  .tt-activity-right { min-width: 0; }
+  .tt-activity-status { font-size: 0.9375rem; line-height: 1.45; overflow-wrap: anywhere; }
+  .tt-activity-location { font-size: 0.8125rem; overflow-wrap: anywhere; }
+  .tt-activity-date { font-size: 0.8125rem; }
+  .tt-empty { padding: 1.5rem 1rem; }
+}

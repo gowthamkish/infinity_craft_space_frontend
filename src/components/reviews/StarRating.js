@@ -39,13 +39,14 @@ export const StarRatingInput = ({ rating, onRatingChange, size = "2rem" }) => {
 
   return (
     <Box
-      sx={{ display: "flex", gap: "4px", cursor: "pointer" }}
+      className="star-rating-input" sx={{ display: "flex", gap: { xs: 0, md: "4px" }, cursor: "pointer" }}
       onMouseLeave={() => setHoverRating(0)}
     >
       {[1, 2, 3, 4, 5].map((star) => {
         const active = (hoverRating || rating) >= star;
         return (
           <FiStar
+            className="star"
             key={star}
             style={{
               fontSize: size,
@@ -96,9 +97,9 @@ export const RatingBreakdown = ({ ratingBreakdown, totalReviews }) => {
 };
 
 export const RatingSummary = ({ averageRating, reviewCount, ratingBreakdown }) => (
-  <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: 4 }}>
+  <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: { xs: 2.5, md: 4 }, mb: { xs: 2.5, md: 0 } }}>
     <Box sx={{ textAlign: "center" }}>
-      <Typography variant="h2" sx={{ fontWeight: 800, color: "text.primary", lineHeight: 1 }}>
+      <Typography variant="h2" sx={{ fontWeight: 800, color: "text.primary", lineHeight: 1, fontSize: { xs: "2.5rem", md: "3.75rem" } }}>
         {averageRating?.toFixed(1) || "0.0"}
       </Typography>
       <Box sx={{ mt: 1 }}>
@@ -108,7 +109,7 @@ export const RatingSummary = ({ averageRating, reviewCount, ratingBreakdown }) =
         {reviewCount || 0} {reviewCount === 1 ? "review" : "reviews"}
       </Typography>
     </Box>
-    <Box sx={{ flex: 1, minWidth: 200 }}>
+    <Box sx={{ flex: 1, minWidth: { xs: 180, md: 200 } }}>
       <RatingBreakdown ratingBreakdown={ratingBreakdown} totalReviews={reviewCount} />
     </Box>
   </Box>

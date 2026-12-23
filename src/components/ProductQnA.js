@@ -83,10 +83,11 @@ const ProductQnA = ({ productId, isAuthenticated, userName }) => {
   };
 
   return (
-    <section
-      style={{
-        paddingTop: "var(--spacing-3xl)",
-        paddingBottom: "var(--spacing-3xl)",
+    <Box
+      component="section"
+      sx={{
+        paddingTop: { xs: 1, md: "var(--spacing-3xl)" },
+        paddingBottom: { xs: 1, md: "var(--spacing-3xl)" },
       }}
     >
       <Box>
@@ -95,7 +96,7 @@ const ProductQnA = ({ productId, isAuthenticated, userName }) => {
             style={{
               marginBottom: "var(--spacing-md)",
               fontWeight: 700,
-              fontSize: "var(--font-size-2xl)",
+              fontSize: "clamp(1.25rem, 5vw, var(--font-size-2xl))", overflowWrap: "anywhere",
             }}
           >
             Questions & Answers
@@ -111,7 +112,7 @@ const ProductQnA = ({ productId, isAuthenticated, userName }) => {
           <div
             style={{
               backgroundColor: "var(--bg-secondary)",
-              padding: "var(--spacing-lg)",
+              padding: "clamp(16px, 4vw, var(--spacing-lg))",
               borderRadius: "var(--radius-lg)",
               marginBottom: "var(--spacing-xl)",
             }}
@@ -130,12 +131,13 @@ const ProductQnA = ({ productId, isAuthenticated, userName }) => {
                   onChange={(e) => setQuestion(e.target.value)}
                   disabled={asking}
                   size="small"
-                  sx={{ "& .MuiOutlinedInput-root": { borderRadius: "var(--radius-md)" } }}
+                  sx={{ "& .MuiInputBase-input": { fontSize: { xs: 16, md: "1rem" } }, "& .MuiOutlinedInput-root": { borderRadius: "var(--radius-md)" } }}
                 />
               </div>
               <button
                 type="submit"
                 className="ics-btn ics-btn--primary"
+                style={{ minHeight: 48 }}
                 disabled={asking || question.length < 10}
               >
                 {asking ? (
@@ -161,6 +163,8 @@ const ProductQnA = ({ productId, isAuthenticated, userName }) => {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
+            flexWrap: "wrap",
+            gap: "12px",
           }}
         >
           <p style={{ marginBottom: 0, color: "var(--text-secondary)" }}>
@@ -169,9 +173,9 @@ const ProductQnA = ({ productId, isAuthenticated, userName }) => {
           <select
             value={sortBy}
             onChange={(e) => { setSortBy(e.target.value); setPage(1); }}
-            style={{ maxWidth: "200px", borderRadius: "var(--radius-md)",
+            style={{ maxWidth: "100%", minHeight: 44, borderRadius: "var(--radius-md)",
               border: "1px solid var(--border-primary)", padding: "0.5rem 0.75rem",
-              fontSize: "0.875rem", cursor: "pointer" }}
+              fontSize: "16px", cursor: "pointer" }}
           >
             <option value="latest">Latest</option>
             <option value="helpful">Most Helpful</option>
@@ -211,11 +215,14 @@ const ProductQnA = ({ productId, isAuthenticated, userName }) => {
               marginTop: "var(--spacing-xl)",
               display: "flex",
               justifyContent: "center",
+              alignItems: "center",
+              flexWrap: "wrap",
               gap: "var(--spacing-md)",
             }}
           >
             <button
               className="ics-btn ics-btn--outline ics-btn--sm"
+              style={{ minHeight: 44 }}
               disabled={page === 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
             >
@@ -226,6 +233,7 @@ const ProductQnA = ({ productId, isAuthenticated, userName }) => {
             </span>
             <button
               className="ics-btn ics-btn--outline ics-btn--sm"
+              style={{ minHeight: 44 }}
               disabled={page === totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             >
@@ -234,7 +242,7 @@ const ProductQnA = ({ productId, isAuthenticated, userName }) => {
           </div>
         )}
       </Box>
-    </section>
+    </Box>
   );
 };
 
@@ -262,7 +270,7 @@ const QnAItem = ({ qna, onMarkHelpful }) => {
   return (
     <div
       style={{
-        padding: "var(--spacing-lg)",
+        padding: "clamp(16px, 4vw, var(--spacing-lg))",
         backgroundColor: "var(--bg-primary)",
         border: "1px solid var(--border-primary)",
         borderRadius: "var(--radius-lg)",
@@ -285,6 +293,7 @@ const QnAItem = ({ qna, onMarkHelpful }) => {
                 fontSize: "var(--font-size-base)",
                 fontWeight: 600,
                 color: "var(--text-primary)",
+                overflowWrap: "anywhere",
               }}
             >
               {qna.question}
@@ -315,14 +324,15 @@ const QnAItem = ({ qna, onMarkHelpful }) => {
             style={{
               background: "none",
               border: "1px solid var(--border-primary)",
-              padding: "var(--spacing-xs) var(--spacing-sm)",
+              padding: "8px 12px",
+              minHeight: 40,
               borderRadius: "var(--radius-md)",
               cursor: "pointer",
               display: "flex",
               alignItems: "center",
               gap: "4px",
               color: "var(--text-secondary)",
-              fontSize: "var(--font-size-xs)",
+              fontSize: "0.8125rem",
               transition: "all var(--transition-fast)",
             }}
             onMouseEnter={(e) => {
@@ -354,7 +364,8 @@ const QnAItem = ({ qna, onMarkHelpful }) => {
             style={{
               background: "none",
               border: "none",
-              padding: 0,
+              padding: "8px 4px 8px 0",
+              minHeight: 40,
               color: "var(--color-primary)",
               fontWeight: 600,
               cursor: "pointer",
@@ -379,8 +390,9 @@ const QnAItem = ({ qna, onMarkHelpful }) => {
                 <div
                   key={answer._id}
                   style={{
-                    padding: "var(--spacing-md)",
+                    padding: "clamp(12px, 3vw, var(--spacing-md))",
                     backgroundColor: "var(--bg-secondary)",
+                    overflowWrap: "anywhere",
                     borderRadius: "var(--radius-md)",
                     borderLeft: answer.isSellerResponse
                       ? "3px solid var(--color-success)"

@@ -178,3 +178,33 @@
   border: 1px solid var(--border-color, #d8d0c2); border-radius: 10px;
 }
 .to-guest-error { color: #b3261e; margin: 0 0 1rem; }
+
+/* Worker D mobile polish (<=768px only) */
+@media (max-width: 768px) {
+  .to-page { padding-bottom: 2.5rem; }
+  .to-hero { padding: 1.75rem 1rem 2rem; }
+  .to-hero h1 { font-size: 1.625rem !important; line-height: 1.25; }
+  .to-hero p { font-size: 0.9375rem; overflow-wrap: anywhere; }
+  .to-container { padding: 1.5rem 1rem 0; }
+  .to-actions { gap: 0.5rem; margin-bottom: 1rem; }
+  .to-actions-right { gap: 0.5rem; }
+  .to-btn { min-height: 44px; font-size: 0.875rem; padding: 0 1rem; }
+  .to-btn--primary.to-btn--block { min-height: 48px; }
+  .to-updated { font-size: 0.8125rem; }
+  .to-card { margin-bottom: 1rem; }
+  .to-card-header { padding: 0.875rem 1rem; font-size: 0.9375rem; flex-wrap: wrap; }
+  .to-card-body { padding: 1rem; }
+  .to-status-row { gap: 0.625rem; margin-bottom: 1.25rem; }
+  .to-status-badge { font-size: 0.8125rem; max-width: 100%; white-space: normal; }
+  .to-eta, .to-address, .to-muted { font-size: 0.9375rem; overflow-wrap: anywhere; }
+  .to-address-phone { font-size: 0.875rem; overflow-wrap: anywhere; }
+  .to-meta-item { gap: 0.75rem; padding: 0.75rem 0; }
+  .to-meta-label { font-size: 0.75rem; flex-shrink: 0; }
+  .to-meta-value { font-size: 0.9375rem; text-align: right; overflow-wrap: anywhere; min-width: 0; }
+  .to-error { padding: 2rem 1rem; }
+  .to-error h2 { font-size: 1.25rem !important; }
+  .to-error-actions { flex-direction: column; align-items: stretch; }
+  .to-error-actions .to-btn { width: 100%; min-height: 48px; }
+  .to-guest-label { font-size: 0.9375rem; }
+  .to-guest-error { font-size: 0.875rem; line-height: 1.5; }
+}

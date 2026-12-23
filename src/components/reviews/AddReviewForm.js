@@ -229,7 +229,7 @@ const AddReviewForm = ({ productId, productName, onReviewSubmitted }) => {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             slotProps={{ htmlInput: { maxLength: 100 } }}
-            sx={{ "& .MuiOutlinedInput-root": { borderRadius: "8px" } }}
+            sx={{ "& .MuiInputBase-input": { fontSize: { xs: 16, md: "1rem" } }, "& .MuiOutlinedInput-root": { borderRadius: "8px", minHeight: { xs: 48, md: "auto" } } }}
           />
           <small className="text-muted">{title.length}/100 characters</small>
         </div>
@@ -243,7 +243,7 @@ const AddReviewForm = ({ productId, productName, onReviewSubmitted }) => {
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             slotProps={{ htmlInput: { maxLength: 1000 } }}
-            sx={{ "& .MuiOutlinedInput-root": { borderRadius: "8px" }, "& textarea": { resize: "none" } }}
+            sx={{ "& .MuiInputBase-input": { fontSize: { xs: 16, md: "1rem" } }, "& .MuiOutlinedInput-root": { borderRadius: "8px" }, "& textarea": { resize: "none" } }}
           />
           <small className="text-muted">{comment.length}/1000 characters</small>
         </div>

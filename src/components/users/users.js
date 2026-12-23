@@ -183,7 +183,7 @@ const UsersList = () => {
                   ),
                 },
               }}
-              sx={{ minWidth: 280, "& .MuiOutlinedInput-root": { borderRadius: 2 } }}
+              sx={{ minWidth: { xs: 0, sm: 280 }, width: { xs: "100%", sm: "auto" }, "& .MuiOutlinedInput-root": { borderRadius: 2 }, "& .MuiInputBase-input": { "@media (max-width:768px)": { fontSize: 16 } } }}
             />
             {searchTerm && (
               <Typography variant="caption" sx={{ color: "text.secondary" }}>

@@ -488,3 +488,39 @@
   background: var(--btn-brand-grad, linear-gradient(135deg, var(--primary, #d24e33), var(--primary-dark, #b8412a))) !important;
   box-shadow: 0 2px 8px rgba(210, 78, 51, 0.20) !important;
 }
+
+/* ── Mobile polish (≤768px): ≥12px meta, ≥40px targets, wrapping text ── */
+@media (max-width: 768px) {
+  .reviews-section { margin-top: 1.5rem; }
+  .rating-summary { padding: 1rem; margin-bottom: 1rem; }
+  .rating-overview { flex-wrap: wrap; }
+  .rating-count, .rating-bar-label, .rating-bar-count { font-size: 0.875rem; }
+  .review-card { padding: 1rem; margin-bottom: 0.75rem; }
+  .review-header { flex-wrap: wrap; gap: 0.5rem; }
+  .reviewer-info { min-width: 0; }
+  .reviewer-avatar { width: 40px; height: 40px; flex-shrink: 0; }
+  .reviewer-name { font-size: 0.9375rem; overflow-wrap: anywhere; }
+  .review-date { font-size: 0.8125rem; }
+  .verified-badge { font-size: 0.75rem; padding: 3px 8px; }
+  .review-title { font-size: 1rem; overflow-wrap: anywhere; }
+  .review-comment { font-size: 0.9375rem; overflow-wrap: anywhere; }
+  .review-image { width: 64px; height: 64px; }
+  .review-actions { flex-wrap: wrap; gap: 0.75rem; }
+  .helpful-button { min-height: 44px; padding: 0.5rem 1rem; font-size: 0.875rem; }
+  .admin-response { padding: 0.875rem; }
+  .admin-response-label { font-size: 0.875rem; }
+  .admin-response-text { font-size: 0.9375rem; overflow-wrap: anywhere; }
+  .add-review-form { padding: 1rem; }
+  .form-section { margin-bottom: 1.25rem; }
+  .image-upload-area { padding: 1.25rem 1rem; }
+  .upload-text { font-size: 0.9375rem; }
+  .upload-hint { font-size: 0.8125rem; }
+  .image-preview-item { width: 84px; height: 84px; }
+  .remove-image-btn { width: 40px; height: 40px; top: -12px; right: -12px; }
+  .sort-select { min-height: 44px; font-size: 16px; max-width: 100%; }
+  .no-reviews { padding: 2rem 1rem; }
+  .load-more-btn { min-height: 48px; font-size: 0.9375rem; }
+  /* Interactive stars (StarRatingInput): pad the glyph to a 44px target */
+  .star-rating-input { gap: 0; }
+  .star-rating-input .star { padding: 6px; box-sizing: content-box; }
+}

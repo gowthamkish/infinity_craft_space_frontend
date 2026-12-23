@@ -26,7 +26,8 @@
     --font-size-base: 0.9375rem; /* 15px on mobile */
     --font-size-lg: 1.0625rem; /* Adjust scaling */
     --gap-lg: 1.25rem; /* Reduce large gaps */
-    --card-padding: 1.25rem; /* Reduce padding */
+    --card-padding: 1rem; /* 16px — mobile system card padding */
+    --line-height-normal: 1.55; /* mobile body leading */
   }
 }
 
@@ -193,9 +194,11 @@ pre {
 }
 
 @media (max-width: 768px) {
-  h1 {
-    font-size: clamp(1.1rem, 3.5vw, 1.4rem);
-  }
+  /* Mobile type base — full scale in styles/mobile.css + --m-* tokens */
+  h1 { font-size: var(--m-h1, 1.75rem); }
+  h2 { font-size: var(--m-h2, 1.375rem); }
+  h3 { font-size: var(--m-h3, 1.125rem); }
+  h4 { font-size: var(--m-h4, 1rem); }
 }
 
 /* ── 3. Focus Styles (Accessibility) ──────────────────────── */
@@ -266,8 +269,9 @@ pre {
 @media (max-width: 768px) {
   .form-control,
   .form-select {
-    padding: 0.5rem 0.75rem;
-    font-size: 0.9rem;
+    padding: 0.625rem 0.75rem;
+    font-size: 16px; /* <16px triggers iOS focus zoom */
+    min-height: var(--m-btn-primary-h, 48px);
   }
 }
 
@@ -425,11 +429,20 @@ pre {
 .hover-scale:hover { transform: scale(1.02); }
 .hover-shadow:hover { box-shadow: var(--shadow-lg); }
 
-@media (max-width: 575px) {
+@media (max-width: 768px) {
+  /* Primary CTAs do not shrink on phones: 48px floor, 15px label */
   .btn-lg {
-    height: var(--btn-h-md);
-    padding: 0 var(--btn-px-md);
-    font-size: var(--btn-font-md);
+    min-height: var(--m-btn-primary-h, 48px);
+    font-size: var(--m-btn-font, 0.9375rem);
+  }
+  .btn-primary,
+  .btn-success {
+    min-height: var(--m-btn-primary-h, 48px);
+    font-size: var(--m-btn-font, 0.9375rem);
+    font-weight: 600;
+  }
+  .btn-sm {
+    min-height: var(--m-tap-min, 40px);
   }
 }
 
@@ -491,10 +504,10 @@ pre {
 }
 @media (max-width: 768px) {
   .compact-card .card-header {
-    padding: 0.45rem 0.6rem !important;
+    padding: 0.75rem 1rem !important;
   }
   .compact-card .card-body {
-    padding: 0.45rem 0.6rem !important;
+    padding: 1rem !important;
   }
 }
 
@@ -861,11 +874,11 @@ pre {
   .container-lg,
   .container-md,
   .container-sm {
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
+    padding-left: var(--m-page-pad, 16px);
+    padding-right: var(--m-page-pad, 16px);
   }
   .row {
-    --bs-gutter-x: 0.75rem;
+    --bs-gutter-x: 1rem;
   }
   .product-card {
     margin-bottom: 1rem;
@@ -877,11 +890,12 @@ pre {
   .container-lg,
   .container-md,
   .container-sm {
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
+    /* Page padding holds at 16px down to 320px — no further shrink */
+    padding-left: var(--m-page-pad, 16px);
+    padding-right: var(--m-page-pad, 16px);
   }
   .row {
-    --bs-gutter-x: 0.5rem;
+    --bs-gutter-x: 1rem;
   }
 }
 
@@ -1069,6 +1083,17 @@ pre {
   border-top: 1px solid var(--border-color) !important;
   padding: 1rem 1.5rem !important;
   gap: 0.75rem;
+}
+
+/* ── Toast: mobile guard (after §19 base so it wins the cascade) ──
+   Positioning lives in styles/toastNotifications.css (top, below the
+   sticky header, so it never covers a sticky CTA or the chat FAB). */
+@media (max-width: 768px) {
+  .toast {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+  }
 }
 
 /* ── ACCESSIBILITY (motion) ────────────────────────────────────── */

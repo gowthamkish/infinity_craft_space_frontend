@@ -1,3 +1,8 @@
+/* ⚠ NOT IMPORTED anywhere — Header.js styles itself with MUI sx.
+   Mobile rules live in Header.js (<=768px media-scoped sx) and
+   styles/mobile.css. Do not import this file without re-auditing:
+   its class names no longer match the rendered markup. */
+
 /* ──────────────────────────────────────────────────────────────
    HEADER & NAVIGATION — Modern, Accessible, Mobile-First
    ────────────────────────────────────────────────────────────── */

@@ -45,9 +45,9 @@ const VirtualizedProductGrid = memo(({
   // For small datasets, use regular rendering for better UX
   if (products.length <= 20) {
     return (
-      <Grid container spacing={2}>
+      <Grid container spacing={{ xs: 1.5, sm: 2 }}>
         {products.map((product, index) => (
-          <Grid key={product._id || index} size={{ xs: 12, sm: 6, lg: 4, xl: 3 }}>
+          <Grid key={product._id || index} size={{ xs: 6, sm: 6, lg: 4, xl: 3 }}>
             {renderProduct(product, index)}
           </Grid>
         ))}

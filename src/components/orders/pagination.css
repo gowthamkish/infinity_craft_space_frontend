@@ -277,3 +277,14 @@
   border-color: var(--primary, #d24e33) !important;
   box-shadow: 0 2px 8px rgba(210, 78, 51, 0.25) !important;
 }
+
+/* Worker D mobile polish (<=768px only) — admin orders pagination */
+@media (max-width: 768px) {
+  .adm-pagination-wrapper { padding: 1rem; gap: 1rem; }
+  .adm-pagination-text, .adm-pagination-label { font-size: 0.8125rem; line-height: 1.5; }
+  .adm-pagination-select { font-size: 16px; min-height: 44px; padding: 0.5rem 0.625rem; }
+  .adm-pagination-controls { gap: 0.5rem; }
+  .adm-pagination-btn { min-height: 44px; height: auto; min-width: 44px; padding: 0.625rem 0.875rem; font-size: 0.8125rem; }
+  .adm-pagination-page-btn { width: 40px; height: 40px; min-width: 40px; font-size: 0.8125rem; }
+  .adm-pagination-ellipsis { line-height: 40px; font-size: 0.8125rem; }
+}

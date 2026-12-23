@@ -25,7 +25,7 @@ const SORT_OPTIONS = [
 function SectionHeading({ children }) {
   return (
     <Typography sx={{
-      fontSize: "0.6875rem", fontWeight: 700, textTransform: "uppercase",
+      fontSize: { xs: "0.75rem", sm: "0.6875rem" }, fontWeight: 700, textTransform: "uppercase",
       letterSpacing: "0.08em", color: "text.disabled", mb: 1.25,
     }}>
       {children}
@@ -82,7 +82,7 @@ export default function ProductFilters({ products, onFiltersChange, activeFilter
                 sx={{
                   display: "flex", alignItems: "center", gap: 1,
                   width: "100%", textAlign: "left",
-                  px: 1.5, py: 1, borderRadius: "10px",
+                  px: 1.5, py: 1, borderRadius: "10px", minHeight: { xs: 44, sm: "auto" },
                   border: active ? `1.5px solid ${P}` : `1.5px solid transparent`,
                   bgcolor: active ? P_BG : "transparent",
                   cursor: "pointer", transition: "all 140ms",
@@ -116,7 +116,7 @@ export default function ProductFilters({ products, onFiltersChange, activeFilter
             <Box
               component="button"
               onClick={() => onFiltersChange({ ...activeFilters, categories: [] })}
-              sx={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.75rem", color: P, fontWeight: 600, p: 0 }}
+              sx={{ background: "none", border: "none", cursor: "pointer", fontSize: { xs: "0.8125rem", sm: "0.75rem" }, color: P, fontWeight: 600, p: 0, minHeight: { xs: 40, sm: "auto" }, px: { xs: 1, sm: 0 } }}
             >
               Clear
             </Box>
@@ -144,7 +144,7 @@ export default function ProductFilters({ products, onFiltersChange, activeFilter
                           size="small"
                           checked={catChecked}
                           onChange={(e) => handleCat(cat.name, e.target.checked)}
-                          sx={{ color: "text.disabled", "&.Mui-checked": { color: P }, p: 0.75 }}
+                          sx={{ color: "text.disabled", "&.Mui-checked": { color: P }, p: { xs: 1, sm: 0.75 } }}
                         />
                       }
                       label={
@@ -153,7 +153,7 @@ export default function ProductFilters({ products, onFiltersChange, activeFilter
                             {cat.name}
                           </Typography>
                           {activeSubs.length > 0 && (
-                            <Box sx={{ bgcolor: P_BG, color: P, fontSize: "0.65rem", fontWeight: 700, px: 0.625, py: 0.125, borderRadius: "4px" }}>
+                            <Box sx={{ bgcolor: P_BG, color: P, fontSize: { xs: "0.6875rem", sm: "0.65rem" }, fontWeight: 700, px: 0.625, py: 0.125, borderRadius: "4px" }}>
                               {activeSubs.length}
                             </Box>
                           )}
@@ -165,7 +165,7 @@ export default function ProductFilters({ products, onFiltersChange, activeFilter
                       <Box
                         component="button"
                         onClick={() => toggleCat(cat._id)}
-                        sx={{ background: "none", border: "none", cursor: "pointer", p: 0.75, color: "text.disabled", display: "flex", borderRadius: "6px", "&:hover": { color: P, bgcolor: P_BG } }}
+                        sx={{ background: "none", border: "none", cursor: "pointer", p: 0.75, color: "text.disabled", display: "flex", alignItems: "center", justifyContent: "center", width: { xs: 40, sm: "auto" }, height: { xs: 40, sm: "auto" }, flexShrink: 0, borderRadius: "6px", "&:hover": { color: P, bgcolor: P_BG } }}
                       >
                         {isOpen ? <FiChevronDown size={14} /> : <FiChevronRight size={14} />}
                       </Box>
@@ -185,7 +185,7 @@ export default function ProductFilters({ products, onFiltersChange, activeFilter
                                   size="small"
                                   checked={subChecked}
                                   onChange={(e) => handleCat(sub.name, e.target.checked)}
-                                  sx={{ color: "text.disabled", "&.Mui-checked": { color: P }, p: 0.5 }}
+                                  sx={{ color: "text.disabled", "&.Mui-checked": { color: P }, p: { xs: 0.875, sm: 0.5 } }}
                                 />
                               }
                               label={
@@ -215,14 +215,14 @@ export default function ProductFilters({ products, onFiltersChange, activeFilter
           <SectionHeading>Price Range</SectionHeading>
           {priceActive && (
             <Box component="button" onClick={clearPrice}
-              sx={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.75rem", color: P, fontWeight: 600, p: 0 }}>
+              sx={{ background: "none", border: "none", cursor: "pointer", fontSize: { xs: "0.8125rem", sm: "0.75rem" }, color: P, fontWeight: 600, p: 0, minHeight: { xs: 40, sm: "auto" }, px: { xs: 1, sm: 0 } }}>
               Clear
             </Box>
           )}
         </Stack>
 
         {prices.length > 0 && (
-          <Typography sx={{ fontSize: "0.75rem", color: "text.disabled", mb: 1.25 }}>
+          <Typography sx={{ fontSize: { xs: "0.8125rem", sm: "0.75rem" }, color: "text.disabled", mb: 1.25, overflowWrap: "anywhere" }}>
             Available range: ₹{minPrice.toLocaleString()} – ₹{maxPrice.toLocaleString()}
           </Typography>
         )}
@@ -234,9 +234,10 @@ export default function ProductFilters({ products, onFiltersChange, activeFilter
             onChange={(e) => setPriceMin(e.target.value)}
             slotProps={{ input: { startAdornment: <InputAdornment position="start"><Typography sx={{ fontSize: "0.8125rem", color: "text.disabled" }}>₹</Typography></InputAdornment> } }}
             sx={{
-              flex: 1,
+              flex: 1, minWidth: 0,
+              "& .MuiInputBase-input": { fontSize: { xs: "16px", sm: "1rem" } },
               "& .MuiOutlinedInput-root": {
-                borderRadius: "10px",
+                borderRadius: "10px", minHeight: { xs: 48, sm: "auto" },
                 "& fieldset": { borderColor: BORDER },
                 "&:hover fieldset": { borderColor: "rgba(210, 78, 51,0.35)" },
                 "&.Mui-focused fieldset": { borderColor: P },
@@ -250,9 +251,10 @@ export default function ProductFilters({ products, onFiltersChange, activeFilter
             onChange={(e) => setPriceMax(e.target.value)}
             slotProps={{ input: { startAdornment: <InputAdornment position="start"><Typography sx={{ fontSize: "0.8125rem", color: "text.disabled" }}>₹</Typography></InputAdornment> } }}
             sx={{
-              flex: 1,
+              flex: 1, minWidth: 0,
+              "& .MuiInputBase-input": { fontSize: { xs: "16px", sm: "1rem" } },
               "& .MuiOutlinedInput-root": {
-                borderRadius: "10px",
+                borderRadius: "10px", minHeight: { xs: 48, sm: "auto" },
                 "& fieldset": { borderColor: BORDER },
                 "&:hover fieldset": { borderColor: "rgba(210, 78, 51,0.35)" },
                 "&.Mui-focused fieldset": { borderColor: P },
@@ -266,7 +268,7 @@ export default function ProductFilters({ products, onFiltersChange, activeFilter
           onClick={applyPrice}
           disabled={!priceMin && !priceMax}
           sx={{
-            mt: 1.25, borderRadius: "10px", textTransform: "none", fontWeight: 600,
+            mt: 1.25, borderRadius: "10px", textTransform: "none", fontWeight: 600, minHeight: { xs: 44, sm: "auto" }, fontSize: { xs: "0.875rem", sm: "0.8125rem" },
             borderColor: priceActive ? P : BORDER, color: priceActive ? P : "text.secondary",
             "&:hover": { borderColor: P, bgcolor: P_BG, color: P },
             "&.Mui-disabled": { opacity: 0.45 },
@@ -279,7 +281,7 @@ export default function ProductFilters({ products, onFiltersChange, activeFilter
           <Box sx={{ mt: 1, p: 1, bgcolor: P_BG, borderRadius: "8px", border: `1px solid rgba(210, 78, 51,0.18)` }}>
             <Stack direction="row" sx={{ alignItems: "center" }} spacing={0.5}>
               <FiTag size={11} color={P} />
-              <Typography sx={{ fontSize: "0.75rem", color: P, fontWeight: 600 }}>
+              <Typography sx={{ fontSize: { xs: "0.8125rem", sm: "0.75rem" }, color: P, fontWeight: 600, overflowWrap: "anywhere" }}>
                 ₹{activeFilters.priceRange.min.toLocaleString()} – {activeFilters.priceRange.max === Infinity ? "Max" : `₹${activeFilters.priceRange.max.toLocaleString()}`}
               </Typography>
             </Stack>

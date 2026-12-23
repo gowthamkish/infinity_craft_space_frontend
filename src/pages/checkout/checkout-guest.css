@@ -98,3 +98,157 @@
     padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* ── Mobile polish pass (≤768px): 16px page padding, 16px card padding,
+      ≥12px labels/meta, ≥40px tap targets, no truncation of totals ────── */
+@media (max-width: 768px) {
+  .ck-container { padding-inline: 16px; }
+  .ck-top { gap: 12px; margin-bottom: 20px; }
+  .ck .ck-title { font-size: 1.5rem !important; }
+  .ck-title-sub { font-size: .9375rem; }
+  .ck-secure { font-size: .8125rem; padding: 6px 12px; }
+
+  /* Progress: only the active label shows; shrink dots/gaps so all four
+     steps + label fit a 320px viewport without horizontal overflow. */
+  .ck-steps { padding: 12px; gap: 4px; margin-bottom: 24px; }
+  .ck-step { gap: 8px; }
+  .ck-step-dot { width: 32px; height: 32px; font-size: .875rem; }
+  .ck-step-label { font-size: .875rem; }
+  .ck-line { min-width: 4px; }
+
+  .ck-grid, .ck-main, .ck-aside { gap: 24px; }
+  .ck-card-head { padding: 16px; gap: 12px; }
+  .ck-card-body { padding: 16px; }
+  .ck-card-foot { padding: 12px 16px; }
+  .ck .ck-card-title { font-size: 1.125rem !important; line-height: 1.3; }
+  .ck-card-sub { font-size: .875rem; }
+  .ck-ico { width: 40px; height: 40px; }
+  .ck-cart-alert-wrap { padding: 16px 16px 0; }
+
+  /* Buttons/links: primary ≥48px, secondary/link targets ≥44px; long
+     labels (e.g. "Pay ₹… securely") wrap instead of overflowing. */
+  .ck-btn { min-height: 48px; padding-inline: 16px; white-space: normal; text-align: center; }
+  .ck-btn--lg { min-height: 52px; }
+  .ck-link { min-height: 44px; }
+  .ck-guest-note { padding: 12px 14px; font-size: .9375rem; }
+  .ck-guest-note .ck-link { min-height: 44px; }
+  .ck-alert { padding: 14px; overflow-wrap: anywhere; }
+
+  /* Cart items */
+  .ck-items { padding: 0 16px; }
+  .ck-item { grid-template-columns: 80px minmax(0, 1fr); gap: 14px; padding: 20px 0; }
+  .ck-item .ck-thumb { width: 80px; height: 80px; }
+  .ck-item-name { font-size: 1rem; overflow-wrap: anywhere; }
+  .ck-item-price { font-size: 1rem; }
+  .ck-meta { font-size: .875rem; overflow-wrap: anywhere; }
+  .ck-pill { font-size: .8125rem; padding: 4px 10px; white-space: normal; text-align: center; }
+  .ck-note { padding: 14px; }
+  .ck-note-text { overflow-wrap: anywhere; }
+  .ck-note-row .ck-btn { min-height: 44px !important; }
+
+  /* Forms: labels/help ≥13px, chips + checkbox rows ≥44px tap area */
+  .ck-form, .ck-row { gap: 20px; }
+  .ck-label { font-size: .9375rem; }
+  .ck-label small, .ck-help { font-size: .8125rem; }
+  .ck-ship-bar { padding: 14px; }
+  .ck-ship-bar-text { font-size: .9375rem; }
+  .ck-ship-bar-note { font-size: .8125rem; }
+  .ck-chip { min-height: 44px; padding-inline: 16px; }
+  .ck-checks { padding: 8px 16px; gap: 4px; }
+  .ck-check { min-height: 44px; font-size: .9375rem; }
+  .ck-check input { width: 22px; height: 22px; }
+
+  /* Saved addresses: reserve room for the 44px delete button */
+  .ck-addr { padding: 16px; padding-right: 52px; padding-bottom: 56px; }
+  .ck-addr-line { font-size: .9375rem; }
+
+  /* Shipping widget + summary: values never truncate, labels wrap */
+  .ck-ship { padding: 16px; gap: 12px; }
+  .ck-ship-title { font-size: 1rem; }
+  .ck-ship-sub { font-size: .875rem; overflow-wrap: anywhere; }
+  .ck-ship-price { font-size: 1.15rem; }
+  .ck-sum-item { gap: 12px; }
+  .ck-sum-item-name { font-size: .9375rem; }
+  .ck-sum-item-meta { font-size: .8125rem; }
+  .ck-sum-item-price { font-size: .9375rem; flex-shrink: 0; }
+  .ck-row-line { font-size: .9375rem; }
+  .ck-row-line > span { min-width: 0; overflow-wrap: anywhere; }
+  .ck-row-line b { flex-shrink: 0; white-space: nowrap; }
+  .ck-row-line i { text-align: right; }
+  .ck-total span { font-size: 1rem; }
+  .ck-total b { font-size: 1.375rem; white-space: nowrap; }
+  .ck-mini-trust { padding: 14px 16px; gap: 6px 16px; font-size: .8125rem; }
+  .ck-help-card { padding: 16px; gap: 12px; }
+  .ck-help-card h3 { font-size: 1rem !important; }
+  .ck-help-card p, .ck-help-card a { overflow-wrap: anywhere; }
+
+  /* Coupon */
+  .ck-coupon-form { gap: 8px; }
+  .ck-coupon-form .ck-btn { padding-inline: 16px; flex-shrink: 0; }
+  .ck-coupon-applied { flex-wrap: wrap; padding: 14px; }
+  .ck-coupon-applied b { overflow-wrap: anywhere; }
+  .ck-coupon-applied small { font-size: .875rem; }
+
+  /* Trust / recommendations / payment */
+  .ck-trust-item { padding: 16px; }
+  .ck-trust-item p { font-size: .875rem; }
+  .ck-rec { padding: 12px; min-height: 64px; }
+  .ck-rec-name { font-size: .9375rem; }
+  .ck-section-label { font-size: .8125rem; }
+  .ck-method { padding: 16px; gap: 12px; min-height: 64px; }
+  .ck-method-title { font-size: 1rem; }
+  .ck-method-sub { font-size: .875rem; overflow-wrap: anywhere; }
+  .ck-tag { font-size: .8125rem; padding: 6px 12px; }
+  .ck-secure-box { padding: 16px; }
+  .ck-secure-grid { font-size: .9375rem; }
+  .ck-shipto { padding: 16px; gap: 12px; }
+  .ck-shipto-text { font-size: .9375rem; }
+
+  /* Confirmation: order id / email wrap, actions full-width in order */
+  .ck-hero { padding: 32px 16px; }
+  .ck-hero-check { width: 72px; height: 72px; font-size: 2rem; margin-bottom: 16px; }
+  .ck .ck-hero h2 { font-size: 1.5rem !important; }
+  .ck-hero p { font-size: 1rem; }
+  .ck-order-id { max-width: 100%; justify-content: center; text-align: center; font-size: .875rem; }
+  .ck-eta { gap: 12px; margin-top: 20px; padding-top: 20px; }
+  .ck-eta-text strong { font-size: 1.125rem; overflow-wrap: anywhere; }
+  .ck-actions { gap: 12px; }
+  .ck-actions--center { flex-direction: column; margin-top: 24px; }
+  .ck-actions--center .ck-btn { width: 100%; }
+  .ck-kv dt { font-size: .8125rem; }
+  .ck-kv dd { font-size: 1rem; overflow-wrap: anywhere; }
+  .ck-kv dd.big { font-size: 1.375rem; }
+  .ck-lines div { font-size: .9375rem; }
+  .ck-lines div span { min-width: 0; overflow-wrap: anywhere; }
+  .ck-lines div b { flex-shrink: 0; }
+  .ck-tl { padding: 0 4px; }
+  .ck-tl-dot { width: 48px; height: 48px; }
+  .ck-tl h3 { font-size: .9375rem !important; }
+  .ck-tl p { font-size: .875rem; }
+  .ck-share { padding: 16px; gap: 12px; }
+  .ck-share-text { min-width: 0; flex-basis: calc(100% - 56px); }
+  .ck-share .ck-btn { width: 100%; }
+  .ck-email-note { font-size: .9375rem; overflow-wrap: anywhere; }
+
+  /* Empty cart */
+  .ck-empty { padding: 48px 16px; }
+  .ck .ck-empty h2 { font-size: 1.5rem !important; }
+  .ck-empty p { font-size: 1rem; }
+
+  /* Sticky bar: total never truncates, CTA text wraps within the bar */
+  .ck-sticky-bar { gap: 10px; }
+  .ck-sticky-total { min-width: 0; }
+  .ck-sticky-total small { font-size: .75rem; }
+  .ck-sticky-total b { font-size: 1.0625rem; letter-spacing: -0.02em; }
+  .ck-sticky-bar .ck-btn { min-width: 0; min-height: 52px; padding-inline: 12px; font-size: .9375rem; gap: 6px; }
+  .ck--has-sticky .ck-container { padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px)); }
+}
+
+@media (max-width: 380px) {
+  .ck-step-dot { width: 28px; height: 28px; }
+  .ck-step-label { font-size: .8125rem; }
+  .ck-item { grid-template-columns: 68px minmax(0, 1fr); }
+  .ck-item .ck-thumb { width: 68px; height: 68px; }
+  .ck-sticky-total b { font-size: 1rem; }
+  .ck-sticky-bar .ck-btn { padding-inline: 10px; font-size: .875rem; }
+}

@@ -32,24 +32,24 @@ const StatusUpdateModal = ({
   confirmStatusUpdate, updating, getStatusBadge, formatDate, formatCurrency,
 }) => {
   return (
-    <Dialog open={show} onClose={onHide} maxWidth="sm" fullWidth>
+    <Dialog open={show} onClose={onHide} maxWidth="sm" fullWidth PaperProps={{ sx: { m: { xs: 2, sm: 4 }, width: { xs: "calc(100% - 32px)", sm: "100%" }, maxHeight: { xs: "calc(100dvh - 32px)", sm: "calc(100% - 64px)" } } }}>
       <DialogTitle sx={{ display: "flex", alignItems: "center", justifyContent: "space-between",
-          background: "linear-gradient(135deg, #d24e33 0%, #b8412a 100%)", color: "white", py: 1.5, px: 2.5 }}>
+          background: "linear-gradient(135deg, #d24e33 0%, #b8412a 100%)", color: "white", py: 1.5, px: { xs: 2, sm: 2.5 } }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <Box sx={{ background: "rgba(255,255,255,0.15)", borderRadius: 1, p: 0.75, display: "flex" }}>
             <FiEdit size={16} />
           </Box>
           <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>Update Order Status</Typography>
         </Box>
-        <IconButton onClick={onHide} size="small" sx={{ color: "white" }}>
+        <IconButton onClick={onHide} size="small" sx={{ color: "white", minWidth: 40, minHeight: 40 }}>
           <CloseIcon fontSize="small" />
         </IconButton>
       </DialogTitle>
 
-      <DialogContent sx={{ p: 2.5, background: "#f8fafc" }}>
+      <DialogContent sx={{ p: { xs: 2, sm: 2.5 }, background: "#f8fafc", "@media (max-width: 768px)": { "& .MuiInputBase-input": { fontSize: 16 } } }}>
         {/* Order summary card */}
         <Card sx={{ mb: 2.5, border: "1px solid #e2e8f0" }} elevation={0}>
-          <CardContent sx={{ p: 2.5, textAlign: "center", "&:last-child": { pb: 2.5 } }}>
+          <CardContent sx={{ p: { xs: 2, sm: 2.5 }, textAlign: "center", "&:last-child": { pb: { xs: 2, sm: 2.5 } } }}>
             <Box sx={{ width: 45, height: 45, background: "rgba(210, 78, 51,0.1)", borderRadius: "50%",
                 border: "2px solid rgba(210, 78, 51,0.3)", display: "flex", alignItems: "center",
                 justifyContent: "center", mx: "auto", mb: 1 }}>
@@ -64,7 +64,7 @@ const StatusUpdateModal = ({
             </Box>
 
             {selectedOrder && (
-              <Box sx={{ mt: 2, display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 1.5, background: "#f1f5f9",
+              <Box sx={{ mt: 2, display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: { xs: 1, sm: 1.5 }, background: "#f1f5f9",
                   borderRadius: 2, p: 2, border: "1px solid #e2e8f0" }}>
                 {[
                   { icon: <FiUser size={14} style={{ color: "#10b981" }} />, label: "Customer",
@@ -95,7 +95,7 @@ const StatusUpdateModal = ({
               <FiEdit size={14} /> Select New Status
             </Typography>
           </Box>
-          <CardContent sx={{ p: 2.5, "&:last-child": { pb: 2.5 } }}>
+          <CardContent sx={{ p: { xs: 2, sm: 2.5 }, "&:last-child": { pb: { xs: 2, sm: 2.5 } } }}>
             <Typography variant="body2" sx={{ color: "text.secondary", mb: 1.5 }}>
               Choose the new status for this order:
             </Typography>
@@ -129,7 +129,7 @@ const StatusUpdateModal = ({
         </Card>
       </DialogContent>
 
-      <DialogActions sx={{ background: "#f8fafc", borderTop: "1px solid #e2e8f0", px: 2.5, py: 1.5, gap: 1 }}>
+      <DialogActions sx={{ background: "#f8fafc", borderTop: "1px solid #e2e8f0", px: { xs: 2, sm: 2.5 }, py: 1.5, gap: 1, "& .MuiButton-root": { "@media (max-width: 768px)": { minHeight: 48 } } }}>
         <Button variant="outlined" onClick={onHide} startIcon={<FiX size={14} />}
           sx={{ flex: 1, borderColor: "#e2e8f0", color: "text.secondary", borderRadius: 2 }}>
           Cancel

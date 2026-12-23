@@ -44,10 +44,10 @@ const ProductRecommendations = ({
 
   if (loading) {
     return (
-      <Box component="section" sx={{ py: 6, backgroundColor: BRAND.charcoal[50] }}>
+      <Box component="section" sx={{ py: { xs: 4, sm: 6 }, px: { xs: 2, sm: 3, md: 4 }, backgroundColor: BRAND.charcoal[50] }}>
         <Typography
           variant="h5"
-          sx={{ fontWeight: 700, mb: 3, color: BRAND.charcoal[900] }}
+          sx={{ fontWeight: 700, mb: { xs: 2, sm: 3 }, color: BRAND.charcoal[900], fontSize: { xs: "1.375rem", sm: "clamp(1rem, 1.5vw, 1.25rem)" } }}
         >
           {title}
         </Typography>
@@ -61,18 +61,18 @@ const ProductRecommendations = ({
   }
 
   return (
-    <Box component="section" sx={{ py: 6, px: { xs: 2, sm: 3, md: 4 }, backgroundColor: BRAND.charcoal[50] }}>
+    <Box component="section" sx={{ py: { xs: 4, sm: 6 }, px: { xs: 2, sm: 3, md: 4 }, pb: { xs: 10, sm: 6 }, backgroundColor: BRAND.charcoal[50] }}>
       <Box
         sx={{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          mb: 4,
+          mb: { xs: 2, sm: 4 }, gap: 2,
         }}
       >
         <Typography
           variant="h5"
-          sx={{ fontWeight: 700, color: BRAND.charcoal[900] }}
+          sx={{ fontWeight: 700, color: BRAND.charcoal[900], fontSize: { xs: "1.375rem", sm: "clamp(1rem, 1.5vw, 1.25rem)" }, minWidth: 0, overflowWrap: "anywhere" }}
         >
           {title}
         </Typography>
@@ -85,7 +85,7 @@ const ProductRecommendations = ({
             display: "flex",
             alignItems: "center",
             gap: "4px",
-            fontWeight: 600,
+            fontWeight: 600, minHeight: { xs: 44, sm: "auto" }, alignItems: "center", fontSize: { xs: "0.875rem", sm: "1rem" }, flexShrink: 0,
             "&:hover": { textDecoration: "underline" },
           }}
         >
@@ -93,9 +93,9 @@ const ProductRecommendations = ({
         </Box>
       </Box>
 
-      <Grid container spacing={{ xs: 2, sm: 3 }}>
+      <Grid container spacing={{ xs: 1.5, sm: 3 }}>
         {products.map((product) => (
-          <Grid key={product._id} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+          <Grid key={product._id} size={{ xs: 6, sm: 6, md: 4, lg: 3 }}>
             <ProductRecommendationCard product={product} />
           </Grid>
         ))}
@@ -188,7 +188,7 @@ const ProductRecommendationCard = ({ product }) => {
               backgroundColor: BRAND.rose[800],
               color: "white",
               fontWeight: 700,
-              fontSize: "0.7rem",
+              fontSize: { xs: "0.75rem", sm: "0.7rem" }, maxWidth: "calc(100% - 16px)",
             }}
           />
         )}
@@ -199,7 +199,7 @@ const ProductRecommendationCard = ({ product }) => {
           display: "flex",
           flexDirection: "column",
           flexGrow: 1,
-          p: 2,
+          p: { xs: 1.75, sm: 2 },
         }}
       >
         <Typography
@@ -212,7 +212,7 @@ const ProductRecommendationCard = ({ product }) => {
             WebkitLineClamp: 2,
             display: "-webkit-box",
             WebkitBoxOrient: "vertical",
-            minHeight: "2.8em",
+            minHeight: { xs: "2.7em", sm: "2.8em" }, lineHeight: { xs: 1.35, sm: 1.65 }, fontSize: { xs: "0.875rem", sm: "0.875rem" }, overflowWrap: "anywhere",
             mb: 1,
           }}
         >
@@ -222,7 +222,7 @@ const ProductRecommendationCard = ({ product }) => {
         {product.ratingCount > 0 && (
           <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, mb: 1 }}>
             <StarRating rating={product.averageRating} size="0.85rem" />
-            <Typography variant="caption" sx={{ color: "text.secondary" }}>
+            <Typography variant="caption" sx={{ color: "text.secondary", fontSize: { xs: "0.75rem", sm: "0.75rem" } }}>
               ({product.ratingCount})
             </Typography>
           </Box>
@@ -234,14 +234,14 @@ const ProductRecommendationCard = ({ product }) => {
             fontWeight: 700,
             color: BRAND.rose[800],
             mt: "auto",
-            mb: 0,
+            mb: 0, fontSize: { xs: "1rem", sm: "1rem" }, overflowWrap: "anywhere",
           }}
         >
           ₹{product.price.toLocaleString()}
         </Typography>
       </CardContent>
 
-      <CardActions sx={{ p: 2, pt: 0 }}>
+      <CardActions sx={{ p: { xs: 1.75, sm: 2 }, pt: 0 }}>
         <Button
           onClick={handleViewProduct}
           fullWidth
@@ -250,7 +250,7 @@ const ProductRecommendationCard = ({ product }) => {
             background: `linear-gradient(135deg, ${BRAND.rose[800]} 0%, ${BRAND.gold[500]} 100%)`,
             color: "white",
             borderRadius: "10px",
-            fontWeight: 600,
+            fontWeight: 600, minHeight: { xs: 44, sm: "auto" }, fontSize: "0.875rem", whiteSpace: "normal", lineHeight: 1.2,
             textTransform: "none",
             "&:hover": {
               background: `linear-gradient(135deg, #a63c27 0%, #a8882e 100%)`,

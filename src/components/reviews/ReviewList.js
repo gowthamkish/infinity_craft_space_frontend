@@ -89,6 +89,7 @@ const ReviewList = ({ productId, productName }) => {
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
+          flexWrap: "wrap", gap: 1.5,
           mb: 2.5,
         }}
       >
@@ -102,7 +103,7 @@ const ReviewList = ({ productId, productName }) => {
               variant="contained"
               size="small"
               onClick={() => setShowAddReview(true)}
-              sx={{ flexShrink: 0, ml: 2 }}
+              sx={{ flexShrink: 0, minHeight: { xs: 44, md: "auto" }, px: 2 }}
             >
               Write a Review
             </Button>
@@ -141,7 +142,7 @@ const ReviewList = ({ productId, productName }) => {
             variant="outlined"
             size="small"
             onClick={() => setShowAddReview(false)}
-            sx={{ mt: 1.5 }}
+            sx={{ mt: 1.5, minHeight: { xs: 44, md: "auto" }, px: 2 }}
           >
             Cancel
           </Button>
@@ -162,7 +163,7 @@ const ReviewList = ({ productId, productName }) => {
             size="small"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            sx={{ minWidth: 200 }}
+            sx={{ minWidth: { xs: 0, sm: 200 }, width: { xs: "100%", sm: "auto" }, "& .MuiInputBase-input": { fontSize: { xs: 16, md: "1rem" } }, "& .MuiOutlinedInput-root": { minHeight: { xs: 48, md: "auto" } } }}
           >
             {SORT_OPTIONS.map(({ value, label }) => (
               <MenuItem key={value} value={value}>
@@ -197,6 +198,7 @@ const ReviewList = ({ productId, productName }) => {
             <Box sx={{ textAlign: "center", mt: 2 }}>
               <Button
                 variant="outlined"
+                sx={{ minHeight: { xs: 48, md: "auto" }, width: { xs: "100%", sm: "auto" }, px: 3 }}
                 onClick={handleLoadMore}
                 disabled={loading}
                 startIcon={
@@ -244,26 +246,26 @@ const ReviewList = ({ productId, productName }) => {
         onClose={() => setImageModalOpen(false)}
         maxWidth="md"
         fullWidth
-        PaperProps={{ sx: { m: { xs: 1, sm: 2 } } }}
+        PaperProps={{ sx: { m: { xs: 1, sm: 2 }, maxHeight: { xs: "calc(100dvh - 16px)", sm: "calc(100dvh - 32px)" } } }}
       >
         <DialogTitle
           sx={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            py: 1.5,
+            py: 1.5, pr: 7,
           }}
         >
           Review Photo
           <IconButton
             onClick={() => setImageModalOpen(false)}
             size="small"
-            sx={{ position: "absolute", right: 8, top: 8 }}
+            sx={{ position: "absolute", right: 4, top: 4, width: { xs: 44, md: 32 }, height: { xs: 44, md: 32 } }}
           >
             <CloseIcon fontSize="small" />
           </IconButton>
         </DialogTitle>
-        <DialogContent sx={{ textAlign: "center", p: 0 }}>
+        <DialogContent sx={{ textAlign: "center", p: 0, overflowY: "auto" }}>
           {selectedImages.length > 0 && (
             <>
               <Box
@@ -279,7 +281,7 @@ const ReviewList = ({ productId, productName }) => {
               {selectedImages.length > 1 && (
                 <Stack
                   direction="row"
-                  sx={{ justifyContent: "center", gap: 1, p: 2 }}
+                  sx={{ justifyContent: "center", gap: 1, p: 2, flexWrap: "wrap" }}
                 >
                   {selectedImages.map((img, idx) => (
                     <Box

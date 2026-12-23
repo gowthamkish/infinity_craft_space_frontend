@@ -22,6 +22,8 @@ import {
 import { BRAND } from "../theme/muiTheme";
 
 const BRAND_ROSE = BRAND.rose[800];
+// Mobile-only sx scope (<=768px); desktop styles stay byte-identical.
+const MQ_MOBILE = "@media (max-width:768px)";
 
 const ImageCarouselModal = ({
   show,
@@ -165,6 +167,7 @@ const ImageCarouselModal = ({
     p: 0.75,
     width: 36,
     height: 36,
+    [MQ_MOBILE]: { width: 40, height: 40 },
     "&:hover": { bgcolor: "rgba(255,255,255,0.22)", color: "#fff" },
     "&:disabled": { opacity: 0.35, color: "rgba(255,255,255,0.5)" },
     transition: "all 0.15s ease",
@@ -182,8 +185,13 @@ const ImageCarouselModal = ({
           borderRadius: isFullscreen ? 0 : 3,
           overflow: "hidden",
           bgcolor: "#1A0A12",
-          maxHeight: isFullscreen ? "100vh" : "92vh",
+          maxHeight: isFullscreen ? "100dvh" : "92dvh",
           m: isFullscreen ? 0 : { xs: 1, sm: 2 },
+          ...(isFullscreen ? {} : { [MQ_MOBILE]: {
+            margin: "12px",
+            width: "calc(100% - 24px)",
+            maxHeight: "calc(100dvh - 24px)",
+          } }),
         },
       }}
     >
@@ -198,10 +206,12 @@ const ImageCarouselModal = ({
           alignItems: "center",
           justifyContent: "space-between",
           gap: 2,
+          [MQ_MOBILE]: { flexWrap: "wrap", rowGap: 1, px: 2, py: 1.25 },
         }}
       >
-        <Stack direction="row" sx={{ alignItems: "center" }} spacing={1.5}>
-          <Typography variant="subtitle1" sx={{ fontWeight: 700, color: "#fff", lineHeight: 1.2 }}>
+        <Stack direction="row" sx={{ alignItems: "center", [MQ_MOBILE]: { minWidth: 0, flex: 1 } }} spacing={1.5}>
+          <Typography variant="subtitle1" sx={{ fontWeight: 700, color: "#fff", lineHeight: 1.2,
+            [MQ_MOBILE]: { fontSize: "0.9375rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }}>
             {productName}
           </Typography>
           <Chip
@@ -279,7 +289,8 @@ const ImageCarouselModal = ({
             alignItems: "center",
             justifyContent: "center",
             bgcolor: "#0D0508",
-            minHeight: isFullscreen ? "calc(100vh - 64px)" : { xs: 260, sm: 380, md: 480 },
+            minHeight: isFullscreen ? "calc(100dvh - 64px)" : { xs: 260, sm: 380, md: 480 },
+            ...(isFullscreen ? {} : { [MQ_MOBILE]: { minHeight: "clamp(200px, 52dvh, 380px)" } }),
             overflow: "hidden",
             cursor: isZoomed ? (isDragging ? "grabbing" : "grab") : "zoom-in",
           }}
@@ -324,6 +335,7 @@ const ImageCarouselModal = ({
                 fontSize: "0.75rem",
                 fontWeight: 700,
                 backdropFilter: "blur(6px)",
+                [MQ_MOBILE]: { bottom: 40, maxWidth: "calc(100% - 24px)" },
               }}
             >
               {Math.round(zoomLevel * 100)}% · Double-click to reset
@@ -395,6 +407,14 @@ const ImageCarouselModal = ({
                     bgcolor: i === activeIndex ? BRAND_ROSE : "rgba(255,255,255,0.4)",
                     cursor: "pointer",
                     transition: "all 0.2s ease",
+                    position: "relative",
+                    [MQ_MOBILE]: {
+                      "&::after": {
+                        content: '""',
+                        position: "absolute",
+                        inset: "-14px -8px",
+                      },
+                    },
                   }}
                 />
               ))}
@@ -411,11 +431,13 @@ const ImageCarouselModal = ({
               px: 2,
               py: 1.5,
               overflowX: "auto",
+              [MQ_MOBILE]: { px: 2, py: 1.25, pb: "max(10px, env(safe-area-inset-bottom))" },
               "&::-webkit-scrollbar": { height: 4 },
               "&::-webkit-scrollbar-thumb": { bgcolor: BRAND_ROSE, borderRadius: 2 },
             }}
           >
-            <Stack direction="row" spacing={1} sx={{ justifyContent: "center", minWidth: "fit-content" }}>
+            <Stack direction="row" spacing={1} sx={{ justifyContent: "center", minWidth: "fit-content",
+              [MQ_MOBILE]: { justifyContent: "flex-start" } }}>
               {images.map((image, index) => (
                 <Box
                   key={index}

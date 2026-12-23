@@ -29,9 +29,12 @@ export default function AdminLayout({ children }) {
         {/* Main content */}
         <Box
           component="main"
+          className="adm-main-content"
           sx={{
             flex: 1,
             minWidth: 0,
+            maxWidth: "100%",
+            overflowX: "clip",
             p: { xs: 2, sm: 3 },
           }}
         >

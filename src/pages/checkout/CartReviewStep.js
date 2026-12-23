@@ -174,7 +174,7 @@ export const CartReviewStep = ({
           }
         >
           {hasCustom && (
-            <div style={{ padding: "24px 28px 0" }}>
+            <div className="ck-cart-alert-wrap">
               <Alert kind="warn">
                 <strong>Handcrafted items:</strong> made-to-order pieces take <strong>10–12 business days</strong> to prepare
                 before dispatch.{missingNotes && " Add your personalization details below for each item."}

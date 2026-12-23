@@ -23,10 +23,11 @@ const RecentlyViewed = ({ limit = 8 }) => {
   const displayedProducts = recentlyViewed.slice(0, limit);
 
   return (
-    <section
-      style={{
-        paddingTop: "var(--spacing-3xl)",
-        paddingBottom: "var(--spacing-3xl)",
+    <Box
+      component="section"
+      sx={{
+        py: { xs: 4, sm: "var(--spacing-3xl)" },
+        px: { xs: 2, sm: 0 },
         backgroundColor: "var(--bg-secondary)",
       }}
     >
@@ -39,26 +40,31 @@ const RecentlyViewed = ({ limit = 8 }) => {
             marginBottom: "var(--spacing-xl)",
           }}
         >
-          <h2
-            style={{
-              margin: 0,
+          <Box
+            component="h2"
+            sx={{
+              m: 0,
               fontWeight: 700,
-              fontSize: "var(--font-size-2xl)",
+              fontSize: { xs: "1.375rem", sm: "var(--font-size-2xl)" },
+              lineHeight: 1.2,
             }}
           >
             Recently Viewed
-          </h2>
+          </Box>
           {recentlyViewed.length > 0 && (
-            <button
+            <Box
+              component="button"
+              type="button"
               className="ics-btn ics-btn--outline ics-btn--sm"
+              sx={{ minHeight: { xs: 44, sm: "auto" }, flexShrink: 0 }}
               onClick={clearAll}
             >
               Clear History
-            </button>
+            </Box>
           )}
         </div>
 
-        <Grid container spacing={2}>
+        <Grid container spacing={{ xs: 1.5, sm: 2 }}>
 
           {displayedProducts.map((product) => (
             <Grid key={product._id} size={{ xs: 6, md: 4, lg: 3 }}>
@@ -85,7 +91,7 @@ const RecentlyViewed = ({ limit = 8 }) => {
           </div>
         )}
       </Box>
-    </section>
+    </Box>
   );
 };
 
@@ -141,49 +147,53 @@ const RecentlyViewedCard = ({ product, onRemove }) => {
           )}
 
           {/* Remove button */}
-          <button
+          <Box
+            component="button"
+            type="button"
             onClick={handleRemoveFromHistory}
-            style={{
+            aria-label={`Remove ${product.name} from recently viewed`}
+            sx={{
               position: "absolute",
-              top: "8px",
-              right: "8px",
+              top: 8,
+              right: 8,
               background: "rgba(0,0,0,0.5)",
               border: "none",
               borderRadius: "50%",
-              width: "32px",
-              height: "32px",
+              width: 40,
+              height: 40,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               cursor: "pointer",
               color: "white",
-              opacity: 0,
+              opacity: { xs: 0.92, md: 0 },
               transition: "opacity 0.3s ease",
               padding: 0,
+              "&:hover, &:focus-visible": { opacity: 1 },
             }}
-            onMouseEnter={(e) => (e.target.style.opacity = "1")}
-            onMouseLeave={(e) => (e.target.style.opacity = "0")}
             title="Remove from history"
           >
             <FiX size={18} />
-          </button>
+          </Box>
         </div>
       </Link>
 
-      <CardContent style={{ padding: "var(--spacing-md)" }}>
+      <CardContent sx={{ p: { xs: 1.75, sm: "var(--spacing-md)" } }}>
         <p
           style={{
             margin: 0,
             marginBottom: "var(--spacing-sm)",
             fontWeight: 600,
-            fontSize: "var(--font-size-sm)",
+            fontSize: "0.875rem",
+            lineHeight: 1.35,
+            overflowWrap: "anywhere",
             color: "var(--text-primary)",
             overflow: "hidden",
             textOverflow: "ellipsis",
             WebkitLineClamp: 2,
             display: "-webkit-box",
             WebkitBoxOrient: "vertical",
-            minHeight: "2.8em",
+            minHeight: "2.7em",
           }}
         >
           {product.name}
@@ -194,6 +204,7 @@ const RecentlyViewedCard = ({ product, onRemove }) => {
             margin: 0,
             fontSize: "var(--font-size-lg)",
             fontWeight: 700,
+            overflowWrap: "anywhere",
             color: "var(--color-primary)",
           }}
         >

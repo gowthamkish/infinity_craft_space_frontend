@@ -66,23 +66,23 @@ function ImageLightbox({ images, startIndex, onClose }) {
     >
       <div onClick={(e) => e.stopPropagation()} style={{ position: "relative", maxWidth: "90vw", maxHeight: "90vh" }}>
         <img src={images[idx].url} alt={`return-${idx}`} style={{ maxWidth: "100%", maxHeight: "85vh", borderRadius: "8px", objectFit: "contain" }} />
-        <div style={{ position: "absolute", bottom: "-2.5rem", left: 0, right: 0, textAlign: "center", color: "white", fontSize: "0.9rem" }}>
+        <div style={{ position: "absolute", bottom: "max(-2.5rem, calc(8px - 5vh))", left: 0, right: 0, textAlign: "center", color: "white", fontSize: "0.9rem" }}>
           {idx + 1} / {images.length}
         </div>
         {images.length > 1 && (
           <>
             <button onClick={() => setIdx((i) => (i - 1 + images.length) % images.length)}
-              style={{ position: "absolute", left: "-3rem", top: "50%", transform: "translateY(-50%)", background: "rgba(255,255,255,0.15)", border: "none", color: "white", borderRadius: "50%", width: "40px", height: "40px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              style={{ position: "absolute", left: "max(-3rem, calc(8px - 5vw))", top: "50%", transform: "translateY(-50%)", background: "rgba(255,255,255,0.15)", border: "none", color: "white", borderRadius: "50%", width: "40px", height: "40px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <FiChevronLeft size={20} />
             </button>
             <button onClick={() => setIdx((i) => (i + 1) % images.length)}
-              style={{ position: "absolute", right: "-3rem", top: "50%", transform: "translateY(-50%)", background: "rgba(255,255,255,0.15)", border: "none", color: "white", borderRadius: "50%", width: "40px", height: "40px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              style={{ position: "absolute", right: "max(-3rem, calc(8px - 5vw))", top: "50%", transform: "translateY(-50%)", background: "rgba(255,255,255,0.15)", border: "none", color: "white", borderRadius: "50%", width: "40px", height: "40px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <FiChevronRight size={20} />
             </button>
           </>
         )}
         <button onClick={onClose}
-          style={{ position: "absolute", top: "-2.5rem", right: 0, background: "none", border: "none", color: "white", cursor: "pointer" }}>
+          style={{ position: "absolute", top: "max(-2.5rem, calc(8px - 5vh))", width: "40px", height: "40px", right: 0, background: "none", border: "none", color: "white", cursor: "pointer" }}>
           <FiX size={24} />
         </button>
       </div>
@@ -303,6 +303,7 @@ const OrderDetailsModal = ({
       maxWidth="lg"
       fullWidth
       className="order-details-modal"
+      PaperProps={{ sx: { m: { xs: 2, sm: 4 }, width: { xs: "calc(100% - 32px)", sm: "100%" }, maxHeight: { xs: "calc(100dvh - 32px)", sm: "calc(100% - 64px)" } } }}
     >
       <DialogTitle
         sx={{
@@ -311,7 +312,7 @@ const OrderDetailsModal = ({
           justifyContent: "space-between",
           background: "linear-gradient(135deg, #1e293b 0%, #0f172a 100%)",
           color: "white",
-          p: "1rem 1.5rem",
+          p: { xs: "1rem", sm: "1rem 1.5rem" },
         }}
       >
         <Box sx={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
@@ -330,7 +331,7 @@ const OrderDetailsModal = ({
         </Box>
         <IconButton
           onClick={onHide}
-          sx={{ color: "white", ml: 1 }}
+          sx={{ color: "white", ml: 1, minWidth: 40, minHeight: 40, flexShrink: 0 }}
           size="small"
         >
           <CloseIcon />
@@ -343,7 +344,7 @@ const OrderDetailsModal = ({
             <Box
               sx={{
                 background: "linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%)",
-                padding: "1.25rem",
+                padding: "1rem",
                 borderBottom: "1px solid #e2e8f0",
                 display: "flex",
                 justifyContent: "space-between",
@@ -404,7 +405,7 @@ const OrderDetailsModal = ({
               </div>
             </Box>
 
-            <Box sx={{ padding: "1.25rem" }}>
+            <Box sx={{ padding: { xs: "1rem", sm: "1.25rem" } }}>
               <Grid container spacing={2.5}>
                 <Grid size={{ xs: 12, lg: 6 }}>
                   <Card
@@ -910,7 +911,7 @@ const OrderDetailsModal = ({
           background: "#f8fafc",
           border: "none",
           borderRadius: "0 0 12px 12px",
-          padding: "1rem 1.5rem",
+          padding: "1rem",
           flexWrap: "wrap",
         }}
       >
@@ -924,7 +925,7 @@ const OrderDetailsModal = ({
             sx={{
               flex: 1,
               borderRadius: 2,
-              padding: "0.6rem 1.5rem",
+              padding: "0.6rem 1rem", minHeight: { xs: 48, sm: "auto" },
               fontWeight: 500,
               borderColor: "#e2e8f0",
               color: "#475569",
@@ -941,7 +942,7 @@ const OrderDetailsModal = ({
               disabled={invoiceBusy}
               startIcon={<FiDownload size={16} />}
               sx={{
-                flex: 1, borderRadius: 2, padding: "0.6rem 1.5rem", fontWeight: 600, fontSize: "0.9rem",
+                flex: 1, borderRadius: 2, padding: "0.6rem 1rem", minHeight: { xs: 48, sm: "auto" }, fontWeight: 600, fontSize: "0.9rem",
                 textTransform: "none", boxShadow: "none", background: "#d24e33", color: "white",
                 "&:hover": { background: "#b8412a", boxShadow: "none" },
               }}
@@ -956,7 +957,7 @@ const OrderDetailsModal = ({
               sx={{
                 flex: 1,
                 borderRadius: 2,
-                padding: "0.6rem 1.5rem",
+                padding: "0.6rem 1rem", minHeight: { xs: 48, sm: "auto" },
                 fontWeight: 600,
                 fontSize: "0.9rem",
                 background: "linear-gradient(135deg, #0f9488, #d24e33)",

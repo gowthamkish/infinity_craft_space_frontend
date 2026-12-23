@@ -200,3 +200,25 @@
   .lb-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .lb-contact a { justify-content: center; padding: 0 10px; font-size: 0.85rem; }
 }
+
+/* ── Mobile polish (≤768px only) ── */
+@media (max-width: 768px) {
+  .lb { padding: 28px 16px 88px; } /* bottom clears the chat FAB */
+  .lb-visual { min-height: 280px; }
+  .lb-podium { margin-top: 48px; }
+  .lb-eyebrow { font-size: 12px; max-width: 100%; overflow-wrap: break-word; }
+  .lb-title { font-size: 28px !important; line-height: 1.12; overflow-wrap: break-word; }
+  .lb-tag { font-size: 16px; }
+  .lb-sub { font-size: 15px; margin-bottom: 20px; }
+  .lb-clock { margin-bottom: 20px; }
+  .lb-unit span { font-size: 11px; letter-spacing: 0.06em; }
+  .lb-form input { min-height: 48px; font-size: 16px; }
+  .lb-cta { min-height: 48px; white-space: normal; text-align: center; }
+  .lb-consent { font-size: 13px; }
+  .lb-contact a { min-width: 0; overflow-wrap: anywhere; }
+  .lb-contact a span { overflow-wrap: anywhere; }
+}
+@media (max-width: 480px) {
+  .lb { padding: 24px 16px 88px; }
+  .lb-cylinder { width: min(240px, calc(100vw - 48px)); }
+}

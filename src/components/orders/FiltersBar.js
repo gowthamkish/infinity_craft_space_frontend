@@ -19,7 +19,7 @@ const STATUS_OPTIONS = [
 const FiltersBar = ({ searchTerm, setSearchTerm, statusFilter, setStatusFilter }) => {
   return (
     <Card sx={{ mb: 3, border: "1px solid #e2e8f0" }} elevation={0}>
-      <CardContent sx={{ p: 2, "&:last-child": { pb: 2 } }}>
+      <CardContent sx={{ p: 2, "&:last-child": { pb: 2 }, "@media (max-width: 768px)": { "& .MuiInputBase-input": { fontSize: 16 } } }}>
         <Grid container spacing={2}>
           <Grid size={{ xs: 12, md: 6 }}>
             <TextField

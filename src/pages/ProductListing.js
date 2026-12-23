@@ -103,12 +103,12 @@ function CategoryCircles({ categories, products, selectedSet, expandedId, onSele
 const SkeletonCard = () => (
   <Box sx={{ borderRadius: 3, overflow: "hidden", border: "1px solid #e7e5e4", bgcolor: "#fff" }}>
     <Skeleton variant="rectangular" width="100%" style={{ aspectRatio: "1/1" }} />
-    <Box sx={{ p: { xs: 1.25, sm: 1.75 } }}>
+    <Box sx={{ p: { xs: 1.75, sm: 1.75 } }}>
       <Skeleton width="35%" height={14} sx={{ mb: 0.75 }} />
       <Skeleton width="85%" height={18} sx={{ mb: 0.5 }} />
       <Skeleton width="60%" height={18} sx={{ mb: 1.25 }} />
       <Skeleton width="45%" height={22} sx={{ mb: 1.25 }} />
-      <Skeleton width="100%" height={34} sx={{ borderRadius: 2 }} />
+      <Skeleton width="100%" sx={{ borderRadius: 2, height: { xs: 44, sm: 34 } }} />
     </Box>
   </Box>
 );
@@ -234,7 +234,7 @@ const ProductCard = React.memo(({
             opacity: 0, transition: "opacity 0.22s", cursor: "pointer",
           }}
         >
-          <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, bgcolor: "rgba(255,255,255,0.92)", px: 1.5, py: 0.625, borderRadius: "20px", fontSize: "0.8rem", fontWeight: 700, color: "#1c1917" }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, bgcolor: "rgba(255,255,255,0.92)", px: { xs: 2, sm: 1.5 }, py: { xs: 0, sm: 0.625 }, minHeight: { xs: 40, sm: "auto" }, borderRadius: "20px", fontSize: "0.8125rem", fontWeight: 700, color: "#1c1917" }}>
             <FiEye size={14} /> Quick view
           </Box>
         </Box>
@@ -263,24 +263,24 @@ const ProductCard = React.memo(({
         </Tooltip>
 
         {/* Status / discount badges — top left */}
-        <Stack spacing={0.5} sx={{ position: "absolute", top: 10, left: 10, zIndex: 2 }}>
+        <Stack spacing={0.5} sx={{ position: "absolute", top: 8, left: 8, zIndex: 2, maxWidth: "calc(100% - 64px)", alignItems: "flex-start" }}>
           {discountPct > 0 && (
-            <Box sx={{ display: "inline-flex", alignItems: "center", bgcolor: "#dc2626", color: "#fff", fontSize: "0.68rem", fontWeight: 700, px: 1, py: 0.3, borderRadius: "6px", letterSpacing: "0.03em" }}>
+            <Box sx={{ display: "inline-flex", alignItems: "center", bgcolor: "#dc2626", color: "#fff", fontSize: { xs: "0.75rem", sm: "0.68rem" }, fontWeight: 700, px: 1, py: 0.3, borderRadius: "6px", lineHeight: 1.3, overflowWrap: "break-word", letterSpacing: "0.03em" }}>
               {discountPct}% OFF
             </Box>
           )}
           {isOutOfStock && (
-            <Box sx={{ display: "inline-flex", alignItems: "center", bgcolor: "#dc2626", color: "#fff", fontSize: "0.68rem", fontWeight: 700, px: 1, py: 0.3, borderRadius: "6px" }}>
+            <Box sx={{ display: "inline-flex", alignItems: "center", bgcolor: "#dc2626", color: "#fff", fontSize: { xs: "0.75rem", sm: "0.68rem" }, fontWeight: 700, px: 1, py: 0.3, borderRadius: "6px", lineHeight: 1.3, overflowWrap: "break-word" }}>
               Out of Stock
             </Box>
           )}
           {!isOutOfStock && isLowStock && (
-            <Box sx={{ display: "inline-flex", alignItems: "center", bgcolor: "#f59e0b", color: "#fff", fontSize: "0.68rem", fontWeight: 700, px: 1, py: 0.3, borderRadius: "6px" }}>
+            <Box sx={{ display: "inline-flex", alignItems: "center", bgcolor: "#f59e0b", color: "#fff", fontSize: { xs: "0.75rem", sm: "0.68rem" }, fontWeight: 700, px: 1, py: 0.3, borderRadius: "6px", lineHeight: 1.3, overflowWrap: "break-word" }}>
               Only {product.stock} left
             </Box>
           )}
           {!isOutOfStock && product.isCustomizable && (
-            <Box sx={{ display: "inline-flex", alignItems: "center", bgcolor: ROSE, color: "#fff", fontSize: "0.68rem", fontWeight: 700, px: 1, py: 0.3, borderRadius: "6px" }}>
+            <Box sx={{ display: "inline-flex", alignItems: "center", bgcolor: ROSE, color: "#fff", fontSize: { xs: "0.75rem", sm: "0.68rem" }, fontWeight: 700, px: 1, py: 0.3, borderRadius: "6px", lineHeight: 1.3, overflowWrap: "break-word" }}>
               ✦ Custom
             </Box>
           )}
@@ -288,17 +288,17 @@ const ProductCard = React.memo(({
 
         {/* Photo count */}
         {imgCount > 1 && (
-          <Box sx={{ position: "absolute", bottom: 8, right: 8, bgcolor: "rgba(0,0,0,0.55)", color: "#fff", fontSize: "0.68rem", fontWeight: 600, px: 0.9, py: 0.25, borderRadius: "6px", backdropFilter: "blur(2px)" }}>
+          <Box sx={{ position: "absolute", bottom: 8, right: 8, bgcolor: "rgba(0,0,0,0.55)", color: "#fff", fontSize: { xs: "0.75rem", sm: "0.68rem" }, fontWeight: 600, px: 0.9, py: 0.25, borderRadius: "6px", backdropFilter: "blur(2px)" }}>
             +{imgCount - 1}
           </Box>
         )}
       </Box>
 
       {/* ── Body ── */}
-      <Box sx={{ p: { xs: 1.25, sm: 1.75 }, display: "flex", flexDirection: "column", flexGrow: 1 }}>
+      <Box sx={{ p: { xs: 1.75, sm: 1.75 }, display: "flex", minWidth: 0, flexDirection: "column", flexGrow: 1 }}>
         {/* Category */}
         {product.category && (
-          <Typography sx={{ fontSize: "0.68rem", fontWeight: 700, color: ROSE, textTransform: "uppercase", letterSpacing: "0.06em", mb: 0.4 }}>
+          <Typography sx={{ fontSize: { xs: "0.75rem", sm: "0.68rem" }, fontWeight: 700, color: ROSE, textTransform: "uppercase", letterSpacing: "0.06em", mb: 0.4, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
             {product.category}
           </Typography>
         )}
@@ -307,8 +307,8 @@ const ProductCard = React.memo(({
         <Typography
           variant="body2"
           onClick={() => navigate(`/product/${product._id}`)}
-          sx={{ fontWeight: 600, fontSize: { xs: "0.8125rem", sm: "0.875rem" },
-            cursor: "pointer", lineHeight: 1.4, color: "#1c1917",
+          sx={{ fontWeight: 600, fontSize: { xs: "0.875rem", sm: "0.875rem" },
+            cursor: "pointer", lineHeight: { xs: 1.35, sm: 1.4 }, minHeight: { xs: "2.7em", sm: "auto" }, overflowWrap: "anywhere", color: "#1c1917",
             display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden",
             "&:hover": { color: ROSE },
             transition: "color 0.15s",
@@ -328,7 +328,7 @@ const ProductCard = React.memo(({
                 </span>
               ))}
             </Box>
-            <Typography variant="caption" sx={{ color: "text.secondary", fontSize: "0.72rem" }}>
+            <Typography variant="caption" sx={{ color: "text.secondary", fontSize: { xs: "0.75rem", sm: "0.72rem" } }}>
               {product.averageRating.toFixed(1)}
               {product.ratingCount > 0 && ` (${product.ratingCount})`}
             </Typography>
@@ -353,7 +353,7 @@ const ProductCard = React.memo(({
                 </Tooltip>
               ))}
               {overflow > 0 && (
-                <Typography sx={{ fontSize: "0.65rem", color: "#94a3b8", fontWeight: 700, lineHeight: 1 }}>
+                <Typography sx={{ fontSize: { xs: "0.75rem", sm: "0.65rem" }, color: "#94a3b8", fontWeight: 700, lineHeight: 1 }}>
                   +{overflow}
                 </Typography>
               )}
@@ -363,12 +363,12 @@ const ProductCard = React.memo(({
 
         {/* Price row */}
         <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", mt: "auto", pt: 1.25 }}>
-          <Box sx={{ display: "flex", alignItems: "baseline", gap: 0.75 }}>
-            <Typography component="div" sx={{ fontSize: { xs: "0.95rem", sm: "1.05rem" }, fontWeight: 800, color: "#1c1917", lineHeight: 1.4 }}>
+          <Box sx={{ display: "flex", alignItems: "baseline", gap: 0.75, flexWrap: "wrap", minWidth: 0 }}>
+            <Typography component="div" sx={{ fontSize: { xs: "1rem", sm: "1.05rem" }, overflowWrap: "anywhere", fontWeight: 800, color: "#1c1917", lineHeight: 1.4 }}>
               ₹{product.price?.toLocaleString()}
             </Typography>
             {discountPct > 0 && (
-              <Typography component="span" sx={{ fontSize: { xs: "0.72rem", sm: "0.8rem" }, fontWeight: 500, color: "#94a3b8", textDecoration: "line-through", lineHeight: 1.4 }}>
+              <Typography component="span" sx={{ fontSize: { xs: "0.75rem", sm: "0.8rem" }, fontWeight: 500, color: "#94a3b8", textDecoration: "line-through", lineHeight: 1.4 }}>
                 ₹{product.compareAtPrice?.toLocaleString()}
               </Typography>
             )}
@@ -377,7 +377,7 @@ const ProductCard = React.memo(({
             <Stack direction="row" spacing={0.4}
               sx={{ alignItems: "center", bgcolor: "rgba(16,185,129,0.1)", border: "1px solid #86efac", borderRadius: "6px", px: 0.75, py: 0.375, flexShrink: 0 }}>
               <FiShoppingCart size={11} color="#15803d" style={{ display: "block" }} />
-              <Typography component="span" sx={{ fontSize: "0.72rem", fontWeight: 700, color: "#15803d", lineHeight: 1 }}>
+              <Typography component="span" sx={{ fontSize: { xs: "0.75rem", sm: "0.72rem" }, fontWeight: 700, color: "#15803d", lineHeight: 1 }}>
                 {quantityInCart}
               </Typography>
             </Stack>
@@ -388,7 +388,7 @@ const ProductCard = React.memo(({
         <Stack direction="row" spacing={0.75} sx={{ mt: 1.25 }}>
           {isOutOfStock ? (
             <Button variant="outlined" disabled fullWidth size="small"
-              sx={{ borderRadius: "8px", textTransform: "none", fontSize: { xs: "0.75rem", sm: "0.8rem" }, fontWeight: 600, py: 0.875, minHeight: 40, px: { xs: 0.5, sm: 1 } }}>
+              sx={{ borderRadius: "8px", textTransform: "none", fontSize: { xs: "0.8125rem", sm: "0.8rem" }, fontWeight: 600, py: 0.875, minHeight: { xs: 44, sm: 40 }, lineHeight: 1.2, whiteSpace: "normal", px: { xs: 0.5, sm: 1 } }}>
               Out of Stock
             </Button>
           ) : (
@@ -400,7 +400,7 @@ const ProductCard = React.memo(({
               disabled={cartLoading}
               startIcon={cartLoading ? null : requiresOptionSelection ? <FiEye size={13} /> : <FiShoppingCart size={13} />}
               sx={{
-                borderRadius: "8px", textTransform: "none", fontSize: { xs: "0.75rem", sm: "0.8rem" }, fontWeight: 700, py: 0.875, minHeight: 40, px: { xs: 0.5, sm: 1 },
+                borderRadius: "8px", textTransform: "none", fontSize: { xs: "0.8125rem", sm: "0.8rem" }, fontWeight: 700, py: 0.875, minHeight: { xs: 44, sm: 40 }, lineHeight: 1.2, whiteSpace: "normal", px: { xs: 0.5, sm: 1 },
                 background: `linear-gradient(135deg, ${ROSE} 0%, #b8412a 100%)`,
                 boxShadow: "0 3px 10px rgba(210, 78, 51,0.25)",
                 "&:hover": { background: "linear-gradient(135deg, #b8412a 0%, #a63c27 100%)" },
@@ -416,7 +416,7 @@ const ProductCard = React.memo(({
                 size="small"
                 onClick={() => handleCart(onRemoveFromCart)}
                 disabled={cartLoading}
-                sx={{ border: "1.5px solid #fecaca", borderRadius: "8px", color: "#dc2626", width: 38, height: 40, flexShrink: 0, "&:hover": { bgcolor: "#fef2f2", borderColor: "#dc2626" } }}
+                sx={{ border: "1.5px solid #fecaca", borderRadius: "8px", color: "#dc2626", width: { xs: 40, sm: 38 }, height: { xs: 44, sm: 40 }, flexShrink: 0, "&:hover": { bgcolor: "#fef2f2", borderColor: "#dc2626" } }}
               >
                 <FiTrash2 size={13} />
               </IconButton>
@@ -427,7 +427,7 @@ const ProductCard = React.memo(({
         {/* View details link */}
         <Typography
           onClick={() => navigate(`/product/${product._id}`)}
-          sx={{ mt: 1, fontSize: "0.75rem", fontWeight: 600, color: "#94a3b8", cursor: "pointer", textAlign: "center", "&:hover": { color: ROSE } }}
+          sx={{ mt: 0.5, fontSize: { xs: "0.8125rem", sm: "0.75rem" }, fontWeight: 600, color: "#94a3b8", cursor: "pointer", textAlign: "center", minHeight: { xs: 40, sm: "auto" }, display: "flex", alignItems: "center", justifyContent: "center", "&:hover": { color: ROSE } }}
         >
           View details →
         </Typography>
@@ -674,8 +674,9 @@ const ProductListing = () => {
               },
             }}
             sx={{
-              flexGrow: 1, maxWidth: 440,
-              "& .MuiOutlinedInput-root": { borderRadius: "10px", bgcolor: "#f8fafc" },
+              flexGrow: 1, maxWidth: 440, minWidth: 0,
+              "& .MuiOutlinedInput-root": { borderRadius: "10px", bgcolor: "#f8fafc", minHeight: { xs: 48, sm: 40 } },
+              "& .MuiInputBase-input": { fontSize: { xs: "16px", sm: "1rem" } },
             }}
           />
           {totalCartItems > 0 && (
@@ -685,7 +686,7 @@ const ProductListing = () => {
               onClick={handleCheckout}
               startIcon={<FiShoppingCart size={14} />}
               sx={{
-                textTransform: "none", borderRadius: "10px", fontWeight: 700, whiteSpace: "nowrap", flexShrink: 0, px: 2,
+                textTransform: "none", borderRadius: "10px", fontWeight: 700, whiteSpace: "nowrap", flexShrink: 0, px: { xs: 1.5, sm: 2 }, minHeight: { xs: 44, sm: "auto" }, fontSize: "0.8125rem",
                 background: `linear-gradient(135deg, ${ROSE}, #b8412a)`,
                 boxShadow: "0 3px 10px rgba(210, 78, 51,0.25)",
                 "&:hover": { background: "linear-gradient(135deg, #b8412a, #a63c27)" },
@@ -704,10 +705,10 @@ const ProductListing = () => {
 
       {/* ── Horizontal filter strip ─────────────────────────────── */}
       <Box sx={{
-        position: "sticky", top: "calc(var(--navbar-height, 61px) + 61px)", zIndex: 99, /* header + search bar (40 field + 20 padding + 1 border) */
+        position: "sticky", top: { xs: "calc(var(--navbar-height, 61px) + 69px)", sm: "calc(var(--navbar-height, 61px) + 61px)" }, zIndex: 99, /* header + search bar (48px field on xs / 40px on sm + 20 padding + 1 border) */
         bgcolor: "rgba(253,246,236,0.97)", backdropFilter: "blur(8px)",
         borderBottom: "1px solid #e7e5e4",
-        px: { xs: 2, sm: 3, md: 4, lg: 5 }, py: 1,
+        px: { xs: 2, sm: 3, md: 4, lg: 5 }, py: { xs: 0.75, sm: 1 },
       }}>
         <CategoryCircles
           categories={activeCategories}
@@ -766,10 +767,10 @@ const ProductListing = () => {
         onClose={() => setPriceAnchor(null)}
         anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
         transformOrigin={{ vertical: "top", horizontal: "left" }}
-        slotProps={{ paper: { sx: { mt: 1, borderRadius: 3, boxShadow: "0 8px 32px rgba(0,0,0,0.14)", border: "1px solid rgba(0,0,0,0.07)", p: 2.5, width: 320, maxWidth: "calc(100vw - 32px)", bgcolor: "#fff" } } }}
+        slotProps={{ paper: { sx: { mt: 1, borderRadius: 3, boxShadow: "0 8px 32px rgba(0,0,0,0.14)", border: "1px solid rgba(0,0,0,0.07)", p: { xs: 2, sm: 2.5 }, width: 320, maxWidth: "calc(100vw - 32px)", bgcolor: "#fff" } } }}
       >
         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 2 }}>
-          <Typography sx={{ fontSize: "0.6875rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "text.disabled" }}>
+          <Typography sx={{ fontSize: { xs: "0.75rem", sm: "0.6875rem" }, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "text.disabled" }}>
             Price Range
           </Typography>
           <IconButton size="small" onClick={() => setPriceAnchor(null)} aria-label="Close price filter"
@@ -783,7 +784,7 @@ const ProductListing = () => {
             value={priceMin}
             onChange={(e) => setPriceMin(e.target.value)}
             slotProps={{ input: { startAdornment: <InputAdornment position="start"><Typography sx={{ fontSize: "0.8rem", color: "text.disabled" }}>₹</Typography></InputAdornment> } }}
-            sx={{ flex: 1, minWidth: 0, "& .MuiOutlinedInput-root": { borderRadius: "10px", pl: 1.5 }, "& input": { py: 1.25, pl: 0.5 } }}
+            sx={{ flex: 1, minWidth: 0, "& .MuiOutlinedInput-root": { borderRadius: "10px", pl: 1.5, minHeight: { xs: 48, sm: "auto" } }, "& input": { py: 1.25, pl: 0.5, fontSize: { xs: "16px", sm: "1rem" } } }}
           />
           <Typography sx={{ color: "text.disabled", flexShrink: 0 }}>–</Typography>
           <TextField
@@ -791,13 +792,13 @@ const ProductListing = () => {
             value={priceMax}
             onChange={(e) => setPriceMax(e.target.value)}
             slotProps={{ input: { startAdornment: <InputAdornment position="start"><Typography sx={{ fontSize: "0.8rem", color: "text.disabled" }}>₹</Typography></InputAdornment> } }}
-            sx={{ flex: 1, minWidth: 0, "& .MuiOutlinedInput-root": { borderRadius: "10px", pl: 1.5 }, "& input": { py: 1.25, pl: 0.5 } }}
+            sx={{ flex: 1, minWidth: 0, "& .MuiOutlinedInput-root": { borderRadius: "10px", pl: 1.5, minHeight: { xs: 48, sm: "auto" } }, "& input": { py: 1.25, pl: 0.5, fontSize: { xs: "16px", sm: "1rem" } } }}
           />
         </Box>
         <Box sx={{ display: "flex", gap: 1.5 }}>
           {filters.priceRange && (
             <Button variant="outlined" fullWidth onClick={() => { handleFiltersChange({ ...filters, priceRange: null }); setPriceAnchor(null); }}
-              sx={{ textTransform: "none", borderRadius: "10px", fontWeight: 600, borderColor: "rgba(0,0,0,0.15)", color: "#78716c", "&:hover": { borderColor: "#ef4444", color: "#ef4444" } }}>
+              sx={{ textTransform: "none", borderRadius: "10px", fontWeight: 600, minHeight: { xs: 44, sm: "auto" }, borderColor: "rgba(0,0,0,0.15)", color: "#78716c", "&:hover": { borderColor: "#ef4444", color: "#ef4444" } }}>
               Clear
             </Button>
           )}
@@ -811,7 +812,7 @@ const ProductListing = () => {
               setPriceAnchor(null);
             }}
             sx={{
-              textTransform: "none", borderRadius: "10px", fontWeight: 700,
+              textTransform: "none", borderRadius: "10px", fontWeight: 700, minHeight: { xs: 44, sm: "auto" },
               background: `linear-gradient(135deg, ${ROSE}, #b8412a)`,
               boxShadow: "none",
               "&:hover": { background: "linear-gradient(135deg, #b8412a, #a63c27)" },
@@ -829,7 +830,7 @@ const ProductListing = () => {
       </Popover>
 
       {/* ── Main Content ─────────────────────────────────────────── */}
-      <Box sx={{ px: { xs: 2, sm: 3, md: 4, lg: 5 }, py: 3 }}>
+      <Box sx={{ px: { xs: 2, sm: 3, md: 4, lg: 5 }, pt: { xs: 2.5, sm: 3 }, pb: { xs: 12, sm: 3 } }}>
         {/* ── products area ── */}
         <Box sx={{ minWidth: 0 }}>
 
@@ -840,7 +841,7 @@ const ProductListing = () => {
               <FiGrid size={17} />
             </Box>
             <Box>
-              <Typography variant="h5" component="h1" sx={{ fontWeight: 800, color: "#1c1917", lineHeight: 1 }}>
+              <Typography variant="h5" component="h1" sx={{ fontWeight: 800, color: "#1c1917", lineHeight: 1.15, fontSize: { xs: "1.375rem", sm: "clamp(1rem, 1.5vw, 1.25rem)" } }}>
                 Products
               </Typography>
               {!loading && totalProducts != null && (
@@ -855,7 +856,7 @@ const ProductListing = () => {
         {/* Guest banner */}
         {!isAuthenticated && (
           <Alert severity="info" icon={<FiStar size={16} />}
-            sx={{ mb: 2.5, borderRadius: 2.5, bgcolor: "rgba(210, 78, 51,0.05)", border: "1px solid rgba(210, 78, 51,0.15)", color: "#b8412a", "& .MuiAlert-icon": { color: ROSE } }}>
+            sx={{ mb: 2.5, borderRadius: 2.5, bgcolor: "rgba(210, 78, 51,0.05)", border: "1px solid rgba(210, 78, 51,0.15)", color: "#b8412a", "& .MuiAlert-icon": { color: ROSE }, "& .MuiAlert-message": { fontSize: "0.875rem", overflowWrap: "anywhere" } }}>
             Browse freely —{" "}
             <Box component="a" href="/login" sx={{ color: ROSE, fontWeight: 700, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
               sign in
@@ -875,16 +876,16 @@ const ProductListing = () => {
           <>
             {/* No filter results */}
             {filteredProducts.length === 0 && hasActiveFilters && (
-              <Box sx={{ textAlign: "center", py: 10 }}>
+              <Box sx={{ textAlign: "center", py: { xs: 6, sm: 10 }, px: { xs: 2, sm: 0 } }}>
                 <Box sx={{ width: 80, height: 80, borderRadius: "50%", bgcolor: "rgba(210, 78, 51,0.06)", display: "flex", alignItems: "center", justifyContent: "center", mx: "auto", mb: 2 }}>
                   <FiSearch size={32} color={ROSE} />
                 </Box>
                 <Typography variant="h6" sx={{ fontWeight: 700, color: "#1c1917", mb: 0.5 }}>No products found</Typography>
-                <Typography sx={{ color: "text.secondary", mb: 3 }}>
+                <Typography sx={{ color: "text.secondary", mb: 3, fontSize: { xs: "0.9375rem", sm: "1rem" }, overflowWrap: "anywhere" }}>
                   {filters.searchTerm ? `No results for "${filters.searchTerm}"` : "Try adjusting your filters"}
                 </Typography>
                 <Button variant="outlined" onClick={handleClearFilters} startIcon={<FiX size={14} />}
-                  sx={{ textTransform: "none", borderRadius: 2, borderColor: ROSE, color: ROSE, "&:hover": { bgcolor: "rgba(210, 78, 51,0.05)" } }}>
+                  sx={{ textTransform: "none", borderRadius: 2, borderColor: ROSE, color: ROSE, minHeight: { xs: 44, sm: "auto" }, px: 2.5, "&:hover": { bgcolor: "rgba(210, 78, 51,0.05)" } }}>
                   Clear filters
                 </Button>
               </Box>
@@ -892,7 +893,7 @@ const ProductListing = () => {
 
             {/* Empty store */}
             {(products?.length || 0) === 0 && !hasActiveFilters && !error && (
-              <Box sx={{ textAlign: "center", py: 10 }}>
+              <Box sx={{ textAlign: "center", py: { xs: 6, sm: 10 }, px: { xs: 2, sm: 0 } }}>
                 <Box sx={{ width: 80, height: 80, borderRadius: "50%", bgcolor: "rgba(210, 78, 51,0.06)", display: "flex", alignItems: "center", justifyContent: "center", mx: "auto", mb: 2 }}>
                   <FiPackage size={32} color={ROSE} />
                 </Box>
@@ -921,7 +922,7 @@ const ProductListing = () => {
                   {loadingMore && Array.from({ length: 5 }).map((_, i) => <SkeletonCard key={`more-${i}`} />)}
                 </Box>
 
-                {hasMore && <Box ref={sentinelRef} sx={{ height: 1 }} aria-hidden="true" />}
+                {hasMore && <Box ref={sentinelRef} sx={{ height: 1, mt: 2 }} aria-hidden="true" />}
 
                 {!hasMore && filteredProducts.length > PAGE_SIZE && (
                   <Typography variant="body2" align="center" sx={{ color: "text.secondary", mt: 4, pb: 2 }}>
@@ -950,7 +951,7 @@ const ProductListing = () => {
       {showToast && (
         <Box role="status" aria-live="polite"
           sx={{
-            position: "fixed", bottom: 24, right: { xs: 16, sm: 24 }, left: { xs: 16, sm: "auto" }, zIndex: 9999,
+            position: "fixed", bottom: { xs: 96, sm: 24 }, right: { xs: 16, sm: 24 }, left: { xs: 16, sm: "auto" }, zIndex: 9999,
             display: "flex", alignItems: "center", gap: 1.25,
             px: 2, py: 1.25, borderRadius: 2.5,
             bgcolor: toastType === "success" ? "#1c1917" : "#7f1d1d",

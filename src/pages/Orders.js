@@ -107,7 +107,7 @@ function StatusBadge({ status }) {
       label={toLabel(status)}
       size="small"
       color={color}
-      sx={{ fontWeight: 600, fontSize: "0.75rem" }}
+      sx={{ fontWeight: 600, fontSize: { xs: "0.8125rem", sm: "0.75rem" }, maxWidth: "100%", flexShrink: 0 }}
     />
   );
 }
@@ -129,7 +129,7 @@ function TrackButton({ status, onClick }) {
       startIcon={<FiTruck size={13} />}
       sx={{
         textTransform: "none",
-        fontSize: "0.8rem",
+        fontSize: { xs: "0.8125rem", sm: "0.8rem" }, minHeight: { xs: 44, sm: "auto" },
         bgcolor: isDelivered ? "grey.500" : "primary.main",
         "&:hover": { bgcolor: isDelivered ? "grey.500" : "primary.dark" },
       }}
@@ -153,7 +153,7 @@ function InvoiceButton({ order, onToastError }) {
         try { await downloadInvoice(order._id); } catch (e) { onToastError(e.message); } finally { setBusy(false); }
       }}
       startIcon={<FiDownload size={13} />}
-      sx={{ textTransform: "none", fontSize: "0.8rem", mt: 0.75 }}
+      sx={{ textTransform: "none", fontSize: { xs: "0.8125rem", sm: "0.8rem" }, minHeight: { xs: 44, sm: "auto" }, mt: 0.75 }}
     >
       {busy ? "Preparing…" : "Invoice"}
     </Button>
@@ -173,7 +173,7 @@ function ReturnButton({ order, onClick }) {
         startIcon={<FiRotateCcw size={13} />}
         sx={{
           textTransform: "none",
-          fontSize: "0.8rem",
+          fontSize: { xs: "0.8125rem", sm: "0.8rem" }, minHeight: { xs: 44, sm: "auto" },
           mt: 0.5,
           bgcolor: "secondary.main",
         }}
@@ -197,7 +197,7 @@ function ReturnButton({ order, onClick }) {
         startIcon={<FiRotateCcw size={13} />}
         sx={{
           textTransform: "none",
-          fontSize: "0.8rem",
+          fontSize: { xs: "0.8125rem", sm: "0.8rem" }, minHeight: { xs: 44, sm: "auto" },
           mt: 0.5,
           bgcolor: "grey.500",
         }}
@@ -217,7 +217,7 @@ function ReturnButton({ order, onClick }) {
       startIcon={<FiRotateCcw size={13} />}
       sx={{
         textTransform: "none",
-        fontSize: "0.8rem",
+        fontSize: { xs: "0.8125rem", sm: "0.8rem" }, minHeight: { xs: 44, sm: "auto" },
         mt: 0.5,
         bgcolor: "warning.main",
         "&:hover": { bgcolor: "warning.dark" },
@@ -244,7 +244,7 @@ function CancelButton({ order, onCancel, cancelling }) {
       startIcon={
         cancelling ? <CircularProgress size={13} color="inherit" /> : <FiXCircle size={13} />
       }
-      sx={{ textTransform: "none", fontSize: "0.8rem", mt: 0.5 }}
+      sx={{ textTransform: "none", fontSize: { xs: "0.8125rem", sm: "0.8rem" }, minHeight: { xs: 44, sm: "auto" }, mt: 0.5 }}
       title="Cancel this order"
     >
       {cancelling ? "Cancelling…" : "Cancel Order"}
@@ -332,7 +332,7 @@ function ReturnModal({ order, onClose, onSuccess }) {
   const daysLeft = daysLeftToReturn(order);
 
   return (
-    <Dialog open onClose={onClose} maxWidth="sm" fullWidth>
+    <Dialog open onClose={onClose} maxWidth="sm" fullWidth PaperProps={{ sx: { m: { xs: 2, sm: 4 }, width: { xs: "calc(100% - 32px)", sm: "100%" }, maxHeight: { xs: "calc(100dvh - 32px)", sm: "calc(100% - 64px)" } } }}>
       <DialogTitle>
         <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
           <Stack direction="row" sx={{ alignItems: "center" }} spacing={1}>
@@ -341,17 +341,17 @@ function ReturnModal({ order, onClose, onSuccess }) {
               Request Return / Refund
             </Typography>
           </Stack>
-          <IconButton onClick={onClose} size="small">
+          <IconButton onClick={onClose} size="small" sx={{ minWidth: 40, minHeight: 40 }}>
             <FiX size={20} />
           </IconButton>
         </Stack>
       </DialogTitle>
 
-      <DialogContent dividers>
+      <DialogContent dividers sx={{ px: { xs: 2, sm: 3 } }}>
         {/* Order summary strip */}
         <Box
           sx={{
-            fontSize: "0.85rem",
+            fontSize: { xs: "0.875rem", sm: "0.85rem" }, overflowWrap: "anywhere", lineHeight: 1.55,
             color: "text.secondary",
             mb: 2,
             p: 1.5,
@@ -377,7 +377,7 @@ function ReturnModal({ order, onClose, onSuccess }) {
           </Alert>
         )}
 
-        <Box component="form" id="return-form" onSubmit={handleSubmit}>
+        <Box component="form" id="return-form" onSubmit={handleSubmit} sx={{ "@media (max-width: 768px)": { "& .MuiInputBase-input": { fontSize: 16 } } }}>
           {/* Return type */}
           <Typography variant="body2" sx={{ fontWeight: 600, mb: 0.75 }}>
             Return Type <Box component="span" sx={{ color: "error.main" }}>*</Box>
@@ -391,7 +391,7 @@ function ReturnModal({ order, onClose, onSuccess }) {
                 onClick={() => setReturnType(val)}
                 variant={returnType === val ? "filled" : "outlined"}
                 color={returnType === val ? "warning" : "default"}
-                sx={{ fontWeight: returnType === val ? 700 : 400 }}
+                sx={{ fontWeight: returnType === val ? 700 : 400, minHeight: { xs: 40, sm: 32 }, fontSize: { xs: "0.8125rem", sm: "0.8125rem" } }}
               />
             ))}
           </Stack>
@@ -487,8 +487,8 @@ function ReturnModal({ order, onClose, onSuccess }) {
                       right: 4,
                       bgcolor: "rgba(0,0,0,0.65)",
                       color: "white",
-                      width: 22,
-                      height: 22,
+                      width: 40,
+                      height: 40,
                       p: 0,
                       "&:hover": { bgcolor: "rgba(0,0,0,0.85)" },
                     }}
@@ -503,7 +503,7 @@ function ReturnModal({ order, onClose, onSuccess }) {
                       right: 0,
                       bgcolor: "rgba(0,0,0,0.45)",
                       color: "white",
-                      fontSize: "0.65rem",
+                      fontSize: "0.75rem",
                       textAlign: "center",
                       py: 0.25,
                     }}
@@ -559,7 +559,7 @@ function ReturnModal({ order, onClose, onSuccess }) {
         </Box>
       </DialogContent>
 
-      <DialogActions sx={{ px: 3, py: 2, gap: 1 }}>
+      <DialogActions sx={{ px: { xs: 2, sm: 3 }, py: 2, gap: 1, "& .MuiButton-root": { "@media (max-width: 768px)": { minHeight: 48 } } }}>
         <Button variant="outlined" onClick={onClose} sx={{ textTransform: "none", flex: 1 }}>
           Cancel
         </Button>
@@ -731,13 +731,13 @@ export default function Orders() {
         />
       )}
 
-      <Box sx={{ maxWidth: 1100, mx: "auto", px: { xs: 2, md: 3 }, py: 4 }}>
+      <Box sx={{ maxWidth: 1100, mx: "auto", px: { xs: 2, md: 3 }, py: { xs: 3, sm: 4 } }}>
         {/* Hero */}
-        <Stack sx={{ alignItems: "center", mb: 4, textAlign: "center" }}>
+        <Stack sx={{ alignItems: "center", mb: { xs: 3, sm: 4 }, textAlign: "center" }}>
           <Box sx={{ color: "primary.main", mb: 1 }}>
             <FiShoppingBag size={40} />
           </Box>
-          <Typography variant="h4" sx={{ fontWeight: 800 }}>
+          <Typography variant="h4" sx={{ fontWeight: 800, fontSize: { xs: "1.6875rem", sm: "2.125rem" }, lineHeight: 1.25 }}>
             My Orders
           </Typography>
           <Typography sx={{ color: "text.secondary" }}>
@@ -770,7 +770,7 @@ export default function Orders() {
                       setSearch("");
                       setCurrentPage(1);
                     }}
-                    sx={{ textTransform: "none", minWidth: "auto" }}
+                    sx={{ textTransform: "none", minWidth: 44, minHeight: 40 }}
                   >
                     Clear
                   </Button>
@@ -778,7 +778,7 @@ export default function Orders() {
               ) : null,
             },
           }}
-          sx={{ mb: 3 }}
+          sx={{ mb: 3, "@media (max-width: 768px)": { "& .MuiInputBase-input": { fontSize: 16, minHeight: 28 } } }}
         />
 
         {error && (
@@ -788,7 +788,7 @@ export default function Orders() {
         )}
 
         {orders.length === 0 && !error ? (
-          <Box sx={{ textAlign: "center", py: 10 }}>
+          <Box sx={{ textAlign: "center", py: { xs: 6, sm: 10 }, px: 2 }}>
             <Box sx={{ color: "text.secondary", mb: 2 }}>
               <FiShoppingBag size={72} />
             </Box>
@@ -802,7 +802,7 @@ export default function Orders() {
               variant="contained"
               startIcon={<FiPackage size={16} />}
               onClick={() => (window.location.href = "/products")}
-              sx={{ textTransform: "none" }}
+              sx={{ textTransform: "none", minHeight: { xs: 48, sm: "auto" }, width: { xs: "100%", sm: "auto" }, maxWidth: 320 }}
             >
               Start Shopping
             </Button>
@@ -825,8 +825,8 @@ export default function Orders() {
                     {/* Order header */}
                     <Box
                       sx={{
-                        px: 2.5,
-                        py: 1.5,
+                        px: { xs: 2, sm: 2.5 },
+                        py: { xs: 2, sm: 1.5 },
                         bgcolor: "grey.50",
                         display: "flex",
                         flexWrap: "wrap",
@@ -841,7 +841,7 @@ export default function Orders() {
                         <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.5 }}>
                           Order ID
                         </Typography>
-                        <Typography variant="body2" sx={{ fontWeight: 700, fontFamily: "monospace" }}>
+                        <Typography variant="body2" sx={{ fontWeight: 700, fontFamily: "monospace", overflowWrap: "anywhere" }}>
                           {formatOrderId(oid)}
                         </Typography>
                         <Typography variant="caption" sx={{ color: "text.secondary" }}>
@@ -852,10 +852,10 @@ export default function Orders() {
                     </Box>
 
                     {/* Order body */}
-                    <Box sx={{ px: 2.5, py: 2 }}>
+                    <Box sx={{ px: { xs: 2, sm: 2.5 }, py: 2 }}>
                       <Stack
                         direction={{ xs: "column", sm: "row" }}
-                        spacing={3}
+                        spacing={{ xs: 2, sm: 3 }}
                         sx={{ justifyContent: "space-between" }}
                       >
                         {/* Items */}
@@ -873,7 +873,7 @@ export default function Orders() {
                                 item.totalPrice ?? (item.product?.price || 0) * qty,
                               ).toFixed(2);
                               return (
-                                <Box component="li" key={idx} sx={{ fontSize: "0.85rem", mb: 0.25 }}>
+                                <Box component="li" key={idx} sx={{ fontSize: { xs: "0.9375rem", sm: "0.85rem" }, mb: 0.5, overflowWrap: "anywhere", lineHeight: 1.5 }}>
                                   <strong>
                                     {item.product?.name || item.name || "Product"}
                                   </strong>{" "}
@@ -904,7 +904,7 @@ export default function Orders() {
                             Shipping Address
                           </Typography>
                           {order.shippingAddress ? (
-                            <Typography variant="body2" sx={{ color: "text.secondary", mt: 0.5, maxWidth: 180 }}>
+                            <Typography variant="body2" sx={{ color: "text.secondary", mt: 0.5, maxWidth: { xs: "100%", sm: 180 }, overflowWrap: "anywhere", lineHeight: 1.55 }}>
                               {order.shippingAddress.street}
                               <br />
                               {order.shippingAddress.city},{" "}
@@ -917,7 +917,7 @@ export default function Orders() {
                         </Box>
 
                         {/* Actions */}
-                        <Box sx={{ minWidth: 140 }}>
+                        <Box sx={{ minWidth: { xs: 0, sm: 140 }, width: { xs: "100%", sm: "auto" } }}>
                           <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 600, textTransform: "uppercase", letterSpacing: 0.5, display: "block", mb: 0.5 }}>
                             Actions
                           </Typography>
@@ -961,7 +961,7 @@ export default function Orders() {
                       setPageSize(parseInt(e.target.value, 10));
                       setCurrentPage(1);
                     }}
-                    sx={{ minWidth: 72 }}
+                    sx={{ minWidth: 72, "@media (max-width: 768px)": { "& .MuiSelect-select": { fontSize: 16, minHeight: 24 } } }}
                   >
                     {[5, 10, 25, 50].map((n) => (
                       <MenuItem key={n} value={n}>
@@ -981,6 +981,7 @@ export default function Orders() {
                   onChange={(_, page) => setCurrentPage(page)}
                   size="small"
                   color="primary"
+                  sx={{ "@media (max-width: 768px)": { "& .MuiPaginationItem-root": { minWidth: 40, height: 40, fontSize: "0.875rem" } } }}
                 />
               </Stack>
             )}

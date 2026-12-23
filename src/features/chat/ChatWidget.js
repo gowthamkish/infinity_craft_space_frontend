@@ -36,6 +36,9 @@ function AriaAvatar({ size = 34, ring = false }) {
   );
 }
 
+// Mobile-only sx scope (<=768px); desktop styles stay byte-identical.
+const MQ_MOBILE = "@media (max-width:768px)";
+
 const PANEL_WIDTH  = 370;
 const PANEL_HEIGHT = 540;
 
@@ -92,6 +95,11 @@ export default function ChatWidget() {
               position: "fixed",
               bottom: { xs: 76, sm: 32 },
               right:  { xs: 16,  sm: 32 },
+              // <=768: sit above sticky CTAs (76px) + home-indicator safe area
+              [MQ_MOBILE]: {
+                bottom: "calc(76px + env(safe-area-inset-bottom))",
+                right: "calc(16px + env(safe-area-inset-right))",
+              },
               zIndex: theme.zIndex.snackbar - 1,
               background: `linear-gradient(135deg, ${PRIMARY}, ${PRIMARY_DARK})`,
               color: "white",
@@ -130,6 +138,11 @@ export default function ChatWidget() {
             overflow: "hidden",
             // single clean border — no border on mobile (edge-to-edge)
             border: isMobile ? "none" : `1px solid rgba(210, 78, 51,0.15)`,
+            // Full-screen panel tracks the dynamic viewport (browser chrome);
+            // floating panel (600-768) can never overflow a landscape phone
+            [MQ_MOBILE]: isMobile
+              ? { height: "100dvh" }
+              : { maxWidth: "calc(100vw - 64px)", maxHeight: "calc(100dvh - 64px)" },
           }}
         >
           {/* ── Header ─────────────────────────────────────────── */}
@@ -160,14 +173,14 @@ export default function ChatWidget() {
 
             <Tooltip title="Clear conversation">
               <IconButton size="small" onClick={clearHistory} aria-label="Clear chat"
-                sx={{ color: "rgba(255,255,255,0.8)", "&:hover": { color: "white", bgcolor: "rgba(255,255,255,0.1)" } }}>
+                sx={{ color: "rgba(255,255,255,0.8)", "&:hover": { color: "white", bgcolor: "rgba(255,255,255,0.1)" }, [MQ_MOBILE]: { minWidth: 40, minHeight: 40 } }}>
                 <DeleteOutlineIcon fontSize="small" />
               </IconButton>
             </Tooltip>
 
             <Tooltip title="Close">
               <IconButton size="small" onClick={() => setOpen(false)} aria-label="Close chat"
-                sx={{ color: "rgba(255,255,255,0.8)", "&:hover": { color: "white", bgcolor: "rgba(255,255,255,0.1)" } }}>
+                sx={{ color: "rgba(255,255,255,0.8)", "&:hover": { color: "white", bgcolor: "rgba(255,255,255,0.1)" }, [MQ_MOBILE]: { minWidth: 40, minHeight: 40 } }}>
                 <CloseIcon fontSize="small" />
               </IconButton>
             </Tooltip>
@@ -178,6 +191,7 @@ export default function ChatWidget() {
             flex: 1,
             overflowY: "auto",
             px: { xs: 1.5, sm: 1.5 },
+            [MQ_MOBILE]: { px: 2 },
             py: 1.5,
             bgcolor: "#f7f4ee",
             display: "flex",
@@ -234,6 +248,7 @@ export default function ChatWidget() {
                 inputProps={{ "aria-label": "Type your message" }}
                 sx={{
                   fontSize: { xs: "1rem", sm: "0.875rem" },
+                  [MQ_MOBILE]: { fontSize: "1rem" },
                   lineHeight: 1.5,
                   flex: 1,
                   "& .MuiInputBase-input": {
@@ -251,6 +266,7 @@ export default function ChatWidget() {
                   flexShrink: 0,
                   width: 34,
                   height: 34,
+                  [MQ_MOBILE]: { width: 40, height: 40 },
                   mb: 0.25,
                   background: canSend
                     ? `linear-gradient(135deg, ${PRIMARY}, ${PRIMARY_DARK})`
@@ -266,7 +282,7 @@ export default function ChatWidget() {
             </Box>
 
             {/* Branding */}
-            <Typography sx={{ fontSize: "0.62rem", color: "rgba(0,0,0,0.35)", mt: 0.6, textAlign: "center" }}>
+            <Typography sx={{ fontSize: "0.62rem", color: "rgba(0,0,0,0.35)", mt: 0.6, textAlign: "center", [MQ_MOBILE]: { fontSize: "0.6875rem" } }}>
               Powered by Claude AI · Responses may not always be accurate
             </Typography>
           </Box>

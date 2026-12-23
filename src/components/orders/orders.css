@@ -47,3 +47,9 @@
     font-size: 0.92rem;
   }
 }
+
+/* Worker D mobile polish (<=768px only) */
+@media (max-width: 768px) {
+  .order-details-modal .modal-body, .status-update-modal .modal-body { padding: 1rem !important; }
+  .table td, .table th { padding: 0.625rem; font-size: 0.875rem; }
+}

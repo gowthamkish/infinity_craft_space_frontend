@@ -90,7 +90,7 @@ function StepBar({ current }) {
   return (
     <Box
       aria-label="Progress"
-      sx={{ display: "flex", alignItems: "center", mb: 3 }}
+      sx={{ display: "flex", alignItems: "center", justifyContent: { xs: "center", sm: "flex-start" }, mb: 3 }}
     >
       {STEPS.map((label, i) => {
         const done = i < current;
@@ -119,7 +119,7 @@ function StepBar({ current }) {
                 sx={{
                   fontWeight: 600,
                   color: done ? "#059669" : active ? "#b8412a" : "#9ca3af",
-                  fontSize: "0.72rem",
+                  fontSize: { xs: "0.75rem", sm: "0.72rem" }, whiteSpace: "nowrap",
                 }}
               >
                 {label}
@@ -128,7 +128,7 @@ function StepBar({ current }) {
             {i < STEPS.length - 1 && (
               <Box
                 sx={{
-                  width: 40, height: 2, mx: 0.5, mb: 2.5,
+                  width: { xs: 24, sm: 40 }, height: 2, mx: 0.5, mb: 2.5, flexShrink: 0,
                   bgcolor: done ? "#10b981" : "#e5e7eb",
                   borderRadius: 1,
                   transition: "background-color 0.25s",
@@ -199,14 +199,14 @@ export default function ForgotPassword() {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            p: { xs: "2rem 1.25rem", sm: "2rem" },
+            p: { xs: "1.5rem 1rem", sm: "2rem" }, minWidth: 0,
             overflowY: "auto",
           }}
         >
           <Box sx={{ width: "100%", maxWidth: 420 }}>
             <StepBar current={0} />
 
-            <Typography variant="h5" sx={{ fontWeight: 800, mb: 0.5 }}>
+            <Typography variant="h5" sx={{ fontWeight: 800, mb: 0.5, fontSize: { xs: "1.625rem", sm: "1.5rem" }, lineHeight: 1.25, overflowWrap: "anywhere" }}>
               Forgot Password?
             </Typography>
             <Typography variant="body2" sx={{ color: "text.secondary", mb: 2.5 }}>
@@ -230,7 +230,7 @@ export default function ForgotPassword() {
               </Alert>
             )}
 
-            <Box component="form" onSubmit={handleSubmit} noValidate>
+            <Box component="form" onSubmit={handleSubmit} noValidate sx={{ "@media (max-width: 768px)": { "& .MuiInputBase-input": { fontSize: 16 }, "& .MuiIconButton-root": { minWidth: 40, minHeight: 40 }, "& .MuiFormHelperText-root": { fontSize: "0.8125rem" } } }}>
               <TextField
                 id="identifier"
                 label="Email address or username"
@@ -267,7 +267,7 @@ export default function ForgotPassword() {
                 type="button"
                 variant="body2"
                 onClick={() => navigate("/login")}
-                sx={{ cursor: "pointer", fontWeight: 500 }}
+                sx={{ cursor: "pointer", fontWeight: 500, display: "inline-flex", alignItems: "center", minHeight: 40, px: 1 }}
               >
                 ← Back to Sign In
               </Link>

@@ -26,7 +26,7 @@ const EmptyState = ({
   const isError = type === "error";
 
   return (
-    <Box sx={{ textAlign: "center", py: { xs: 6, md: 8 }, px: 3 }}>
+    <Box sx={{ textAlign: "center", py: { xs: 5, md: 8 }, px: { xs: 2, sm: 3 } }}>
       <Box
         sx={{
           width: 72, height: 72, borderRadius: "50%", mx: "auto", mb: 2.5,
@@ -38,18 +38,18 @@ const EmptyState = ({
         <IconComponent size={32} />
       </Box>
 
-      <Typography variant="h6" sx={{ fontWeight: 700, color: "#1c1917", mb: description ? 0.75 : 2 }}>
+      <Typography variant="h6" sx={{ fontWeight: 700, color: "#1c1917", mb: description ? 0.75 : 2, fontSize: { xs: "1.125rem", sm: "1.25rem" }, lineHeight: 1.35, overflowWrap: "anywhere" }}>
         {title}
       </Typography>
 
       {description && (
-        <Typography variant="body2" sx={{ color: "#6b7280", mb: 2.5, maxWidth: 360, mx: "auto", lineHeight: 1.65 }}>
+        <Typography variant="body2" sx={{ color: "#6b7280", mb: 2.5, maxWidth: 360, mx: "auto", lineHeight: 1.65, fontSize: { xs: "0.9375rem", sm: "0.875rem" }, overflowWrap: "anywhere" }}>
           {description}
         </Typography>
       )}
 
       {actions.length > 0 && (
-        <Stack direction="row" sx={{ gap: 1.25, justifyContent: "center", flexWrap: "wrap" }}>
+        <Stack direction={{ xs: "column", sm: "row" }} sx={{ gap: 1.25, justifyContent: "center", flexWrap: "wrap", alignItems: { xs: "stretch", sm: "center" }, maxWidth: { xs: 320, sm: "none" }, mx: "auto" }}>
           {actions.map((action, i) => {
             const isSecondary = action.className?.includes("secondary");
             return (
@@ -60,7 +60,7 @@ const EmptyState = ({
                 disabled={action.disabled}
                 sx={{
                   textTransform: "none", fontWeight: 600, borderRadius: "10px",
-                  px: 2.5, py: 0.875,
+                  px: 2.5, py: 0.875, minHeight: { xs: 48, sm: "auto" }, width: { xs: "100%", sm: "auto" },
                   ...(isSecondary
                     ? { borderColor: "#d4d4d4", color: "#57534e", "&:hover": { borderColor: P, color: P } }
                     : { bgcolor: P, "&:hover": { bgcolor: "#b8412a" }, boxShadow: "none" }),
