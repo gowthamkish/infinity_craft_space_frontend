@@ -48,8 +48,8 @@ const TRACKABLE_STATUSES = ["confirmed", "processing", "shipped", "delivered"];
 // Statuses where the customer can cancel
 const CANCELLABLE_STATUSES = ["confirmed", "processing"];
 
-// Return window: 3 days after delivery
-const RETURN_WINDOW_DAYS = 3;
+// Return window: 7 days after delivery (matches advertised policy / ReturnPolicy page)
+const RETURN_WINDOW_DAYS = 7;
 
 const RETURN_REASONS = [
   { value: "defective", label: "Defective / Damaged product" },
@@ -201,7 +201,7 @@ function ReturnButton({ order, onClick }) {
           mt: 0.5,
           bgcolor: "grey.500",
         }}
-        title="Return window has expired (3 days after delivery)"
+        title="Return window has expired (7 days after delivery)"
       >
         Return Expired
       </Button>

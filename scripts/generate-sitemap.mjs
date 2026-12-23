@@ -54,6 +54,7 @@ async function fetchWithRetry() {
 }
 
 async function main() {
+  if (process.env.SKIP_SITEMAP === "1") return log("skipped (SKIP_SITEMAP=1), keeping existing sitemap.xml");
   try {
     const { xml, count } = normalise(await fetchWithRetry());
     const old = await readFile(OUT, "utf8").catch(() => "");

@@ -16,6 +16,8 @@ export default function SetupSecurityQuestions() {
     { questionIndex: 1, answer: "" },
   ]);
   const [showAnswers, setShowAnswers] = useState([false, false]);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
   const [currentSetup, setCurrentSetup] = useState(null); // existing configured questions
   const [loadingStatus, setLoadingStatus] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -65,8 +67,12 @@ export default function SetupSecurityQuestions() {
       setError("Please choose two different questions.");
       return;
     }
-    if (selected.some((s) => s.answer.trim().length < 2)) {
-      setError("Each answer must be at least 2 characters.");
+    if (selected.some((s) => s.answer.trim().length < 4)) {
+      setError("Each answer must be at least 4 characters.");
+      return;
+    }
+    if (currentSetup?.hasQuestions && !currentPassword) {
+      setError("Enter your current password to change your security questions.");
       return;
     }
     setError("");
@@ -77,11 +83,21 @@ export default function SetupSecurityQuestions() {
           questionIndex: s.questionIndex,
           answer: s.answer.trim(),
         })),
+        // Backend requires this only when changing existing questions;
+        // first-time setup is session-only. Send it whenever provided so a
+        // failed status check above cannot strand the user.
+        ...(currentPassword ? { currentPassword } : {}),
       });
       setSuccess("Security questions saved! You can now use them to reset your password.");
       setSelected((prev) => prev.map((s) => ({ ...s, answer: "" })));
+      setCurrentPassword("");
       setCurrentSetup({ hasQuestions: true, configured: selected.map((s) => ({ index: s.questionIndex, question: SECURITY_QUESTIONS[s.questionIndex] })) });
     } catch (err) {
+      // If the status check failed earlier we may not have shown the
+      // current-password field; reveal it now so the user can retry.
+      if (err.response?.data?.code === "CURRENT_PASSWORD_REQUIRED") {
+        setCurrentSetup((prev) => ({ ...prev, hasQuestions: true }));
+      }
       setError(err.response?.data?.error || "Failed to save. Please try again.");
     } finally {
       setSaving(false);
@@ -125,7 +141,7 @@ export default function SetupSecurityQuestions() {
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.78 5.78l-4.5 4.5a.75.75 0 01-1.06 0l-2-2a.75.75 0 111.06-1.06L6.75 9.69l3.97-3.97a.75.75 0 111.06 1.06z" fill="currentColor"/>
                 </svg>
-                Security questions are configured. You can update them below (re-enter answers to confirm).
+                Security questions are configured. You can update them below — enter your current password to confirm the change.
               </div>
             )}
 
@@ -151,7 +167,7 @@ export default function SetupSecurityQuestions() {
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ flexShrink: 0, marginTop: 1 }}>
                 <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
               </svg>
-              Choose answers only you know. Avoid answers easily guessable from your social media. Answers are case-insensitive and trimmed.
+              Choose answers only you know (at least 4 characters each). Avoid answers easily guessable from your social media. Answers are case-insensitive and trimmed.
             </div>
 
             {loadingStatus ? (
@@ -210,10 +226,46 @@ export default function SetupSecurityQuestions() {
                   </div>
                 ))}
 
+                {currentSetup?.hasQuestions && (
+                  <div className="reset-question-block">
+                    <label className="reset-question-label" htmlFor="current-password" style={{ display: "block" }}>
+                      Current password
+                    </label>
+                    <div className="auth-input-wrapper">
+                      <input
+                        id="current-password"
+                        type={showCurrentPassword ? "text" : "password"}
+                        className="auth-input auth-input--with-icon"
+                        value={currentPassword}
+                        onChange={(e) => { setCurrentPassword(e.target.value); setError(""); }}
+                        placeholder="Enter your current password"
+                        autoComplete="current-password"
+                        required
+                      />
+                      <button
+                        type="button"
+                        className="auth-eye-btn"
+                        onClick={() => setShowCurrentPassword((v) => !v)}
+                        aria-label={showCurrentPassword ? "Hide current password" : "Show current password"}
+                        tabIndex={-1}
+                      >
+                        {showCurrentPassword ? (
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24" /><line x1="1" y1="1" x2="23" y2="23" /></svg>
+                        ) : (
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
+                        )}
+                      </button>
+                    </div>
+                    <p style={{ fontSize: "0.8125rem", color: "#64748b", marginTop: "0.375rem" }}>
+                      Required to change your existing security questions.
+                    </p>
+                  </div>
+                )}
+
                 <button
                   type="submit"
                   className="auth-btn auth-btn--primary"
-                  disabled={saving || selected.some((s) => s.answer.trim().length < 2)}
+                  disabled={saving || selected.some((s) => s.answer.trim().length < 4) || (currentSetup?.hasQuestions && !currentPassword)}
                 >
                   {saving ? (
                     <><span className="auth-spinner" aria-hidden="true" /> Saving…</>
