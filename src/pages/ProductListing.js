@@ -102,7 +102,7 @@ function CategoryCircles({ categories, products, selectedSet, expandedId, onSele
 /* ── Skeleton Card ───────────────────────────────────────────────────── */
 const SkeletonCard = () => (
   <Box sx={{ borderRadius: 3, overflow: "hidden", border: "1px solid #e7e5e4", bgcolor: "#fff" }}>
-    <Skeleton variant="rectangular" width="100%" sx={{ aspectRatio: "1/1" }} />
+    <Skeleton variant="rectangular" width="100%" style={{ aspectRatio: "1/1" }} />
     <Box sx={{ p: { xs: 1.25, sm: 1.75 } }}>
       <Skeleton width="35%" height={14} sx={{ mb: 0.75 }} />
       <Skeleton width="85%" height={18} sx={{ mb: 0.5 }} />
@@ -197,7 +197,7 @@ const ProductCard = React.memo(({
       }}
     >
       {/* ── Image ── */}
-      <Box sx={{ position: "relative", overflow: "hidden", cursor: "pointer", flexShrink: 0, bgcolor: "#f1ece3" /* placeholder while image loads */ }}>
+      <Box style={{ aspectRatio: "1/1" }} sx={{ position: "relative", overflow: "hidden", cursor: "pointer", flexShrink: 0, bgcolor: "#f1ece3" /* placeholder while image loads */ }}>
         {rawImageUrl ? (
           <Box
             component="img"
@@ -215,13 +215,13 @@ const ProductCard = React.memo(({
             onError={(e) => { onImgError(e); setImgLoaded(true); }}
             className="card-img"
             sx={{
-              width: "100%", aspectRatio: "1/1", objectFit: "cover", display: "block",
+              position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block",
               opacity: imgLoaded || priority ? 1 : 0, transition: "opacity 0.3s, transform 0.4s ease",
             }}
           />
         ) : (
           <Box component="img" src={PLACEHOLDER_SRC} alt={product.name} loading="lazy"
-            sx={{ width: "100%", aspectRatio: "1/1", objectFit: "cover", display: "block" }} />
+            sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
         )}
 
         {/* Hover overlay */}

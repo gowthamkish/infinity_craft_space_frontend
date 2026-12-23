@@ -133,9 +133,9 @@ const ProductRecommendationCard = ({ product }) => {
     >
       {/* Image area */}
       <Box
+        style={{ aspectRatio: "1" }}
         sx={{
           position: "relative",
-          aspectRatio: "1",
           overflow: "hidden",
           backgroundColor: "#f5f5f5",
         }}

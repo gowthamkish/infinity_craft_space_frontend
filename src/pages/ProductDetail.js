@@ -109,7 +109,7 @@ function PDPSkeleton() {
     <Box sx={{ mt: 2 }}>
       <Grid container spacing={4} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
-          <Skeleton variant="rectangular" width="100%" sx={{ aspectRatio: "4/5", borderRadius: "12px" }} />
+          <Skeleton variant="rectangular" width="100%" style={{ aspectRatio: "4/5" }} sx={{ borderRadius: "12px" }} />
           <Stack direction="row" spacing={1} sx={{ mt: 1.5 }}>
             {[0, 1, 2].map((i) => (
               <Skeleton key={i} variant="rectangular" width={68} height={68} sx={{ borderRadius: "8px", flexShrink: 0 }} />
@@ -542,9 +542,9 @@ const ProductDetail = () => {
                 onClick={() => { if (!swipedRef.current && images.length > 0) setShowImageModal(true); }}
                 role="button" tabIndex={0} aria-label="Open full-screen image viewer"
                 onKeyDown={(e) => e.key === "Enter" && setShowImageModal(true)}
+                style={{ aspectRatio: "4/5" }}
                 sx={{
                   position: "relative",
-                  aspectRatio: "4/5",
                   borderRadius: "12px",
                   bgcolor: "#fff",
                   overflow: "hidden",

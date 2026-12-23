@@ -220,7 +220,7 @@ export default function InstagramManager() {
           <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))" }}>
             {posts.map((p) => (
               <Paper key={p._id} variant="outlined" sx={{ overflow: "hidden", opacity: p.isActive ? 1 : 0.6 }}>
-                <Box component="img" src={p.imageUrl} alt="" sx={{ width: "100%", aspectRatio: "1", objectFit: "cover", display: "block" }} />
+                <Box component="img" src={p.imageUrl} alt="" style={{ aspectRatio: "1" }} sx={{ width: "100%", objectFit: "cover", display: "block" }} />
                 <Box sx={{ p: 1.5 }}>
                   <Box sx={{ display: "flex", gap: 0.5, alignItems: "center", mb: 0.5, flexWrap: "wrap" }}>
                     <Chip size="small" label={`${p.tags.length} tagged`} color={p.tags.length ? "primary" : "default"} variant="outlined" />
