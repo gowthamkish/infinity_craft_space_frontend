@@ -40,6 +40,8 @@ export const PaymentStep = ({
   loading,
   handlePayment,
   setCurrentStep,
+  isGuest = false,
+  guestDetails = null,
 }) => {
   const [selectedMethod, setSelectedMethod] = useState("razorpay");
   const handlePay = () => { if (selectedMethod === "razorpay") handlePayment(); };
@@ -54,10 +56,12 @@ export const PaymentStep = ({
             <span className="ck-ico" aria-hidden="true"><FiMapPin /></span>
             <div className="ck-shipto-text">
               <strong>Shipping to{shippingAddress.label ? ` · ${shippingAddress.label}` : ""}</strong>
+              {isGuest && guestDetails?.name && <>{guestDetails.name}<br /></>}
               {shippingAddress.street}
               <br />
               {shippingAddress.city}, {shippingAddress.state} – {shippingAddress.zipCode}
               {shippingAddress.phone && <><br />📞 {shippingAddress.phone}</>}
+              {isGuest && guestDetails?.email && <><br />✉️ {guestDetails.email}</>}
             </div>
             <button type="button" className="ck-link ck-link--ember" onClick={() => setCurrentStep(2)}>
               <FiEdit2 size={15} /> Change

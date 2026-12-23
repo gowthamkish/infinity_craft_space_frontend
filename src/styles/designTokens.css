@@ -213,7 +213,8 @@
   --easing-bounce:   cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
   /* ── LAYOUT ───────────────────────────────────────────────── */
-  --navbar-height:         70px;
+  /* Real sticky-header height: Toolbar minHeight 68 (md+) + 1px border. Keep in sync with Header.js. */
+  --navbar-height:         69px;
   --navbar-height-compact: 64px;
   --sidebar-width:         320px;
   --modal-max-width:       600px;
@@ -234,9 +235,15 @@
 }
 
 /* ── RESPONSIVE ADJUSTMENTS ───────────────────────────────── */
+@media (max-width: 899.95px) {
+  :root {
+    /* Toolbar minHeight 60 below md + 1px border */
+    --navbar-height:  61px;
+  }
+}
+
 @media (max-width: 768px) {
   :root {
-    --navbar-height:  64px;
     --font-size-base: 0.9375rem;
     --font-size-lg:   1.0625rem;
     --gap-lg:         1.25rem;
@@ -246,7 +253,6 @@
 
 @media (max-width: 480px) {
   :root {
-    --navbar-height: 56px;
     --gap-md:        0.75rem;
     --card-padding:  var(--space-4);
   }

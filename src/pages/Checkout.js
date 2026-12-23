@@ -1,9 +1,10 @@
-import { useState, useEffect, useRef, Fragment } from "react";
+import { useState, useEffect, useRef, useCallback, Fragment } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { FiLock, FiCheck } from "react-icons/fi";
+import { FiLock, FiCheck, FiArrowRight } from "react-icons/fi";
 import "../styles/ember.css";
 import "../styles/checkout.css";
+import "./checkout/checkout-guest.css";
 import {
   clearCart,
   updateCartItemQuantity,
@@ -33,6 +34,8 @@ import { PaymentStep } from "./checkout/PaymentStep";
 import { ConfirmationStep } from "./checkout/ConfirmationStep";
 import { EmptyCart } from "./checkout/EmptyCart";
 import CustomOrderModal from "../components/CustomOrderModal";
+import { buildGuestPayload, validateGuestDetails } from "../utils/guestCheckout";
+import { inr } from "./checkout/ui";
 import { isCustomItem } from "../components/CheckoutDeliveryPanel";
 
 // A cart line is handcrafted if the product is flagged customizable (or matches the legacy keywords)
@@ -76,10 +79,32 @@ export default function Checkout() {
   const [saveAddressToBook, setSaveAddressToBook] = useState(false);
   const [selectedAddressId, setSelectedAddressId] = useState(null);
 
+  // Guest checkout: contact details collected in the shipping step when
+  // there is no logged-in user. Phone lives in shippingAddress.phone (the
+  // delivery phone) and doubles as the guest contact phone.
+  const isGuest = !user;
+  const [guestDetails, setGuestDetails] = useState({ name: "", email: "" });
+  const guestPayload = isGuest
+    ? buildGuestPayload({ ...guestDetails, phone: shippingAddress.phone })
+    : null;
+
   const [shippingRate, setShippingRate] = useState(null);
   const [backendOrder, setBackendOrder] = useState(null);
   const [showCustomModal, setShowCustomModal] = useState(false);
   const [customItems, setCustomItems] = useState([]);
+
+  // Mobile sticky bar: steps whose primary action lives inside the step
+  // component (shipping submit) register it here so the bar can mirror it
+  // without DOM-click hacks. Cart/payment actions are owned by this file.
+  const stickyActionRef = useRef(null);
+  const [stickyDisabled, setStickyDisabled] = useState(false);
+  const registerStickyAction = useCallback((action, disabled = false) => {
+    stickyActionRef.current = action;
+    setStickyDisabled((prev) => (prev === disabled ? prev : disabled));
+  }, []);
+  // Hide the sticky bar while a field is focused (on-screen keyboard up).
+  const [fieldFocused, setFieldFocused] = useState(false);
+  const paymentInFlightRef = useRef(false);
 
   const subtotal = cartItems.reduce((total, item) => total + item.totalPrice, 0);
   const discount = couponDiscount(appliedCoupon, subtotal);
@@ -191,7 +216,19 @@ export default function Checkout() {
     setError(null);
   };
 
+  const handleGuestLoginClick = () => {
+    try { localStorage.setItem("redirectAfterLogin", "/checkout"); } catch { /* ignore */ }
+    navigate("/login");
+  };
+
   const proceedToPayment = () => {
+    if (isGuest) {
+      const guestErrors = validateGuestDetails({ ...guestDetails, phone: shippingAddress.phone });
+      if (Object.keys(guestErrors).length > 0) {
+        setError(Object.values(guestErrors)[0]);
+        return;
+      }
+    }
     const requiredFields = ["street", "city", "state", "zipCode", "phone"];
     const missingFields = requiredFields.filter((field) => !shippingAddress[field].trim());
     if (missingFields.length > 0) {
@@ -214,6 +251,13 @@ export default function Checkout() {
   };
 
   const handlePayment = async () => {
+    if (paymentInFlightRef.current) return; // sticky bar + in-page CTA can't double-submit
+    if (isGuest && !guestPayload) {
+      setError("Please add your name, email and phone number so we can send your order updates.");
+      setCurrentStep(2);
+      return;
+    }
+    paymentInFlightRef.current = true;
     setLoading(true);
     setError(null);
     trackAddPaymentInfo(cartItems, total, "razorpay");
@@ -221,13 +265,19 @@ export default function Checkout() {
       const res = await initializeRazorpay();
       if (!res) {
         setError("Razorpay SDK failed to load. Please check your internet connection.");
+        paymentInFlightRef.current = false;
         setLoading(false);
         return;
       }
       const orderResponse = await api.post("/api/payment", {
         // Prices and shipping are recalculated on the server; only what to buy and where to ship is sent.
         currency: "INR",
-        shippingAddress: shippingAddress,
+        // Guests: contact details so the backend can create the order
+        // without an account. Field name/shape: guest {name, email, phone}.
+        ...(isGuest ? { guest: guestPayload } : {}),
+        shippingAddress: isGuest
+          ? { ...shippingAddress, phone: guestPayload.phone }
+          : shippingAddress,
         items: cartItems.map((i) => ({ productId: i.product._id, quantity: i.quantity, stringSize: i.selectedStringSize ?? null, customNote: i.customNote || "" })),
         shippingCourierId: shippingRate?.courierId || null,
         couponCode: appliedCoupon?.code || null,
@@ -249,29 +299,33 @@ export default function Checkout() {
               razorpayPaymentId: response.razorpay_payment_id,
               razorpaySignature: response.razorpay_signature,
               orderId: orderId,
+              ...(isGuest ? { guest: guestPayload } : {}),
             });
             if (verifyResponse.data.success) {
               await completeOrder(response, verifyResponse.data.order, orderId);
             } else {
               console.error("Verification failed:", verifyResponse.data);
-              setError("Payment verification failed. " + (verifyResponse.data.message || "Please try again."));
+              setError("Your payment was received, but we could not confirm it instantly. Please do not pay again — check your email for confirmation, or contact support with your order ID.");
               trackPaymentFailed(cartItems, total, "Verification failed");
+              paymentInFlightRef.current = false;
               setLoading(false);
             }
           } catch (error) {
             console.error("Payment verification error:", error.response?.data || error.message);
-            setError("Payment verification failed. Please contact support.");
+            setError("Your payment was received, but we could not confirm it instantly. Please do not pay again — check your email for confirmation, or contact support with your order ID.");
+            paymentInFlightRef.current = false;
             setLoading(false);
           }
         },
         prefill: {
-          name: user?.name || "",
-          email: user?.email || "",
-          contact: user?.phone || "",
+          name: user?.name || guestPayload?.name || "",
+          email: user?.email || guestPayload?.email || "",
+          contact: user?.phone || guestPayload?.phone || "",
         },
         theme: { color: "#10b981" },
         modal: {
           ondismiss: function () {
+            paymentInFlightRef.current = false;
             setLoading(false);
             setError("Payment cancelled. Please try again to complete your order.");
           },
@@ -290,6 +344,7 @@ export default function Checkout() {
       } else {
         setError(error.response?.data?.message || "Failed to initialize payment. Please try again.");
       }
+      paymentInFlightRef.current = false;
       setLoading(false);
     }
   };
@@ -337,8 +392,11 @@ export default function Checkout() {
         },
         orderDate: verifiedOrder?.createdAt || new Date().toISOString(),
         status: verifiedOrder?.status || "confirmed",
+        guest: verifiedOrder?.guest || verifiedOrder?.guestDetails || guestPayload || null,
       };
+      // Clears Redux cart and the persisted guest cart (localStorage).
       dispatch(clearCart());
+      paymentInFlightRef.current = false;
       if (verifiedOrder) setBackendOrder(verifiedOrder);
       setOrderData(finalOrderData);
       setPaymentData(paymentResponse);
@@ -352,7 +410,32 @@ export default function Checkout() {
           (paymentResponse?.razorpay_payment_id || paymentResponse?.payment_id),
       );
     } finally {
+      paymentInFlightRef.current = false;
       setLoading(false);
+    }
+  };
+
+  // Mobile sticky bar mirrors the current step's primary action.
+  const stickyConfig = {
+    1: { label: "Proceed to checkout", onClick: proceedToCheckout, disabled: cartItems.length === 0 },
+    2: {
+      label: "Continue to payment",
+      onClick: () => stickyActionRef.current?.(),
+      disabled: loading || stickyDisabled,
+    },
+    3: {
+      label: loading ? "Processing…" : `Pay ${inr(total)}`,
+      onClick: handlePayment,
+      disabled: loading,
+    },
+  }[currentStep];
+
+  const handleFocusCapture = (e) => {
+    if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) setFieldFocused(true);
+  };
+  const handleBlurCapture = (e) => {
+    if (!["INPUT", "TEXTAREA", "SELECT"].includes(e.relatedTarget?.tagName)) {
+      setFieldFocused(false);
     }
   };
 
@@ -382,7 +465,11 @@ export default function Checkout() {
         noindex={true}
         canonical={`${SEO_CONFIG.SITE_URL}/checkout`}
       />
-      <div className="ck">
+      <div
+        className={`ck ${stickyConfig ? "ck--has-sticky" : ""}`}
+        onFocusCapture={handleFocusCapture}
+        onBlurCapture={handleBlurCapture}
+      >
         <Header />
         <main className="ck-container">
           <div className="ck-top">
@@ -453,6 +540,11 @@ export default function Checkout() {
               onShippingRateSelected={setShippingRate}
               discount={discount}
               couponCode={appliedCoupon?.code}
+              isGuest={isGuest}
+              guestDetails={guestDetails}
+              onGuestDetailsChange={setGuestDetails}
+              onGuestLoginClick={handleGuestLoginClick}
+              registerStickyAction={registerStickyAction}
             />
           )}
           {currentStep === 3 && (
@@ -468,6 +560,8 @@ export default function Checkout() {
               loading={loading}
               handlePayment={handlePayment}
               setCurrentStep={setCurrentStep}
+              isGuest={isGuest}
+              guestDetails={guestPayload}
             />
           )}
           {currentStep === 4 && (
@@ -478,9 +572,32 @@ export default function Checkout() {
               total={total}
               navigate={navigate}
               backendOrder={backendOrder}
+              isGuest={isGuest}
+              guestDetails={orderData?.guest || guestPayload}
             />
           )}
         </main>
+
+        {stickyConfig && !showCustomModal && (
+          <div
+            className={`ck-sticky-bar ${fieldFocused ? "is-keyboard" : ""}`}
+            role="region"
+            aria-label="Order total and continue"
+          >
+            <div className="ck-sticky-total">
+              <small>{currentStep === 1 && !shippingRate ? "Total · + shipping" : "Total"}</small>
+              <b>{inr(total)}</b>
+            </div>
+            <button
+              type="button"
+              className="ck-btn ck-btn--primary"
+              onClick={stickyConfig.onClick}
+              disabled={stickyConfig.disabled}
+            >
+              {stickyConfig.label} <FiArrowRight size={18} aria-hidden="true" />
+            </button>
+          </div>
+        )}
       </div>
     </>
   );

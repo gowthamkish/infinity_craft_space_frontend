@@ -1,0 +1,100 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   CHECKOUT — guest checkout + mobile fixes (audit items 1, 5, 6, 7)
+   Imported by Checkout.js AFTER styles/checkout.css so these rules win.
+   (The legacy pages/checkout/checkout.css .co-* sheet is not imported
+   anywhere; the live checkout styles are the .ck-* rules in
+   styles/checkout.css. The sticky bar below adapts the old .co-sticky-bar
+   design to the .ck-* system.)
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Guest notice + contact card ─────────────────────────────────────────── */
+.ck-guest-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(15, 148, 136, .08);
+  border: 1px solid rgba(15, 148, 136, .28);
+  font-size: .95rem;
+  color: #0b5f57;
+}
+.ck-guest-note .ck-link {
+  color: #0b5f57;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 40px;
+}
+
+/* ── Sticky bottom bar (mobile only) ─────────────────────────────────────── */
+.ck-sticky-bar { display: none; }
+
+@media (max-width: 768px) {
+  /* Audit 5: header is sticky in-flow, so no extra top offset is needed.
+     Live sheet already uses modest padding; pin it explicitly here. */
+  .ck-container { padding-top: 16px; }
+
+  /* Audit 6: ≥16px on every checkout field (incl. coupon + guest fields)
+     so iOS Safari does not auto-zoom on focus. */
+  .ck input,
+  .ck select,
+  .ck textarea,
+  .ck .ck-input,
+  .ck .ck-textarea,
+  .ck .ck-coupon-input .ck-input {
+    font-size: 16px;
+  }
+
+  /* Tap targets ≥40px in cart review */
+  .ck-qty { height: 44px; }
+  .ck-qty button { width: 44px; }
+  .ck-item-foot .ck-link { min-height: 44px; padding: 0 6px; }
+  .ck-icon-btn { width: 44px; height: 44px; }
+
+  /* Audit 7: sticky total + primary CTA, mirroring the current step.
+     Hidden while a field is focused (keyboard up) via .is-keyboard. */
+  .ck-sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--ics-bg-2, #fff);
+    border-top: 1px solid var(--ics-border, #e5e0d8);
+    box-shadow: 0 -8px 28px rgba(21, 26, 33, .14);
+  }
+  .ck-sticky-bar.is-keyboard { display: none; }
+  .ck-sticky-total { flex-shrink: 0; line-height: 1.25; }
+  .ck-sticky-total small {
+    display: block;
+    font-size: .78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--ics-text-3, #8a8378);
+  }
+  .ck-sticky-total b {
+    font-family: var(--ics-font-mono, monospace);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ics-ember-deep, #c2410c);
+    white-space: nowrap;
+  }
+  .ck-sticky-bar .ck-btn {
+    flex: 1;
+    width: auto;
+    min-height: 52px;
+    padding: 0 16px;
+  }
+
+  /* Keep page content clear of the fixed bar */
+  .ck--has-sticky .ck-container {
+    padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+}

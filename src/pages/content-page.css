@@ -8,7 +8,6 @@
   max-width: 860px;
   margin: 0 auto;
   padding: 2rem 1.25rem 4rem;
-  padding-top: calc(var(--navbar-height, 70px) + 2rem);
 }
 
 /* ── Card ─────────────────────────────────────────────────────── */

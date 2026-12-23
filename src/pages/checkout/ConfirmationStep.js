@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  FiCheck, FiTruck, FiPackage, FiCreditCard, FiMapPin, FiShoppingBag, FiMail, FiClock, FiShare2, FiCopy, FiMessageCircle, FiArrowRight, FiBox, FiDownload,
+  FiCheck, FiTruck, FiPackage, FiCreditCard, FiMapPin, FiShoppingBag, FiMail, FiClock, FiShare2, FiCopy, FiMessageCircle, FiArrowRight, FiBox, FiDownload, FiHome, FiLifeBuoy,
 } from "react-icons/fi";
 import { Card, inr } from "./ui";
 import { downloadInvoice } from "../../utils/downloadInvoice";
@@ -71,6 +71,8 @@ export const ConfirmationStep = ({
   total,
   navigate,
   backendOrder,
+  isGuest = false,
+  guestDetails = null,
 }) => {
   const wrapRef = useRef(null);
   const [copied, setCopied] = useState(false);
@@ -79,13 +81,17 @@ export const ConfirmationStep = ({
   const orderTotal = backendOrder?.totalAmount ?? orderData?.total ?? total ?? 0;
   const items = backendOrder?.items || orderData?.items || [];
   const deliveryRange = estimatedDelivery(backendOrder, orderData);
+  // Prefer the verified backend order's address; local form state is fallback.
+  const backendAddr = backendOrder?.shippingAddress || orderData?.shippingAddress || {};
   const addr = {
-    street: shippingAddress.street || orderData?.shippingAddress?.street,
-    city: shippingAddress.city || orderData?.shippingAddress?.city,
-    state: shippingAddress.state || orderData?.shippingAddress?.state,
-    zip: shippingAddress.zipCode || orderData?.shippingAddress?.zipCode,
-    country: shippingAddress.country || orderData?.shippingAddress?.country || "India",
+    street: backendAddr.street || shippingAddress.street,
+    city: backendAddr.city || shippingAddress.city,
+    state: backendAddr.state || shippingAddress.state,
+    zip: backendAddr.zipCode || shippingAddress.zipCode,
+    country: backendAddr.country || shippingAddress.country || "India",
+    phone: backendAddr.phone || shippingAddress.phone,
   };
+  const guestEmail = guestDetails?.email || backendOrder?.guest?.email || backendOrder?.guestDetails?.email;
   const trackUrl = `${window.location.origin}/track/${orderId ?? ""}`;
 
   const handleInvoice = async () => {
@@ -97,10 +103,14 @@ export const ConfirmationStep = ({
   const copyLink = async () => {
     try {
       if (navigator.share) {
-        await navigator.share({ title: "My order from InfinityCraftSpace", text: "Just ordered a handcrafted gift! 🎁", url: trackUrl });
+        await navigator.share({
+          title: "My order from InfinityCraftSpace",
+          text: "Just ordered a handcrafted gift! 🎁",
+          ...(isGuest ? {} : { url: trackUrl }),
+        });
         return;
       }
-      await navigator.clipboard.writeText(trackUrl);
+      await navigator.clipboard.writeText(isGuest ? String(orderId ?? "") : trackUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch { /* share dialog dismissed */ }
@@ -133,18 +143,39 @@ export const ConfirmationStep = ({
               <FiTruck size={18} /> Track my order <FiArrowRight size={18} />
             </button>
           )}
-          {orderId && backendOrder && (
+          {!isGuest && orderId && backendOrder && (
             <button type="button" className="ck-btn ck-btn--ghost ck-btn--lg" onClick={handleInvoice} disabled={invoiceState.busy}>
               <FiDownload size={18} /> {invoiceState.busy ? "Preparing…" : "Download invoice"}
             </button>
           )}
-          <button type="button" className="ck-btn ck-btn--ghost ck-btn--lg" onClick={() => navigate("/orders")}>
-            <FiPackage size={18} /> View orders
-          </button>
-          <button type="button" className="ck-btn ck-btn--ghost ck-btn--lg" onClick={() => navigate("/products")}>
+          {!isGuest && (
+            <button type="button" className="ck-btn ck-btn--ghost ck-btn--lg" onClick={() => navigate("/orders")}>
+              <FiPackage size={18} /> View orders
+            </button>
+          )}
+          <button
+            type="button"
+            className="ck-btn ck-btn--lg ck-btn--ghost"
+            onClick={() => navigate("/products")}
+          >
             <FiShoppingBag size={18} /> Continue shopping
           </button>
+          {isGuest && (
+            <>
+              <button type="button" className="ck-btn ck-btn--ghost ck-btn--lg" onClick={() => navigate("/contact-us")}>
+                <FiLifeBuoy size={18} /> Contact support
+              </button>
+              <button type="button" className="ck-btn ck-btn--ghost ck-btn--lg" onClick={() => navigate("/")}>
+                <FiHome size={18} /> Back to home
+              </button>
+            </>
+          )}
         </div>
+        {isGuest && (
+          <p className="ck-meta" style={{ marginTop: 16 }}>
+            Keep your order ID handy — quote it if you contact support about this order.
+          </p>
+        )}
         {invoiceState.error && <div role="alert" style={{ marginTop: 14, color: "#b91c1c", fontSize: "0.9rem" }}>{invoiceState.error}</div>}
       </section>
 
@@ -183,7 +214,7 @@ export const ConfirmationStep = ({
                 <br />
                 {addr.country}
               </address>
-              {shippingAddress.phone && <p className="ck-meta" style={{ marginTop: 14 }}>📞 {shippingAddress.phone}</p>}
+              {addr.phone && <p className="ck-meta" style={{ marginTop: 14 }}>📞 {addr.phone}</p>}
             </Card>
           </div>
 
@@ -209,7 +240,11 @@ export const ConfirmationStep = ({
             </div>
             <a
               className="ck-btn ck-btn--teal"
-              href={`https://wa.me/?text=${encodeURIComponent(`I just ordered from InfinityCraftSpace! 🎁 Order ID: ${orderId ?? ""}\nTrack my order: ${trackUrl}`)}`}
+              href={`https://wa.me/?text=${encodeURIComponent(
+                isGuest
+                  ? `I just ordered from InfinityCraftSpace! 🎁 Order ID: ${orderId ?? ""}`
+                  : `I just ordered from InfinityCraftSpace! 🎁 Order ID: ${orderId ?? ""}\nTrack my order: ${trackUrl}`,
+              )}`}
               target="_blank"
               rel="noopener noreferrer"
               style={{ textDecoration: "none" }}
@@ -217,12 +252,15 @@ export const ConfirmationStep = ({
               <FiMessageCircle size={18} /> Share on WhatsApp
             </a>
             <button type="button" className="ck-btn ck-btn--ghost" onClick={copyLink}>
-              <FiCopy size={18} /> {copied ? "Link copied ✓" : "Share order"}
+              <FiCopy size={18} /> {copied ? (isGuest ? "Order ID copied ✓" : "Link copied ✓") : "Share order"}
             </button>
           </section>
 
           <p className="ck-email-note">
-            <FiMail size={17} aria-hidden="true" /> You'll receive a confirmation email with your order details shortly.
+            <FiMail size={17} aria-hidden="true" />{" "}
+            {isGuest && guestEmail
+              ? `We'll email your order confirmation and tracking updates to ${guestEmail}.`
+              : "You'll receive a confirmation email with your order details shortly."}
           </p>
         </>
       )}

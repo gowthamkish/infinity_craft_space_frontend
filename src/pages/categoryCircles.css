@@ -15,7 +15,7 @@
 }
 .cc-item {
   flex: 0 0 auto;
-  width: 50px;
+  width: 56px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -30,8 +30,8 @@
 }
 .cc-circle {
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   aspect-ratio: 1/1;
   border-radius: 50%;
   padding: 2px;
@@ -110,15 +110,19 @@
   box-sizing: border-box;
 }
 .cc-label {
-  max-width: 50px;
+  max-width: 56px;
   font-size: 0.7rem;
   line-height: 1.2;
   color: #5b5d58;
   font-weight: 500;
   text-align: center;
+  /* Wrap to two lines instead of truncating ("Artificial Flowers", "Bead Bracelets") */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: break-word;
+  min-height: 2.4em; /* reserve 2 lines so circles stay aligned */
   transition: color 0.2s;
 }
 .cc-item.is-active .cc-label {
@@ -127,14 +131,14 @@
 }
 @media (min-width: 900px) {
   .cc-item {
-    width: 58px;
+    width: 64px;
   }
   .cc-circle {
     width: 44px;
     height: 44px;
   }
   .cc-label {
-    max-width: 58px;
+    max-width: 64px;
     font-size: 0.7rem;
   }
   .cc-row {
@@ -164,7 +168,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 28px;
+  min-height: 40px; /* sort/filter chip tap target */
   padding: 0 12px;
   border-radius: 999px;
   border: 1px solid transparent;

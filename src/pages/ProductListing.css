@@ -5,6 +5,7 @@
 .pl-page {
   background: var(--bg-secondary);
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 /* ── Sticky Command Bar ──────────────────────────────────────── */

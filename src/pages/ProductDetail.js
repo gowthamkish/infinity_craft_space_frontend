@@ -161,7 +161,7 @@ function PDPBreadcrumb({ category, subCategory, productName }) {
 }
 
 // ─── Quantity Selector ───────────────────────────────────────────────────────
-function QuantitySelector({ value, onChange, min = 1, max = 99 }) {
+function QuantitySelector({ value, onChange, min = 1, max = 99, disabled = false }) {
   return (
     <Stack
       direction="row" role="group" aria-label="Quantity"
@@ -171,26 +171,26 @@ function QuantitySelector({ value, onChange, min = 1, max = 99 }) {
         overflow: "hidden",
         bgcolor: "#fff",
         display: "inline-flex",
-        height: 36,
+        height: 40,
       }}
     >
-      <IconButton size="small" onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min}
+      <IconButton size="small" onClick={() => onChange(Math.max(min, value - 1))} disabled={disabled || value <= min}
         aria-label="Decrease quantity"
-        sx={{ borderRadius: 0, width: 36, height: 36, color: "text.secondary",
+        sx={{ borderRadius: 0, width: 40, height: 40, color: "text.secondary",
           "&:hover": { bgcolor: PRIMARY_BG, color: PRIMARY },
           "&.Mui-disabled": { opacity: 0.35 } }}>
         <FiMinus size={13} />
       </IconButton>
       <Box aria-live="polite"
-        sx={{ minWidth: 40, height: 36, display: "flex", alignItems: "center", justifyContent: "center",
+        sx={{ minWidth: 40, height: 40, display: "flex", alignItems: "center", justifyContent: "center",
           fontWeight: 600, fontSize: "0.9375rem", color: "text.primary",
           borderLeft: `1px solid ${BORDER}`, borderRight: `1px solid ${BORDER}`,
           fontVariantNumeric: "tabular-nums" }}>
         {value}
       </Box>
-      <IconButton size="small" onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max}
+      <IconButton size="small" onClick={() => onChange(Math.min(max, value + 1))} disabled={disabled || value >= max}
         aria-label="Increase quantity"
-        sx={{ borderRadius: 0, width: 36, height: 36, color: "text.secondary",
+        sx={{ borderRadius: 0, width: 40, height: 40, color: "text.secondary",
           "&:hover": { bgcolor: PRIMARY_BG, color: PRIMARY },
           "&.Mui-disabled": { opacity: 0.35 } }}>
         <FiPlus size={13} />
@@ -270,6 +270,8 @@ const ProductDetail = () => {
   const [selectedHoopSize, setSelectedHoopSize] = useState(null);
   const [selectedStringSize, setSelectedStringSize] = useState(null);
   const thumbsRef = useRef(null);
+  const touchStartRef = useRef(null);
+  const swipedRef = useRef(false);
 
   // Record the product in "recently viewed" once per product (not on every background refetch)
   useEffect(() => {
@@ -329,14 +331,21 @@ const ProductDetail = () => {
         customNote: customNote.trim() || undefined,
         selectedHoopSize: product.showHoopSizePicker ? selectedHoopSize : undefined,
       }));
-      addSuccess(`${product.name} added to cart!`, "Added to Cart");
+      addSuccess(`${product.name} added to cart!`, "Added to Cart", {
+        duration: 5000,
+        action: { label: "View cart", onClick: () => navigate("/checkout") },
+      });
     } finally {
       setAddingToCart(false);
     }
   };
 
   const handleBuyNow = async () => {
-    await handleAddToCart();
+    // All available stock already in cart: adding again would overshoot stock.
+    const inCart = cartItems.filter((i) => i.product._id === id).reduce((n, i) => n + i.quantity, 0);
+    if (!(product?.trackInventory !== false && product?.stock > 0 && inCart >= product.stock)) {
+      await handleAddToCart();
+    }
     navigate("/checkout");
   };
 
@@ -399,8 +408,8 @@ const ProductDetail = () => {
     return (
       <>
         <Suspense fallback={null}><Header /></Suspense>
-        <Box sx={{ bgcolor: "#fafaf9", minHeight: "100vh", pb: 5 }}>
-          <Container maxWidth="lg" sx={{ pt: { xs: 10, md: 12 }, pb: 10 }}>
+        <Box sx={{ bgcolor: "#fafaf9", minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" }, pb: 5 }}>
+          <Container maxWidth="lg" sx={{ pt: { xs: 3, md: 4 }, pb: 10 }}>
             <PDPSkeleton />
           </Container>
         </Box>
@@ -413,8 +422,8 @@ const ProductDetail = () => {
     return (
       <>
         <Suspense fallback={null}><Header /></Suspense>
-        <Box sx={{ bgcolor: "#fafaf9", minHeight: "100vh" }}>
-          <Container maxWidth="lg" sx={{ pt: { xs: 10, md: 12 } }}>
+        <Box sx={{ bgcolor: "#fafaf9", minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" } }}>
+          <Container maxWidth="lg" sx={{ pt: { xs: 3, md: 4 } }}>
             <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
               textAlign: "center", py: 12, minHeight: "50vh" }}>
               <Box sx={{ width: 80, height: 80, bgcolor: PRIMARY_BG, color: PRIMARY, borderRadius: "50%",
@@ -427,10 +436,24 @@ const ProductDetail = () => {
               <Typography sx={{ ...T.body, maxWidth: 400, mb: 4 }}>
                 {error || "The product you're looking for doesn't exist or has been removed."}
               </Typography>
-              <Button variant="contained" size="large" onClick={() => navigate("/products")}
-                sx={{ bgcolor: PRIMARY, "&:hover": { bgcolor: PRIMARY_DARK }, borderRadius: "10px", fontWeight: 600, px: 4 }}>
-                Browse Products
-              </Button>
+              <Stack direction="row" spacing={1.5} sx={{ flexWrap: "wrap", justifyContent: "center" }}>
+                <Button variant="contained" size="large" onClick={() => navigate("/products")}
+                  sx={{ bgcolor: PRIMARY, "&:hover": { bgcolor: PRIMARY_DARK }, borderRadius: "10px", fontWeight: 600, px: 4 }}>
+                  Browse Products
+                </Button>
+                {(() => {
+                  // Dead slug links (e.g. /product/crochet-bouquet from old banners):
+                  // offer a search for the first word instead of a dead end.
+                  const term = /^[0-9a-f]{24}$/i.test(id || "") ? "" : (id || "").split("-")[0];
+                  return term ? (
+                    <Button variant="outlined" size="large"
+                      onClick={() => navigate(`/products?search=${encodeURIComponent(term)}`)}
+                      sx={{ color: PRIMARY, borderColor: PRIMARY, borderRadius: "10px", fontWeight: 600, px: 4, textTransform: "none" }}>
+                      Search for “{term}”
+                    </Button>
+                  ) : null;
+                })()}
+              </Stack>
             </Box>
           </Container>
         </Box>
@@ -441,6 +464,8 @@ const ProductDetail = () => {
   const images = getImages();
   const quantityInCart = cartItems.filter((item) => item.product._id === id).reduce((n, item) => n + item.quantity, 0);
   const isOutOfStock = product.trackInventory !== false && product.stock <= 0;
+  // Every available unit is already in the cart — "Add More" would be a lie.
+  const allStockInCart = product.trackInventory !== false && product.stock > 0 && quantityInCart >= product.stock;
   const productFaq = buildProductFaq(product); // powers the visible "Quick answers" + FAQPage markup
   const isLowStock = product.trackInventory !== false && product.stock > 0 && product.stock <= (product.lowStockThreshold || 5);
   const DESC_LIMIT = 280;
@@ -486,8 +511,8 @@ const ProductDetail = () => {
 
       <Suspense fallback={null}><Header /></Suspense>
 
-      <Box sx={{ bgcolor: "#fafaf9", minHeight: "100vh", pb: { xs: 12, md: 10 } }}>
-        <Container maxWidth="lg" sx={{ pt: { xs: 10, md: 12 } }}>
+      <Box sx={{ bgcolor: "#fafaf9", minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" }, pb: { xs: 12, md: 10 } }}>
+        <Container maxWidth="lg" sx={{ pt: { xs: 3, md: 4 } }}>
 
           <PDPBreadcrumb category={product.category} subCategory={product.subCategory} productName={product.name} />
 
@@ -500,7 +525,21 @@ const ProductDetail = () => {
               {/* Main image */}
               <Paper
                 elevation={0}
-                onClick={() => images.length > 0 && setShowImageModal(true)}
+                onTouchStart={(e) => { touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; swipedRef.current = false; }}
+                onTouchEnd={(e) => {
+                  const s = touchStartRef.current;
+                  touchStartRef.current = null;
+                  if (!s || images.length < 2) return;
+                  const dx = e.changedTouches[0].clientX - s.x;
+                  const dy = e.changedTouches[0].clientY - s.y;
+                  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+                    swipedRef.current = true; // don't open the modal after a swipe
+                    setSelectedImageIndex((prev) => dx < 0
+                      ? (prev < images.length - 1 ? prev + 1 : 0)
+                      : (prev > 0 ? prev - 1 : images.length - 1));
+                  }
+                }}
+                onClick={() => { if (!swipedRef.current && images.length > 0) setShowImageModal(true); }}
                 role="button" tabIndex={0} aria-label="Open full-screen image viewer"
                 onKeyDown={(e) => e.key === "Enter" && setShowImageModal(true)}
                 sx={{
@@ -572,7 +611,7 @@ const ProductDetail = () => {
                       sx={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%) scale(0.9)",
                         bgcolor: "rgba(255,255,255,0.95)", border: `0.5px solid ${BORDER}`,
                         boxShadow: "0 2px 8px rgba(0,0,0,0.10)", opacity: 0, transition: "all 120ms", zIndex: 2,
-                        width: 38, height: 38, "&:hover": { bgcolor: "#fff", boxShadow: "0 4px 16px rgba(0,0,0,0.14)" } }}>
+                        width: 40, height: 40, "@media (hover: none)": { opacity: 1, transform: "translateY(-50%) scale(1)" }, "&:hover": { bgcolor: "#fff", boxShadow: "0 4px 16px rgba(0,0,0,0.14)" } }}>
                       <FiChevronLeft size={17} />
                     </IconButton>
                     <IconButton className="gallery-arrow"
@@ -581,7 +620,7 @@ const ProductDetail = () => {
                       sx={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%) scale(0.9)",
                         bgcolor: "rgba(255,255,255,0.95)", border: `0.5px solid ${BORDER}`,
                         boxShadow: "0 2px 8px rgba(0,0,0,0.10)", opacity: 0, transition: "all 120ms", zIndex: 2,
-                        width: 38, height: 38, "&:hover": { bgcolor: "#fff", boxShadow: "0 4px 16px rgba(0,0,0,0.14)" } }}>
+                        width: 40, height: 40, "@media (hover: none)": { opacity: 1, transform: "translateY(-50%) scale(1)" }, "&:hover": { bgcolor: "#fff", boxShadow: "0 4px 16px rgba(0,0,0,0.14)" } }}>
                       <FiChevronRight size={17} />
                     </IconButton>
                   </>
@@ -590,18 +629,18 @@ const ProductDetail = () => {
                 {/* Dot indicators */}
                 {images.length > 1 && (
                   <Stack direction="row" spacing={0.75} aria-label="Image navigation"
-                    sx={{ position: "absolute", bottom: 14, left: "50%", transform: "translateX(-50%)", zIndex: 2 }}>
+                    sx={{ position: "absolute", bottom: 4, left: "50%", transform: "translateX(-50%)", zIndex: 2 }}>
                     {images.map((_, i) => (
                       <Box key={i} component="button"
                         onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(i); }}
                         aria-label={`Image ${i + 1}`} aria-pressed={i === selectedImageIndex}
-                        sx={{ width: i === selectedImageIndex ? 18 : 6, height: 6,
-                          borderRadius: i === selectedImageIndex ? "3px" : "50%",
-                          bgcolor: i === selectedImageIndex ? PRIMARY : "rgba(0,0,0,0.22)",
-                          border: "none", cursor: "pointer", p: 0,
-                          transition: "all 120ms",
-                          "&:hover": { bgcolor: i === selectedImageIndex ? PRIMARY : "rgba(0,0,0,0.45)" } }}
-                      />
+                        sx={{ height: 28, minWidth: 24, display: "flex", alignItems: "center", justifyContent: "center",
+                          background: "none", border: "none", cursor: "pointer", p: 0 }}>
+                        <Box component="span" sx={{ width: i === selectedImageIndex ? 18 : 7, height: 7,
+                          borderRadius: i === selectedImageIndex ? "4px" : "50%",
+                          bgcolor: i === selectedImageIndex ? PRIMARY : "rgba(0,0,0,0.28)",
+                          transition: "all 120ms", display: "block" }} />
+                      </Box>
                     ))}
                   </Stack>
                 )}
@@ -637,7 +676,7 @@ const ProductDetail = () => {
 
             {/* ── INFO PANEL (right ~45%, sticky) ─────────────────────────── */}
             <Grid size={{ xs: 12, md: 5 }}>
-              <Box sx={{ position: { md: "sticky" }, top: { md: "24px" } }}>
+              <Box sx={{ position: { md: "sticky" }, top: { md: "calc(var(--navbar-height, 69px) + 16px)" } }}>
                 <Stack spacing={0}>
 
                   {/* ── GROUP 1: Identity ─────────────────────────────────── */}
@@ -922,7 +961,7 @@ const ProductDetail = () => {
                       </Stack>
                       <TextField multiline rows={3} fullWidth
                         slotProps={{ htmlInput: { maxLength: 300 } }}
-                        placeholder={`e.g. "For Priya, with love ❤️" · Anniversary date · Initials…`}
+                        placeholder={`e.g. "For Priya, with love"`}
                         value={customNote} onChange={(e) => setCustomNote(e.target.value)}
                         size="small"
                         sx={{
@@ -931,9 +970,14 @@ const ProductDetail = () => {
                             "&:hover fieldset": { borderColor: PRIMARY },
                             "&.Mui-focused fieldset": { borderColor: PRIMARY } },
                         }} />
-                      <Typography sx={{ ...T.supporting, textAlign: "right", mt: 0.5 }}>
-                        {customNote.length}/300
-                      </Typography>
+                      <Box sx={{ display: "flex", justifyContent: "space-between", gap: 1, mt: 0.5 }}>
+                        <Typography sx={T.supporting}>
+                          Up to 300 characters — a name, date or short message.
+                        </Typography>
+                        <Typography sx={{ ...T.supporting, flexShrink: 0 }}>
+                          {customNote.length}/300
+                        </Typography>
+                      </Box>
                     </Paper>
                   )}
 
@@ -985,8 +1029,8 @@ const ProductDetail = () => {
                         </Typography>
                         <Stack direction="row" sx={{ alignItems: "center", gap: 1.25 }}>
                           <QuantitySelector
-                            value={quantity} onChange={setQuantity}
-                            max={product.trackInventory !== false ? product.stock : 99} />
+                            value={quantity} onChange={setQuantity} disabled={allStockInCart}
+                            max={product.trackInventory !== false ? Math.max(1, product.stock - quantityInCart) : 99} />
                           {quantityInCart > 0 && (
                             <Chip icon={<FiShoppingCart size={11} />}
                               label={`${quantityInCart} in cart`} size="small"
@@ -1000,7 +1044,7 @@ const ProductDetail = () => {
                       <Stack spacing={1.25}>
                         <Button variant="contained" fullWidth size="large"
                           startIcon={addingToCart ? null : <FiShoppingCart size={17} />}
-                          onClick={handleAddToCart} disabled={addingToCart}
+                          onClick={allStockInCart ? () => navigate("/checkout") : handleAddToCart} disabled={addingToCart}
                           sx={{
                             height: 50, bgcolor: PRIMARY,
                             background: `linear-gradient(135deg, ${PRIMARY} 0%, ${PRIMARY_DARK} 100%)`,
@@ -1010,7 +1054,7 @@ const ProductDetail = () => {
                             borderRadius: "12px", fontWeight: 600, fontSize: "0.9375rem",
                             textTransform: "none", transition: "all 180ms",
                           }}>
-                          {addingToCart ? <DotsLoader size="sm" /> : (quantityInCart > 0 ? "Add More to Cart" : "Add to Cart")}
+                          {addingToCart ? <DotsLoader size="sm" /> : allStockInCart ? "In Cart — View Cart" : (quantityInCart > 0 ? "Add More to Cart" : "Add to Cart")}
                         </Button>
                         <Button variant="outlined" fullWidth size="large"
                           onClick={handleBuyNow} disabled={addingToCart}
@@ -1198,7 +1242,7 @@ const ProductDetail = () => {
           </Stack>
           <Button variant="contained" size="medium"
             startIcon={addingToCart ? null : <FiShoppingCart size={15} />}
-            onClick={handleAddToCart} disabled={addingToCart}
+            onClick={allStockInCart ? () => navigate("/checkout") : handleAddToCart} disabled={addingToCart}
             sx={{
               bgcolor: PRIMARY,
               background: `linear-gradient(135deg, ${PRIMARY} 0%, ${PRIMARY_DARK} 100%)`,
@@ -1206,7 +1250,7 @@ const ProductDetail = () => {
               borderRadius: "10px", fontWeight: 600, fontSize: "0.875rem",
               flexShrink: 0, minHeight: 44, px: 2.5,
             }}>
-            {addingToCart ? <DotsLoader size="sm" /> : (quantityInCart > 0 ? `Add More (${quantityInCart})` : "Add to Cart")}
+            {addingToCart ? <DotsLoader size="sm" /> : allStockInCart ? "View Cart" : (quantityInCart > 0 ? `Add More (${quantityInCart})` : "Add to Cart")}
           </Button>
         </Paper>
       )}

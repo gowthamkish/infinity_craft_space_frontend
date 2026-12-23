@@ -1,5 +1,28 @@
-import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk, current, isDraft } from "@reduxjs/toolkit";
 import api from "../api/axios";
+import { loginUser, register, fetchCurrentUser, logout, autoLogout } from "./authSlice";
+import { loadGuestCart, saveGuestCart, clearGuestCart } from "../utils/guestCart";
+
+// ── Guest cart persistence ───────────────────────────────────────────────────
+// Guests have no backend cart, so their lines persist to localStorage and are
+// rehydrated on load. Once a user is authenticated the backend cart is the
+// source of truth: we stop persisting and drop the stored guest snapshot
+// (Login.js merges the in-memory guest lines into the account cart first).
+// Auth state isn't known at module load (session restore is async), so we
+// start in guest mode and flip when an auth thunk resolves / on logout.
+let guestMode = true;
+
+const persistGuestCart = (state) => {
+  if (!guestMode) return;
+  // state.items is a draft after in-place edits, a plain array after
+  // filter-reassignment — current() only accepts drafts.
+  saveGuestCart(isDraft(state.items) ? current(state.items) : state.items);
+};
+
+const becomeAuthenticated = () => {
+  guestMode = false;
+  clearGuestCart();
+};
 
 // Async thunk to fetch user's cart from backend
 export const fetchUserCart = createAsyncThunk(
@@ -8,7 +31,9 @@ export const fetchUserCart = createAsyncThunk(
     try {
       const { auth } = getState();
       if (!auth.user?._id) {
-        return { items: [] };
+        // Guest: no backend cart. Flag it so the reducer leaves the
+        // (possibly rehydrated) guest cart untouched instead of wiping it.
+        return { items: [], guest: true };
       }
 
       const response = await api.get("/api/cart/me");
@@ -45,11 +70,16 @@ export const syncCartToBackend = createAsyncThunk(
   },
 );
 
-// Optimistic add to cart: updates UI immediately, syncs to backend, reverts on failure
+// Optimistic add to cart: updates UI immediately, syncs to backend, reverts on failure.
+// Guests skip the backend call (it would 401 and revert the add) — their cart
+// lives in Redux + localStorage via the addToCart reducer.
 export const optimisticAddToCart = createAsyncThunk(
   "cart/optimisticAdd",
-  async ({ product, quantity = 1, selectedStringSize }, { dispatch, rejectWithValue }) => {
+  async ({ product, quantity = 1, selectedStringSize }, { dispatch, getState, rejectWithValue }) => {
     dispatch(addToCart({ product, quantity, selectedStringSize }));
+    if (!getState().auth.user?._id) {
+      return { success: true, guest: true };
+    }
     try {
       await api.post("/api/cart/add", { productId: product._id, quantity, stringSize: selectedStringSize });
       return { success: true };
@@ -88,7 +118,9 @@ const sameLine = (item, productId, stringSize) =>
 const cartSlice = createSlice({
   name: "cart",
   initialState: {
-    items: [],
+    // Rehydrate the persisted guest cart; replaced by the backend cart
+    // (fetchUserCart) once a logged-in session is restored.
+    items: loadGuestCart(),
     loading: false,
     syncing: false,
     error: null,
@@ -117,6 +149,7 @@ const cartSlice = createSlice({
           ...(selectedStringSize != null ? { selectedStringSize } : {}),
         });
       }
+      persistGuestCart(state);
     },
 
     removeFromCart: (state, action) => {
@@ -131,6 +164,7 @@ const cartSlice = createSlice({
           state.items = state.items.filter((item) => !sameLine(item, productId, stringSize));
         }
       }
+      persistGuestCart(state);
     },
 
     updateCartItemNote: (state, action) => {
@@ -139,6 +173,7 @@ const cartSlice = createSlice({
       if (existing) {
         existing.customNote = customNote || undefined;
       }
+      persistGuestCart(state);
     },
 
     updateCartItemQuantity: (state, action) => {
@@ -152,6 +187,7 @@ const cartSlice = createSlice({
           existing.totalPrice = existing.quantity * existing.product.price;
         }
       }
+      persistGuestCart(state);
     },
 
     revertCartItem: (state, action) => {
@@ -165,6 +201,7 @@ const cartSlice = createSlice({
           existing.totalPrice = existing.quantity * existing.product.price;
         }
       }
+      persistGuestCart(state);
     },
 
     removeItemCompletely: (state, action) => {
@@ -172,10 +209,12 @@ const cartSlice = createSlice({
       const { productId, stringSize } =
         typeof action.payload === "object" ? action.payload : { productId: action.payload };
       state.items = state.items.filter((item) => !sameLine(item, productId, stringSize));
+      persistGuestCart(state);
     },
 
     clearCart: (state) => {
       state.items = [];
+      clearGuestCart();
     },
 
     mergeGuestCart: (state, action) => {
@@ -194,6 +233,9 @@ const cartSlice = createSlice({
           byId.set(lineKey(guestItem), state.items[state.items.length - 1]);
         }
       });
+      // Normally runs right after login (guestMode already false → no-op);
+      // persists only if somehow still a guest.
+      persistGuestCart(state);
     },
   },
   extraReducers: (builder) => {
@@ -205,6 +247,8 @@ const cartSlice = createSlice({
       })
       .addCase(fetchUserCart.fulfilled, (state, action) => {
         state.loading = false;
+        if (action.payload?.guest) return; // guest cart stays as-is
+        becomeAuthenticated();
         state.items = action.payload.items || [];
       })
       .addCase(fetchUserCart.rejected, (state, action) => {
@@ -218,6 +262,7 @@ const cartSlice = createSlice({
       .addCase(syncCartToBackend.fulfilled, (state, action) => {
         state.syncing = false;
         if (!action.payload) return;
+        becomeAuthenticated(); // backend now holds the canonical cart
         if (action.payload.updatedAt) {
           state.lastSyncedAt = action.payload.updatedAt;
         }
@@ -233,6 +278,23 @@ const cartSlice = createSlice({
       // Clear cart on backend
       .addCase(clearCartOnBackend.fulfilled, (state) => {
         state.items = [];
+        clearGuestCart();
+      })
+      // Auth transitions flip guest-cart persistence on/off. Becoming
+      // authenticated drops the stored guest snapshot (backend is truth;
+      // Login.js merges in-memory guest lines before this matters). Logging
+      // out re-enables persistence for whatever the guest does next — the
+      // logout flow itself clears the cart, which also clears storage.
+      .addCase(loginUser.fulfilled, () => becomeAuthenticated())
+      .addCase(register.fulfilled, () => becomeAuthenticated())
+      .addCase(fetchCurrentUser.fulfilled, (state, action) => {
+        if (action.payload?._id || action.payload?.id) becomeAuthenticated();
+      })
+      .addCase(logout, () => {
+        guestMode = true;
+      })
+      .addCase(autoLogout, () => {
+        guestMode = true;
       });
   },
 });

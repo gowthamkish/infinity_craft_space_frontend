@@ -103,7 +103,7 @@ function CategoryCircles({ categories, products, selectedSet, expandedId, onSele
 const SkeletonCard = () => (
   <Box sx={{ borderRadius: 3, overflow: "hidden", border: "1px solid #e7e5e4", bgcolor: "#fff" }}>
     <Skeleton variant="rectangular" width="100%" sx={{ aspectRatio: "1/1" }} />
-    <Box sx={{ p: 1.75 }}>
+    <Box sx={{ p: { xs: 1.25, sm: 1.75 } }}>
       <Skeleton width="35%" height={14} sx={{ mb: 0.75 }} />
       <Skeleton width="85%" height={18} sx={{ mb: 0.5 }} />
       <Skeleton width="60%" height={18} sx={{ mb: 1.25 }} />
@@ -197,7 +197,7 @@ const ProductCard = React.memo(({
       }}
     >
       {/* ── Image ── */}
-      <Box sx={{ position: "relative", overflow: "hidden", cursor: "pointer", flexShrink: 0 }}>
+      <Box sx={{ position: "relative", overflow: "hidden", cursor: "pointer", flexShrink: 0, bgcolor: "#f1ece3" /* placeholder while image loads */ }}>
         {rawImageUrl ? (
           <Box
             component="img"
@@ -247,7 +247,7 @@ const ProductCard = React.memo(({
             disabled={wishlistLoading}
             sx={{
               position: "absolute", top: 8, right: 8,
-              width: 32, height: 32,
+              width: 40, height: 40, /* tap target */
               bgcolor: "rgba(255,255,255,0.92)",
               backdropFilter: "blur(4px)",
               border: `1.5px solid ${isWishlisted ? "#e11d48" : "transparent"}`,
@@ -258,7 +258,7 @@ const ProductCard = React.memo(({
           >
             {wishlistLoading
               ? <CircularProgress size={13} color="inherit" />
-              : <FiHeart size={14} fill={isWishlisted ? "currentColor" : "none"} />}
+              : <FiHeart size={16} fill={isWishlisted ? "currentColor" : "none"} />}
           </IconButton>
         </Tooltip>
 
@@ -295,7 +295,7 @@ const ProductCard = React.memo(({
       </Box>
 
       {/* ── Body ── */}
-      <Box sx={{ p: 1.75, display: "flex", flexDirection: "column", flexGrow: 1 }}>
+      <Box sx={{ p: { xs: 1.25, sm: 1.75 }, display: "flex", flexDirection: "column", flexGrow: 1 }}>
         {/* Category */}
         {product.category && (
           <Typography sx={{ fontSize: "0.68rem", fontWeight: 700, color: ROSE, textTransform: "uppercase", letterSpacing: "0.06em", mb: 0.4 }}>
@@ -307,7 +307,7 @@ const ProductCard = React.memo(({
         <Typography
           variant="body2"
           onClick={() => navigate(`/product/${product._id}`)}
-          sx={{ fontWeight: 600,
+          sx={{ fontWeight: 600, fontSize: { xs: "0.8125rem", sm: "0.875rem" },
             cursor: "pointer", lineHeight: 1.4, color: "#1c1917",
             display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden",
             "&:hover": { color: ROSE },
@@ -362,13 +362,13 @@ const ProductCard = React.memo(({
         })()}
 
         {/* Price row */}
-        <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between", mt: "auto", pt: 1.25 }}>
+        <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", mt: "auto", pt: 1.25 }}>
           <Box sx={{ display: "flex", alignItems: "baseline", gap: 0.75 }}>
-            <Typography component="div" sx={{ fontSize: "1.05rem", fontWeight: 800, color: "#1c1917", lineHeight: 1.4 }}>
+            <Typography component="div" sx={{ fontSize: { xs: "0.95rem", sm: "1.05rem" }, fontWeight: 800, color: "#1c1917", lineHeight: 1.4 }}>
               ₹{product.price?.toLocaleString()}
             </Typography>
             {discountPct > 0 && (
-              <Typography component="span" sx={{ fontSize: "0.8rem", fontWeight: 500, color: "#94a3b8", textDecoration: "line-through", lineHeight: 1.4 }}>
+              <Typography component="span" sx={{ fontSize: { xs: "0.72rem", sm: "0.8rem" }, fontWeight: 500, color: "#94a3b8", textDecoration: "line-through", lineHeight: 1.4 }}>
                 ₹{product.compareAtPrice?.toLocaleString()}
               </Typography>
             )}
@@ -388,7 +388,7 @@ const ProductCard = React.memo(({
         <Stack direction="row" spacing={0.75} sx={{ mt: 1.25 }}>
           {isOutOfStock ? (
             <Button variant="outlined" disabled fullWidth size="small"
-              sx={{ borderRadius: "8px", textTransform: "none", fontSize: "0.8rem", fontWeight: 600, py: 0.875 }}>
+              sx={{ borderRadius: "8px", textTransform: "none", fontSize: { xs: "0.75rem", sm: "0.8rem" }, fontWeight: 600, py: 0.875, minHeight: 40, px: { xs: 0.5, sm: 1 } }}>
               Out of Stock
             </Button>
           ) : (
@@ -400,7 +400,7 @@ const ProductCard = React.memo(({
               disabled={cartLoading}
               startIcon={cartLoading ? null : requiresOptionSelection ? <FiEye size={13} /> : <FiShoppingCart size={13} />}
               sx={{
-                borderRadius: "8px", textTransform: "none", fontSize: "0.8rem", fontWeight: 700, py: 0.875,
+                borderRadius: "8px", textTransform: "none", fontSize: { xs: "0.75rem", sm: "0.8rem" }, fontWeight: 700, py: 0.875, minHeight: 40, px: { xs: 0.5, sm: 1 },
                 background: `linear-gradient(135deg, ${ROSE} 0%, #b8412a 100%)`,
                 boxShadow: "0 3px 10px rgba(210, 78, 51,0.25)",
                 "&:hover": { background: "linear-gradient(135deg, #b8412a 0%, #a63c27 100%)" },
@@ -416,7 +416,7 @@ const ProductCard = React.memo(({
                 size="small"
                 onClick={() => handleCart(onRemoveFromCart)}
                 disabled={cartLoading}
-                sx={{ border: "1.5px solid #fecaca", borderRadius: "8px", color: "#dc2626", width: 34, height: 34, flexShrink: 0, "&:hover": { bgcolor: "#fef2f2", borderColor: "#dc2626" } }}
+                sx={{ border: "1.5px solid #fecaca", borderRadius: "8px", color: "#dc2626", width: 38, height: 40, flexShrink: 0, "&:hover": { bgcolor: "#fef2f2", borderColor: "#dc2626" } }}
               >
                 <FiTrash2 size={13} />
               </IconButton>
@@ -458,6 +458,12 @@ const ProductListing = () => {
   );
   const [filters, setFilters] = useState(filtersFromUrl);
   const [searchInput, setSearchInput] = useState(() => filtersFromUrl().searchTerm);
+  const searchInputRef = useRef(null);
+  // Header search icon links here with ?focus=search — only then raise the keyboard.
+  const focusSearch = searchParams.get("focus") === "search";
+  useEffect(() => {
+    if (focusSearch) searchInputRef.current?.focus();
+  }, [focusSearch]);
   const urlKey = searchParams.toString();
   const lastUrlKey = useRef(urlKey);
   useEffect(() => {
@@ -558,7 +564,8 @@ const ProductListing = () => {
   const handleClearFilters  = useCallback(() => { setSearchInput(""); setFilters({ categories: [], priceRange: null, searchTerm: "", sortBy: "", customizable: false }); }, []);
   const handleAddToCart     = useCallback((p) => { dispatch(addToCart({ product: p, quantity: 1 })); trackAddToCart(p, 1); }, [dispatch]);
   const handleRemoveFromCart = useCallback((p) => { dispatch(removeFromCart({ product: p })); trackRemoveFromCart(p, 1); }, [dispatch]);
-  const handleCheckout = useCallback(() => { if (!isAuthenticated) { localStorage.setItem("redirectAfterLogin", "/checkout"); navigate("/login"); } else navigate("/checkout"); }, [isAuthenticated, navigate]);
+  // Guests check out too — no login redirect.
+  const handleCheckout = useCallback(() => navigate("/checkout"), [navigate]);
   const handleImageClick = useCallback((p) => { setSelectedProduct(p); setShowImageModal(true); }, []);
   const handleShowToast  = useCallback((msg, type = "success") => { setToastMsg(msg); setToastType(type); setShowToast(true); setTimeout(() => setShowToast(false), 3000); }, []);
 
@@ -635,7 +642,7 @@ const ProductListing = () => {
   };
 
   return (
-    <Box sx={{ minHeight: "100vh", bgcolor: "#f7f4ee" }}>
+    <Box sx={{ minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" }, bgcolor: "#f7f4ee" }}>
       <SEOHead
         title={seoTitle}
         description={seoDescription}
@@ -648,19 +655,21 @@ const ProductListing = () => {
       <Suspense fallback={<Box sx={{ height: 70 }} />}><Header /></Suspense>
 
       {/* ── Sticky search bar ───────────────────────────────────── */}
-      <Box sx={{ position: "sticky", top: 0, zIndex: 100, bgcolor: "rgba(255,255,255,0.97)", backdropFilter: "blur(10px)", borderBottom: "1px solid #e7e5e4", boxShadow: "0 1px 8px rgba(0,0,0,0.06)", px: { xs: 2, sm: 3, md: 4, lg: 5 }, py: 1.25 }}>
+      {/* Sticks below the sticky header (--navbar-height = real header height) */}
+      <Box sx={{ position: "sticky", top: "var(--navbar-height, 61px)", zIndex: 100, bgcolor: "rgba(255,255,255,0.97)", backdropFilter: "blur(10px)", borderBottom: "1px solid #e7e5e4", boxShadow: "0 1px 8px rgba(0,0,0,0.06)", px: { xs: 2, sm: 3, md: 4, lg: 5 }, py: 1.25 }}>
         <Stack direction="row" sx={{ alignItems: "center" }} spacing={1.5}>
           <TextField
             size="small"
             placeholder="Search products…"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
+            inputRef={searchInputRef}
             slotProps={{
               htmlInput: { "aria-label": "Search products" },
               input: {
                 startAdornment: <InputAdornment position="start"><FiSearch size={15} color="#94a3b8" /></InputAdornment>,
                 endAdornment: searchInput
-                  ? <InputAdornment position="end"><IconButton size="small" onClick={() => { setSearchInput(""); handleFiltersChange({ ...filters, searchTerm: "" }); }} aria-label="Clear search"><FiX size={14} /></IconButton></InputAdornment>
+                  ? <InputAdornment position="end"><IconButton size="small" onClick={() => { setSearchInput(""); handleFiltersChange({ ...filters, searchTerm: "" }); }} aria-label="Clear search" sx={{ width: 40, height: 40, mr: -1 }}><FiX size={16} /></IconButton></InputAdornment>
                   : null,
               },
             }}
@@ -695,7 +704,7 @@ const ProductListing = () => {
 
       {/* ── Horizontal filter strip ─────────────────────────────── */}
       <Box sx={{
-        position: "sticky", top: 56, zIndex: 99,
+        position: "sticky", top: "calc(var(--navbar-height, 61px) + 61px)", zIndex: 99, /* header + search bar (40 field + 20 padding + 1 border) */
         bgcolor: "rgba(253,246,236,0.97)", backdropFilter: "blur(8px)",
         borderBottom: "1px solid #e7e5e4",
         px: { xs: 2, sm: 3, md: 4, lg: 5 }, py: 1,
@@ -759,9 +768,15 @@ const ProductListing = () => {
         transformOrigin={{ vertical: "top", horizontal: "left" }}
         slotProps={{ paper: { sx: { mt: 1, borderRadius: 3, boxShadow: "0 8px 32px rgba(0,0,0,0.14)", border: "1px solid rgba(0,0,0,0.07)", p: 2.5, width: 320, maxWidth: "calc(100vw - 32px)", bgcolor: "#fff" } } }}
       >
-        <Typography sx={{ fontSize: "0.6875rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "text.disabled", mb: 2 }}>
-          Price Range
-        </Typography>
+        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 2 }}>
+          <Typography sx={{ fontSize: "0.6875rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "text.disabled" }}>
+            Price Range
+          </Typography>
+          <IconButton size="small" onClick={() => setPriceAnchor(null)} aria-label="Close price filter"
+            sx={{ width: 40, height: 40, mr: -1.25, my: -1, color: "#78716c" }}>
+            <FiX size={18} />
+          </IconButton>
+        </Box>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2.5 }}>
           <TextField
             size="small" type="number" placeholder="Min"
@@ -800,12 +815,17 @@ const ProductListing = () => {
               background: `linear-gradient(135deg, ${ROSE}, #b8412a)`,
               boxShadow: "none",
               "&:hover": { background: "linear-gradient(135deg, #b8412a, #a63c27)" },
-              "&.Mui-disabled": { opacity: 0.4 },
+              "&.Mui-disabled": { bgcolor: "#e7e5e4", background: "#e7e5e4", color: "#57534e", opacity: 1 },
             }}
           >
             Apply
           </Button>
         </Box>
+        {!priceMin && !priceMax && (
+          <Typography variant="caption" sx={{ display: "block", mt: 1.25, color: "text.secondary" }}>
+            Enter a min or max price to apply.
+          </Typography>
+        )}
       </Popover>
 
       {/* ── Main Content ─────────────────────────────────────────── */}
@@ -840,7 +860,7 @@ const ProductListing = () => {
             <Box component="a" href="/login" sx={{ color: ROSE, fontWeight: 700, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
               sign in
             </Box>{" "}
-            to save your wishlist and complete checkout.
+            to save your wishlist — or just check out as a guest.
           </Alert>
         )}
 
@@ -848,7 +868,7 @@ const ProductListing = () => {
 
         {/* ── Product Grid ── */}
         {loading ? (
-          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3,1fr)", md: "repeat(4,1fr)", lg: "repeat(5,1fr)" }, gap: { xs: 1.5, md: 2 } }} aria-busy="true">
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2,1fr)", sm: "repeat(3,1fr)", md: "repeat(4,1fr)", lg: "repeat(5,1fr)" }, gap: { xs: 1.5, md: 2 } }} aria-busy="true">
             {Array.from({ length: 10 }).map((_, i) => <SkeletonCard key={i} />)}
           </Box>
         ) : (
@@ -884,7 +904,7 @@ const ProductListing = () => {
             {/* Grid */}
             {filteredProducts.length > 0 && (
               <>
-                <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3,1fr)", md: "repeat(4,1fr)", lg: "repeat(5,1fr)" }, gap: { xs: 1.5, md: 2 } }}>
+                <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2,1fr)", sm: "repeat(3,1fr)", md: "repeat(4,1fr)", lg: "repeat(5,1fr)" }, gap: { xs: 1.5, md: 2 } }}>
                   {filteredProducts.map((product, idx) => (
                     <ProductCard
                       key={product._id}
@@ -930,12 +950,12 @@ const ProductListing = () => {
       {showToast && (
         <Box role="status" aria-live="polite"
           sx={{
-            position: "fixed", bottom: 24, right: 24, zIndex: 9999,
+            position: "fixed", bottom: 24, right: { xs: 16, sm: 24 }, left: { xs: 16, sm: "auto" }, zIndex: 9999,
             display: "flex", alignItems: "center", gap: 1.25,
             px: 2, py: 1.25, borderRadius: 2.5,
             bgcolor: toastType === "success" ? "#1c1917" : "#7f1d1d",
             color: "#fff", boxShadow: "0 8px 24px rgba(0,0,0,0.2)",
-            minWidth: 220, maxWidth: 320,
+            minWidth: { xs: 0, sm: 220 }, maxWidth: { xs: "calc(100vw - 32px)", sm: 320 },
             animation: "slideUp 0.25s ease",
             "@keyframes slideUp": { from: { opacity: 0, transform: "translateY(12px)" }, to: { opacity: 1, transform: "translateY(0)" } },
           }}>
@@ -943,7 +963,7 @@ const ProductListing = () => {
             {toastType === "success" ? <FiCheck size={12} strokeWidth={3} /> : <FiAlertCircle size={12} />}
           </Box>
           <Typography variant="body2" sx={{ flexGrow: 1, fontWeight: 500 }}>{toastMsg}</Typography>
-          <IconButton size="small" onClick={() => setShowToast(false)} aria-label="Dismiss" sx={{ color: "rgba(255,255,255,0.6)", p: 0.25, "&:hover": { color: "#fff" } }}>
+          <IconButton size="small" onClick={() => setShowToast(false)} aria-label="Dismiss" sx={{ color: "rgba(255,255,255,0.6)", width: 40, height: 40, mr: -1, "&:hover": { color: "#fff" } }}>
             <FiX size={14} />
           </IconButton>
         </Box>

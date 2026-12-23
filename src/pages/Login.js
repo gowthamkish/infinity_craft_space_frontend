@@ -171,6 +171,7 @@ export default function Login() {
   };
 
   const isDisabled = loading || !email || !password;
+  const missing = [!email && "your email", !password && "your password"].filter(Boolean);
 
   return (
     <>
@@ -181,7 +182,7 @@ export default function Login() {
         canonical={`${SEO_CONFIG.SITE_URL}/login`}
       />
 
-      <Box sx={{ display: "flex", minHeight: "100vh", bgcolor: "background.default" }}>
+      <Box sx={{ display: "flex", minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" }, bgcolor: "background.default" }}>
         <BrandPanel
           title="Infinity Craft Space"
           subtitle="Premium craft supplies for creative minds"
@@ -234,6 +235,7 @@ export default function Login() {
                 onBlur={() => setTouched((p) => ({ ...p, email: true }))}
                 error={!!(touched.email && validationErrors.email)}
                 helperText={touched.email && validationErrors.email ? validationErrors.email : ""}
+                slotProps={{ inputLabel: { shrink: true } }}
                 sx={{ mb: 2 }}
               />
 
@@ -253,6 +255,7 @@ export default function Login() {
                 error={!!(touched.password && validationErrors.password)}
                 helperText={touched.password && validationErrors.password ? validationErrors.password : ""}
                 slotProps={{
+                  inputLabel: { shrink: true },
                   input: {
                     endAdornment: (
                       <InputAdornment position="end">
@@ -278,7 +281,7 @@ export default function Login() {
                   type="button"
                   variant="body2"
                   onClick={() => navigate("/forgot-password")}
-                  sx={{ fontWeight: 500, cursor: "pointer" }}
+                  sx={{ fontWeight: 500, cursor: "pointer", display: "inline-flex", alignItems: "center", minHeight: 40, px: 1, mr: -1 }}
                 >
                   Forgot password?
                 </Link>
@@ -303,6 +306,11 @@ export default function Login() {
                 ) : null}
                 {loading ? "Signing in…" : "Sign in"}
               </Button>
+              {!loading && missing.length > 0 && (
+                <Typography variant="caption" sx={{ display: "block", textAlign: "center", color: "text.secondary", mb: 1 }}>
+                  Enter {missing.join(" and ")} to sign in.
+                </Typography>
+              )}
 
               <Divider sx={{ my: 1.5 }}>
                 <Typography variant="caption" sx={{ color: "text.secondary" }}>

@@ -15,9 +15,14 @@
    App.css intentionally does NOT redefine :root tokens to avoid cascade conflicts. */
 
 /* ── RESPONSIVE TOKEN ADJUSTMENTS ─────────────────────────── */
+@media (max-width: 899.95px) {
+  :root {
+    --navbar-height: 61px; /* Toolbar 60 + 1px border, below MUI md */
+  }
+}
+
 @media (max-width: 768px) {
   :root {
-    --navbar-height: 64px;
     --font-size-base: 0.9375rem; /* 15px on mobile */
     --font-size-lg: 1.0625rem; /* Adjust scaling */
     --gap-lg: 1.25rem; /* Reduce large gaps */
@@ -27,7 +32,6 @@
 
 @media (max-width: 480px) {
   :root {
-    --navbar-height: 56px;
     --font-size-base: 0.9375rem; /* Stay at 15px */
     --gap-md: 0.75rem; /* Tighter gaps */
     --card-padding: 1rem;
@@ -848,7 +852,7 @@ pre {
 
 /* ── 17. Responsive Spacing ────────────────────────────────── */
 .main-container {
-  padding-top: calc(var(--navbar-height) + 1.5rem);
+  padding-top: 1.5rem; /* sticky in-flow header: no navbar offset */
   padding-bottom: 2rem;
 }
 
