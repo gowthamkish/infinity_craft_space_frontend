@@ -90,7 +90,7 @@ const STEPS = ["Identify", "Verify", "Reset"];
 
 function StepBar({ current }) {
   return (
-    <Box aria-label="Progress" sx={{ display: "flex", alignItems: "center", mb: 3 }}>
+    <Box aria-label="Progress" sx={{ display: "flex", alignItems: "center", justifyContent: { xs: "center", sm: "flex-start" }, mb: 3 }}>
       {STEPS.map((label, i) => {
         const done = i < current;
         const active = i === current;
@@ -118,7 +118,7 @@ function StepBar({ current }) {
                 sx={{
                   fontWeight: 600,
                   color: done ? "#059669" : active ? "#b8412a" : "#9ca3af",
-                  fontSize: "0.72rem",
+                  fontSize: { xs: "0.75rem", sm: "0.72rem" }, whiteSpace: "nowrap",
                 }}
               >
                 {label}
@@ -127,7 +127,7 @@ function StepBar({ current }) {
             {i < STEPS.length - 1 && (
               <Box
                 sx={{
-                  width: 40, height: 2, mx: 0.5, mb: 2.5,
+                  width: { xs: 24, sm: 40 }, height: 2, mx: 0.5, mb: 2.5, flexShrink: 0,
                   bgcolor: done ? "#10b981" : "#e5e7eb",
                   borderRadius: 1,
                   transition: "background-color 0.25s",
@@ -194,7 +194,7 @@ function PasswordStrength({ password }) {
         sx={{
           listStyle: "none", p: 1.25, m: 0, mt: 1,
           bgcolor: "grey.50", borderRadius: 2, border: "1px solid", borderColor: "divider",
-          display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.3rem 0.5rem",
+          display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: "0.3rem 0.5rem",
         }}
       >
         {reqs.map((r) => (
@@ -206,7 +206,7 @@ function PasswordStrength({ password }) {
                 flexShrink: 0, transition: "background-color 200ms ease",
               }}
             />
-            <Typography variant="caption" sx={{ color: r.met ? "#10b981" : "text.secondary", fontSize: "0.7rem" }}>
+            <Typography variant="caption" sx={{ color: r.met ? "#10b981" : "text.secondary", fontSize: { xs: "0.8125rem", sm: "0.7rem" } }}>
               {r.label}
             </Typography>
           </Box>
@@ -293,14 +293,14 @@ export default function ResetPassword() {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            p: { xs: "2rem 1.25rem", sm: "2rem" },
+            p: { xs: "1.5rem 1rem", sm: "2rem" }, minWidth: 0,
             overflowY: "auto",
           }}
         >
           <Box sx={{ width: "100%", maxWidth: 420 }}>
             <StepBar current={2} />
 
-            <Typography variant="h5" sx={{ fontWeight: 800, mb: 0.5 }}>
+            <Typography variant="h5" sx={{ fontWeight: 800, mb: 0.5, fontSize: { xs: "1.625rem", sm: "1.5rem" }, lineHeight: 1.25, overflowWrap: "anywhere" }}>
               Create New Password
             </Typography>
             <Typography variant="body2" sx={{ color: "text.secondary", mb: 2.5 }}>
@@ -316,6 +316,7 @@ export default function ResetPassword() {
                     <Button
                       color="inherit"
                       size="small"
+                      sx={{ minHeight: { xs: 40, sm: "auto" } }}
                       onClick={() => navigate("/forgot-password")}
                     >
                       Start Over
@@ -327,7 +328,7 @@ export default function ResetPassword() {
               </Alert>
             )}
 
-            <Box component="form" onSubmit={handleSubmit} noValidate>
+            <Box component="form" onSubmit={handleSubmit} noValidate sx={{ "@media (max-width: 768px)": { "& .MuiInputBase-input": { fontSize: 16 }, "& .MuiIconButton-root": { minWidth: 40, minHeight: 40 }, "& .MuiFormHelperText-root": { fontSize: "0.8125rem" } } }}>
               {/* New password */}
               <TextField
                 id="new-password"
@@ -416,7 +417,7 @@ export default function ResetPassword() {
                 type="button"
                 variant="body2"
                 onClick={() => navigate("/forgot-password")}
-                sx={{ cursor: "pointer", fontWeight: 500 }}
+                sx={{ cursor: "pointer", fontWeight: 500, display: "inline-flex", alignItems: "center", minHeight: 40, px: 1 }}
               >
                 ← Start Over
               </Link>

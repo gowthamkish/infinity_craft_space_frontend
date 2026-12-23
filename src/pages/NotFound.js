@@ -97,8 +97,8 @@ const NotFound = () => {
 
       <div className="not-found-page">
         <Box sx={{ maxWidth: "100%", mx: "auto", display: "flex", justifyContent: "center",
-            alignItems: "center", minHeight: "100vh" }}>
-          <Box sx={{ width: "100%", maxWidth: 600, px: 2 }}>
+            alignItems: "center", minHeight: "100vh", "@media (max-width: 768px)": { minHeight: "100dvh" } }}>
+          <Box sx={{ width: "100%", maxWidth: 600, px: 2, minWidth: 0 }}>
               <div className="not-found-content">
                 {/* Animated 404 Illustration */}
                 <div className="not-found-illustration">

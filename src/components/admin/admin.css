@@ -933,3 +933,14 @@
 .adm-breadcrumb button:hover { color: var(--primary, #d24e33) !important; }
 
 .adm-avatar { background: var(--btn-brand-grad, linear-gradient(135deg, var(--primary, #d24e33), var(--primary-dark, #b8412a))) !important; }
+
+/* Worker D mobile polish — egregious admin overflow/zoom only (<=768px) */
+@media (max-width: 768px) {
+  .adm-main-content { min-width: 0; max-width: 100%; }
+  .adm-main-content .adm-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .adm-main-content input, .adm-main-content select, .adm-main-content textarea,
+  .adm-search-input, .adm-select, .adm-input, .adm-textarea { font-size: 16px; }
+  .adm-main-content img { max-width: 100%; }
+  .admin-container { padding-left: 1rem; padding-right: 1rem; }
+  .adm-stat-grid, .admin-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

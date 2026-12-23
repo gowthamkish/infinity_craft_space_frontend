@@ -1,109 +1,164 @@
-/* Mobile-first responsive design optimizations */
+/* ════════════════════════════════════════════════════════════════════
+   INFINITY CRAFT SPACE — MOBILE DESIGN SYSTEM (<=768px)
+   ════════════════════════════════════════════════════════════════════
+   The ONE mobile scale. Page CSS consumes the --m-* tokens defined in
+   styles/designTokens.css (<=768px block); it does not invent its own
+   mobile sizes. Everything in the <=768px blocks below is a BASE:
+   element selectors only, no !important (except the 16px input rule,
+   which guards against iOS focus-zoom). Any page class rule wins over
+   this base — that is intentional. Desktop (>768px) is untouched.
 
-:root {
-  --app-gap: 0.75rem;
-  --card-padding: 0.75rem;
-  --font-size-base: 14px;
-  --font-size-small: 13px;
-  --font-size-medium: 15px;
-  --btn-padding-vertical: 0.45rem;
-  --btn-padding-horizontal: 0.8rem;
-}
+   TYPE        body 15px/1.55 · secondary 13px · caption 12px
+               micro 11px floor (legal/badges only, never body copy)
+               h1 28 · h2 22 · h3 18 · h4 16 · h5 15 · h6 13
+               (MUI Typography variants keep theme sizes — class
+               selectors beat this element base, by design.)
+   SPACING     page side padding 16px · section gap 36px (32–40)
+               card padding 16px · stack gaps 8/12/16/24
+   CONTROLS    primary button min-height 48px, 15px/600, radius 12px
+               secondary 44px · icon buttons >=40px tap area
+               inputs 16px font (iOS zoom guard), .form-control 48px
+   SAFE AREA   fixed/sticky elements add env(safe-area-inset-*);
+               footer bottom padding clears the chat FAB
+               (--m-fab-clearance: 148px = FAB bottom 76 + 56 + 16).
+   OVERFLOW    html/body overflow-x: clip (sticky-safe, unlike hidden);
+               long words/emails wrap via overflow-wrap.
 
-/* PWA and Mobile Device Optimizations */
+   STACKING ORDER (mobile, low → high)
+     page sticky bars (listing search/filter, PDP CTA)  ~99–200
+     offline indicator                                   1025
+     toast (top, below header)                           1070
+     header (sticky AppBar) / nav drawer                 1200
+     PWA install prompt                                  1250
+     MUI Dialog / modal                                  1300
+     chat FAB                                            1399
+     chat panel (full-screen)                            1410
+     CustomOrderModal (JS sx, not this file)             2000
+   Toast sits below the header so it never covers a sticky CTA or the
+   FAB; PWA prompt is offset above the FAB and below modals.
+   ════════════════════════════════════════════════════════════════════ */
+
 @media (max-width: 768px) {
-  /* Touch targets adjusted for mobile */
+  :root {
+    /* Legacy aliases, now aligned to the system above */
+    --app-gap: 1rem;
+    --font-size-small: var(--m-text-secondary, 0.8125rem);
+    --font-size-medium: var(--m-text-body, 0.9375rem);
+    --btn-padding-vertical: 0.625rem;
+    --btn-padding-horizontal: 1rem;
+  }
+
+  /* ── Overflow guard (clip does not break position: sticky) ── */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    font-size: var(--m-text-body, 0.9375rem);
+    line-height: 1.55;
+    overflow-wrap: break-word;
+  }
+
+  /* Long emails / URLs / order ids must never force horizontal scroll */
+  a[href^="mailto:"],
+  a[href^="tel:"] {
+    overflow-wrap: anywhere;
+  }
+
+  /* Anchor jumps land below the sticky header, not under it */
+  html {
+    scroll-padding-top: calc(var(--navbar-height, 61px) + 8px);
+  }
+
+  /* ── Type base ────────────────────────────────────────────────
+     `body h1` (0,0,2) beats App.css element rules (loaded later)
+     but still loses to every page/MUI class rule. No !important:
+     pages no longer need opt-out hacks. */
+  body h1 { font-size: var(--m-h1, 1.75rem);  line-height: 1.2; }
+  body h2 { font-size: var(--m-h2, 1.375rem); line-height: 1.25; }
+  body h3 { font-size: var(--m-h3, 1.125rem); line-height: 1.3; }
+  body h4 { font-size: var(--m-h4, 1rem);     line-height: 1.35; }
+  body h5 { font-size: 0.9375rem;             line-height: 1.4; }
+  body h6 { font-size: 0.8125rem;             line-height: 1.4; }
+  body p  { font-size: var(--m-text-body, 0.9375rem); line-height: 1.55; }
+
+  /* ── Page padding ─────────────────────────────────────────────
+     `body .container` beats App.css .container (12px / 8px). */
+  body .container,
+  body .container-fluid,
+  body .container-sm,
+  body .container-md,
+  body .container-lg {
+    padding-left: var(--m-page-pad, 16px);
+    padding-right: var(--m-page-pad, 16px);
+  }
+
+  /* ── Controls ─────────────────────────────────────────────────── */
   .btn,
   .nav-link,
-  .form-control,
   .dropdown-item {
-    min-height: 40px;
+    min-height: var(--m-btn-secondary-h, 44px);
     padding: var(--btn-padding-vertical) var(--btn-padding-horizontal);
-    font-size: var(--font-size-small);
+    font-size: var(--m-text-body, 0.9375rem);
   }
 
-  /* Smaller tap targets for mobile */
+  .btn-primary,
+  .btn-success {
+    min-height: var(--m-btn-primary-h, 48px);
+    font-size: var(--m-btn-font, 0.9375rem);
+    font-weight: 600;
+  }
+
   .btn-sm {
-    min-height: 36px;
-    padding: 0.35rem 0.6rem;
-    font-size: var(--font-size-small);
+    min-height: var(--m-tap-min, 40px);
+    padding: 0.5rem 0.75rem;
+    font-size: var(--m-text-secondary, 0.8125rem);
   }
 
-  /* Mobile navigation improvements */
   .navbar-brand {
-    font-size: 1rem !important;
+    font-size: 1rem;
   }
 
-  /* Mobile card optimizations - reduced padding */
+  /* ── Cards ────────────────────────────────────────────────────── */
   .card {
-    margin-bottom: var(--app-gap);
+    margin-bottom: var(--m-stack-md, 12px);
     border-radius: 12px;
   }
 
   .card-body {
-    padding: var(--card-padding);
+    padding: var(--m-card-pad, 16px);
   }
 
   .card-header {
-    padding: 0.75rem !important;
+    padding: 0.75rem 1rem;
   }
 
-  /* Mobile form improvements.
-     iOS Safari auto-zooms when a focused field's font-size is under 16px,
-     so every input/select/textarea gets at least 16px at mobile widths. */
+  /* ── Forms ──────────────────────────────────────────────────────
+     iOS Safari auto-zooms when a focused field's font-size is under
+     16px, so every input/select/textarea gets at least 16px. This
+     is the one deliberate !important in the mobile base. */
   input,
   select,
   textarea {
     font-size: 16px !important;
   }
 
-  .form-control {
+  .form-control,
+  .form-select {
     font-size: 16px; /* >=16px prevents iOS focus zoom */
+    min-height: var(--m-btn-primary-h, 48px);
     border-radius: 8px;
-    padding: 0.5rem 0.6rem !important;
+    padding: 0.625rem 0.75rem;
   }
 
-  /* Mobile table responsiveness */
   .table-responsive {
     border-radius: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
-  /* Mobile spacing adjustments */
-  .container-fluid {
-    padding-left: calc(var(--app-gap));
-    padding-right: calc(var(--app-gap));
-  }
-
-  /* Mobile typography - reduced sizes */
-  h1 {
-    font-size: clamp(1.25rem, 3.5vw, 1.5rem) !important;
-  }
-
-  h2 {
-    font-size: clamp(1.05rem, 2.2vw, 1.25rem) !important;
-  }
-
-  h3 {
-    font-size: var(--font-size-medium) !important;
-  }
-
-  h4 {
-    font-size: var(--font-size-medium) !important;
-  }
-
-  h5 {
-    font-size: var(--font-size-small) !important;
-  }
-
-  h6 {
-    font-size: var(--font-size-small) !important;
-  }
-
-  p {
-    font-size: var(--font-size-small);
-  }
-
-  /* Mobile product cards */
+  /* ── Product cards (legacy class; page CSS overrides) ─────────── */
   .product-card {
     margin-bottom: 0.75rem;
   }
@@ -113,120 +168,67 @@
     object-fit: contain;
   }
 
-  /* Mobile checkout improvements */
-  .checkout-container {
-    padding: var(--card-padding) !important;
-  }
-
-  /* Reduce margins and paddings globally */
-  .mt-1,
-  .mt-2,
-  .mt-3,
-  .mt-4,
-  .mt-5 {
-    margin-top: 0.5rem !important;
-  }
-
-  .mb-1,
-  .mb-2,
-  .mb-3,
-  .mb-4,
-  .mb-5 {
-    margin-bottom: 0.5rem !important;
-  }
-
-  .p-1,
-  .p-2,
-  .p-3,
-  .p-4,
-  .p-5 {
-    padding: calc(var(--card-padding) * 0.66) !important;
-  }
+  /* ── Spacing utilities ──────────────────────────────────────────
+     Bootstrap is not loaded; these are the only definitions.
+     Standard scale, no !important flattening. */
+  .mt-1 { margin-top: 0.25rem; }
+  .mt-2 { margin-top: 0.5rem; }
+  .mt-3 { margin-top: 1rem; }
+  .mt-4 { margin-top: 1.5rem; }
+  .mt-5 { margin-top: 3rem; }
+  .mb-1 { margin-bottom: 0.25rem; }
+  .mb-2 { margin-bottom: 0.5rem; }
+  .mb-3 { margin-bottom: 1rem; }
+  .mb-4 { margin-bottom: 1.5rem; }
+  .mb-5 { margin-bottom: 3rem; }
+  .p-1 { padding: 0.25rem; }
+  .p-2 { padding: 0.5rem; }
+  .p-3 { padding: 1rem; }
+  .p-4 { padding: 1.5rem; }
+  .p-5 { padding: 3rem; }
 }
 
-/* Extra small devices (phones, less than 576px) */
+/* Extra small devices (phones, less than 576px).
+   Type and page padding intentionally do NOT shrink further:
+   15px body / 16px gutters hold down to 320px. */
 @media (max-width: 575.98px) {
-  .container,
-  .container-fluid {
-    padding-left: calc(var(--app-gap) * 0.66);
-    padding-right: calc(var(--app-gap) * 0.66);
-  }
-
-  /* Mobile header adjustments */
   .navbar {
     padding: 0.35rem 0;
   }
 
   .navbar-brand {
-    font-size: 0.95rem !important;
+    font-size: 0.95rem;
   }
 
-  /* Global font size reduction for extra small screens */
-  h1 {
-    font-size: clamp(1.1rem, 4.5vw, 1.3rem) !important;
-  }
-  h2 {
-    font-size: 1.1rem !important;
-  }
-  h3 {
-    font-size: 0.95rem !important;
-  }
-  h4 {
-    font-size: 0.9rem !important;
-  }
-  h5 {
-    font-size: 0.85rem !important;
-  }
-  h6 {
-    font-size: 0.8rem !important;
-  }
-  p {
-    font-size: var(--font-size-small);
-  }
-
-  /* Mobile modal improvements */
+  /* Modals keep a 12px gutter and never exceed the viewport */
   .modal-dialog {
-    margin: 0.35rem;
+    margin: 0.75rem;
+    max-width: calc(100vw - 1.5rem);
   }
 
   .modal-content {
     border-radius: 16px;
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
   }
 
-  /* Mobile alert improvements */
   .alert {
-    margin: 0.35rem;
+    margin: 0.75rem;
     border-radius: 12px;
-    padding: calc(var(--card-padding) * 0.9);
-    font-size: var(--font-size-small);
+    padding: 0.875rem 1rem;
+    font-size: var(--m-text-secondary, 0.8125rem);
   }
 
-  /* Mobile button groups */
   .btn-group-vertical .btn {
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.5rem;
   }
 
-  /* Mobile spacing - reduced for extra small devices */
-  .mb-4,
-  .mb-5 {
-    margin-bottom: calc(var(--app-gap)) !important;
-  }
-
-  .mb-3 {
-    margin-bottom: 0.5rem !important;
-  }
-
-  .mb-2 {
-    margin-bottom: 0.35rem !important;
-  }
-
-  /* Reduce card gaps */
   .d-grid.gap-3 {
-    gap: calc(var(--app-gap)) !important;
+    gap: var(--m-stack-md, 12px);
   }
 
   .d-grid.gap-2 {
-    gap: calc(var(--app-gap) * 0.66) !important;
+    gap: var(--m-stack-sm, 8px);
   }
 }
 
@@ -440,12 +442,12 @@
   }
 
   .image-carousel-modal .modal-title {
-    font-size: 0.95rem;
+    font-size: var(--m-text-body, 0.9375rem);
   }
 
   .image-carousel-modal .btn-close-custom {
-    width: 32px;
-    height: 32px;
+    width: var(--m-tap-min, 40px);
+    height: var(--m-tap-min, 40px);
   }
 }
 

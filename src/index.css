@@ -99,3 +99,13 @@ input[type="number"] {
 .btn-pulse:hover {
   animation: buttonPulse 1.5s infinite;
 }
+
+/* Mobile (<=768px): clip instead of hidden — no scroll container,
+   so position: sticky (header, sticky bars) keeps working while
+   horizontal overflow is still prevented. See styles/mobile.css. */
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}

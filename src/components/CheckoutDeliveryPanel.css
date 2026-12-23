@@ -62,3 +62,16 @@
 .cdp-incl { font-weight: 400; font-size: .88rem; color: var(--ics-text-2, #5b5d58); }
 .cdp-no-pin { color: var(--ics-text-3, #8a8c85); }
 .cdp-unavail { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: #c0392b; }
+
+/* ── Mobile polish (≤768px) ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .cdp-custom-banner { padding: 14px 16px; margin-bottom: 16px; }
+  .cdp-custom-sub { font-size: .9375rem; }
+  .cdp-title { font-size: 1.0625rem; }
+  .cdp-pin-hint { font-size: .875rem; overflow-wrap: anywhere; }
+  .cdp-item { padding: 14px 16px; gap: 6px 16px; }
+  .cdp-item-name { min-width: 0; flex-basis: 100%; overflow-wrap: anywhere; }
+  .cdp-custom-tag { font-size: .8125rem; }
+  .cdp-item-edd { font-size: .9375rem; }
+  .cdp-incl { font-size: .875rem; }
+}

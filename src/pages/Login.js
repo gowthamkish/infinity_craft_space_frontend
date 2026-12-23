@@ -201,15 +201,15 @@ export default function Login() {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            p: { xs: "2rem 1.25rem", sm: "2rem" },
+            p: { xs: "1.5rem 1rem", sm: "2rem" }, minWidth: 0,
             overflowY: "auto",
           }}
         >
           <Box sx={{ width: "100%", maxWidth: 420 }}>
-            <Typography variant="h5" sx={{ fontWeight: 800, mb: 0.5 }}>
+            <Typography variant="h5" sx={{ fontWeight: 800, mb: 0.5, fontSize: { xs: "1.625rem", sm: "1.5rem" }, lineHeight: 1.25, overflowWrap: "anywhere" }}>
               Welcome back
             </Typography>
-            <Typography variant="body2" sx={{ color: "text.secondary", mb: 2.5 }}>
+            <Typography variant="body2" sx={{ color: "text.secondary", mb: 2.5, fontSize: { xs: "0.9375rem", sm: "0.875rem" }, lineHeight: 1.55 }}>
               Sign in to continue shopping
             </Typography>
 
@@ -219,7 +219,7 @@ export default function Login() {
               </Alert>
             )}
 
-            <Box component="form" onSubmit={handleSubmit} noValidate>
+            <Box component="form" onSubmit={handleSubmit} noValidate sx={{ "@media (max-width: 768px)": { "& .MuiInputBase-input": { fontSize: 16 }, "& .MuiIconButton-root": { minWidth: 40, minHeight: 40 }, "& .MuiFormHelperText-root": { fontSize: "0.8125rem" } } }}>
               <TextField
                 label="Email address"
                 type="email"
@@ -341,7 +341,7 @@ export default function Login() {
                 type="button"
                 variant="body2"
                 onClick={() => navigate("/products")}
-                sx={{ cursor: "pointer", fontWeight: 500 }}
+                sx={{ cursor: "pointer", fontWeight: 500, display: "inline-flex", alignItems: "center", minHeight: 40, px: 1 }}
               >
                 Continue browsing without an account →
               </Link>

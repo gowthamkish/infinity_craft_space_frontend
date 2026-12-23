@@ -44,3 +44,32 @@
 .ig-soldout { font-size: .78rem; color: #8a8c85; font-weight: 600; }
 .ig-view { margin-top: auto; display: inline-flex; align-items: center; gap: .4rem; color: var(--ics-text-2, #5b5d58); font-size: .85rem; text-decoration: none; }
 .ig-view:hover { color: var(--ics-ember-deep, #d24e33); }
+
+/* ── Mobile polish (≤768px only) ── */
+@media (max-width: 768px) {
+  .ig-head { margin-bottom: 20px; gap: 12px; }
+  .ig-head h2 { font-size: 22px !important; line-height: 1.2; }
+  .ig-head p { font-size: 15px; }
+  .ig-follow { min-height: 44px; font-size: 14px; padding: 10px 16px; max-width: 100%; overflow-wrap: anywhere; }
+  .ig-grid { gap: 8px; }
+  .ig-badge { font-size: 12px; max-width: calc(100% - 16px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Shop-the-look modal fits + scrolls within the viewport */
+  .ig-overlay { padding: 12px; }
+  .ig-modal { width: 100%; max-height: calc(100dvh - 24px); border-radius: 16px; }
+  .ig-close { width: 44px; height: 44px; top: 8px; right: 8px; }
+  .ig-modal-photo { min-height: 0; }
+  .ig-modal-photo img { max-height: 42dvh; }
+  /* Pin stays 28px visually; pseudo-element gives it a 44px tap area */
+  .ig-pin::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+  .ig-modal-side { padding: 16px; gap: 12px; min-width: 0; }
+  .ig-modal-side h3 { font-size: 18px; padding-right: 48px; }
+  .ig-modal-caption { font-size: 15px; overflow-wrap: anywhere; }
+  .ig-products li { grid-template-columns: auto 48px minmax(0, 1fr) auto; gap: 8px; padding: 8px; }
+  .ig-prod-img img { width: 48px; height: 48px; }
+  .ig-prod-name { font-size: 14px; }
+  .ig-prod-price { font-size: 13px; overflow-wrap: anywhere; }
+  .ig-add { min-height: 44px; padding: 8px 12px; font-size: 13px; white-space: normal; text-align: center; line-height: 1.2; }
+  .ig-soldout { font-size: 13px; }
+  .ig-view { min-height: 44px; align-items: center; font-size: 14px; }
+}

@@ -33,7 +33,8 @@ export default function CustomOrderModal({ customItems, onConfirm, onCancel }) {
         onClick={(e) => e.stopPropagation()}
         sx={{
           width: "100%", maxWidth: 420, borderRadius: "20px",
-          bgcolor: "#fff", p: 3,
+          maxHeight: "calc(100dvh - 32px)", overflowY: "auto",
+          bgcolor: "#fff", p: { xs: 2.5, sm: 3 },
           boxShadow: "0 24px 60px rgba(0,0,0,0.2)",
         }}
       >
@@ -76,7 +77,7 @@ export default function CustomOrderModal({ customItems, onConfirm, onCancel }) {
               }}
             >
               <Typography sx={{ color: P, fontSize: "0.75rem" }}>✦</Typography>
-              <Typography variant="body2" sx={{ flex: 1, fontWeight: 500, color: "#1c1917" }}>
+              <Typography variant="body2" sx={{ flex: 1, minWidth: 0, overflowWrap: "anywhere", fontWeight: 500, color: "#1c1917" }}>
                 {item.product.name}
               </Typography>
               <Typography variant="caption" sx={{ color: "#9ca3af", fontWeight: 600 }}>
@@ -106,7 +107,7 @@ export default function CustomOrderModal({ customItems, onConfirm, onCancel }) {
             fullWidth variant="outlined"
             onClick={onCancel}
             sx={{
-              textTransform: "none", fontWeight: 600, borderRadius: "10px", py: 1,
+              textTransform: "none", fontWeight: 600, borderRadius: "10px", minHeight: 48, fontSize: "0.9375rem",
               borderColor: "#e5e7eb", color: "#6b7280",
               "&:hover": { borderColor: "#d1d5db", bgcolor: "#f9fafb" },
             }}
@@ -118,7 +119,7 @@ export default function CustomOrderModal({ customItems, onConfirm, onCancel }) {
             fullWidth variant="contained"
             onClick={onConfirm}
             sx={{
-              textTransform: "none", fontWeight: 700, borderRadius: "10px", py: 1,
+              textTransform: "none", fontWeight: 700, borderRadius: "10px", minHeight: 48, fontSize: "0.9375rem",
               bgcolor: P, "&:hover": { bgcolor: "#b8412a" },
               boxShadow: "none",
             }}

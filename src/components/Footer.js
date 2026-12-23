@@ -49,6 +49,9 @@ const BUSINESS_HOURS = [
   { day: "Sunday",          time: "Closed",        isOpen: false },
 ];
 
+// Mobile-only sx scope (<=768px); desktop styles stay byte-identical.
+const MQ_MOBILE = "@media (max-width:768px)";
+
 const DARK_BG = "#0f1217";
 const DARK_SURFACE = "#151a21";
 const DARK_TEXT = "#f2efea";
@@ -96,7 +99,7 @@ export default function Footer() {
                     <Typography variant="body2" sx={{ fontWeight: 700, color: "#232420", lineHeight: 1.3, fontSize: "0.9rem" }}>
                       {label}
                     </Typography>
-                    <Typography variant="caption" sx={{ color: "#5b5d58", fontSize: "0.8rem" }}>
+                    <Typography variant="caption" sx={{ color: "#5b5d58", fontSize: "0.8rem", [MQ_MOBILE]: { fontSize: "0.8125rem" } }}>
                       {sub}
                     </Typography>
                   </Box>
@@ -135,10 +138,10 @@ export default function Footer() {
             </Typography>
 
             {/* Contact */}
-            <Typography variant="overline" sx={{ color: DARK_MUTED, fontSize: "0.65rem", letterSpacing: "0.1em", display: "block", mb: 1.5 }}>
+            <Typography variant="overline" sx={{ color: DARK_MUTED, fontSize: "0.65rem", letterSpacing: "0.1em", display: "block", mb: 1.5, [MQ_MOBILE]: { fontSize: "0.6875rem" } }}>
               Get In Touch
             </Typography>
-            <Stack sx={{ gap: 1.25, mb: 3 }}>
+            <Stack sx={{ gap: 1.25, mb: 3, [MQ_MOBILE]: { gap: 0.5 } }}>
               <MuiLink
                 href="mailto:infinitycraftspacejsag@gmail.com"
                 aria-label="Email us"
@@ -146,6 +149,7 @@ export default function Footer() {
                   display: "flex", alignItems: "center", gap: 1,
                   color: DARK_MUTED, textDecoration: "none", fontSize: "0.8125rem",
                   "&:hover": { color: "#ff7a50" }, transition: "color 150ms ease",
+                  [MQ_MOBILE]: { minHeight: 44, minWidth: 0, overflowWrap: "anywhere" },
                 }}
               >
                 <FiMail size={15} style={{ flexShrink: 0 }} />
@@ -158,12 +162,13 @@ export default function Footer() {
                   display: "flex", alignItems: "center", gap: 1,
                   color: DARK_MUTED, textDecoration: "none", fontSize: "0.8125rem",
                   "&:hover": { color: "#ff7a50" }, transition: "color 150ms ease",
+                  [MQ_MOBILE]: { minHeight: 44 },
                 }}
               >
                 <FiPhone size={15} style={{ flexShrink: 0 }} />
                 +91 (892) 508-3167
               </MuiLink>
-              <Stack direction="row" sx={{ alignItems: "flex-start", gap: 1 }}>
+              <Stack direction="row" sx={{ alignItems: "flex-start", gap: 1, [MQ_MOBILE]: { minHeight: 44, alignItems: "center" } }}>
                 <FiMapPin size={15} color={DARK_MUTED} style={{ marginTop: 2, flexShrink: 0 }} />
                 <Typography variant="body2" sx={{ color: DARK_MUTED, fontSize: "0.8125rem" }}>
                   Bangalore, Karnataka, India
@@ -172,7 +177,7 @@ export default function Footer() {
             </Stack>
 
             {/* Social */}
-            <Typography variant="overline" sx={{ color: DARK_MUTED, fontSize: "0.65rem", letterSpacing: "0.1em", display: "block", mb: 1 }}>
+            <Typography variant="overline" sx={{ color: DARK_MUTED, fontSize: "0.65rem", letterSpacing: "0.1em", display: "block", mb: 1, [MQ_MOBILE]: { fontSize: "0.6875rem" } }}>
               Follow Us
             </Typography>
             <Stack direction="row" sx={{ gap: 0.75 }}>
@@ -190,6 +195,7 @@ export default function Footer() {
                     border: `1px solid ${DARK_BORDER}`,
                     borderRadius: 1.5,
                     p: 0.875,
+                    [MQ_MOBILE]: { minWidth: 44, minHeight: 44 },
                     "&:hover": { bgcolor: "rgba(232,98,61,0.16)", color: "#ff7a50", borderColor: "#ff7a50" },
                     transition: "all 150ms ease",
                   }}
@@ -205,7 +211,7 @@ export default function Footer() {
             <Typography variant="overline" sx={{ color: "#fff", fontSize: "0.7rem", letterSpacing: "0.1em", fontWeight: 700, display: "block", mb: 2 }}>
               Quick Links
             </Typography>
-            <Stack component="nav" aria-label="Footer quick links" sx={{ gap: 0.75 }}>
+            <Stack component="nav" aria-label="Footer quick links" sx={{ gap: 0.75, [MQ_MOBILE]: { gap: 0 } }}>
               {QUICK_LINKS.map(({ label, to, icon: Icon }) => (
                 <MuiLink
                   key={to}
@@ -215,6 +221,7 @@ export default function Footer() {
                     display: "flex", alignItems: "center", gap: 1,
                     color: DARK_MUTED, textDecoration: "none", fontSize: "0.8125rem",
                     py: 0.375,
+                    [MQ_MOBILE]: { minHeight: 44, fontSize: "0.875rem" },
                     "&:hover": { color: "#ff7a50", pl: 0.5 },
                     transition: "all 150ms ease",
                   }}
@@ -278,6 +285,7 @@ export default function Footer() {
                 error={newsletter.status === "error"}
                 sx={{
                   mb: 1.25,
+                  [MQ_MOBILE]: { "& .MuiOutlinedInput-root": { minHeight: 48 } },
                   "& .MuiOutlinedInput-root": {
                     bgcolor: "rgba(255,255,255,0.06)",
                     borderRadius: 2,
@@ -303,6 +311,7 @@ export default function Footer() {
                   textTransform: "none",
                   "&:hover": { bgcolor: "#9f3622" },
                   mb: 1,
+                  [MQ_MOBILE]: { minHeight: 48, fontSize: "0.9375rem", fontWeight: 600 },
                 }}
               >
                 {newsletter.loading ? "Subscribing…" : "Subscribe"}
@@ -332,7 +341,9 @@ export default function Footer() {
       <Box sx={{ bgcolor: "#0a0c0f", borderTop: `1px solid ${DARK_BORDER}` }}>
         <Stack
           direction={{ xs: "column", sm: "row" }}
-          sx={{ alignItems: "center", justifyContent: "space-between", gap: 1.5, maxWidth: 1280, mx: "auto", px: { xs: 2, sm: 4, md: 6 }, py: 2.5 }}
+          sx={{ alignItems: "center", justifyContent: "space-between", gap: 1.5, maxWidth: 1280, mx: "auto", px: { xs: 2, sm: 4, md: 6 }, py: 2.5,
+            // Chat FAB (bottom 76 + 56 tall) must clear the legal links at page end
+            [MQ_MOBILE]: { pb: "calc(var(--m-fab-clearance, 148px) + env(safe-area-inset-bottom))" } }}
         >
           <Typography variant="caption" sx={{ color: "#7d8491", fontSize: "0.8rem" }}>
             © {new Date().getFullYear()}{" "}
@@ -363,6 +374,7 @@ export default function Footer() {
                   color: "#7d8491",
                   textDecoration: "none",
                   fontSize: "0.75rem",
+                  [MQ_MOBILE]: { minHeight: 44, display: "inline-flex", alignItems: "center", fontSize: "0.8125rem" },
                   "&:hover": { color: "#e8623d" },
                   transition: "color 150ms ease",
                 }}

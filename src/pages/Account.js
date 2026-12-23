@@ -145,7 +145,7 @@ export default function Account() {
   return (
     <Box sx={{ bgcolor: "grey.50", minHeight: "100vh" }}>
       <Header />
-      <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 3, sm: 4 }, px: { xs: 2, sm: 3 } }}>
         {loading ? (
           <Box
             sx={{
@@ -168,11 +168,11 @@ export default function Account() {
         ) : (
           <>
             {/* Hero */}
-            <Box sx={{ textAlign: "center", mb: 4 }}>
+            <Box sx={{ textAlign: "center", mb: { xs: 3, sm: 4 } }}>
               <Avatar
                 sx={{
-                  width: 72,
-                  height: 72,
+                  width: { xs: 64, sm: 72 },
+                  height: { xs: 64, sm: 72 },
                   bgcolor: "primary.main",
                   fontSize: "1.5rem",
                   fontWeight: 700,
@@ -182,10 +182,10 @@ export default function Account() {
               >
                 IC
               </Avatar>
-              <Typography variant="h4" sx={{ fontWeight: 700 }} gutterBottom>
+              <Typography variant="h4" sx={{ fontWeight: 700, fontSize: { xs: "1.6875rem", sm: "2.125rem" }, lineHeight: 1.25 }} gutterBottom>
                 My Account
               </Typography>
-              <Typography variant="body1" sx={{ color: "text.secondary" }}>
+              <Typography variant="body1" sx={{ color: "text.secondary", fontSize: { xs: "0.9375rem", sm: "1rem" } }}>
                 Manage your addresses and wishlist
               </Typography>
             </Box>
@@ -203,13 +203,13 @@ export default function Account() {
                 const tc = tierColors[tier] || tierColors.bronze;
 
                 return (
-                  <Grid container spacing={3} sx={{ mb: 4 }}>
+                  <Grid container spacing={{ xs: 2, sm: 3 }} sx={{ mb: { xs: 3, sm: 4 } }}>
                     {/* Loyalty points card */}
                     <Grid size={{ xs: 12, md: code ? 6 : 12 }}>
                       <Paper
                         elevation={0}
                         sx={{
-                          p: 3,
+                          p: { xs: 2, sm: 3 },
                           border: "1px solid",
                           borderColor: "divider",
                           borderRadius: 2,
@@ -264,7 +264,7 @@ export default function Account() {
                         <Paper
                           elevation={0}
                           sx={{
-                            p: 3,
+                            p: { xs: 2, sm: 3 },
                             border: "1px solid",
                             borderColor: "divider",
                             borderRadius: 2,
@@ -290,7 +290,7 @@ export default function Account() {
                             <Typography variant="body2" sx={{ color: "text.secondary" }}>
                               Referral Code
                             </Typography>
-                            <Stack direction="row" spacing={1} sx={{ alignItems: "center", mt: 0.5 }}>
+                            <Stack direction="row" spacing={1} sx={{ alignItems: "center", mt: 0.5, flexWrap: "wrap" }}>
                               <Typography
                                 variant="h6"
                                 sx={{ fontWeight: 700,
@@ -307,6 +307,7 @@ export default function Account() {
                                 size="small"
                                 onClick={handleCopyReferral}
                                 title="Copy code"
+                                sx={{ minWidth: 40, minHeight: 40 }}
                               >
                                 {copiedCode ? (
                                   <CheckCircleIcon sx={{ color: "#10b981", fontSize: 18 }} />
@@ -334,7 +335,7 @@ export default function Account() {
                 );
               })()}
 
-            <Grid container spacing={3}>
+            <Grid container spacing={{ xs: 2, sm: 3 }}>
               {/* Address Book */}
               <Grid size={{ xs: 12, md: 6 }}>
                 <Card
@@ -344,7 +345,7 @@ export default function Account() {
                   <CardContent sx={{ p: 0 }}>
                     <Box
                       sx={{
-                        p: 3,
+                        p: { xs: 2, sm: 3 },
                         display: "flex",
                         alignItems: "center",
                         gap: 2,
@@ -364,12 +365,12 @@ export default function Account() {
                       </Box>
                     </Box>
 
-                    <Box sx={{ p: 3 }}>
+                    <Box sx={{ p: { xs: 2, sm: 3 } }}>
                       {addresses.length === 0 ? (
                         <Box
                           sx={{
                             textAlign: "center",
-                            py: 6,
+                            py: { xs: 4, sm: 6 },
                             color: "text.secondary",
                           }}
                         >
@@ -397,7 +398,7 @@ export default function Account() {
                             >
                               <Stack direction="row" sx={{ alignItems: "flex-start", justifyContent: "space-between" }}>
                                 <Box>
-                                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 0.5 }}>
+                                  <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 0.5, flexWrap: "wrap", rowGap: 0.5 }}>
                                     <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
                                       {a.label || `${a.city}, ${a.state}`}
                                     </Typography>
@@ -411,25 +412,26 @@ export default function Account() {
                                     )}
                                   </Stack>
                                   <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", mb: 0.5 }}>
-                                    <MapIcon sx={{ fontSize: 14, color: "text.secondary" }} />
-                                    <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                                    <MapIcon sx={{ fontSize: 14, color: "text.secondary", flexShrink: 0, mt: 0.25 }} />
+                                    <Typography variant="body2" sx={{ color: "text.secondary", overflowWrap: "anywhere", minWidth: 0 }}>
                                       {a.street}, {a.city}, {a.state} {a.zipCode}
                                     </Typography>
                                   </Stack>
                                   <Stack direction="row" sx={{ alignItems: "center" }} spacing={0.5}>
-                                    <PhoneIcon sx={{ fontSize: 14, color: "text.secondary" }} />
+                                    <PhoneIcon sx={{ fontSize: 14, color: "text.secondary", flexShrink: 0 }} />
                                     <Typography variant="body2" sx={{ color: "text.secondary" }}>
                                       {a.phone}
                                     </Typography>
                                   </Stack>
                                 </Box>
                               </Stack>
-                              <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
+                              <Stack direction="row" spacing={1} sx={{ mt: 2, flexWrap: "wrap" }}>
                                 <Button
                                   size="small"
                                   variant="outlined"
                                   startIcon={<EditIcon />}
                                   onClick={() => openEdit(a)}
+                                  sx={{ minHeight: { xs: 44, sm: "auto" }, flex: { xs: "1 1 auto", sm: "0 1 auto" } }}
                                 >
                                   Edit
                                 </Button>
@@ -439,6 +441,7 @@ export default function Account() {
                                   color="success"
                                   startIcon={<CheckCircleIcon />}
                                   onClick={() => handleSetDefault(a._id)}
+                                  sx={{ minHeight: { xs: 44, sm: "auto" }, flex: { xs: "1 1 auto", sm: "0 1 auto" } }}
                                 >
                                   Set Default
                                 </Button>
@@ -448,6 +451,7 @@ export default function Account() {
                                   color="error"
                                   startIcon={<DeleteIcon />}
                                   onClick={() => handleDeleteAddress(a._id)}
+                                  sx={{ minHeight: { xs: 44, sm: "auto" }, flex: { xs: "1 1 auto", sm: "0 1 auto" } }}
                                 >
                                   Delete
                                 </Button>
@@ -470,7 +474,7 @@ export default function Account() {
                   <CardContent sx={{ p: 0 }}>
                     <Box
                       sx={{
-                        p: 3,
+                        p: { xs: 2, sm: 3 },
                         display: "flex",
                         alignItems: "center",
                         gap: 2,
@@ -490,12 +494,12 @@ export default function Account() {
                       </Box>
                     </Box>
 
-                    <Box sx={{ p: 3 }}>
+                    <Box sx={{ p: { xs: 2, sm: 3 } }}>
                       {wishlist.length === 0 ? (
                         <Box
                           sx={{
                             textAlign: "center",
-                            py: 6,
+                            py: { xs: 4, sm: 6 },
                             color: "text.secondary",
                           }}
                         >
@@ -520,19 +524,20 @@ export default function Account() {
                                 borderRadius: 2,
                               }}
                             >
-                              <Typography variant="subtitle2" sx={{ fontWeight: 700 }} gutterBottom>
+                              <Typography variant="subtitle2" sx={{ fontWeight: 700, overflowWrap: "anywhere" }} gutterBottom>
                                 {p.name}
                               </Typography>
                               <Typography variant="h6" color="primary" sx={{ fontWeight: 700, mb: 1.5 }}>
                                 ₹{p.price}
                               </Typography>
-                              <Stack direction="row" spacing={1}>
+                              <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }}>
                                 <Button
                                   size="small"
                                   variant="contained"
                                   color="primary"
                                   startIcon={<ShoppingCartIcon />}
                                   onClick={() => moveToCart(p)}
+                                  sx={{ minHeight: { xs: 44, sm: "auto" }, flex: { xs: "1 1 auto", sm: "0 1 auto" } }}
                                 >
                                   Add to Cart
                                 </Button>
@@ -542,6 +547,7 @@ export default function Account() {
                                   color="error"
                                   startIcon={<DeleteIcon />}
                                   onClick={() => handleRemoveWishlist(p._id)}
+                                  sx={{ minHeight: { xs: 44, sm: "auto" }, flex: { xs: "1 1 auto", sm: "0 1 auto" } }}
                                 >
                                   Remove
                                 </Button>
@@ -564,7 +570,7 @@ export default function Account() {
           onClose={() => setShowEditModal(false)}
           maxWidth="sm"
           fullWidth
-          PaperProps={{ sx: { borderRadius: 2 } }}
+          PaperProps={{ sx: { borderRadius: 2, m: { xs: 2, sm: 4 }, width: { xs: "calc(100% - 32px)", sm: "100%" }, maxHeight: { xs: "calc(100dvh - 32px)", sm: "calc(100% - 64px)" } } }}
         >
           <DialogTitle>
             <Stack direction="row" sx={{ alignItems: "center" }} spacing={1}>
@@ -579,9 +585,9 @@ export default function Account() {
               </Box>
             </Stack>
           </DialogTitle>
-          <DialogContent dividers>
+          <DialogContent dividers sx={{ px: { xs: 2, sm: 3 } }}>
             {editingAddress && (
-              <Stack spacing={2} sx={{ pt: 1 }}>
+              <Stack spacing={2} sx={{ pt: 1, "@media (max-width: 768px)": { "& .MuiInputBase-input": { fontSize: 16 }, "& .MuiFormControlLabel-root": { minHeight: 48 } } }}>
                 {ADDRESS_FIELDS.map(({ key, label }) => (
                   <TextField
                     key={key}
@@ -614,7 +620,7 @@ export default function Account() {
               </Stack>
             )}
           </DialogContent>
-          <DialogActions sx={{ p: 2, gap: 1 }}>
+          <DialogActions sx={{ p: 2, gap: 1, "& .MuiButton-root": { "@media (max-width: 768px)": { minHeight: 48, flex: 1 } } }}>
             <Button
               variant="outlined"
               onClick={() => setShowEditModal(false)}

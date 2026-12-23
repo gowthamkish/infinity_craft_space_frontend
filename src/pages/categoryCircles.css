@@ -283,3 +283,19 @@
   .cc-row:hover::-webkit-scrollbar-thumb,.cc-subs:hover::-webkit-scrollbar-thumb{background:rgba(232,98,61,.55)}
   .cc-row:hover::-webkit-scrollbar-thumb:hover,.cc-subs:hover::-webkit-scrollbar-thumb:hover{background:var(--ics-ember,#e8623d)}
 } */
+
+/* ── Mobile polish (≤768px only) ── */
+@media (max-width: 768px) {
+  .cc-row { gap: 10px; padding: 6px 2px; margin-top: 2px; scroll-padding-inline: 2px; overscroll-behavior-x: contain; }
+  .cc-item { width: 60px; min-height: 44px; }
+  .cc-label { max-width: 60px; font-size: 12px; }
+  .cc-check { font-size: 11px; }
+  .cc-count { font-size: 11px; min-width: 22px; height: 22px; line-height: 22px; }
+  .cc-subs {
+    gap: 8px; margin-top: 10px; padding: 2px 2px 6px;
+    scroll-snap-type: x proximity; scroll-padding-inline: 2px;
+    overscroll-behavior-x: contain;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  }
+  .cc-pill { min-height: 44px; padding: 0 14px; font-size: 13px; scroll-snap-align: start; }
+}

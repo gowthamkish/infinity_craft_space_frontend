@@ -7,9 +7,17 @@ import {
 import { FiSmartphone, FiDownload, FiShare2, FiPlus } from "react-icons/fi";
 
 const P = "#d24e33"; // Ember & Teal theme
+// Mobile-only sx scope (<=768px); desktop styles stay byte-identical.
+const MQ_MOBILE = "@media (max-width:768px)";
 
 const IOSInstallModal = ({ open, onClose }) => (
-  <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
+  <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth
+    PaperProps={{ sx: { [MQ_MOBILE]: {
+      margin: "16px",
+      width: "calc(100% - 32px)",
+      maxHeight: "calc(100dvh - 32px)",
+      overflowY: "auto",
+    } } }}>
     <DialogTitle sx={{ display: "flex", alignItems: "center", gap: 1.25 }}>
       <FiSmartphone size={18} color={P} />
       Install Infinity Craft App
@@ -54,7 +62,8 @@ const IOSInstallModal = ({ open, onClose }) => (
     <DialogActions sx={{ px: 3, pb: 2.5 }}>
       <Button
         fullWidth variant="outlined" onClick={onClose}
-        sx={{ textTransform: "none", fontWeight: 600, borderRadius: "10px", borderColor: "#d4d4d4", color: "#57534e" }}
+        sx={{ textTransform: "none", fontWeight: 600, borderRadius: "10px", borderColor: "#d4d4d4", color: "#57534e",
+          [MQ_MOBILE]: { minHeight: 48, fontSize: "0.9375rem" } }}
       >
         Maybe Later
       </Button>
@@ -149,6 +158,15 @@ const PWAInstallPrompt = () => {
         sx={{
           position: "fixed", left: 12, right: 12, bottom: 16, zIndex: 1400,
           maxWidth: 520, mx: "auto",
+          [MQ_MOBILE]: {
+            // Clear the chat FAB (bottom 76 + 56 tall + 16 gap) and sit
+            // below MUI modals (1300) instead of covering them
+            bottom: "calc(var(--m-fab-clearance, 148px) + env(safe-area-inset-bottom))",
+            left: "calc(12px + env(safe-area-inset-left))",
+            right: "calc(12px + env(safe-area-inset-right))",
+            zIndex: 1250,
+            "& .MuiAlert-action .MuiIconButton-root": { minWidth: 40, minHeight: 40 },
+          },
           boxShadow: "0 8px 28px rgba(0,0,0,0.25)",
           borderRadius: "12px",
           background: `linear-gradient(135deg, #e8623d 0%, #d24e33 100%)`,
@@ -157,7 +175,7 @@ const PWAInstallPrompt = () => {
         }}
       >
         <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", gap: 2 }}>
-          <Stack direction="row" sx={{ alignItems: "center", gap: 1.75 }}>
+          <Stack direction="row" sx={{ alignItems: "center", gap: 1.75, [MQ_MOBILE]: { minWidth: 0 } }}>
             <Box sx={{
               width: 44, height: 44, bgcolor: "rgba(255,255,255,0.18)",
               borderRadius: "10px", display: "flex", alignItems: "center", justifyContent: "center",
@@ -182,6 +200,7 @@ const PWAInstallPrompt = () => {
               flexShrink: 0, textTransform: "none", fontWeight: 700,
               bgcolor: "#fff", color: P, borderRadius: "8px",
               px: 1.75, py: 0.625, fontSize: "0.8125rem",
+              [MQ_MOBILE]: { minHeight: 44, fontSize: "0.875rem" },
               "&:hover": { bgcolor: "rgba(255,255,255,0.9)" },
               boxShadow: "none",
             }}

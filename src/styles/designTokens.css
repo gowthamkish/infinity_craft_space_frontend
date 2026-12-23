@@ -242,12 +242,52 @@
   }
 }
 
+/* ── MOBILE DESIGN SYSTEM (<=768px) ─────────────────────────
+   One scale for every page. Page CSS should consume these
+   tokens instead of inventing per-page mobile sizes.
+   Full rationale + stacking order: header of styles/mobile.css */
 @media (max-width: 768px) {
   :root {
-    --font-size-base: 0.9375rem;
+    --font-size-base: 0.9375rem; /* 15px body */
     --font-size-lg:   1.0625rem;
     --gap-lg:         1.25rem;
-    --card-padding:   var(--space-5);
+    --card-padding:   var(--space-4); /* 16px */
+
+    /* Type scale */
+    --m-text-body:      0.9375rem; /* 15px / 1.55 */
+    --m-text-secondary: 0.8125rem; /* 13px */
+    --m-text-caption:   0.75rem;   /* 12px */
+    --m-text-micro:     0.6875rem; /* 11px floor — legal/badge only */
+    --m-h1: 1.75rem;   /* 28px */
+    --m-h2: 1.375rem;  /* 22px */
+    --m-h3: 1.125rem;  /* 18px */
+    --m-h4: 1rem;      /* 16px */
+
+    /* Spacing */
+    --m-page-pad:    16px;  /* page side padding */
+    --m-section-gap: 36px;  /* between page sections (32–40) */
+    --m-card-pad:    16px;
+    --m-stack-sm: 8px;
+    --m-stack-md: 12px;
+    --m-stack-lg: 16px;
+    --m-stack-xl: 24px;
+
+    /* Controls */
+    --m-btn-primary-h:   48px;
+    --m-btn-secondary-h: 44px;
+    --m-tap-min:         40px; /* icon buttons / smallest tap target */
+    --m-btn-font:        0.9375rem; /* 15px, weight 600 primary */
+
+    /* Fixed-element clearances (chat FAB: bottom 76 + 56 tall) */
+    --m-fab-clearance: 148px; /* 76 + 56 + 16 gap */
+
+    /* Stacking order (mobile) — see mobile.css header for full map */
+    --z-header: 1200;
+    --z-drawer: 1200;
+    --z-pwa:    1250;
+    --z-modal:  1300;
+    --z-chat-fab:   1399;
+    --z-chat-panel: 1410;
   }
 }
 

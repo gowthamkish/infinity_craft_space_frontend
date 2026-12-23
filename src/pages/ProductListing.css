@@ -1197,3 +1197,43 @@
 .pl-location-btn:hover {
   background: var(--primary-dark, #b8412a);
 }
+
+/* ── Mobile polish (≤768px only) ──
+   NOTE: this stylesheet is not currently imported by ProductListing.js
+   (the page is MUI sx + categoryCircles.css). Kept consistent so
+   re-importing it cannot regress the 2-column grid / tap targets. */
+@media (max-width: 768px) {
+  .pl-command-bar { padding: 10px 16px; }
+  .pl-search-input { font-size: 16px; min-height: 48px; }
+  .pl-search-clear { width: 40px; height: 40px; right: 4px; }
+  .pl-filter-btn, .pl-checkout-btn, .pl-clear-btn { min-height: 44px; }
+  .pl-filter-count { font-size: 12px; min-width: 20px; height: 20px; }
+  .pl-chip { font-size: 13px; min-height: 40px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .pl-chip-remove { width: 28px; height: 28px; }
+  .pl-chips-clear-all { font-size: 13px; min-height: 40px; padding: 8px; }
+  .pl-layout { padding: 16px 16px 96px; } /* bottom clears chat FAB */
+  .pl-content { padding: 16px; }
+  .pl-page-title { font-size: 22px; overflow-wrap: anywhere; }
+  .pl-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .pc-img-wrap, .pc--skeleton .pc-img-wrap { aspect-ratio: 1 / 1; }
+  .pc-img-count, .pc-category, .pc-rating-count, .pc-in-cart-badge { font-size: 12px; }
+  .pc-category { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pc-body { padding: 14px; gap: 6px; min-width: 0; }
+  .pc-name { font-size: 14px; -webkit-line-clamp: 2; min-height: 2.7em; overflow-wrap: anywhere; }
+  .pc-price { font-size: 16px; overflow-wrap: anywhere; }
+  .pc-badge { font-size: 12px; white-space: normal; overflow-wrap: break-word; }
+  .pc-btn { height: 44px; min-width: 40px; font-size: 13px; }
+  .pc-btn-label { display: inline; white-space: normal; }
+  .pc-btn--cart { font-size: 13px; }
+  .pc-details-link { display: flex; align-items: center; min-height: 40px; font-size: 13px; }
+  .pl-empty { padding: 48px 16px; }
+  .pl-empty-sub { font-size: 15px; overflow-wrap: anywhere; }
+  .pl-toast { bottom: 96px; left: 16px; right: 16px; min-width: 0; max-width: calc(100vw - 32px); }
+  .pl-toast__close { width: 40px; height: 40px; }
+  .pl-offcanvas { --bs-offcanvas-width: min(360px, 100vw); }
+  .pl-offcanvas-close { width: 44px; height: 44px; }
+  .pl-offcanvas-apply { min-height: 48px; font-size: 15px; }
+  .pl-location-banner { font-size: 14px; padding: 12px 16px; overflow-wrap: anywhere; }
+  .pl-location-btn { min-height: 44px; font-size: 14px; margin-left: 0; }
+  .pl-all-loaded { font-size: 14px; padding: 24px 16px 8px; }
+}

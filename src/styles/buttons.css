@@ -420,10 +420,32 @@
   to { transform: rotate(360deg); }
 }
 
-/* ── RESPONSIVE ────────────────────────────────────────────────────────────── */
-@media (max-width: 480px) {
-  .ics-btn--lg  { height: var(--btn-h-md); padding: 0 var(--btn-px-md); font-size: var(--btn-font-md); }
-  .ics-btn--xl  { height: var(--btn-h-lg); padding: 0 var(--btn-px-lg); font-size: var(--btn-font-lg); }
+/* ── RESPONSIVE (mobile system: primary 48 / secondary 44 / icon 40) ─────── */
+@media (max-width: 768px) {
+  /* Primary CTAs: 48px floor, 15px/600 label, radius stays 12px.
+     lg/xl keep their taller heights — CTAs never shrink on phones. */
+  .ics-btn--primary,
+  .ics-btn--success,
+  .ics-btn--danger-solid,
+  .ics-btn--white {
+    min-height: var(--m-btn-primary-h, 48px);
+    font-size: var(--m-btn-font, 0.9375rem);
+    font-weight: 600;
+  }
+  .ics-btn--lg { min-height: var(--btn-h-lg); }
+  .ics-btn--xl { min-height: var(--btn-h-xl); }
+
+  /* Secondary / default: 44px */
+  .ics-btn { min-height: var(--m-btn-secondary-h, 44px); }
+
+  /* Compact sizes still get a 40px tap area on touch screens */
+  .ics-btn--sm,
+  .ics-btn--xs { min-height: var(--m-tap-min, 40px); }
+  .ics-btn--icon.ics-btn--sm,
+  .ics-btn--icon.ics-btn--xs {
+    width: var(--m-tap-min, 40px);
+    height: var(--m-tap-min, 40px);
+  }
 }
 
 /* ── ACCESSIBILITY ─────────────────────────────────────────────────────────── */
@@ -625,23 +647,28 @@
   box-shadow: 0 4px 14px var(--btn-brand-glow) !important;
 }
 
-/* ── Touch target minimum (48px for mobile) ──────────────────────────────── */
-@media (max-width: 767px) {
-  .ics-btn,
+/* ── Touch target minimums for context buttons (mobile system) ─────────────
+   min-height clamps any smaller page-set height, so these floors hold
+   regardless of page CSS load order. */
+@media (max-width: 768px) {
+  /* Primary conversion actions: 48px */
   .auth-btn,
   .pdp-btn,
   .pl-checkout-btn,
-  .co-cta {
-    min-height: 44px;
+  .co-cta,
+  .com-btn--confirm {
+    min-height: var(--m-btn-primary-h, 48px);
   }
 
-  .pc-btn { min-height: 40px; }
-
+  /* Secondary actions: 44px */
   .adm-btn,
   .acct-btn,
   .osm-btn,
   .ntf-action-btn,
   .com-btn {
-    min-height: 38px;
+    min-height: var(--m-btn-secondary-h, 44px);
   }
+
+  /* Dense card action: 40px floor */
+  .pc-btn { min-height: var(--m-tap-min, 40px); }
 }

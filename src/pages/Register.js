@@ -267,14 +267,14 @@ export default function Register() {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            p: { xs: "2rem 1.25rem", sm: "2rem" },
+            p: { xs: "1.5rem 1rem", sm: "2rem" }, minWidth: 0,
             overflowY: "auto",
           }}
         >
           <Box sx={{ width: "100%", maxWidth: 420 }}>
             <StepIndicator step={step} />
 
-            <Typography variant="h5" sx={{ fontWeight: 800, mb: 0.5 }}>
+            <Typography variant="h5" sx={{ fontWeight: 800, mb: 0.5, fontSize: { xs: "1.625rem", sm: "1.5rem" }, lineHeight: 1.25, overflowWrap: "anywhere" }}>
               {step === 1 ? "Create your account" : "Set up account recovery"}
             </Typography>
             <Typography variant="body2" sx={{ color: "text.secondary", mb: 2.5 }}>
@@ -291,7 +291,7 @@ export default function Register() {
 
             {/* ── Step 1: account info ───────────────────────────────── */}
             {step === 1 && (
-              <Box component="form" onSubmit={handleNextStep} noValidate>
+              <Box component="form" onSubmit={handleNextStep} noValidate sx={{ "@media (max-width: 768px)": { "& .MuiInputBase-input": { fontSize: 16 }, "& .MuiIconButton-root": { minWidth: 40, minHeight: 40 }, "& .MuiFormHelperText-root": { fontSize: "0.8125rem" } } }}>
                 <TextField
                   label="Username"
                   type="text"
@@ -455,7 +455,7 @@ export default function Register() {
                     type="button"
                     variant="body2"
                     onClick={() => navigate("/products")}
-                    sx={{ cursor: "pointer", fontWeight: 500 }}
+                    sx={{ cursor: "pointer", fontWeight: 500, display: "inline-flex", alignItems: "center", minHeight: 40, px: 1 }}
                   >
                     Continue browsing without an account →
                   </Link>
@@ -465,7 +465,7 @@ export default function Register() {
 
             {/* ── Step 2: security questions ─────────────────────────── */}
             {step === 2 && (
-              <Box component="form" onSubmit={handleSubmit} noValidate>
+              <Box component="form" onSubmit={handleSubmit} noValidate sx={{ "@media (max-width: 768px)": { "& .MuiInputBase-input": { fontSize: 16 }, "& .MuiIconButton-root": { minWidth: 40, minHeight: 40 }, "& .MuiFormHelperText-root": { fontSize: "0.8125rem" } } }}>
                 <Alert
                   severity="info"
                   icon="🔒"
@@ -544,7 +544,7 @@ export default function Register() {
                     color="primary"
                     onClick={() => { setStep(1); setError(""); }}
                     disabled={loading}
-                    sx={{ height: 52, fontWeight: 600, borderRadius: "12px", flexShrink: 0, px: 3 }}
+                    sx={{ height: 52, minWidth: 0, fontWeight: 600, borderRadius: "12px", flexShrink: 0, px: 3 }}
                   >
                     ← Back
                   </Button>
@@ -554,7 +554,7 @@ export default function Register() {
                     color="secondary"
                     fullWidth
                     disabled={loading}
-                    sx={{ height: 52, fontWeight: 700, fontSize: "0.9375rem", borderRadius: "12px" }}
+                    sx={{ height: 52, minWidth: 0, fontWeight: 700, fontSize: "0.9375rem", borderRadius: "12px" }}
                   >
                     {loading ? (
                       <><CircularProgress size={20} color="inherit" sx={{ mr: 1 }} />Creating account…</>

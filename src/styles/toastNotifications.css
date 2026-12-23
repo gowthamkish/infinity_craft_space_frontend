@@ -204,25 +204,48 @@
 .toast.warning .toast-progress { background: #f59e0b; }
 .toast.info    .toast-progress { background: var(--primary, #d24e33); }
 
-/* ── Mobile ─────────────────────────────────────────────────── */
-@media (max-width: 640px) {
-  .toast-container {
-    top: auto;
-    bottom: 1.25rem;
-    left: 0.875rem;
-    right: 0.875rem;
+/* ── Mobile (<=768px) ─────────────────────────────────────────
+   Toasts anchor to the TOP, just below the sticky header. Bottom
+   anchoring covered the PDP/checkout sticky CTA and sat under the
+   chat FAB (which hid the close button). Top placement clears all
+   bottom fixed elements; z-index 1070 keeps it below the header
+   (1200), drawer, modals and chat. */
+@media (max-width: 768px) {
+  .toast-container,
+  .toast-container.left,
+  .toast-container.center {
+    top: calc(var(--navbar-height, 61px) + 8px + env(safe-area-inset-top));
+    bottom: auto;
+    left: 0.75rem;
+    right: 0.75rem;
+    transform: none;
   }
 
   .toast {
-    min-width: unset;
+    min-width: 0;
     width: 100%;
-    max-width: unset;
+    max-width: none;
+    padding: 0.75rem 1rem;
+  }
+
+  .toast-title {
+    font-size: var(--m-text-body, 0.9375rem);
+  }
+
+  .toast-message {
+    font-size: var(--m-text-secondary, 0.8125rem);
+    overflow-wrap: anywhere;
+  }
+
+  .toast-action {
+    min-height: var(--m-btn-secondary-h, 44px);
+    font-size: var(--m-text-secondary, 0.8125rem);
   }
 
   @keyframes toast-enter {
     from {
       opacity: 0;
-      transform: translateY(80px) scale(0.96);
+      transform: translateY(-16px) scale(0.98);
     }
     to {
       opacity: 1;
@@ -237,7 +260,7 @@
     }
     to {
       opacity: 0;
-      transform: translateY(80px) scale(0.96);
+      transform: translateY(-16px) scale(0.98);
     }
   }
 }

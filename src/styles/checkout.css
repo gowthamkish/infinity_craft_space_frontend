@@ -106,6 +106,7 @@
 
 /* ── Cart items ────────────────────────────────────────────────────────────── */
 .ck-items { padding: 0 28px; }
+.ck-cart-alert-wrap { padding: 24px 28px 0; }
 .ck-item { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; padding: 24px 0; }
 .ck-item + .ck-item { border-top: 1px solid var(--ics-border); }
 .ck-thumb { width: 104px; height: 104px; border-radius: 16px; overflow: hidden; border: 1px solid var(--ics-border); background: var(--ics-surface-2); flex-shrink: 0; }

@@ -1,5 +1,9 @@
 /* ══════════════════════════════════════════════════════════
    CUSTOM ORDER MODAL
+   ⚠ NOT IMPORTED anywhere — CustomOrderModal.js styles itself
+   with MUI sx (z-index 2000, no max-height). Kept in sync with
+   the mobile system in case it is ever revived; do not import
+   without re-auditing against the JS.
    ══════════════════════════════════════════════════════════ */
 
 .com-backdrop {
@@ -209,10 +213,22 @@
   .com-btn--back:hover { background: var(--charcoal-600, #5b5d58); }
 }
 
-/* ── Mobile ─────────────────────────────────────── */
-@media (max-width: 480px) {
-  .com-card { padding: 1.5rem 1.25rem 1.25rem; }
+/* ── Mobile (<=768px, mobile design system) ─────── */
+@media (max-width: 768px) {
+  .com-backdrop {
+    padding: 0.75rem;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+  .com-card {
+    padding: 1.25rem 1rem 1rem;
+    max-height: calc(100dvh - 1.5rem);
+  }
+  .com-title { font-size: var(--m-h3, 1.125rem); }
+  .com-subtitle { font-size: var(--m-text-body, 0.9375rem); }
+  .com-item { font-size: 0.875rem; min-height: 44px; }
   .com-actions { flex-direction: column-reverse; }
+  .com-btn { min-height: var(--m-btn-secondary-h, 44px); font-size: var(--m-text-body, 0.9375rem); }
+  .com-btn--confirm { min-height: var(--m-btn-primary-h, 48px); font-weight: 600; }
 }
 
 /* ── End of CustomOrderModal.css ────────────────────────────── */

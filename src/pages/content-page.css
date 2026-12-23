@@ -151,3 +151,26 @@
 .cp-body ul { list-style: disc; padding-left: 1.4rem; margin: 0 0 1rem; }
 .cp-body li { margin-bottom: 0.5rem; padding-left: 0.25rem; }
 .cp-body li::marker { color: #b8412a; }
+
+/* Worker D mobile polish (<=768px only) */
+@media (max-width: 768px) {
+  .cp-container { padding: 1.5rem 1rem 2.5rem; }
+  .cp-card { border-radius: 16px; }
+  .cp-card-header { padding: 1.25rem 1rem 1rem; }
+  .cp-card-body { padding: 1.25rem 1rem; }
+  .cp-eyebrow { font-size: 0.75rem; }
+  .cp-title { font-size: 1.6875rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .cp-lead { font-size: 0.9375rem; line-height: 1.65; }
+  .cp-section-heading { font-size: 1.125rem; line-height: 1.4; margin: 1.75rem 0 0.625rem; }
+  .cp-body, .cp-body p, .cp-body ul, .cp-body ol { font-size: 0.9375rem; line-height: 1.7; overflow-wrap: anywhere; }
+  .cp-body p { margin: 0 0 1rem; }
+  .cp-body ul, .cp-body ol { padding-left: 1.25rem; margin-bottom: 1rem; }
+  .cp-body li { margin-bottom: 0.5rem; }
+  .cp-body a { overflow-wrap: anywhere; }
+  .cp-back { min-height: 40px; }
+  .cp-contact-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .cp-contact-card { padding: 1rem; min-width: 0; }
+  .cp-contact-label { font-size: 0.75rem; }
+  .cp-contact-item a { display: inline-flex; align-items: center; min-height: 40px; font-size: 0.9375rem; overflow-wrap: anywhere; }
+  .cp-contact-item span { font-size: 0.875rem; line-height: 1.55; overflow-wrap: anywhere; }
+}

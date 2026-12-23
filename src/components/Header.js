@@ -44,6 +44,8 @@ const BORDER = "rgba(20, 24, 30, 0.10)";
 const BORDER_STRONG = "rgba(20, 24, 30, 0.18)";
 const EMBER_GRAD = "linear-gradient(135deg, #c4482a, #b8412a)";
 const HEAD_FONT = '"Space Grotesk", "Inter", system-ui, sans-serif';
+// Mobile-only sx scope (<=768px); desktop styles stay byte-identical.
+const MQ_MOBILE = "@media (max-width:768px)";
 
 function Header() {
   const dispatch = useDispatch();
@@ -115,6 +117,8 @@ function Header() {
     border: `1px solid ${BORDER}`,
     borderRadius: "10px",
     p: "9px",
+    // 20px icon + 9px padding + border = 40px; grow tap area to 44px on phones
+    [MQ_MOBILE]: { minWidth: 44, minHeight: 44 },
     "&:hover": {
       background: "#fffdf9",
       color: ACCENT,
@@ -160,6 +164,7 @@ function Header() {
               display: "flex", alignItems: "center", gap: 1,
               background: "none", border: "none", cursor: "pointer", p: 0,
               flexShrink: 0, mr: { xs: "auto", lg: 3 },
+              [MQ_MOBILE]: { minHeight: 44, pr: 1 },
             }}
           >
             <img src="/ICS_Logo_160.jpeg" width="38" height="38" alt="Infinity Craft Space"
@@ -212,7 +217,7 @@ function Header() {
               <IconButton sx={iconBtnSx} onClick={handleCartClick}
                 aria-label={`Cart${totalCartItems > 0 ? `, ${totalCartItems} items` : ""}`}>
                 <Badge badgeContent={totalCartItems || null} color="error"
-                  sx={{ "& .MuiBadge-badge": { fontSize: "0.65rem", minWidth: 16, height: 16, p: 0 } }}>
+                  sx={{ "& .MuiBadge-badge": { fontSize: "0.65rem", minWidth: 16, height: 16, p: 0, [MQ_MOBILE]: { fontSize: "0.6875rem", minWidth: 18, height: 18 } } }}>
                   <FiShoppingCart size={20} />
                 </Badge>
               </IconButton>
@@ -223,7 +228,7 @@ function Header() {
               <IconButton sx={iconBtnSx} onClick={() => navigate("/admin/notifications")}
                 aria-label={`Notifications${unreadCount > 0 ? `, ${unreadCount} unread` : ""}`}>
                 <Badge badgeContent={unreadCount || null} color="error"
-                  sx={{ "& .MuiBadge-badge": { fontSize: "0.65rem", minWidth: 16, height: 16, p: 0 } }}>
+                  sx={{ "& .MuiBadge-badge": { fontSize: "0.65rem", minWidth: 16, height: 16, p: 0, [MQ_MOBILE]: { fontSize: "0.6875rem", minWidth: 18, height: 18 } } }}>
                   <FiBell size={18} />
                 </Badge>
               </IconButton>
@@ -276,7 +281,9 @@ function Header() {
         onClose={() => setDrawerOpen(false)}
         PaperProps={{
           sx: {
-            width: { xs: "100%", sm: 300 },
+            // Never full-bleed on phones: 85vw cap, 320px max
+            width: { xs: "min(85vw, 320px)", sm: 300 },
+            [MQ_MOBILE]: { maxWidth: "85vw", maxHeight: "100dvh" },
             background: "#f7f4ee",
             color: TEXT,
           },
@@ -285,7 +292,7 @@ function Header() {
         {/* Drawer header */}
         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", px: 2, py: 1.5, borderBottom: `1px solid ${BORDER}` }}>
           <Box component="button" onClick={() => { handleBrandClick(); setDrawerOpen(false); }}
-            sx={{ display: "flex", alignItems: "center", gap: 1, background: "none", border: "none", cursor: "pointer", p: 0 }}>
+            sx={{ display: "flex", alignItems: "center", gap: 1, background: "none", border: "none", cursor: "pointer", p: 0, [MQ_MOBILE]: { minHeight: 44 } }}>
             <img src="/ICS_Logo_160.jpeg" width="36" height="36" alt="Infinity Craft Space"
               style={{ height: 36, width: "auto", objectFit: "contain", borderRadius: 8 }} />
             <Box component="span"
@@ -294,7 +301,7 @@ function Header() {
             </Box>
           </Box>
           <IconButton onClick={() => setDrawerOpen(false)} aria-label="Close menu"
-            sx={{ color: TEXT, "&:hover": { background: ACCENT_BG } }}>
+            sx={{ color: TEXT, "&:hover": { background: ACCENT_BG }, [MQ_MOBILE]: { minWidth: 44, minHeight: 44 } }}>
             <FiX size={22} />
           </IconButton>
         </Box>
@@ -311,6 +318,7 @@ function Header() {
                 border: "none", borderRadius: "8px", px: 2, py: 1.5,
                 cursor: "pointer", fontWeight: isActive(path) ? 600 : 500,
                 fontSize: "1rem", width: "100%", textAlign: "left",
+                [MQ_MOBILE]: { minHeight: 48 },
                 transition: "all 0.15s ease",
                 "&:hover": { background: ACCENT_BG, color: ACCENT },
               }}
@@ -324,7 +332,9 @@ function Header() {
         <Divider sx={{ borderColor: BORDER, mx: 2 }} />
 
         {/* Drawer auth */}
-        <Box sx={{ p: 2, mt: "auto", display: "flex", flexDirection: "column", gap: 1 }}>
+        <Box sx={{ p: 2, mt: "auto", display: "flex", flexDirection: "column", gap: 1,
+          [MQ_MOBILE]: { pb: "max(16px, env(safe-area-inset-bottom))",
+            "& > button": { minHeight: 48 } } }}>
           {isAuthenticated ? (
             <Box component="button"
               onClick={() => { handleLogout(); setDrawerOpen(false); }}
