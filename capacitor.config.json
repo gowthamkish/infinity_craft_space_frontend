@@ -1,0 +1,26 @@
+{
+  "appId": "com.infinitycraftspace.app",
+  "appName": "Infinity Craft Space",
+  "webDir": "build",
+  "backgroundColor": "#f7f4ee",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor",
+    "allowNavigation": ["infinitycraftspace.com", "www.infinitycraftspace.com"]
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0,
+      "launchAutoHide": false,
+      "backgroundColor": "#f7f4ee",
+      "androidSplashResourceName": "splash",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false
+    },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#f7f4ee" },
+    "Keyboard": { "resize": "native" },
+    "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }
+  },
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "automatic", "limitsNavigationsToAppBoundDomains": false }
+}

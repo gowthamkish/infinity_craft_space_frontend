@@ -4,7 +4,10 @@ import axios from "axios";
 // origin; when unset we fall back to same-origin relative URLs (which the
 // Vite dev proxy forwards to localhost:5000) instead of producing
 // "undefined/api/..." URLs, and warn loudly so misconfiguration is visible.
-export const API_BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+const IS_NATIVE_APP = (() => { try { return !!window.Capacitor?.isNativePlatform?.(); } catch { return false; } })();
+// In the native app there is no same-origin backend; default to production
+// API if the build did not bake VITE_API_URL in. Web behaviour unchanged.
+export const API_BASE_URL = (import.meta.env.VITE_API_URL || (IS_NATIVE_APP ? "https://infinity-craft-space-backend.onrender.com" : "")).replace(/\/+$/, "");
 if (!API_BASE_URL && import.meta.env.PROD) {
   console.error(
     "[config] VITE_API_URL is not set — API calls will go to this site's origin and likely fail. Set VITE_API_URL to the backend origin and redeploy.",
@@ -15,6 +18,7 @@ const api = axios.create({
   baseURL: API_BASE_URL || undefined,
   headers: {
     "Content-Type": "application/json",
+    ...(IS_NATIVE_APP ? { "X-Client-Platform": "capacitor" } : {}),
   },
   withCredentials: true, // Send httpOnly cookies automatically
   timeout: 120000, // 2 minutes timeout for large file uploads
@@ -56,6 +60,25 @@ async function ensureCsrfToken() {
     // Non-fatal: if CSRF fetch fails, proceed without it (will 403 on state-changing calls)
   }
   return csrfToken;
+}
+
+// Native app: refresh cookie is unreliable in WebView, so the backend
+// returns the refresh token in the body for Capacitor clients only.
+// Persist it in native Preferences (Keychain/Keystore-backed on device).
+async function nativeStoreRefreshToken(token) {
+  if (!IS_NATIVE_APP || !token) return;
+  try {
+    const { Preferences } = await import("@capacitor/preferences");
+    await Preferences.set({ key: "_refresh_token", value: token });
+  } catch { /* ignore */ }
+}
+async function nativeReadRefreshToken() {
+  if (!IS_NATIVE_APP) return null;
+  try {
+    const { Preferences } = await import("@capacitor/preferences");
+    const { value } = await Preferences.get({ key: "_refresh_token" });
+    return value || null;
+  } catch { return null; }
 }
 
 const processQueue = (error, token = null) => {
@@ -108,6 +131,9 @@ api.interceptors.request.use(
 // Response interceptor for handling errors
 api.interceptors.response.use(
   (response) => {
+    if (IS_NATIVE_APP && response.data?.refreshToken) {
+      nativeStoreRefreshToken(response.data.refreshToken);
+    }
     return response;
   },
   async (error) => {
@@ -164,14 +190,21 @@ api.interceptors.response.use(
         // Plain axios bypasses the `api` request interceptor, so attach the CSRF
         // token by hand — the backend rejects POSTs without it (403).
         const csrf = await ensureCsrfToken();
+        const storedRefresh = await nativeReadRefreshToken();
         const refreshRes = await axios.post(
           `${API_BASE_URL}/api/auth/refresh-token`,
-          {},
+          storedRefresh ? { refreshToken: storedRefresh } : {},
           {
             withCredentials: true,
-            headers: csrf ? { "X-CSRF-Token": csrf } : {},
+            headers: {
+              ...(csrf ? { "X-CSRF-Token": csrf } : {}),
+              ...(IS_NATIVE_APP ? { "X-Client-Platform": "capacitor" } : {}),
+            },
           },
         );
+        if (refreshRes.data?.refreshToken) {
+          await nativeStoreRefreshToken(refreshRes.data.refreshToken);
+        }
         // Update sessionStorage with the new access token for iOS Safari ITP fallback
         if (refreshRes.data?.accessToken) {
           try {

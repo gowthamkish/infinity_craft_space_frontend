@@ -18,6 +18,7 @@ import { PageLoader } from "./components/Loader";
 import { HelmetProvider } from "react-helmet-async";
 import ErrorBoundary, { RouteErrorBoundary } from "./components/ErrorBoundary";
 import { ToastContext } from "./context/ToastContext";
+import NativeBridge, { IS_NATIVE_APP } from "./native/NativeBridge";
 import { useLaunchLock } from "./config/launch";
 const LaunchPage = lazy(() => import("./pages/LaunchPage"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
@@ -326,6 +327,7 @@ function App() {
         <ErrorBoundary>
           <HelmetProvider>
             <Router>
+              <NativeBridge />
               <ScrollToTop />
               {/* Route-change feedback: RR v7 transitions keep the old page
                   visible while a lazy chunk loads, so Suspense fallbacks
@@ -358,7 +360,7 @@ function App() {
                 )}
 
                 {/* "Install app" banner (Android prompt / iOS Add to Home Screen guide) */}
-                {!launchLocked && (
+                {!launchLocked && !IS_NATIVE_APP && (
                   <Suspense fallback={null}>
                     <PWAInstallPrompt />
                   </Suspense>

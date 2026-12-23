@@ -27,4 +27,11 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-/docs
+/docs/*
+!/docs/mobile-app.md
+# Capacitor / mobile app — never commit signing material or Firebase config
+*.keystore
+*.jks
+key.properties
+android/app/google-services.json
+ios/App/App/GoogleService-Info.plist
