@@ -48,7 +48,7 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- POST_NOTIFICATIONS removed with push plugin until Firebase is set up (crash-on-launch fix). -->
     <queries>
         <intent>
             <action android:name="android.intent.action.VIEW" />

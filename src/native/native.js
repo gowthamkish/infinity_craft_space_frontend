@@ -100,7 +100,6 @@ export async function initNative(router) {
   document.addEventListener("click", onClick, true);
   cleanups.push(() => document.removeEventListener("click", onClick, true));
 
-  registerPushNotifications().catch(() => {});
 
   return () => cleanups.forEach((fn) => { try { fn(); } catch { /* ignore */ } });
 }
@@ -141,36 +140,15 @@ export async function hapticTap() {
 }
 
 /**
- * Push registration scaffold. Safe without Firebase/APNs config: permission
- * or registration failures are swallowed. When a token arrives it is sent
- * to the backend (POST /api/push/register) if reachable.
- * Setup: see docs/mobile-app.md (google-services.json / APNs key).
+ * TODO(push): @capacitor/push-notifications was REMOVED (2026-12-24) because
+ * the plugin pulls in firebase-messaging, whose FirebaseInitProvider crashes
+ * the app on launch when google-services.json / Firebase config is absent
+ * ("Default FirebaseApp is not initialized"). Re-add the plugin, restore
+ * registration here (permission -> register -> POST token to
+ * /api/push/register; backend registry already exists), and add
+ * google-services.json (Android) + APNs (iOS) in the SAME change.
+ * Setup: see docs/mobile-app.md (Push notifications setup).
  */
 export async function registerPushNotifications() {
-  if (!isNativeApp()) return null;
-  try {
-    const { PushNotifications } = await import("@capacitor/push-notifications");
-    let perm = await PushNotifications.checkPermissions();
-    if (perm.receive === "prompt") perm = await PushNotifications.requestPermissions();
-    if (perm.receive !== "granted") return null;
-
-    return await new Promise((resolve) => {
-      PushNotifications.addListener("registration", async ({ value }) => {
-        try {
-          const { API_BASE_URL } = await import("../api/axios");
-          await fetch(`${API_BASE_URL}/api/push/register`, {
-            method: "POST",
-            credentials: "include",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ token: value, platform: nativePlatform() }),
-          });
-        } catch { /* backend may not have endpoint yet */ }
-        resolve(value);
-      });
-      PushNotifications.addListener("registrationError", () => resolve(null));
-      PushNotifications.register().catch(() => resolve(null));
-    });
-  } catch {
-    return null;
-  }
+  return null;
 }
