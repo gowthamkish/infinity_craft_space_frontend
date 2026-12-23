@@ -61,7 +61,7 @@ export const ordersApi = baseApi.injectEndpoints({
           return; // cache entry was removed before the first value
         }
 
-        const baseURL = import.meta.env.VITE_API_URL || "";
+        const baseURL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
         let es = null;
         let retryTimer = null;
         let retryDelay = 2000;

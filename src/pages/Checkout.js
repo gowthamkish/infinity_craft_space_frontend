@@ -251,7 +251,7 @@ export default function Checkout() {
               orderId: orderId,
             });
             if (verifyResponse.data.success) {
-              await completeOrder(response, verifyResponse.data.order);
+              await completeOrder(response, verifyResponse.data.order, orderId);
             } else {
               console.error("Verification failed:", verifyResponse.data);
               setError("Payment verification failed. " + (verifyResponse.data.message || "Please try again."));
@@ -294,39 +294,49 @@ export default function Checkout() {
     }
   };
 
-  const completeOrder = async (paymentResponse, verifiedOrder = null) => {
+  const completeOrder = async (paymentResponse, verifiedOrder = null, backendOrderId = null) => {
     try {
       setLoading(true);
       // The purchase changed orders and stock — drop cached copies so every screen refetches.
       dispatch(baseApi.util.invalidateTags(["Order", "Product", "Recommendation"]));
-      const items = cartItems.map((item) => ({
-        product: item.product._id,
-        productName: item.product.name,
-        quantity: item.quantity,
-        selectedStringSize: item.selectedStringSize ?? null,
-        unitPrice: item.product.price,
-        totalPrice: item.totalPrice,
-      }));
-      const subtotalLocal = subtotal;
-      const shippingLocal = shipping;
-      const totalLocal = total;
+      // Prefer the verified backend order (server-priced) for everything the
+      // confirmation shows; fall back to local cart maths only if the verify
+      // response carried no order.
+      const items = verifiedOrder?.items?.length
+        ? verifiedOrder.items.map((item) => ({
+            product: item.product?._id || item.product,
+            productName: item.product?.name || item.productName || item.name,
+            quantity: item.quantity,
+            selectedStringSize: item.selectedStringSize ?? null,
+            unitPrice: item.product?.price ?? item.unitPrice,
+            totalPrice: item.totalPrice,
+          }))
+        : cartItems.map((item) => ({
+            product: item.product._id,
+            productName: item.product.name,
+            quantity: item.quantity,
+            selectedStringSize: item.selectedStringSize ?? null,
+            unitPrice: item.product.price,
+            totalPrice: item.totalPrice,
+          }));
       const finalOrderData = {
-        orderId: paymentResponse?.order_id || paymentResponse?.razorpay_order_id || `ORD-${Date.now()}`,
+        orderId: verifiedOrder?._id || backendOrderId || paymentResponse?.razorpay_order_id || `ORD-${Date.now()}`,
         items,
-        subtotal: subtotalLocal,
-        discount,
-        couponCode: appliedCoupon?.code || null,
-        shipping: shippingLocal,
-        total: totalLocal,
+        subtotal: verifiedOrder?.subtotal ?? subtotal,
+        discount: verifiedOrder?.discount?.amount ?? discount,
+        couponCode: verifiedOrder?.discount?.code || appliedCoupon?.code || null,
+        shipping: verifiedOrder?.shipping ?? shipping,
+        total: verifiedOrder?.totalAmount ?? total,
+        shippingAddress: verifiedOrder?.shippingAddress || shippingAddress,
         paymentDetails: {
           razorpay_order_id: paymentResponse?.razorpay_order_id,
           razorpay_payment_id: paymentResponse?.razorpay_payment_id,
           razorpay_signature: paymentResponse?.razorpay_signature,
-          payment_status: paymentResponse?.status || "completed",
+          payment_status: verifiedOrder?.paymentStatus || paymentResponse?.status || "completed",
           method: paymentResponse?.method || "online",
         },
-        orderDate: new Date().toISOString(),
-        status: "confirmed",
+        orderDate: verifiedOrder?.createdAt || new Date().toISOString(),
+        status: verifiedOrder?.status || "confirmed",
       };
       dispatch(clearCart());
       if (verifiedOrder) setBackendOrder(verifiedOrder);

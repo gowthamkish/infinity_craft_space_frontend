@@ -27,6 +27,7 @@ import {
 } from "react-icons/fi";
 import SEOHead, { SEO_CONFIG } from "../components/SEOHead";
 import { trackAddToCart, trackRemoveFromCart } from "../utils/analytics";
+import { buildProductFeedParams } from "../utils/productFeedParams";
 
 const Header             = lazy(() => import("../components/Header"));
 const ImageCarouselModal = lazy(() => import("../components/ImageCarouselModal"));
@@ -40,9 +41,6 @@ const SORT_OPTIONS = [
 ];
 
 const PAGE_SIZE = 16;
-// Shared collator: String#localeCompare builds a new collator on every call,
-// which is the hot path of an O(n log n) sort
-const nameCollator = new Intl.Collator();
 const ROSE = "#d24e33";
 
 function UtilCircle({ icon: Icon, label, active, onClick, ariaLabel, danger, expanded }) {
@@ -444,20 +442,6 @@ const ProductCard = React.memo(({
 const ProductListing = () => {
   const dispatch   = useDispatch();
   const navigate   = useNavigate();
-  // Infinite scroll: all fetched pages live in the RTK Query cache (no hand-rolled append reducer);
-  // identical requests from other components are de-duplicated and re-visits are instant.
-  const {
-    data: productPages,
-    isLoading: loading,
-    error: productsError,
-    fetchNextPage,
-    hasNextPage: hasMore,
-    isFetchingNextPage: loadingMore,
-  } = useProductFeedInfiniteQuery({ limit: PAGE_SIZE });
-  const products = useMemo(() => productPages?.pages.flatMap((p) => p.products) ?? [], [productPages]);
-  const totalProducts = productPages?.pages[0]?.total;
-  const error = productsError ? errMsg(productsError, "Failed to fetch products") : null;
-  const sentinelRef = useRef(null);
 
   // Deep links (?q=Diwali, ?category=Jewellery, ?customizable=true) pre-apply filters — used by the
   // home page's category / occasion cards and festival banner.
@@ -466,20 +450,67 @@ const ProductListing = () => {
     () => ({
       categories: searchParams.get("category") ? [searchParams.get("category")] : [],
       priceRange: null,
-      searchTerm: searchParams.get("q") || "",
+      searchTerm: searchParams.get("q") || searchParams.get("search") || "",
       sortBy: "",
       customizable: searchParams.get("customizable") === "true",
     }),
     [searchParams],
   );
   const [filters, setFilters] = useState(filtersFromUrl);
+  const [searchInput, setSearchInput] = useState(() => filtersFromUrl().searchTerm);
   const urlKey = searchParams.toString();
   const lastUrlKey = useRef(urlKey);
   useEffect(() => {
     if (lastUrlKey.current === urlKey) return; // first render already used the URL
     lastUrlKey.current = urlKey;
-    setFilters(filtersFromUrl());
+    const next = filtersFromUrl();
+    setFilters(next);
+    setSearchInput(next.searchTerm);
   }, [urlKey, filtersFromUrl]);
+
+  // Debounce typing so each keystroke doesn't fire a server search.
+  useEffect(() => {
+    if (searchInput === filters.searchTerm) return;
+    const t = setTimeout(() => {
+      setFilters((prev) => (prev.searchTerm === searchInput ? prev : { ...prev, searchTerm: searchInput }));
+    }, 350);
+    return () => clearTimeout(t);
+  }, [searchInput, filters.searchTerm]);
+
+  const { data: publicCategories = [] } = useGetPublicCategoriesQuery();
+  const activeCategories = useMemo(() => publicCategories.filter((c) => c.isActive !== false), [publicCategories]);
+
+  // Server-side search/filter/sort: the backend filters the whole catalogue,
+  // not just the pages already scrolled into view.
+  const feedParams = useMemo(
+    () => buildProductFeedParams({ filters, categories: activeCategories, limit: PAGE_SIZE }),
+    [filters, activeCategories],
+  );
+  const {
+    data: productPages,
+    isLoading,
+    isFetching,
+    error: productsError,
+    fetchNextPage,
+    hasNextPage: hasMore,
+    isFetchingNextPage: loadingMore,
+  } = useProductFeedInfiniteQuery(feedParams);
+  const loading = isLoading || (isFetching && !productPages);
+  const products = useMemo(() => productPages?.pages.flatMap((p) => p.products) ?? [], [productPages]);
+  const totalProducts = productPages?.pages[0]?.total;
+  const error = productsError ? errMsg(productsError, "Failed to fetch products") : null;
+  const sentinelRef = useRef(null);
+
+  // Keep category-circle images from the unfiltered feed: once a filter is
+  // applied the feed only contains that category's products.
+  const circleProductsRef = useRef([]);
+  const hasActiveFilters = Boolean(
+    filters.categories.length || filters.priceRange || filters.searchTerm || filters.customizable,
+  );
+  useEffect(() => {
+    if (!hasActiveFilters && products.length) circleProductsRef.current = products;
+  }, [hasActiveFilters, products]);
+  const circleProducts = circleProductsRef.current.length ? circleProductsRef.current : products;
 
   // Popovers for horizontal filter strip
   const [priceAnchor,   setPriceAnchor]  = useState(null);
@@ -495,7 +526,6 @@ const ProductListing = () => {
 
   const cartItems       = useSelector((s) => s.cart.items);
   const isAuthenticated = useSelector((s) => !!s.auth.user);
-  const { data: publicCategories = [] } = useGetPublicCategoriesQuery();
 
   const totalCartItems = useMemo(() => cartItems.reduce((s, i) => s + i.quantity, 0), [cartItems]);
   const cartItemsMap   = useMemo(() => { const m = new Map(); cartItems.forEach((i) => m.set(i.product._id, i.quantity)); return m; }, [cartItems]);
@@ -521,28 +551,11 @@ const ProductListing = () => {
     return () => ob.disconnect();
   }, [loadingMore, hasMore, fetchNextPage]);
 
-  const filteredProducts = useMemo(() => {
-    if (!Array.isArray(products) || !products.length) return [];
-    let out = products;
-    // Plain case-insensitive substring match. (Was `new RegExp(searchTerm)`, which
-    // threw — and crashed the page — on input like "(" or "*", since user text
-    // was parsed as a regex.)
-    if (filters.searchTerm) { const q = filters.searchTerm.toLowerCase(); out = out.filter((p) => (p.name || "").toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q)); }
-    if (filters.categories?.length) { const s = new Set(filters.categories.map((c) => c.toLowerCase())); out = out.filter((p) => s.has(p.category?.toLowerCase()) || s.has(p.subCategory?.toLowerCase())); }
-    if (filters.priceRange) { const { min, max } = filters.priceRange; out = out.filter((p) => p.price >= min && p.price <= max); }
-    if (filters.customizable) out = out.filter((p) => p.isCustomizable);
-    if (filters.sortBy) {
-      out = [...out];
-      if (filters.sortBy === "price-low-high") out.sort((a, b) => a.price - b.price);
-      else if (filters.sortBy === "price-high-low") out.sort((a, b) => b.price - a.price);
-      else if (filters.sortBy === "name-asc") out.sort((a, b) => nameCollator.compare(a.name, b.name));
-      else if (filters.sortBy === "name-desc") out.sort((a, b) => nameCollator.compare(b.name, a.name));
-    }
-    return out;
-  }, [products, filters]);
+  // Server already searched/filtered/sorted; render pages as returned.
+  const filteredProducts = products;
 
   const handleFiltersChange = useCallback((f) => setFilters(f), []);
-  const handleClearFilters  = useCallback(() => setFilters({ categories: [], priceRange: null, searchTerm: "", sortBy: "", customizable: false }), []);
+  const handleClearFilters  = useCallback(() => { setSearchInput(""); setFilters({ categories: [], priceRange: null, searchTerm: "", sortBy: "", customizable: false }); }, []);
   const handleAddToCart     = useCallback((p) => { dispatch(addToCart({ product: p, quantity: 1 })); trackAddToCart(p, 1); }, [dispatch]);
   const handleRemoveFromCart = useCallback((p) => { dispatch(removeFromCart({ product: p })); trackRemoveFromCart(p, 1); }, [dispatch]);
   const handleCheckout = useCallback(() => { if (!isAuthenticated) { localStorage.setItem("redirectAfterLogin", "/checkout"); navigate("/login"); } else navigate("/checkout"); }, [isAuthenticated, navigate]);
@@ -552,36 +565,33 @@ const ProductListing = () => {
   // O(1) membership for the category pills (checked for every category + subcategory)
   const selectedCategorySet = useMemo(() => new Set(filters.categories), [filters.categories]);
 
-  const activeCategories = useMemo(() => publicCategories.filter((c) => c.isActive !== false), [publicCategories]);
   const expandedCat = useMemo(() => activeCategories.find((c) => c._id === expandedCatId) || null, [activeCategories, expandedCatId]);
   const expandedSubs = useMemo(() => expandedCat?.subcategories?.filter((s) => s.isActive !== false) || [], [expandedCat]);
   const namesOf = (cat) => [cat.name, ...(cat.subcategories?.map((s) => s.name) || [])];
 
+  // Single-select: the backend filters by one category / one subcategory,
+  // so selecting a category replaces any previous selection.
   // Tap a circle: no subcategories → plain toggle. With subcategories → select the whole category and
   // reveal its pills; tapping the open circle again collapses it and clears that category.
   const handleCircleSelect = (cat) => {
     const own = new Set(namesOf(cat));
-    const rest = filters.categories.filter((n) => !own.has(n));
     const hasSubs = cat.subcategories?.some((s) => s.isActive !== false);
     const selected = filters.categories.some((n) => own.has(n));
-    if (!hasSubs) { setExpandedCatId(null); handleFiltersChange({ ...filters, categories: selected ? rest : [...rest, cat.name] }); return; }
-    if (expandedCatId === cat._id) { setExpandedCatId(null); handleFiltersChange({ ...filters, categories: rest }); return; }
+    if (!hasSubs) { setExpandedCatId(null); handleFiltersChange({ ...filters, categories: selected ? [] : [cat.name] }); return; }
+    if (expandedCatId === cat._id) { setExpandedCatId(null); handleFiltersChange({ ...filters, categories: [] }); return; }
     setSortOpen(false);
     setExpandedCatId(cat._id);
-    if (!selected) handleFiltersChange({ ...filters, categories: [...rest, cat.name] });
+    handleFiltersChange({ ...filters, categories: [cat.name] });
   };
 
-  // Pill tap: null = "All <category>"; otherwise toggle a subcategory (parent name dropped while subs are picked).
+  // Pill tap: null = "All <category>"; otherwise select that one subcategory
+  // (tapping it again returns to the whole category).
   const setSubSelection = (cat, subName) => {
-    const own = new Set(namesOf(cat));
-    const rest = filters.categories.filter((n) => !own.has(n));
-    let mine = filters.categories.filter((n) => own.has(n) && n !== cat.name);
-    if (subName == null) mine = [cat.name];
-    else {
-      mine = mine.includes(subName) ? mine.filter((n) => n !== subName) : [...mine, subName];
-      if (!mine.length) mine = [cat.name];
+    if (subName == null || filters.categories[0] === subName) {
+      handleFiltersChange({ ...filters, categories: [cat.name] });
+    } else {
+      handleFiltersChange({ ...filters, categories: [subName] });
     }
-    handleFiltersChange({ ...filters, categories: [...rest, ...mine] });
   };
 
   const activeFilterCount = [filters.categories.length > 0, !!filters.priceRange, !!filters.sortBy, !!filters.customizable].filter(Boolean).length;
@@ -613,7 +623,7 @@ const ProductListing = () => {
     ...(filteredProducts.length > 0 && {
       mainEntity: {
         "@type": "ItemList",
-        numberOfItems: filteredProducts.length,
+        numberOfItems: totalProducts ?? filteredProducts.length,
         itemListElement: filteredProducts.slice(0, 10).map((p, i) => ({
           "@type": "ListItem",
           position: i + 1,
@@ -643,14 +653,14 @@ const ProductListing = () => {
           <TextField
             size="small"
             placeholder="Search products…"
-            value={filters.searchTerm}
-            onChange={(e) => handleFiltersChange({ ...filters, searchTerm: e.target.value })}
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
             slotProps={{
               htmlInput: { "aria-label": "Search products" },
               input: {
                 startAdornment: <InputAdornment position="start"><FiSearch size={15} color="#94a3b8" /></InputAdornment>,
-                endAdornment: filters.searchTerm
-                  ? <InputAdornment position="end"><IconButton size="small" onClick={() => handleFiltersChange({ ...filters, searchTerm: "" })} aria-label="Clear search"><FiX size={14} /></IconButton></InputAdornment>
+                endAdornment: searchInput
+                  ? <InputAdornment position="end"><IconButton size="small" onClick={() => { setSearchInput(""); handleFiltersChange({ ...filters, searchTerm: "" }); }} aria-label="Clear search"><FiX size={14} /></IconButton></InputAdornment>
                   : null,
               },
             }}
@@ -675,9 +685,9 @@ const ProductListing = () => {
               Cart ({totalCartItems}) · Checkout
             </Button>
           )}
-          {!loading && products?.length > 0 && (
+          {!loading && totalProducts != null && (
             <Typography variant="caption" sx={{ color: "text.secondary", whiteSpace: "nowrap", ml: "auto !important", display: { xs: "none", sm: "block" } }}>
-              {filteredProducts.length}{filteredProducts.length !== (products?.length || 0) && ` of ${products?.length || 0}`} results
+              {totalProducts} result{totalProducts !== 1 ? "s" : ""}
             </Typography>
           )}
         </Stack>
@@ -692,7 +702,7 @@ const ProductListing = () => {
       }}>
         <CategoryCircles
           categories={activeCategories}
-          products={products}
+          products={circleProducts}
           selectedSet={selectedCategorySet}
           expandedId={expandedCatId}
           onClear={() => { setExpandedCatId(null); handleFiltersChange({ ...filters, categories: [] }); }}
@@ -813,9 +823,9 @@ const ProductListing = () => {
               <Typography variant="h5" component="h1" sx={{ fontWeight: 800, color: "#1c1917", lineHeight: 1 }}>
                 Products
               </Typography>
-              {!loading && products?.length > 0 && (
+              {!loading && totalProducts != null && (
                 <Typography variant="caption" sx={{ color: "text.secondary" }}>
-                  {filteredProducts.length} item{filteredProducts.length !== 1 ? "s" : ""}
+                  {totalProducts} item{totalProducts !== 1 ? "s" : ""}
                 </Typography>
               )}
             </Box>
@@ -844,7 +854,7 @@ const ProductListing = () => {
         ) : (
           <>
             {/* No filter results */}
-            {filteredProducts.length === 0 && (products?.length || 0) > 0 && (
+            {filteredProducts.length === 0 && hasActiveFilters && (
               <Box sx={{ textAlign: "center", py: 10 }}>
                 <Box sx={{ width: 80, height: 80, borderRadius: "50%", bgcolor: "rgba(210, 78, 51,0.06)", display: "flex", alignItems: "center", justifyContent: "center", mx: "auto", mb: 2 }}>
                   <FiSearch size={32} color={ROSE} />
@@ -861,7 +871,7 @@ const ProductListing = () => {
             )}
 
             {/* Empty store */}
-            {(products?.length || 0) === 0 && !error && (
+            {(products?.length || 0) === 0 && !hasActiveFilters && !error && (
               <Box sx={{ textAlign: "center", py: 10 }}>
                 <Box sx={{ width: 80, height: 80, borderRadius: "50%", bgcolor: "rgba(210, 78, 51,0.06)", display: "flex", alignItems: "center", justifyContent: "center", mx: "auto", mb: 2 }}>
                   <FiPackage size={32} color={ROSE} />

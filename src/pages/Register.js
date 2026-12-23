@@ -190,7 +190,7 @@ export default function Register() {
   const validateSQ = () => {
     const errs = sq.map((q) => {
       if (q.questionIndex === "") return "Please select a question.";
-      if (!q.answer || q.answer.trim().length < 2) return "Answer must be at least 2 characters.";
+      if (!q.answer || q.answer.trim().length < 4) return "Answer must be at least 4 characters.";
       return "";
     });
     if (sq[0].questionIndex !== "" && sq[0].questionIndex === sq[1].questionIndex) {
@@ -517,8 +517,8 @@ export default function Register() {
                         errs[i] = "";
                         setSqErrors(errs);
                       }}
-                      error={!!(sqErrors[i] && sq[i].answer.trim().length < 2)}
-                      helperText={sqErrors[i] || ""}
+                      error={!!(sqErrors[i] && sq[i].answer.trim().length < 4)}
+                      helperText={sqErrors[i] || "At least 4 characters."}
                       autoComplete="off"
                       slotProps={{ htmlInput: { autoCapitalize: "none", autoCorrect: "off" } }}
                     />

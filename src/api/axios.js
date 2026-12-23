@@ -1,7 +1,18 @@
 import axios from "axios";
 
+// API origin. In production this MUST be set (Vercel env) to the backend
+// origin; when unset we fall back to same-origin relative URLs (which the
+// Vite dev proxy forwards to localhost:5000) instead of producing
+// "undefined/api/..." URLs, and warn loudly so misconfiguration is visible.
+export const API_BASE_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+if (!API_BASE_URL && import.meta.env.PROD) {
+  console.error(
+    "[config] VITE_API_URL is not set — API calls will go to this site's origin and likely fail. Set VITE_API_URL to the backend origin and redeploy.",
+  );
+}
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: API_BASE_URL || undefined,
   headers: {
     "Content-Type": "application/json",
   },
@@ -32,7 +43,7 @@ async function ensureCsrfToken() {
   }
   try {
     const res = await axios.get(
-      `${import.meta.env.VITE_API_URL}/api/auth/csrf-token`,
+      `${API_BASE_URL}/api/auth/csrf-token`,
       { withCredentials: true },
     );
     csrfToken = res.data.csrfToken;
@@ -154,7 +165,7 @@ api.interceptors.response.use(
         // token by hand — the backend rejects POSTs without it (403).
         const csrf = await ensureCsrfToken();
         const refreshRes = await axios.post(
-          `${import.meta.env.VITE_API_URL}/api/auth/refresh-token`,
+          `${API_BASE_URL}/api/auth/refresh-token`,
           {},
           {
             withCredentials: true,
