@@ -48,6 +48,8 @@ const Orders = lazy(() => import("./pages/Orders"));
 const Account = lazy(() => import("./pages/Account"));
 import ProtectedRoute from "./components/ProtectedRoute";
 import ScrollToTop from "./components/ScrollToTop";
+import RouteProgressBar from "./components/RouteProgressBar";
+import { scheduleIdlePrefetch } from "./utils/prefetch";
 import AdminRoute from "./components/AdminRoute";
 const AdminDashboard = lazy(() => import("./components/admin/Dashboard"));
 const UsersList = lazy(() => import("./components/users/users"));
@@ -126,6 +128,14 @@ function App() {
   // Order status modal — shown when admin pushes a status change via SSE
   const [orderStatusEvent, setOrderStatusEvent] = useState(null);
   const closeOrderModal = useCallback(() => setOrderStatusEvent(null), []);
+
+  // Warm the main shop route chunks (listing/PDP, then checkout/login) once
+  // the browser is idle, so navigation rarely waits on a chunk download.
+  // Skipped pre-launch and under Data Saver (handled in scheduleIdlePrefetch).
+  useEffect(() => {
+    if (launchLocked) return undefined;
+    return scheduleIdlePrefetch();
+  }, [launchLocked]);
 
   // index.jsx dispatches fetchCurrentUser before React mounts — no need to repeat it here.
 
@@ -317,6 +327,10 @@ function App() {
           <HelmetProvider>
             <Router>
               <ScrollToTop />
+              {/* Route-change feedback: RR v7 transitions keep the old page
+                  visible while a lazy chunk loads, so Suspense fallbacks
+                  alone give the user no sign their click registered. */}
+              <RouteProgressBar />
               <Suspense
                 fallback={<LoadingFallback message="Loading application..." />}
               >

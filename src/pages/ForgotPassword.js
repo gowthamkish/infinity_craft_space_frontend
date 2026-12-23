@@ -1,4 +1,4 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { ToastContext } from "../context/ToastContext";
 import SEOHead, { SEO_CONFIG } from "../components/SEOHead";
@@ -149,6 +149,17 @@ export default function ForgotPassword() {
   const [identifier, setIdentifier] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const identifierRef = useRef(null);
+
+  // Focus without scrolling (the autoFocus attribute scrolls the page to
+  // the field on mount, fighting ScrollToTop) and only where there's a
+  // real keyboard — on touch it would raise the on-screen keyboard
+  // before the user has read anything.
+  useEffect(() => {
+    if (window.matchMedia?.("(pointer: fine)").matches) {
+      identifierRef.current?.focus({ preventScroll: true });
+    }
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -237,7 +248,7 @@ export default function ForgotPassword() {
                 type="text"
                 fullWidth
                 required
-                autoFocus
+                inputRef={identifierRef}
                 autoComplete="username email"
                 placeholder="you@example.com or your username"
                 value={identifier}

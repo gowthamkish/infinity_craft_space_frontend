@@ -1,0 +1,52 @@
+/* Slim route-change progress bar — fixed above the header, never interactive. */
+.route-progress {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  height: 3px;
+  width: 0;
+  z-index: 10000; /* above sticky header (z ~1100) and listing bars */
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--primary, #d24e33),
+    var(--primary-dark, #b8412a)
+  );
+  box-shadow: 0 1px 6px var(--primary-glow, rgba(210, 78, 51, 0.35));
+  border-radius: 0 3px 3px 0;
+  /* Trickle toward 85% and hold there until the route commits. */
+  animation: route-progress-trickle 6s cubic-bezier(0.1, 0.7, 0.1, 1) forwards;
+}
+
+.route-progress--completing {
+  animation: none;
+  width: 100%;
+  opacity: 0;
+  transition:
+    width 180ms ease-out,
+    opacity 220ms ease-out 80ms;
+}
+
+@keyframes route-progress-trickle {
+  0% {
+    width: 0;
+  }
+  25% {
+    width: 45%;
+  }
+  55% {
+    width: 68%;
+  }
+  100% {
+    width: 85%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-progress {
+    animation-duration: 0.01s;
+  }
+  .route-progress--completing {
+    transition: opacity 120ms ease-out;
+  }
+}

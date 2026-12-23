@@ -31,6 +31,7 @@ import {
 } from "../services/accountApi";
 import { errMsg } from "../app/baseApi";
 import { onImgError } from "../utils/imageFallback";
+import { buildCloudinaryUrl } from "../components/OptimizedImage";
 import SEOHead, {
   generateProductStructuredData,
   generateBreadcrumbStructuredData,
@@ -123,6 +124,96 @@ function PDPSkeleton() {
             <Skeleton variant="text" width="50%" height={44} />
             <Skeleton variant="text" width={110} height={26} />
             <Skeleton variant="text" width="100%" height={1} />
+            <Skeleton variant="text" width="100%" height={16} />
+            <Skeleton variant="text" width="90%" height={16} />
+            <Skeleton variant="text" width="70%" height={16} />
+            <Skeleton variant="rounded" width="100%" height={48} sx={{ borderRadius: "12px", mt: 1 }} />
+            <Skeleton variant="rounded" width="100%" height={48} sx={{ borderRadius: "12px" }} />
+          </Stack>
+        </Grid>
+      </Grid>
+    </Box>
+  );
+}
+
+// ─── Instant preview ─────────────────────────────────────────────────────────
+// When the shopper arrives from a listing/home grid, that product is already
+// in the RTK Query cache. Render its image/name/price immediately while the
+// authoritative detail fetch (stock, variants, reviews…) completes, instead
+// of a full skeleton. Buy actions stay skeletonised: listing data must never
+// drive a purchase decision.
+function PDPPreview({ product }) {
+  const rawImage = product.images?.[0]?.url || product.image?.url || product.image || null;
+  const imageUrl = rawImage ? buildCloudinaryUrl(rawImage, 900) || rawImage : null;
+  const hasDiscount = product.compareAtPrice > product.price;
+  return (
+    <Box sx={{ mt: 2 }} aria-busy="true">
+      <Grid container spacing={4} sx={{ alignItems: "flex-start" }}>
+        <Grid size={{ xs: 12, md: 7 }}>
+          <Paper
+            elevation={0}
+            style={{ aspectRatio: "4/5" }}
+            sx={{
+              position: "relative", borderRadius: "12px", bgcolor: "#fff",
+              overflow: "hidden", border: `0.5px solid ${BORDER}`,
+            }}
+          >
+            {imageUrl ? (
+              <Box
+                component="img"
+                src={imageUrl}
+                alt={product.name}
+                fetchPriority="high"
+                loading="eager"
+                onError={onImgError}
+                sx={{ width: "100%", height: "100%", objectFit: "contain", p: { xs: 2, md: 3 } }}
+              />
+            ) : (
+              <Skeleton variant="rectangular" width="100%" height="100%" />
+            )}
+          </Paper>
+          <Stack direction="row" spacing={1} sx={{ mt: 1.5 }}>
+            {[0, 1, 2].map((i) => (
+              <Skeleton key={i} variant="rectangular" width={68} height={68} sx={{ borderRadius: "8px", flexShrink: 0 }} />
+            ))}
+          </Stack>
+        </Grid>
+        <Grid size={{ xs: 12, md: 5 }}>
+          <Stack spacing={2}>
+            {product.category && (
+              <Chip
+                label={product.category}
+                size="small"
+                sx={{
+                  alignSelf: "flex-start", bgcolor: PRIMARY_BG, color: PRIMARY,
+                  border: "1px solid rgba(210, 78, 51,0.2)", fontWeight: 500, ...T.badge,
+                }}
+              />
+            )}
+            <Typography
+              component="h1"
+              sx={{ fontSize: "1.5rem", fontWeight: 600, color: "text.primary", lineHeight: 1.3, overflowWrap: "anywhere" }}
+            >
+              {product.name}
+            </Typography>
+            {product.price != null && (
+              <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", gap: 1.25 }}>
+                <Typography sx={{ fontSize: "1.875rem", fontWeight: 700, color: PRIMARY, lineHeight: 1, letterSpacing: "-0.02em" }}>
+                  ₹{product.price.toLocaleString("en-IN")}
+                </Typography>
+                {hasDiscount && (
+                  <Typography sx={{ fontSize: "1.0625rem", color: "#94a3b8", textDecoration: "line-through", lineHeight: 1 }}>
+                    ₹{product.compareAtPrice.toLocaleString("en-IN")}
+                  </Typography>
+                )}
+              </Stack>
+            )}
+            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+              <DotsLoader size="sm" />
+              <Typography sx={{ ...T.supporting, color: "text.secondary" }}>
+                Loading full details…
+              </Typography>
+            </Stack>
             <Skeleton variant="text" width="100%" height={16} />
             <Skeleton variant="text" width="90%" height={16} />
             <Skeleton variant="text" width="70%" height={16} />
@@ -248,6 +339,28 @@ const ProductDetail = () => {
   } = useGetProductQuery(id, { skip: !id, refetchOnFocus: true });
   const loading = productFetching && !product;
   const error = productError ? errMsg(productError, "Failed to load product") : null;
+  // Instant-preview source: the same product as already cached by a listing /
+  // home grid query (productFeed pages, getProducts, recommendation lists).
+  // Only used while the detail fetch is in flight; never for buying logic.
+  const previewProduct = useSelector((state) => {
+    if (!id || product) return null;
+    for (const query of Object.values(state.api?.queries || {})) {
+      const data = query?.data;
+      if (!data) continue;
+      const lists = data.pages
+        ? data.pages.map((page) => page?.products || [])
+        : data.products
+          ? [data.products]
+          : Array.isArray(data)
+            ? [data]
+            : [];
+      for (const list of lists) {
+        const hit = list.find((p) => p && (p._id === id || p.slug === id));
+        if (hit) return hit;
+      }
+    }
+    return null;
+  });
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [showImageModal, setShowImageModal] = useState(false);
   const [wishlistLoading, setWishlistLoading] = useState(false);
@@ -307,8 +420,10 @@ const ProductDetail = () => {
 
   useEffect(() => {
     if (!thumbsRef.current) return;
-    const active = thumbsRef.current.querySelector("[data-active='true']");
-    active?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+    const strip = thumbsRef.current;
+    const active = strip.querySelector("[data-active='true']");
+    // Scroll the thumbnail strip only — scrollIntoView can drag the window.
+    if (active) strip.scrollTo({ left: active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2, behavior: "smooth" });
   }, [selectedImageIndex]);
 
   const handleAddToCart = async () => {
@@ -410,7 +525,7 @@ const ProductDetail = () => {
         <Suspense fallback={null}><Header /></Suspense>
         <Box sx={{ bgcolor: "#fafaf9", minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" }, pb: 5 }}>
           <Container maxWidth="lg" sx={{ pt: { xs: 3, md: 4 }, pb: 10 }}>
-            <PDPSkeleton />
+            {previewProduct ? <PDPPreview product={previewProduct} /> : <PDPSkeleton />}
           </Container>
         </Box>
       </>

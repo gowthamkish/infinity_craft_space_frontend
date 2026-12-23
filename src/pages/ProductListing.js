@@ -28,6 +28,7 @@ import {
 import SEOHead, { SEO_CONFIG } from "../components/SEOHead";
 import { trackAddToCart, trackRemoveFromCart } from "../utils/analytics";
 import { buildProductFeedParams } from "../utils/productFeedParams";
+import { useProductPrefetch, preloadImageCarouselModal } from "../utils/prefetch";
 
 const Header             = lazy(() => import("../components/Header"));
 const ImageCarouselModal = lazy(() => import("../components/ImageCarouselModal"));
@@ -113,6 +114,48 @@ const SkeletonCard = () => (
   </Box>
 );
 
+/* ── Quick-view loading overlay ──────────────────────────────────────────
+   ImageCarouselModal is lazy; with a null Suspense fallback a quick-view
+   tap appeared to do nothing until its chunk arrived. Show an immediate,
+   dismissible loading state instead. */
+const QuickViewLoading = ({ onClose }) => (
+  <Box
+    role="dialog"
+    aria-modal="true"
+    aria-label="Loading product images"
+    aria-busy="true"
+    sx={{
+      position: "fixed", inset: 0, zIndex: 1300,
+      bgcolor: "rgba(0,0,0,0.55)",
+      display: "flex", alignItems: "center", justifyContent: "center",
+      p: 2,
+    }}
+    onClick={onClose}
+  >
+    <Box
+      sx={{
+        position: "relative", bgcolor: "#fff", borderRadius: 3,
+        px: 4, py: 3.5, display: "flex", flexDirection: "column",
+        alignItems: "center", gap: 1.5, minWidth: 200,
+      }}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <IconButton
+        size="small"
+        onClick={onClose}
+        aria-label="Close quick view"
+        sx={{ position: "absolute", top: 4, right: 4, width: 40, height: 40, color: "#57534e" }}
+      >
+        <FiX size={18} />
+      </IconButton>
+      <CircularProgress size={28} sx={{ color: ROSE }} />
+      <Typography sx={{ fontSize: "0.875rem", fontWeight: 600, color: "#1c1917" }}>
+        Loading images…
+      </Typography>
+    </Box>
+  </Box>
+);
+
 /* ── Product Card ────────────────────────────────────────────────────── */
 const ProductCard = React.memo(({
   product, quantityInCart, onAddToCart, onRemoveFromCart,
@@ -120,6 +163,9 @@ const ProductCard = React.memo(({
 }) => {
   const navigate = useNavigate();
   const isAuthenticated = useSelector((s) => !!s.auth.user);
+  // Warm the PDP chunk + product detail fetch on hover/pointerdown/focus so
+  // "View details" navigates to an already-loading (or loaded) page.
+  const prefetchHandlers = useProductPrefetch(product._id);
   const [cartLoading, setCartLoading] = useState(false);
   const [wishlistLoading, setWishlistLoading] = useState(false);
   // Optimistic: the heart flips instantly via the shared wishlist cache; rolled back on failure.
@@ -180,6 +226,7 @@ const ProductCard = React.memo(({
 
   return (
     <Box
+      {...prefetchHandlers}
       sx={{
         borderRadius: 3,
         overflow: "hidden",
@@ -227,6 +274,8 @@ const ProductCard = React.memo(({
         {/* Hover overlay */}
         <Box
           className="card-overlay"
+          onPointerDown={preloadImageCarouselModal}
+          onMouseEnter={preloadImageCarouselModal}
           onClick={() => onImageClick?.(product)}
           sx={{
             position: "absolute", inset: 0, bgcolor: "rgba(0,0,0,0.36)",
@@ -462,7 +511,7 @@ const ProductListing = () => {
   // Header search icon links here with ?focus=search — only then raise the keyboard.
   const focusSearch = searchParams.get("focus") === "search";
   useEffect(() => {
-    if (focusSearch) searchInputRef.current?.focus();
+    if (focusSearch) searchInputRef.current?.focus({ preventScroll: true });
   }, [focusSearch]);
   const urlKey = searchParams.toString();
   const lastUrlKey = useRef(urlKey);
@@ -937,7 +986,15 @@ const ProductListing = () => {
       </Box>
 
       {/* ── Image Modal ────────────────────────────────────────────── */}
-      <Suspense fallback={null}>
+      <Suspense
+        fallback={
+          showImageModal ? (
+            <QuickViewLoading
+              onClose={() => { setShowImageModal(false); setSelectedProduct(null); }}
+            />
+          ) : null
+        }
+      >
         <ImageCarouselModal
           show={showImageModal}
           onHide={() => { setShowImageModal(false); setSelectedProduct(null); }}
