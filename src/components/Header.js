@@ -21,6 +21,7 @@ import {
   FiX,
   FiBell,
   FiBookOpen,
+  FiSearch,
 } from "react-icons/fi";
 import { useEffect, useRef, useState } from "react";
 import api from "../api/axios";
@@ -72,14 +73,8 @@ function Header() {
     navigate("/login");
   };
 
-  const handleCartClick = () => {
-    if (!isAuthenticated) {
-      localStorage.setItem("redirectAfterLogin", "/checkout");
-      navigate("/login");
-    } else {
-      navigate("/checkout");
-    }
-  };
+  // Guests can view their cart and check out — never bounce them to login here.
+  const handleCartClick = () => navigate("/checkout");
 
   const handleBrandClick = () => navigate(user?.isAdmin ? "/admin/dashboard" : "/");
 
@@ -202,6 +197,15 @@ function Header() {
 
           {/* Actions */}
           <Box sx={{ display: "flex", alignItems: "center", gap: 1, ml: { xs: 0, lg: "auto" } }}>
+
+            {/* Search — mobile/tablet (desktop nav + listing search cover lg+) */}
+            {!user?.isAdmin && (
+              <IconButton sx={{ ...iconBtnSx, display: { xs: "flex", lg: "none" } }}
+                onClick={() => navigate("/products?focus=search")}
+                aria-label="Search products">
+                <FiSearch size={20} />
+              </IconButton>
+            )}
 
             {/* Cart */}
             {!user?.isAdmin && (

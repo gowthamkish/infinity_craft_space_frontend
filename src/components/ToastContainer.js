@@ -36,6 +36,15 @@ const Toast = ({ toast, onClose }) => {
       <div className="toast-content">
         {toast.title && <p className="toast-title">{toast.title}</p>}
         {toast.message && <p className="toast-message">{toast.message}</p>}
+        {toast.action?.label && (
+          <button
+            type="button"
+            className="toast-action"
+            onClick={() => { toast.action.onClick?.(); onClose(toast.id); }}
+          >
+            {toast.action.label}
+          </button>
+        )}
       </div>
 
       <button

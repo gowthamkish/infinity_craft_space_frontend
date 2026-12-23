@@ -8,7 +8,7 @@ export const ToastProvider = ({ children }) => {
 
   const addToast = useCallback(
     (message, options = {}) => {
-      const { type = "info", duration = 3000, title = "" } = options;
+      const { type = "info", duration = 3000, title = "", action = null } = options;
 
       const toastId = toastIdCounter + 1;
       setToastIdCounter(toastId);
@@ -19,6 +19,7 @@ export const ToastProvider = ({ children }) => {
         type,
         title,
         duration,
+        action, // optional { label, onClick } rendered as a button in the toast
       };
 
       setToasts((prev) => [...prev, newToast]);

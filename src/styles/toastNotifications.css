@@ -59,7 +59,7 @@
   align-items: flex-start;
   gap: 0.75rem;
   padding: 0.875rem 1rem;
-  min-width: 300px;
+  min-width: min(300px, calc(100vw - 2.5rem));
   max-width: 400px;
   background: var(--bg-primary);
   border-radius: var(--radius-lg, 12px);
@@ -155,8 +155,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
   background: none;
   border: none;
   color: var(--text-muted, #8a8c85);
@@ -171,6 +171,24 @@
   background: var(--bg-secondary, #f7f4ee);
   color: var(--text-primary, #232420);
 }
+
+/* ── Action button (e.g. "View cart") ───────────────────────── */
+.toast-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 0.5rem;
+  padding: 0 0.875rem;
+  background: none;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-sm, 6px);
+  color: var(--primary, #d24e33);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.toast-action:hover { background: rgba(210, 78, 51, 0.08); }
 
 /* ── Progress bar ───────────────────────────────────────────── */
 .toast-progress {

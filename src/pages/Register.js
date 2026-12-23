@@ -173,6 +173,7 @@ export default function Register() {
   const navigate = useNavigate();
 
   const strength = getStrength(form.password);
+  const missing = [!form.username && "a username", !form.email && "your email", !form.password && "a password"].filter(Boolean);
 
   const clearFieldError = (field) =>
     setValidationErrors((prev) => ({ ...prev, [field]: "" }));
@@ -247,7 +248,7 @@ export default function Register() {
         canonical={`${SEO_CONFIG.SITE_URL}/register`}
       />
 
-      <Box sx={{ display: "flex", minHeight: "100vh", bgcolor: "background.default" }}>
+      <Box sx={{ display: "flex", minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" }, bgcolor: "background.default" }}>
         <BrandPanel
           title="Join our creative community"
           subtitle="Get access to thousands of premium craft products and exclusive member perks."
@@ -302,7 +303,8 @@ export default function Register() {
                   onChange={(e) => { setForm({ ...form, username: e.target.value }); clearFieldError("username"); }}
                   onBlur={() => setTouched((p) => ({ ...p, username: true }))}
                   error={!!(touched.username && validationErrors.username)}
-                  helperText={touched.username && validationErrors.username ? validationErrors.username : ""}
+                  helperText={touched.username && validationErrors.username ? validationErrors.username : "3+ characters — letters, numbers or underscores."}
+                  slotProps={{ inputLabel: { shrink: true } }}
                   sx={{ mb: 2 }}
                 />
 
@@ -318,6 +320,7 @@ export default function Register() {
                   onBlur={() => setTouched((p) => ({ ...p, email: true }))}
                   error={!!(touched.email && validationErrors.email)}
                   helperText={touched.email && validationErrors.email ? validationErrors.email : ""}
+                  slotProps={{ inputLabel: { shrink: true } }}
                   sx={{ mb: 2 }}
                 />
 
@@ -334,6 +337,7 @@ export default function Register() {
                   error={!!(touched.password && validationErrors.password)}
                   helperText={touched.password && validationErrors.password ? validationErrors.password : ""}
                   slotProps={{
+                    inputLabel: { shrink: true },
                     input: {
                       endAdornment: (
                         <InputAdornment position="end">
@@ -373,8 +377,8 @@ export default function Register() {
                   </Box>
                 )}
 
-                {/* Requirements checklist */}
-                {form.password && (
+                {/* Requirements checklist — visible up front, matches backend rules */}
+                {(
                   <Box
                     sx={{
                       display: "grid",
@@ -424,6 +428,11 @@ export default function Register() {
                 >
                   Continue →
                 </Button>
+                {missing.length > 0 && (
+                  <Typography variant="caption" sx={{ display: "block", textAlign: "center", color: "text.secondary", mb: 1 }}>
+                    Add {missing.join(", ")} to continue.
+                  </Typography>
+                )}
 
                 <Divider sx={{ my: 1.5 }}>
                   <Typography variant="caption" sx={{ color: "text.secondary" }}>or</Typography>
@@ -480,6 +489,8 @@ export default function Register() {
 
                     <TextField
                       select
+                      label="Choose a question"
+                      slotProps={{ inputLabel: { shrink: true } }}
                       fullWidth
                       value={sq[i].questionIndex}
                       onChange={(e) => {
@@ -506,6 +517,7 @@ export default function Register() {
                     </TextField>
 
                     <TextField
+                      label="Your answer"
                       fullWidth
                       placeholder="Type your answer"
                       value={sq[i].answer}
@@ -520,7 +532,7 @@ export default function Register() {
                       error={!!(sqErrors[i] && sq[i].answer.trim().length < 4)}
                       helperText={sqErrors[i] || "At least 4 characters."}
                       autoComplete="off"
-                      slotProps={{ htmlInput: { autoCapitalize: "none", autoCorrect: "off" } }}
+                      slotProps={{ inputLabel: { shrink: true }, htmlInput: { autoCapitalize: "none", autoCorrect: "off" } }}
                     />
                   </Box>
                 ))}

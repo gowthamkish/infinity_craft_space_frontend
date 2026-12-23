@@ -5,7 +5,6 @@
 .to-page {
   background: var(--ics-bg, #f7f4ee);
   min-height: 100vh;
-  padding-top: var(--navbar-height, 70px);
   padding-bottom: 4rem;
 }
 
@@ -169,3 +168,13 @@
   .to-card-body { padding: 1.25rem; }
   .to-actions { margin-bottom: 1.25rem; }
 }
+
+/* Guest tracking verification */
+.to-guest-label { display: block; font-weight: 600; margin: 1rem 0 0.4rem; }
+.to-guest-input {
+  width: 100%; box-sizing: border-box; min-height: 48px;
+  padding: 0.7rem 0.9rem; margin-bottom: 1rem;
+  font-size: 16px; /* prevents iOS auto-zoom */
+  border: 1px solid var(--border-color, #d8d0c2); border-radius: 10px;
+}
+.to-guest-error { color: #b3261e; margin: 0 0 1rem; }

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import {
   Dialog, DialogTitle, DialogContent, DialogActions,
   Alert, Button, Box, Typography, Stack,
@@ -62,6 +63,7 @@ const IOSInstallModal = ({ open, onClose }) => (
 );
 
 const PWAInstallPrompt = () => {
+  const { pathname } = useLocation();
   const [deferredPrompt,    setDeferredPrompt]    = useState(null);
   const [showInstallPrompt, setShowInstallPrompt] = useState(false);
   const [isIOS,             setIsIOS]             = useState(false);
@@ -134,6 +136,8 @@ const PWAInstallPrompt = () => {
     }
   };
 
+  // Never cover the buy/checkout CTAs: suppress on checkout and product pages.
+  if (pathname === "/checkout" || pathname.startsWith("/checkout/") || pathname.startsWith("/product/")) return null;
   if (!showInstallPrompt) return null;
 
   return (

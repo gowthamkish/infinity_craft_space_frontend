@@ -14,6 +14,7 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import SendIcon from "@mui/icons-material/Send";
 import DeleteOutlineIcon from "@mui/icons-material/Delete";
+import { useLocation } from "react-router-dom";
 import { useChat } from "./useChat";
 import ChatMessage from "./ChatMessage";
 
@@ -39,6 +40,7 @@ const PANEL_WIDTH  = 370;
 const PANEL_HEIGHT = 540;
 
 export default function ChatWidget() {
+  const { pathname } = useLocation();
   const theme    = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
@@ -54,7 +56,11 @@ export default function ChatWidget() {
   }, [messages, open]);
 
   useEffect(() => {
-    if (open) setTimeout(() => inputRef.current?.focus(), 150);
+    // Only autofocus where there's a real keyboard — on touch devices it
+    // raises the on-screen keyboard before the user has read anything.
+    if (open && window.matchMedia?.("(pointer: fine)").matches) {
+      setTimeout(() => inputRef.current?.focus(), 150);
+    }
   }, [open]);
 
   const handleSend = useCallback(() => {
@@ -66,6 +72,9 @@ export default function ChatWidget() {
   const handleKeyDown = (e) => {
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); }
   };
+
+  // Keep checkout clear of the FAB/panel so it never covers form fields or CTAs.
+  if (pathname === "/checkout" || pathname.startsWith("/checkout/")) return null;
 
   const PRIMARY      = theme.palette.primary.main;
   const PRIMARY_DARK = theme.palette.primary.dark;

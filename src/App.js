@@ -47,6 +47,7 @@ const Checkout = lazy(() => import("./pages/Checkout"));
 const Orders = lazy(() => import("./pages/Orders"));
 const Account = lazy(() => import("./pages/Account"));
 import ProtectedRoute from "./components/ProtectedRoute";
+import ScrollToTop from "./components/ScrollToTop";
 import AdminRoute from "./components/AdminRoute";
 const AdminDashboard = lazy(() => import("./components/admin/Dashboard"));
 const UsersList = lazy(() => import("./components/users/users"));
@@ -315,6 +316,7 @@ function App() {
         <ErrorBoundary>
           <HelmetProvider>
             <Router>
+              <ScrollToTop />
               <Suspense
                 fallback={<LoadingFallback message="Loading application..." />}
               >
@@ -554,7 +556,7 @@ function App() {
                     }
                   />
 
-                  {/* Track Order (protected) */}
+                  {/* Track Order (owner, or guest with email/phone verification) */}
                   <Route
                     path="/track/:orderId"
                     element={
@@ -564,9 +566,7 @@ function App() {
                             <LoadingFallback message="Loading tracking..." />
                           }
                         >
-                          <ProtectedRoute>
-                            <TrackOrder />
-                          </ProtectedRoute>
+                          <TrackOrder />
                         </Suspense>
                       </RouteErrorBoundary>
                     }
@@ -587,6 +587,9 @@ function App() {
                       </RouteErrorBoundary>
                     }
                   />
+                  {/* Checkout is public: guests can review their cart and
+                      check out without an account (guest details are
+                      collected in the shipping step). */}
                   <Route
                     path="/checkout"
                     element={
@@ -596,9 +599,7 @@ function App() {
                             <LoadingFallback message="Loading checkout..." />
                           }
                         >
-                          <ProtectedRoute>
-                            <Checkout />
-                          </ProtectedRoute>
+                          <Checkout />
                         </Suspense>
                       </RouteErrorBoundary>
                     }

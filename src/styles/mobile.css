@@ -48,9 +48,17 @@
     padding: 0.75rem !important;
   }
 
-  /* Mobile form improvements */
+  /* Mobile form improvements.
+     iOS Safari auto-zooms when a focused field's font-size is under 16px,
+     so every input/select/textarea gets at least 16px at mobile widths. */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
   .form-control {
-    font-size: var(--font-size-base); /* Prevents zoom on iOS */
+    font-size: 16px; /* >=16px prevents iOS focus zoom */
     border-radius: 8px;
     padding: 0.5rem 0.6rem !important;
   }
@@ -268,6 +276,7 @@
 @media (display-mode: standalone) and (max-width: 768px) {
   .android-pwa .main-container {
     min-height: calc(100vh - 70px);
+    min-height: calc(100dvh - 70px);
   }
 }
 
@@ -333,7 +342,7 @@
 /* Offline styles */
 .offline-indicator {
   position: fixed;
-  top: 70px;
+  top: var(--navbar-height, 61px);
   left: 0;
   right: 0;
   background: var(--secondary, #0f9488);

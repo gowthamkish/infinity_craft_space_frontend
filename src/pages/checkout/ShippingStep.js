@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import {
-  FiMapPin, FiBookmark, FiArrowRight, FiArrowLeft, FiTruck, FiTrash2, FiCheck,
+  FiMapPin, FiBookmark, FiArrowRight, FiArrowLeft, FiTruck, FiTrash2, FiCheck, FiUser,
 } from "react-icons/fi";
 import { FreeShippingBar, Card, Alert, SummaryItems, Row, Total, HelpCard, Spinner, inr } from "./ui";
 import { isCustomItem } from "../../components/CheckoutDeliveryPanel";
 import { isFreeShipping } from "../../config/offers";
+import { validateGuestDetails, normalizeGuestPhone } from "../../utils/guestCheckout";
 
 // ── Shipping zone data ────────────────────────────────────────────────
 const ROAD_ZONES = {
@@ -210,6 +211,11 @@ export const ShippingStep = ({
   onShippingRateSelected,
   discount = 0,
   couponCode = null,
+  isGuest = false,
+  guestDetails = { name: "", email: "" },
+  onGuestDetailsChange,
+  onGuestLoginClick,
+  registerStickyAction,
 }) => {
   const phoneInputRef = useRef(null);
   const itiRef = useRef(null);
@@ -217,6 +223,12 @@ export const ShippingStep = ({
   const [pincodeLoading, setPincodeLoading] = useState(false);
   const [pincodeAutoFilled, setPincodeAutoFilled] = useState(false);
   const [pincodeError, setPincodeError] = useState(null);
+  const [guestTouched, setGuestTouched] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const guestErrors = isGuest
+    ? validateGuestDetails({ ...guestDetails, phone: shippingAddress.phone })
+    : {};
+  const showGuestError = (field) => guestTouched[field] && guestErrors[field];
 
   const fetchPincodeDetails = useCallback(async (pin) => {
     setPincodeLoading(true);
@@ -360,31 +372,144 @@ export const ShippingStep = ({
       itiRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shippingAddress.country, setShippingAddress]);
+  }, [shippingAddress.country, setShippingAddress, isGuest]);
 
   const validatePhone = () => {
     const input = phoneInputRef.current;
     if (!input || !input.value) return false;
     const ph = input.value.toString().trim();
-    const fallback = /^[6-9]\d{9}$/.test(ph);
+    // Tolerates +91/spaces (autofill) as well as the bare 10 digits iti shows
+    const fallback = normalizeGuestPhone(ph) !== null;
     if (itiRef.current) { try { return itiRef.current.isValidNumber() || fallback; } catch { return fallback; } }
     return fallback;
   };
 
   const handleSubmit = async (e) => {
     if (e) { e.preventDefault(); e.stopPropagation(); }
+    if (submitting) return;
+    if (isGuest && Object.keys(guestErrors).length > 0) {
+      setGuestTouched({ name: true, email: true, phone: true });
+      setLocalError(Object.values(guestErrors)[0]);
+      return;
+    }
     if (!validatePhone()) { setLocalError("Please enter a valid 10-digit Indian phone number"); return; }
     setLocalError(null);
-    if (saveAddressToBook) await handleSaveAddress();
-    proceedToPayment();
+    setSubmitting(true);
+    try {
+      if (!isGuest && saveAddressToBook) await handleSaveAddress();
+      proceedToPayment();
+    } finally {
+      setSubmitting(false);
+    }
   };
+
+  // Let the mobile sticky bar (owned by Checkout.js) mirror this step's
+  // primary action. Registered every render so the closure stays fresh;
+  // the parent bails out when `disabled` is unchanged, so this can't loop.
+  useEffect(() => {
+    registerStickyAction?.(handleSubmit, loading || submitting);
+  });
+  useEffect(
+    () => () => registerStickyAction?.(null, false),
+    [registerStickyAction],
+  );
 
   const displayTotal = Math.round((subtotal - discount + (shippingRate?.rate || 0)) * 100) / 100;
   const count = cartItems.length;
 
+  // The delivery phone doubles as the guest contact phone, so guests see it
+  // in "Your details" instead of the address card — one field, no duplicate.
+  // form="ck-shipping-form" keeps Enter-to-submit working from the guest card.
+  const phoneField = (
+    <div className="ck-field">
+      <label className="ck-label" htmlFor="co-phone">Phone number <small>(India · 10 digits)</small></label>
+      <input
+        ref={phoneInputRef}
+        id="co-phone"
+        className={`ck-input ${showGuestError("phone") ? "is-error" : ""}`}
+        type="tel"
+        name="phone"
+        form="ck-shipping-form"
+        defaultValue={shippingAddress.phone}
+        placeholder="9876543210"
+        required
+        autoComplete="tel"
+        inputMode="tel"
+        aria-invalid={!!showGuestError("phone")}
+        aria-describedby={showGuestError("phone") ? "co-phone-error" : undefined}
+        onBlur={() => isGuest && setGuestTouched((t) => ({ ...t, phone: true }))}
+      />
+      {showGuestError("phone") && (
+        <span className="ck-help ck-help--err" id="co-phone-error" role="alert">{guestErrors.phone}</span>
+      )}
+    </div>
+  );
+
   return (
     <div className="ck-grid">
       <div className="ck-main">
+        {/* ── Guest contact details ───────────────────────────────────── */}
+        {isGuest && (
+          <>
+            <div className="ck-guest-note" role="note">
+              <span>Checking out as guest — no account needed.</span>
+              <button type="button" className="ck-link" onClick={onGuestLoginClick}>
+                Already have an account? Log in
+              </button>
+            </div>
+            <Card icon={FiUser} tint="teal" title="Your details" subtitle="For order updates and delivery">
+              <div className="ck-form">
+                <div className="ck-row">
+                  <div className="ck-field">
+                    <label className="ck-label" htmlFor="co-guest-name">Full name</label>
+                    <input
+                      id="co-guest-name"
+                      className={`ck-input ${showGuestError("name") ? "is-error" : ""}`}
+                      type="text"
+                      name="name"
+                      form="ck-shipping-form"
+                      value={guestDetails.name}
+                      onChange={(e) => onGuestDetailsChange?.({ ...guestDetails, name: e.target.value })}
+                      onBlur={() => setGuestTouched((t) => ({ ...t, name: true }))}
+                      placeholder="Your name"
+                      required
+                      autoComplete="name"
+                      aria-invalid={!!showGuestError("name")}
+                      aria-describedby={showGuestError("name") ? "co-guest-name-error" : undefined}
+                    />
+                    {showGuestError("name") && (
+                      <span className="ck-help ck-help--err" id="co-guest-name-error" role="alert">{guestErrors.name}</span>
+                    )}
+                  </div>
+                  <div className="ck-field">
+                    <label className="ck-label" htmlFor="co-guest-email">Email address</label>
+                    <input
+                      id="co-guest-email"
+                      className={`ck-input ${showGuestError("email") ? "is-error" : ""}`}
+                      type="email"
+                      name="email"
+                      form="ck-shipping-form"
+                      value={guestDetails.email}
+                      onChange={(e) => onGuestDetailsChange?.({ ...guestDetails, email: e.target.value })}
+                      onBlur={() => setGuestTouched((t) => ({ ...t, email: true }))}
+                      placeholder="you@example.com"
+                      required
+                      autoComplete="email"
+                      inputMode="email"
+                      aria-invalid={!!showGuestError("email")}
+                      aria-describedby={showGuestError("email") ? "co-guest-email-error" : undefined}
+                    />
+                    {showGuestError("email") && (
+                      <span className="ck-help ck-help--err" id="co-guest-email-error" role="alert">{guestErrors.email}</span>
+                    )}
+                  </div>
+                </div>
+                {phoneField}
+              </div>
+            </Card>
+          </>
+        )}
+
         {/* ── Saved addresses ─────────────────────────────────────────── */}
         {loadingAddresses ? (
           <Card icon={FiBookmark} title="Saved addresses" subtitle="Loading your saved addresses…">
@@ -433,7 +558,7 @@ export const ShippingStep = ({
 
         {/* ── Address form ────────────────────────────────────────────── */}
         <Card icon={FiMapPin} title="Delivery address" subtitle="Where should we deliver your order?">
-          <form className="ck-form" noValidate onSubmit={handleSubmit}>
+          <form className="ck-form" id="ck-shipping-form" noValidate onSubmit={handleSubmit}>
             <div className="ck-field">
               <span className="ck-label">Address label <small>(optional)</small></span>
               <AddressLabelChips value={shippingAddress.label} onChange={(val) => setShippingAddress((prev) => ({ ...prev, label: val }))} />
@@ -514,27 +639,14 @@ export const ShippingStep = ({
                 <label className="ck-label" htmlFor="co-country">Country</label>
                 <input id="co-country" className="ck-input" value="🇮🇳  India" disabled readOnly />
               </div>
-              <div className="ck-field">
-                <label className="ck-label" htmlFor="co-phone">Phone number <small>(India · 10 digits)</small></label>
-                <input
-                  ref={phoneInputRef}
-                  id="co-phone"
-                  className="ck-input"
-                  type="tel"
-                  name="phone"
-                  defaultValue={shippingAddress.phone}
-                  placeholder="9876543210"
-                  required
-                  autoComplete="tel-national"
-                  inputMode="numeric"
-                />
-              </div>
+              {!isGuest && phoneField}
             </div>
 
             {zoneKey && shippingCharge !== null && (
               <ShippingWidget zoneKey={zoneKey} weightKg={Math.max(cartWeight, 0.25)} rate={shippingCharge} originalRate={freeShipping ? baseShippingCharge : null} dispatchBuffer={dispatchBuffer} />
             )}
 
+            {!isGuest && (
             <div className="ck-checks">
               <label className="ck-check">
                 <input type="checkbox" checked={saveAddressToBook} onChange={(e) => setSaveAddressToBook(e.target.checked)} />
@@ -545,6 +657,7 @@ export const ShippingStep = ({
                 Make this my default address
               </label>
             </div>
+            )}
 
             {(error || localError) && <Alert kind="error">{localError || error}</Alert>}
 
@@ -552,8 +665,8 @@ export const ShippingStep = ({
               <button type="button" className="ck-btn ck-btn--ghost" onClick={() => setCurrentStep(1)}>
                 <FiArrowLeft size={18} /> Back
               </button>
-              <button type="submit" className="ck-btn ck-btn--primary ck-btn--lg" disabled={loading}>
-                {loading ? <><Spinner /> Saving…</> : <>Continue to payment <FiArrowRight size={18} /></>}
+              <button type="submit" className="ck-btn ck-btn--primary ck-btn--lg" disabled={loading || submitting}>
+                {loading || submitting ? <><Spinner /> Saving…</> : <>Continue to payment <FiArrowRight size={18} /></>}
               </button>
             </div>
           </form>

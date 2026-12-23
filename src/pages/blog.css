@@ -1,6 +1,6 @@
 /* Blog — public list + article. Uses the Ember theme tokens from styles/ember.css */
 .blog-page { background: var(--ics-bg, #f7f4ee); min-height: 100vh; padding-bottom: 4rem; }
-.blog-container { max-width: 1120px; margin: 0 auto; padding: calc(var(--navbar-height, 70px) + 2rem) 1.25rem 0; }
+.blog-container { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem 0; }
 .blog-container--narrow { max-width: 760px; }
 .blog-related { padding-top: 3rem; }
 .blog-related h2 { font-size: 1.4rem; margin: 0 0 1.25rem; }

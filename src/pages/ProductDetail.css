@@ -34,13 +34,14 @@
 .pdp-page {
   background: var(--pdp-bg);
   min-height: 100vh;
+  min-height: 100dvh;
   padding-bottom: 40px;
 }
 
 .pdp-container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: calc(var(--navbar-height, 70px) + 24px) 24px 80px;
+  padding: 24px 24px 80px;
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -1275,7 +1276,7 @@
 /* Mobile */
 @media (max-width: 768px) {
   .pdp-container {
-    padding: calc(var(--navbar-height, 64px) + 16px) 16px 100px;
+    padding: 16px 16px 100px;
   }
 
   .pdp-hero {
@@ -1312,7 +1313,7 @@
 /* Small mobile */
 @media (max-width: 480px) {
   .pdp-container {
-    padding: calc(var(--navbar-height, 56px) + 12px) 12px 96px;
+    padding: 12px 12px 96px;
   }
 
   .pdp-name {

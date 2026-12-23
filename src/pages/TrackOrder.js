@@ -49,20 +49,35 @@ export default function TrackOrder() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState(null);
   const [lastUpdated, setLastUpdated] = useState(null);
+  const [guestContact, setGuestContact] = useState("");
+  const [needsGuestVerification, setNeedsGuestVerification] = useState(false);
 
   const fetchTracking = useCallback(
-    async (isRefresh = false) => {
+    async (isRefresh = false, contact = "") => {
       if (!orderId) return;
       if (isRefresh) setRefreshing(true);
       else setLoading(true);
       setError(null);
 
       try {
-        const res = await api.get(`/api/shipping/track/${orderId}`);
+        const trimmed = contact.trim();
+        const res = trimmed
+          ? await api.post(`/api/shipping/track`, {
+              orderId,
+              ...(trimmed.includes("@") ? { email: trimmed } : { phone: trimmed }),
+            })
+          : await api.get(`/api/shipping/track/${orderId}`);
         setOrder(res.data.order);
         setTracking(res.data.tracking);
         setLastUpdated(new Date());
       } catch (err) {
+        if (!user && !contact.trim()) {
+          // Guest: ask for the email/phone used at checkout instead of login.
+          setNeedsGuestVerification(true);
+          setLoading(false);
+          setRefreshing(false);
+          return;
+        }
         setError(
           err.response?.data?.error ||
             "Failed to fetch tracking information. Please try again.",
@@ -72,16 +87,12 @@ export default function TrackOrder() {
         setRefreshing(false);
       }
     },
-    [orderId],
+    [orderId, user],
   );
 
   useEffect(() => {
-    if (!user) {
-      navigate("/login");
-      return;
-    }
     fetchTracking();
-  }, [orderId, user, fetchTracking, navigate]);
+  }, [orderId, user, fetchTracking]);
 
   // ── Render ────────────────────────────────────────────────────────────────
 
@@ -106,7 +117,55 @@ export default function TrackOrder() {
     );
   }
 
-  if (error) {
+  if (needsGuestVerification && !order) {
+    return (
+      <div className="to-page">
+        <Header />
+        <div className="to-container to-container--narrow">
+          <div className="to-card">
+            <div className="to-card-body">
+              <h2>Track your order</h2>
+              <p>
+                Enter the email address or phone number you used at checkout to
+                see tracking for order #{String(orderId).slice(-8).toUpperCase()}.
+              </p>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (guestContact.trim()) fetchTracking(false, guestContact);
+                }}
+              >
+                <label className="to-guest-label" htmlFor="to-guest-contact">
+                  Email or phone number
+                </label>
+                <input
+                  id="to-guest-contact"
+                  className="to-guest-input"
+                  type="text"
+                  inputMode="email"
+                  autoComplete="email"
+                  value={guestContact}
+                  onChange={(e) => setGuestContact(e.target.value)}
+                  placeholder="you@example.com or 98765 43210"
+                  required
+                />
+                {error && <p className="to-guest-error" role="alert">{error}</p>}
+                <button
+                  type="submit"
+                  className="to-btn to-btn--primary to-btn--block"
+                  disabled={loading || !guestContact.trim()}
+                >
+                  {loading ? "Checking…" : "View tracking"}
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error && !needsGuestVerification) {
     return (
       <div className="to-page">
         <Header />
@@ -119,8 +178,8 @@ export default function TrackOrder() {
               <button className="to-btn to-btn--primary" onClick={() => fetchTracking()}>
                 <FiRefreshCw size={15} /> Try again
               </button>
-              <button className="to-btn" onClick={() => navigate("/orders")}>
-                <FiArrowLeft size={15} /> Back to Orders
+              <button className="to-btn" onClick={() => navigate(user ? "/orders" : "/products")}>
+                <FiArrowLeft size={15} /> {user ? "Back to Orders" : "Continue shopping"}
               </button>
             </div>
           </div>
@@ -147,9 +206,9 @@ export default function TrackOrder() {
         <div className="to-actions">
           <button
             className="to-btn"
-            onClick={() => navigate("/orders")}
+            onClick={() => navigate(user ? "/orders" : "/products")}
           >
-            <FiArrowLeft size={15} /> My Orders
+            <FiArrowLeft size={15} /> {user ? "My Orders" : "Continue shopping"}
           </button>
 
           <div className="to-actions-right">
@@ -158,7 +217,7 @@ export default function TrackOrder() {
             )}
             <button
               className="to-btn"
-              onClick={() => fetchTracking(true)}
+              onClick={() => fetchTracking(true, guestContact)}
               disabled={refreshing}
             >
               <FiRefreshCw
@@ -243,9 +302,11 @@ export default function TrackOrder() {
                   {/* Shiprocket courier/AWB display — re-enable when integrated */}
                 </div>
 
-                <button className="to-btn to-btn--block" onClick={() => navigate("/orders")}>
-                  <FiArrowLeft size={15} /> View all orders
-                </button>
+                {user && (
+                  <button className="to-btn to-btn--block" onClick={() => navigate("/orders")}>
+                    <FiArrowLeft size={15} /> View all orders
+                  </button>
+                )}
               </div>
             </div>
           </Grid>
