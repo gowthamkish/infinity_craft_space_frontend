@@ -495,6 +495,13 @@ const ProductDetail = () => {
   };
 
   const handleShare = async () => {
+    try {
+      if (window.Capacitor?.isNativePlatform?.()) {
+        const { shareProduct } = await import("../native/native");
+        await shareProduct({ title: product.name, text: product.description, pathname: window.location.pathname });
+        return;
+      }
+    } catch { /* fall through to web share */ }
     if (navigator.share) {
       try { await navigator.share({ title: product.name, text: product.description, url: window.location.href }); }
       catch { /* cancelled */ }

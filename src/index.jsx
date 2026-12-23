@@ -46,7 +46,8 @@ window.addEventListener("beforeinstallprompt", (e) => {
 });
 
 // (Required for the app to be installable as a PWA on Android/iOS.)
-if (import.meta.env.PROD && "serviceWorker" in navigator) {
+const IS_NATIVE_APP = (() => { try { return !!window.Capacitor?.isNativePlatform?.(); } catch { return false; } })();
+if (import.meta.env.PROD && !IS_NATIVE_APP && "serviceWorker" in navigator) {
   window.addEventListener("load", async () => {
     try {
       const registration = await navigator.serviceWorker.register("/sw.js", {
