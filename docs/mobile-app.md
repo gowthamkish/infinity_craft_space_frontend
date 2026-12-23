@@ -309,9 +309,18 @@ app or listing, and make sure every button works — dead links and
 
 ## Push notifications setup
 
-`@capacitor/push-notifications` is installed and configured in
-`capacitor.config.json`, but push needs backend + Firebase/APNs setup before
-anything actually arrives. Both platforms are best sent through **Firebase
+> ⚠️ **Plugin removed 2026-12-24 (crash-on-launch fix):**
+> `@capacitor/push-notifications` pulls in `firebase-messaging`, whose
+> `FirebaseInitProvider` crashes the Android app on launch when
+> `google-services.json` is absent. The plugin, its `capacitor.config.json`
+> entry, the `POST_NOTIFICATIONS` permission and the registration call in
+> `src/native/native.js` were removed until Firebase is set up. To enable
+> push: `npm i @capacitor/push-notifications`, restore the config entry +
+> permission + registration code (see TODO in `native.js`), add
+> `google-services.json`/APNs, then `npx cap sync` — all in one change.
+> The backend token registry (`/api/push/register`) is untouched.
+
+Push needs backend + Firebase/APNs setup before anything actually arrives. Both platforms are best sent through **Firebase
 Cloud Messaging (FCM)** — FCM delivers to Android directly and to iOS via
 APNs — so the backend only integrates one API.
 

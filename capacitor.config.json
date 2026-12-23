@@ -18,8 +18,7 @@
       "showSpinner": false
     },
     "StatusBar": { "style": "DARK", "backgroundColor": "#f7f4ee" },
-    "Keyboard": { "resize": "native" },
-    "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }
+    "Keyboard": { "resize": "native" }
   },
   "android": { "allowMixedContent": false },
   "ios": { "contentInset": "automatic", "limitsNavigationsToAppBoundDomains": false }
