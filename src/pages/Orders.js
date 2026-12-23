@@ -463,11 +463,11 @@ function ReturnModal({ order, onClose, onSuccess }) {
               {previews.map((url, idx) => (
                 <Box
                   key={idx}
+                  style={{ aspectRatio: "1" }}
                   sx={{
                     position: "relative",
                     borderRadius: 1,
                     overflow: "hidden",
-                    aspectRatio: "1",
                     border: "2px solid",
                     borderColor: "divider",
                   }}
