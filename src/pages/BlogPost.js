@@ -89,7 +89,8 @@ export default function BlogPost() {
 
           {post.coverImage?.url && (
             <figure className="blog-cover">
-              <img src={post.coverImage.url} alt={post.coverImage.alt || post.title} decoding="async" />
+              {/* width/height reserve the cover's space before it loads (no layout shift / scroll jump); CSS caps display height. */}
+              <img src={post.coverImage.url} alt={post.coverImage.alt || post.title} width="1600" height="900" decoding="async" />
             </figure>
           )}
 

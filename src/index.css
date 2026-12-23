@@ -44,9 +44,22 @@ code {
   outline: none;
 }
 
-/* Smooth scroll behavior */
+/* Smooth scroll behavior (in-page anchors only — ScrollToTop jumps
+   instantly on route changes). scroll-padding keeps anchored/focused
+   targets clear of the sticky header. */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--navbar-height, 69px) + 8px);
+}
+
+/* Disable browser scroll anchoring. Async sections (lazy footer, chat,
+   recommendations, images) mounting above the browser's chosen anchor
+   node made it "compensate" by dragging scrollY down — perceived as
+   the page suddenly jumping toward the bottom after navigation.
+   ScrollToTop now owns restoration explicitly; content that loads late
+   reserves its own space (aspect-ratio/min-height) instead. */
+body {
+  overflow-anchor: none;
 }
 
 /* Custom selection color */

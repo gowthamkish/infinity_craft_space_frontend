@@ -55,14 +55,18 @@ export default function ChatWidget() {
   const { messages, isStreaming, activeTool, sendMessage, clearHistory } = useChat();
 
   useEffect(() => {
-    if (open) messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    // Scroll the messages container only — scrollIntoView also scrolls the
+    // window toward this fixed panel, yanking the page to the bottom.
+    const end = messagesEndRef.current;
+    const box = end?.parentElement;
+    if (open && box) box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
   }, [messages, open]);
 
   useEffect(() => {
     // Only autofocus where there's a real keyboard — on touch devices it
     // raises the on-screen keyboard before the user has read anything.
     if (open && window.matchMedia?.("(pointer: fine)").matches) {
-      setTimeout(() => inputRef.current?.focus(), 150);
+      setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 150);
     }
   }, [open]);
 

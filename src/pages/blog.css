@@ -66,7 +66,7 @@
 .blog-body blockquote { margin: 1.6rem 0; padding: .4rem 1.2rem; border-left: 4px solid var(--ics-ember, #e8623d); background: rgba(232,98,61,.06); font-style: italic; border-radius: 0 10px 10px 0; }
 .blog-body hr { border: 0; border-top: 1px solid rgba(20,24,30,.12); margin: 2rem 0; }
 .blog-figure { margin: 1.8rem 0; }
-.blog-figure img { width: 100%; border-radius: 12px; display: block; }
+.blog-figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; display: block; background: #efe9de; }
 .blog-figure figcaption { text-align: center; font-size: .85rem; color: #8a8c85; margin-top: .5rem; }
 
 .blog-cta { margin-top: 3rem; padding: 2rem; border-radius: 16px; text-align: center; background: linear-gradient(135deg, #fff4ee, #fdeadf); border: 1px solid rgba(232,98,61,.2); }
