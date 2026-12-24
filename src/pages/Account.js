@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -45,9 +45,13 @@ import {
   useSetDefaultAddressMutation,
   useUpdateAddressMutation,
   useRemoveFromWishlistMutation,
+  useDeleteAccountMutation,
 } from "../services/accountApi";
 import Header from "../components/Header";
-import { addToCart } from "../features/cartSlice";
+import { addToCart, clearCart } from "../features/cartSlice";
+import { logout } from "../features/authSlice";
+import { ToastContext } from "../context/ToastContext";
+import { errMsg } from "../app/baseApi";
 
 // Loyalty points / referrals are not live yet (nothing awards points or issues codes) — keep hidden until they are.
 const SHOW_LOYALTY = false;
@@ -79,6 +83,42 @@ export default function Account() {
   const [removeFromWishlist] = useRemoveFromWishlistMutation();
   const [copiedCode, setCopiedCode] = useState(false);
   const authUser = useSelector((s) => s.auth.user);
+  const { addSuccess } = useContext(ToastContext);
+
+  // ── Account deletion (danger zone) ──
+  const [deleteAccount, { isLoading: deletingAccount }] = useDeleteAccountMutation();
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deletePassword, setDeletePassword] = useState("");
+  const [deleteError, setDeleteError] = useState("");
+
+  const closeDeleteModal = () => {
+    if (deletingAccount) return;
+    setShowDeleteModal(false);
+    setDeletePassword("");
+    setDeleteError("");
+  };
+
+  const handleDeleteAccount = async () => {
+    if (!deletePassword) {
+      setDeleteError("Please enter your current password.");
+      return;
+    }
+    setDeleteError("");
+    try {
+      await deleteAccount({ password: deletePassword }).unwrap();
+    } catch (err) {
+      setDeleteError(errMsg(err, "Account deletion failed. Please try again."));
+      return;
+    }
+    // The server has deleted the account, revoked every session and cleared
+    // the auth cookies. Mirror Header's logout locally (logout() also wipes
+    // the RTK Query cache via the store listener), then go home.
+    dispatch(logout());
+    dispatch(clearCart());
+    try { localStorage.removeItem("redirectAfterLogin"); } catch { /* ignore */ }
+    addSuccess("Your account has been deleted.", "Account deleted");
+    navigate("/", { replace: true });
+  };
 
   const [editingAddress, setEditingAddress] = useState(null);
   const [showEditModal, setShowEditModal] = useState(false);
@@ -561,6 +601,37 @@ export default function Account() {
                 </Card>
               </Grid>
             </Grid>
+
+            {/* Danger zone: account deletion (Google Play requirement) */}
+            <Card
+              elevation={0}
+              sx={{
+                border: "1px solid",
+                borderColor: "error.main",
+                borderRadius: 2,
+                mt: { xs: 2, sm: 3 },
+              }}
+            >
+              <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
+                <Typography variant="h6" sx={{ fontWeight: 700 }} color="error" gutterBottom>
+                  Delete account
+                </Typography>
+                <Typography variant="body2" sx={{ color: "text.secondary", mb: 2 }}>
+                  Permanently delete your account, saved addresses, wishlist and personal
+                  details. Past orders are kept in anonymised form where tax and accounting
+                  law requires it. This cannot be undone.
+                </Typography>
+                <Button
+                  variant="outlined"
+                  color="error"
+                  startIcon={<DeleteIcon />}
+                  onClick={() => setShowDeleteModal(true)}
+                  sx={{ minHeight: { xs: 44, sm: "auto" } }}
+                >
+                  Delete my account
+                </Button>
+              </CardContent>
+            </Card>
           </>
         )}
 
@@ -629,6 +700,67 @@ export default function Account() {
             </Button>
             <Button variant="contained" onClick={saveEdit}>
               Save Changes
+            </Button>
+          </DialogActions>
+        </Dialog>
+
+        {/* Delete Account Modal */}
+        <Dialog
+          open={showDeleteModal}
+          onClose={closeDeleteModal}
+          maxWidth="sm"
+          fullWidth
+          PaperProps={{ sx: { borderRadius: 2, m: { xs: 2, sm: 4 }, width: { xs: "calc(100% - 32px)", sm: "100%" }, maxHeight: { xs: "calc(100dvh - 32px)", sm: "calc(100% - 64px)" } } }}
+        >
+          <DialogTitle>
+            <Stack direction="row" sx={{ alignItems: "center" }} spacing={1}>
+              <DeleteIcon color="error" />
+              <Box>
+                <Typography variant="h6" sx={{ fontWeight: 700 }}>
+                  Delete your account?
+                </Typography>
+                <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                  This cannot be undone
+                </Typography>
+              </Box>
+            </Stack>
+          </DialogTitle>
+          <DialogContent dividers sx={{ px: { xs: 2, sm: 3 } }}>
+            <Stack spacing={2} sx={{ pt: 1, "@media (max-width: 768px)": { "& .MuiInputBase-input": { fontSize: 16 } } }}>
+              <Alert severity="warning">
+                Your account, saved addresses, wishlist and personal details will be
+                permanently deleted and you will be signed out everywhere. Past orders
+                are retained in anonymised form for legal and tax reasons, and reviews
+                or questions you posted will show as &ldquo;Deleted user&rdquo;.
+              </Alert>
+              {deleteError && <Alert severity="error">{deleteError}</Alert>}
+              <TextField
+                label="Current password"
+                type="password"
+                value={deletePassword}
+                onChange={(e) => setDeletePassword(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !deletingAccount) handleDeleteAccount();
+                }}
+                autoComplete="current-password"
+                fullWidth
+                size="small"
+                disabled={deletingAccount}
+              />
+            </Stack>
+          </DialogContent>
+          <DialogActions sx={{ p: 2, gap: 1, "& .MuiButton-root": { "@media (max-width: 768px)": { minHeight: 48, flex: 1 } } }}>
+            <Button variant="outlined" onClick={closeDeleteModal} disabled={deletingAccount}>
+              Keep my account
+            </Button>
+            <Button
+              variant="contained"
+              color="error"
+              onClick={handleDeleteAccount}
+              disabled={deletingAccount || !deletePassword}
+              startIcon={deletingAccount ? <CircularProgress size={16} color="inherit" /> : <DeleteIcon />}
+            >
+              {deletingAccount ? "Deleting…" : "Delete account"}
             </Button>
           </DialogActions>
         </Dialog>

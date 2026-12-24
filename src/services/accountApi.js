@@ -5,6 +5,15 @@ const ADDRESSES = { type: "Address", id: "LIST" };
 
 const idOf = (item) => (typeof item === "object" ? item?._id : item);
 
+// Self-service account deletion (Google Play requirement). The current
+// password travels in the DELETE body; the shared axios instance adds the
+// CSRF header like every other state-changing request.
+export const deleteAccountRequest = (password) => ({
+  url: "/api/auth/account",
+  method: "delete",
+  data: { password },
+});
+
 export const accountApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     getProfile: build.query({
@@ -101,6 +110,13 @@ export const accountApi = baseApi.injectEndpoints({
       },
       invalidatesTags: [ADDRESSES],
     }),
+
+    // ── Account deletion ──
+    // No tag invalidation: on success the caller dispatches logout(), which
+    // wipes the whole RTK Query cache via the store listener.
+    deleteAccount: build.mutation({
+      query: ({ password }) => deleteAccountRequest(password),
+    }),
   }),
 });
 
@@ -114,4 +130,5 @@ export const {
   useUpdateAddressMutation,
   useSetDefaultAddressMutation,
   useDeleteAddressMutation,
+  useDeleteAccountMutation,
 } = accountApi;

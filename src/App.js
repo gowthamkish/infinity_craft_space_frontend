@@ -22,6 +22,7 @@ import NativeBridge, { IS_NATIVE_APP } from "./native/NativeBridge";
 import { useLaunchLock } from "./config/launch";
 const LaunchPage = lazy(() => import("./pages/LaunchPage"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const DeleteAccount = lazy(() => import("./pages/DeleteAccount"));
 import {
   useStreamOrderEventsQuery,
   useGetMyOrdersQuery,
@@ -373,6 +374,8 @@ function App() {
                   <Routes>
                     <Route path="/" element={<RouteErrorBoundary><Suspense fallback={<LoadingFallback message="Loading…" />}><LaunchPage /></Suspense></RouteErrorBoundary>} />
                     <Route path="/privacy-policy" element={<RouteErrorBoundary><Suspense fallback={<LoadingFallback message="Loading…" />}><PrivacyPolicy /></Suspense></RouteErrorBoundary>} />
+                    {/* Public deletion page must stay reachable even pre-launch (Play Console URL) */}
+                    <Route path="/delete-account" element={<RouteErrorBoundary><Suspense fallback={<LoadingFallback message="Loading…" />}><DeleteAccount /></Suspense></RouteErrorBoundary>} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                   </Routes>
                 ) : (
@@ -567,6 +570,18 @@ function App() {
                       <RouteErrorBoundary>
                         <Suspense fallback={<LoadingFallback message="Loading privacy policy..." />}>
                           <PrivacyPolicy />
+                        </Suspense>
+                      </RouteErrorBoundary>
+                    }
+                  />
+
+                  {/* Public account-deletion page (Google Play data-safety URL) — no sign-in required */}
+                  <Route
+                    path="/delete-account"
+                    element={
+                      <RouteErrorBoundary>
+                        <Suspense fallback={<LoadingFallback message="Loading account deletion..." />}>
+                          <DeleteAccount />
                         </Suspense>
                       </RouteErrorBoundary>
                     }
