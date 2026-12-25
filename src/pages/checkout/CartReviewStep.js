@@ -149,7 +149,7 @@ export const CartReviewStep = ({
   cartItems, subtotal, total, error,
   proceedToCheckout, navigate,
   handleQuantityChange, handleRemoveItem,
-  onCouponApplied, onRemoveCoupon, appliedCoupon,
+  onCouponApplied, onRemoveCoupon, appliedCoupon, guestEmail = null,
 }) => {
   const discount = couponDiscount(appliedCoupon, subtotal);
   const discountedTotal = total; // already includes the coupon discount (see Checkout.js)
@@ -220,7 +220,7 @@ export const CartReviewStep = ({
             {error && <div style={{ marginTop: 20 }}><Alert kind="error">{error}</Alert></div>}
 
             <div style={{ marginTop: 24 }}>
-              <CouponInput cartTotal={subtotal} onCouponApplied={onCouponApplied} appliedCoupon={appliedCoupon} onRemoveCoupon={onRemoveCoupon} />
+              <CouponInput cartTotal={subtotal} onCouponApplied={onCouponApplied} appliedCoupon={appliedCoupon} onRemoveCoupon={onRemoveCoupon} guestEmail={guestEmail} />
             </div>
 
             <button type="button" className="ck-btn ck-btn--primary ck-btn--lg ck-btn--block" style={{ marginTop: 24 }} onClick={proceedToCheckout} disabled={count === 0}>

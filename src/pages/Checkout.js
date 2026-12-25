@@ -12,7 +12,8 @@ import {
 } from "../features/cartSlice";
 import Header from "../components/Header";
 import api from "../api/axios";
-import { couponDiscount } from "../utils/coupon";
+import { couponDiscount, buildCouponValidatePayload } from "../utils/coupon";
+import { useValidateCouponMutation } from "../services/engagementApi";
 import { baseApi, errMsg } from "../app/baseApi";
 import {
   useGetAddressesQuery,
@@ -34,7 +35,7 @@ import { PaymentStep } from "./checkout/PaymentStep";
 import { ConfirmationStep } from "./checkout/ConfirmationStep";
 import { EmptyCart } from "./checkout/EmptyCart";
 import CustomOrderModal from "../components/CustomOrderModal";
-import { buildGuestPayload, validateGuestDetails } from "../utils/guestCheckout";
+import { buildGuestPayload, validateGuestDetails, isValidGuestEmail } from "../utils/guestCheckout";
 import { inr } from "./checkout/ui";
 import { isCustomItem } from "../components/CheckoutDeliveryPanel";
 
@@ -190,14 +191,56 @@ export default function Checkout() {
     dispatch(removeItemCompletely(stringSize != null ? { productId, stringSize } : productId));
   };
 
+  // Which guest email the applied coupon was last validated against.
+  // The coupon box lives on step 1, before guests type their email on
+  // step 2 — so once a valid guest email appears (or changes), the coupon
+  // is re-validated against it for accurate per-customer limits.
+  const couponEmailRef = useRef(null);
+  const [validateCoupon] = useValidateCouponMutation();
+
   const handleCouponApplied = (coupon) => {
+    couponEmailRef.current =
+      isGuest && isValidGuestEmail(guestDetails.email)
+        ? guestDetails.email.trim().toLowerCase()
+        : null;
     setAppliedCoupon(coupon);
     setError(null);
   };
 
   const handleRemoveCoupon = () => {
+    couponEmailRef.current = null;
     setAppliedCoupon(null);
   };
+
+  useEffect(() => {
+    if (!isGuest || !appliedCoupon?.code || !isValidGuestEmail(guestDetails.email)) return;
+    const email = guestDetails.email.trim().toLowerCase();
+    if (couponEmailRef.current === email) return;
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      try {
+        const result = await validateCoupon(
+          buildCouponValidatePayload({ code: appliedCoupon.code, cartTotal: subtotal, guestEmail: email }),
+        ).unwrap();
+        if (cancelled) return;
+        if (result.success) {
+          couponEmailRef.current = email;
+          setAppliedCoupon(result.data);
+        } else {
+          couponEmailRef.current = null;
+          setAppliedCoupon(null);
+          setError(`${result.error || "This coupon can't be used with this email."} The coupon has been removed — please review your total.`);
+        }
+      } catch (err) {
+        if (cancelled) return;
+        couponEmailRef.current = null;
+        setAppliedCoupon(null);
+        setError(`${err?.data?.error || "This coupon can't be used with this email."} The coupon has been removed — please review your total.`);
+      }
+    }, 800); // debounce while the guest is still typing their email
+    return () => { cancelled = true; clearTimeout(timer); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isGuest, appliedCoupon?.code, guestDetails.email]);
 
   const proceedToCheckout = () => {
     if (cartItems.length === 0) { setError("Your cart is empty!"); return; }
@@ -514,6 +557,7 @@ export default function Checkout() {
               onCouponApplied={handleCouponApplied}
               onRemoveCoupon={handleRemoveCoupon}
               appliedCoupon={appliedCoupon}
+              guestEmail={isGuest ? guestDetails.email : null}
             />
           )}
           {currentStep === 2 && (

@@ -1,9 +1,16 @@
-import { useEffect, useRef, useState, useMemo, useCallback } from "react";
+import { useEffect, useState, useMemo, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import Header from "../components/Header";
 import SEOHead, { SEO_CONFIG } from "../components/SEOHead";
 import { useGetProductsQuery, useGetPopularProductsQuery } from "../services/productsApi";
+import { useGetPublicStatsQuery } from "../services/statsApi";
+import {
+  buildTrustStats,
+  ratingChipText,
+  marqueeRatingText,
+  browseStepText,
+} from "../utils/publicStats";
 import {
   useGetWishlistQuery,
   useAddToWishlistMutation,
@@ -53,13 +60,6 @@ function getUpcomingFestival() {
   return days <= 45 ? { ...upcoming, days } : null;
 }
 
-const STATS = [
-  { value: 1200,  suffix: "+",  label: "Happy Customers",   icon: "😊" },
-  { value: 500,   suffix: "+",  label: "Handmade Products", icon: "🎨" },
-  { value: 28000, suffix: "+",  label: "Pincodes Served",   icon: "📦" },
-  { value: 4.9,   suffix: "/5", label: "Avg. Rating",       icon: "⭐" },
-];
-
 const OCCASIONS = [
   { emoji: "🎂", label: "Birthday",    query: "Birthday" },
   { emoji: "💕", label: "Anniversary", query: "Anniversary" },
@@ -77,7 +77,7 @@ const TRUST_ITEMS = [
 ];
 
 const PROCESS_STEPS = [
-  { Icon: FiPackage,    step: "01", title: "Browse & Discover",  desc: "Explore 500+ unique handcrafted products across every category — from resin art to custom jewelry." },
+  { Icon: FiPackage,    step: "01", title: "Browse & Discover",  desc: null }, // desc comes from real stats (browseStepText)
   { Icon: FiGift,       step: "02", title: "Personalize It",     desc: "Add names, dates, or a heartfelt message. Make every gift uniquely yours." },
   { Icon: FiSmartphone, step: "03", title: "Delivered with Love", desc: "Crafted just for you and shipped in premium packaging to your doorstep." },
 ];
@@ -88,18 +88,11 @@ const STORY_POINTS = [
   { icon: "📦", text: "Premium gifting-ready packaging" },
 ];
 
-const TESTIMONIALS = [
-  { name: "Priya S.",  location: "Mumbai",    rating: 5, text: "The resin coasters I ordered were absolutely stunning. Quality far exceeded my expectations — everyone who sees them wants one!" },
-  { name: "Rahul M.",  location: "Bangalore", rating: 5, text: "Ordered a personalized gift hamper for Diwali — my entire team was in awe. The packaging alone made it feel luxurious." },
-  { name: "Ananya K.", location: "Chennai",   rating: 5, text: "Fast delivery, beautiful packaging, and the customization was exactly what I envisioned. Will be a repeat customer for sure!" },
-  { name: "Meera T.",  location: "Delhi",     rating: 5, text: "Gifted an embroidery hoop to my mom for her birthday — she cried happy tears. The artistry and detail is unmatched." },
-  { name: "Kavita R.", location: "Hyderabad", rating: 5, text: "Ordered a custom resin tray for my sister's wedding — it was the highlight of all the gifts. Absolutely gorgeous!" },
-];
-
 const MARQUEE_ITEMS = [
   "✋ 100% Handcrafted",
   "🇮🇳 Pan-India Delivery",
-  "⭐ 4.9/5 Average Rating",
+  // "⭐ x.x/5 Average Rating" is inserted here at render time, only when
+  // the stats API reports a real rating.
   "🎁 Personalization Available",
   "📦 Gift-Ready Packaging",
   "🔄 7-Day Easy Returns",
@@ -110,11 +103,13 @@ const EMPTY_LIST = []; // stable reference so memoised sections don't re-run whi
 
 /* ─── Hooks ────────────────────────────────────────────────────────────── */
 function useInView(threshold = 0.15) {
-  const ref = useRef(null);
+  // Callback ref: some targets (the stats grid) only mount once their
+  // data arrives, so the observer must attach whenever the node appears.
+  const [el, setEl] = useState(null);
+  const ref = useCallback((node) => setEl(node), []);
   const [inView, setInView] = useState(false);
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    if (!el || inView) return;
     // Browsers without IntersectionObserver just show everything
     if (typeof IntersectionObserver === "undefined") { setInView(true); return; }
     const obs = new IntersectionObserver(
@@ -123,7 +118,7 @@ function useInView(threshold = 0.15) {
     );
     obs.observe(el);
     return () => obs.disconnect();
-  }, [threshold]);
+  }, [el, inView, threshold]);
   return [ref, inView];
 }
 
@@ -186,13 +181,13 @@ function Stars({ count, total }) {
   );
 }
 
-function Stat({ value, suffix, label, icon, animate }) {
+function Stat({ value, decimals = 0, suffix, label, icon, animate }) {
   const count = useCountUp(value, animate);
   return (
     <div className="hm-stat">
       <div className="hm-stat-icon" aria-hidden="true">{icon}</div>
       <div className="hm-stat-num">
-        {value < 10 ? count.toFixed(1) : count.toLocaleString("en-IN")}{suffix}
+        {decimals ? count.toFixed(decimals) : count.toLocaleString("en-IN")}{suffix}
       </div>
       <div className="hm-stat-lbl">{label}</div>
     </div>
@@ -330,6 +325,16 @@ export default function Home() {
   const { data: productsPage, isLoading: loading } = useGetProductsQuery(undefined, { refetchOnFocus: true });
   const products = productsPage?.products ?? EMPTY_LIST;
   const { data: popularData } = useGetPopularProductsQuery({ limit: 4 });
+  // Real counts/ratings/testimonials — anything the API doesn't report
+  // (missing/zero/null) is hidden, never replaced with an invented number.
+  const { data: publicStats } = useGetPublicStatsQuery();
+  const trustStats = buildTrustStats(publicStats);
+  const testimonials = publicStats?.testimonials ?? EMPTY_LIST;
+  const ratingChip = ratingChipText(publicStats);
+  const marqueeItems = useMemo(() => {
+    const rating = marqueeRatingText(publicStats);
+    return rating ? [...MARQUEE_ITEMS.slice(0, 2), rating, ...MARQUEE_ITEMS.slice(2)] : MARQUEE_ITEMS;
+  }, [publicStats]);
   const popular = (popularData ?? EMPTY_LIST).slice(0, 4);
 
   const [statsRef, statsInView] = useInView(0.3);
@@ -435,11 +440,13 @@ export default function Home() {
                     Personalize a Gift <FiArrowRight />
                   </button>
                 </div>
-                <div className="hm-hero-stats">
-                  <div className="hm-hero-stat"><div className="num">1,200+</div><div className="lbl">Happy customers</div></div>
-                  <div className="hm-hero-stat"><div className="num">500+</div><div className="lbl">Handmade products</div></div>
-                  <div className="hm-hero-stat"><div className="num">4.9/5</div><div className="lbl">Avg. rating</div></div>
-                </div>
+                {trustStats.length > 0 && (
+                  <div className="hm-hero-stats">
+                    {trustStats.map((s) => (
+                      <div className="hm-hero-stat" key={s.key}><div className="num">{s.display}</div><div className="lbl">{s.label}</div></div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className="hm-collage" aria-hidden={collage.length === 0}>
@@ -461,7 +468,7 @@ export default function Home() {
                     );
                   })}
                 </div>
-                <div className="hm-chip hm-chip--a"><span className="mini">⭐</span>4.9/5 · 1,200+ reviews</div>
+                {ratingChip && <div className="hm-chip hm-chip--a"><span className="mini">⭐</span>{ratingChip}</div>}
                 <div className="hm-chip hm-chip--teal hm-chip--b"><span className="mini">🚚</span>Delivered across India</div>
                 <div className="hm-chip hm-chip--c"><span className="mini">✋</span>100% handmade</div>
               </div>
@@ -474,7 +481,7 @@ export default function Home() {
               <div className="hm-marquee-track">
                 {[0, 1].map((g) => (
                   <div className="hm-marquee-group" key={g} aria-hidden={g === 1}>
-                    {MARQUEE_ITEMS.map((t) => <span key={`${g}-${t}`}>{t}</span>)}
+                    {marqueeItems.map((t) => <span key={`${g}-${t}`}>{t}</span>)}
                   </div>
                 ))}
               </div>
@@ -616,14 +623,14 @@ export default function Home() {
             <div className="hm-container">
               <SectionHead eyebrow="Simple & joyful" title="How it works" sub="Three easy steps from idea to unboxing." teal />
               <div className="hm-steps">
-                {PROCESS_STEPS.map(({ Icon, step, title, desc }, i) => (
+                {PROCESS_STEPS.map(({ Icon, step, title, desc }, i) => { const stepDesc = desc ?? browseStepText(publicStats); return (
                   <Reveal key={step} delay={i * 0.08} className="hm-card hm-card--hover">
                     <div className="hm-step-num">STEP {step}</div>
                     <div className={`hm-icon ${i === 1 ? "hm-icon--teal" : ""}`}><Icon /></div>
                     <h3>{title}</h3>
-                    <p>{desc}</p>
+                    <p>{stepDesc}</p>
                   </Reveal>
-                ))}
+                ); })}
               </div>
             </div>
           </section>
@@ -653,29 +660,32 @@ export default function Home() {
                     Discover our craft <FiArrowRight />
                   </button>
                 </div>
-                <div className="hm-stats" ref={statsRef}>
-                  {STATS.map((s) => <Stat key={s.label} {...s} animate={statsInView} />)}
-                </div>
+                {trustStats.length > 0 && (
+                  <div className="hm-stats" ref={statsRef}>
+                    {trustStats.map((s) => <Stat key={s.key} {...s} animate={statsInView} />)}
+                  </div>
+                )}
               </Reveal>
             </div>
           </section>
 
-          {/* ══ TESTIMONIALS ═══════════════════════════════════════════════ */}
+          {/* ══ TESTIMONIALS (real reviews only; hidden when none) ═══════ */}
+          {testimonials.length > 0 && (
           <section className="hm-section hm-section--alt">
             <div className="hm-container">
               <SectionHead eyebrow="Real stories, real love" title="What our customers say" />
               {/* The row animates in once as a whole — cards inside a horizontal scroller can sit
                   off-screen, so per-card scroll reveals would leave them hidden until scrolled. */}
               <Reveal className="hm-reviews" tabIndex={0} aria-label="Customer reviews">
-                {TESTIMONIALS.map((t) => (
-                  <figure key={t.name} className="hm-card hm-review" style={{ margin: 0 }}>
-                    <Stars count={t.rating} />
+                {testimonials.map((t, i) => (
+                  <figure key={`${t.name}-${i}`} className="hm-card hm-review" style={{ margin: 0 }}>
+                    <Stars count={Math.round(t.rating)} />
                     <blockquote>“{t.text}”</blockquote>
                     <figcaption className="hm-review-who">
                       <span className="hm-avatar" aria-hidden="true">{t.name[0]}</span>
                       <span>
                         <span className="hm-review-name" style={{ display: "block" }}>{t.name}</span>
-                        <span className="hm-review-loc">{t.location} <span className="hm-verified">Verified</span></span>
+                        {t.productName && <span className="hm-review-loc">{t.productName}</span>}
                       </span>
                     </figcaption>
                   </figure>
@@ -683,6 +693,7 @@ export default function Home() {
               </Reveal>
             </div>
           </section>
+          )}
 
           {/* ══ INSTAGRAM — curated feed with "shop the look" tags (renders nothing until posts are added) */}
           <InstagramFeed />
@@ -693,7 +704,7 @@ export default function Home() {
               <Reveal className="hm-cta">
                 <div className="hm-cta-ring" aria-hidden="true" />
                 <span className="hm-eyebrow">Join the community</span>
-                <h2>Be part of India's most loved handcrafted gifting brand</h2>
+                <h2>Be part of our handcrafted gifting community</h2>
                 <p>Get early access to new collections, festive launches and subscriber-only offers.</p>
 
                 <form className="hm-form" onSubmit={newsletter.submit} noValidate>

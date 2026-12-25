@@ -80,7 +80,7 @@ export const EmptyCart = ({ onShop }) => (
   <EmptyState
     type="cart"
     title="Your cart is empty"
-    description="Discover 100+ unique handcrafted items — from resin art to personalised gifts."
+    description="Discover unique handcrafted items — from resin art to personalised gifts."
     actions={[{ label: "Discover handmade gifts →", onClick: onShop }]}
   />
 );

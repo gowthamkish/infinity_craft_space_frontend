@@ -4,7 +4,6 @@ import { validateRegister } from "../utils/validation";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import SEOHead, { SEO_CONFIG } from "../components/SEOHead";
-import { SECURITY_QUESTIONS } from "../constants/securityQuestions";
 import {
   Box,
   Button,
@@ -15,7 +14,6 @@ import {
   Link,
   IconButton,
   InputAdornment,
-  MenuItem,
   CircularProgress,
 } from "@mui/material";
 import { FiEye, FiEyeOff, FiCheck } from "react-icons/fi";
@@ -108,64 +106,15 @@ function getStrength(password) {
   return           { level: "strong", label: "Strong", color: "#10b981", pct: "100%" };
 }
 
-// ── Step indicator ────────────────────────────────────────────────────────────
-function StepIndicator({ step }) {
-  const steps = ["Account info", "Security questions"];
-  return (
-    <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 2.5 }}>
-      {steps.map((label, i) => {
-        const s = i + 1;
-        const done = step > s;
-        const active = step === s;
-        return (
-          <Box key={label} sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-            <Box sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
-              <Box
-                sx={{
-                  width: 28, height: 28, borderRadius: "50%",
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  fontSize: "0.8rem", fontWeight: 700,
-                  background: done || active ? "linear-gradient(135deg,#10b981,#059669)" : "#e5e7eb",
-                  color: done || active ? "white" : "#9ca3af",
-                  transition: "all 0.2s",
-                }}
-              >
-                {done ? <FiCheck size={13} /> : s}
-              </Box>
-              <Typography
-                variant="caption"
-                sx={{ fontWeight: 600, color: done || active ? "#065f46" : "#9ca3af" }}
-              >
-                {label}
-              </Typography>
-            </Box>
-            {i < steps.length - 1 && (
-              <Box sx={{ width: 32, height: 2, background: step > s ? "#10b981" : "#e5e7eb", borderRadius: 1 }} />
-            )}
-          </Box>
-        );
-      })}
-    </Box>
-  );
-}
-
 // ── Register page ────────────────────────────────────────────────────────────
 export default function Register() {
-  const [step, setStep] = useState(1);
-
-  // Step 1 state
   const [form, setForm] = useState({ username: "", email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [validationErrors, setValidationErrors] = useState({});
   const [touched, setTouched] = useState({});
 
-  // Step 2 state — 2 security question slots
-  const [sq, setSq] = useState([
-    { questionIndex: "", answer: "" },
-    { questionIndex: "", answer: "" },
-  ]);
-  const [sqErrors, setSqErrors] = useState(["", ""]);
-
+  // No security questions: password recovery uses an emailed code
+  // (/forgot-password), so registration is a single step.
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -178,44 +127,17 @@ export default function Register() {
   const clearFieldError = (field) =>
     setValidationErrors((prev) => ({ ...prev, [field]: "" }));
 
-  const handleNextStep = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setTouched({ username: true, email: true, password: true });
     setError("");
     const errors = validateRegister(form);
     setValidationErrors(errors);
     if (Object.keys(errors).length > 0) return;
-    setStep(2);
-  };
-
-  const validateSQ = () => {
-    const errs = sq.map((q) => {
-      if (q.questionIndex === "") return "Please select a question.";
-      if (!q.answer || q.answer.trim().length < 4) return "Answer must be at least 4 characters.";
-      return "";
-    });
-    if (sq[0].questionIndex !== "" && sq[0].questionIndex === sq[1].questionIndex) {
-      errs[1] = "Please choose a different question.";
-    }
-    setSqErrors(errs);
-    return errs.every((e) => e === "");
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError("");
-    if (!validateSQ()) return;
 
     setLoading(true);
     try {
-      const payload = {
-        ...form,
-        securityQuestions: sq.map((q) => ({
-          questionIndex: Number(q.questionIndex),
-          answer: q.answer,
-        })),
-      };
-      await dispatch(register(payload)).unwrap();
+      await dispatch(register({ ...form })).unwrap();
       localStorage.setItem(
         "registrationSuccess",
         "Account created! Please sign in with your new credentials.",
@@ -230,14 +152,11 @@ export default function Register() {
         err.errors.forEach((e) => { fieldErrors[e.field] = e.message; });
         setValidationErrors(fieldErrors);
         setError("Please fix the errors below.");
-        setStep(1);
       } else {
         setError(err?.error || "Registration failed. Please try again.");
       }
     }
   };
-
-  const usedIndices = sq.map((q) => String(q.questionIndex)).filter((v) => v !== "");
 
   return (
     <>
@@ -251,7 +170,7 @@ export default function Register() {
       <Box sx={{ display: "flex", minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" }, bgcolor: "background.default" }}>
         <BrandPanel
           title="Join our creative community"
-          subtitle="Get access to thousands of premium craft products and exclusive member perks."
+          subtitle="Get access to premium craft products and exclusive member perks."
           perks={[
             { icon: "🎁", text: "Exclusive member offers" },
             { icon: "📦", text: "Order tracking & history" },
@@ -272,15 +191,11 @@ export default function Register() {
           }}
         >
           <Box sx={{ width: "100%", maxWidth: 420 }}>
-            <StepIndicator step={step} />
-
             <Typography variant="h5" sx={{ fontWeight: 800, mb: 0.5, fontSize: { xs: "1.625rem", sm: "1.5rem" }, lineHeight: 1.25, overflowWrap: "anywhere" }}>
-              {step === 1 ? "Create your account" : "Set up account recovery"}
+              Create your account
             </Typography>
             <Typography variant="body2" sx={{ color: "text.secondary", mb: 2.5 }}>
-              {step === 1
-                ? "Join Infinity Craft Space — it's free"
-                : "Choose 2 security questions to recover your password if you ever forget it."}
+              Join Infinity Craft Space — it's free
             </Typography>
 
             {error && (
@@ -289,9 +204,7 @@ export default function Register() {
               </Alert>
             )}
 
-            {/* ── Step 1: account info ───────────────────────────────── */}
-            {step === 1 && (
-              <Box component="form" onSubmit={handleNextStep} noValidate sx={{ "@media (max-width: 768px)": { "& .MuiInputBase-input": { fontSize: 16 }, "& .MuiIconButton-root": { minWidth: 40, minHeight: 40 }, "& .MuiFormHelperText-root": { fontSize: "0.8125rem" } } }}>
+            <Box component="form" onSubmit={handleSubmit} noValidate sx={{ "@media (max-width: 768px)": { "& .MuiInputBase-input": { fontSize: 16 }, "& .MuiIconButton-root": { minWidth: 40, minHeight: 40 }, "& .MuiFormHelperText-root": { fontSize: "0.8125rem" } } }}>
                 <TextField
                   label="Username"
                   type="text"
@@ -423,14 +336,18 @@ export default function Register() {
                   variant="contained"
                   color="secondary"
                   fullWidth
-                  disabled={!form.username || !form.email || !form.password}
+                  disabled={loading || !form.username || !form.email || !form.password}
                   sx={{ height: 52, fontWeight: 700, fontSize: "0.9375rem", mb: 1.5, borderRadius: "12px" }}
                 >
-                  Continue →
+                  {loading ? (
+                    <><CircularProgress size={20} color="inherit" sx={{ mr: 1 }} />Creating account…</>
+                  ) : (
+                    "Create account"
+                  )}
                 </Button>
                 {missing.length > 0 && (
                   <Typography variant="caption" sx={{ display: "block", textAlign: "center", color: "text.secondary", mb: 1 }}>
-                    Add {missing.join(", ")} to continue.
+                    Add {missing.join(", ")} to create your account.
                   </Typography>
                 )}
 
@@ -460,111 +377,7 @@ export default function Register() {
                     Continue browsing without an account →
                   </Link>
                 </Box>
-              </Box>
-            )}
-
-            {/* ── Step 2: security questions ─────────────────────────── */}
-            {step === 2 && (
-              <Box component="form" onSubmit={handleSubmit} noValidate sx={{ "@media (max-width: 768px)": { "& .MuiInputBase-input": { fontSize: 16 }, "& .MuiIconButton-root": { minWidth: 40, minHeight: 40 }, "& .MuiFormHelperText-root": { fontSize: "0.8125rem" } } }}>
-                <Alert
-                  severity="info"
-                  icon="🔒"
-                  sx={{
-                    mb: 2.5,
-                    background: "linear-gradient(135deg,#ecfdf5,#d1fae5)",
-                    border: "1.5px solid #a7f3d0",
-                    color: "#065f46",
-                    borderRadius: 2,
-                    "& .MuiAlert-icon": { color: "#065f46" },
-                  }}
-                >
-                  These answers will be used to verify your identity if you need to reset your password. Stored securely and encrypted.
-                </Alert>
-
-                {[0, 1].map((i) => (
-                  <Box key={i} sx={{ mb: 2.5 }}>
-                    <Typography variant="caption" sx={{ fontWeight: 600, display: "block", mb: 0.5, color: "text.primary" }}>
-                      Security question {i + 1}
-                    </Typography>
-
-                    <TextField
-                      select
-                      label="Choose a question"
-                      slotProps={{ inputLabel: { shrink: true } }}
-                      fullWidth
-                      value={sq[i].questionIndex}
-                      onChange={(e) => {
-                        const next = [...sq];
-                        next[i] = { ...next[i], questionIndex: e.target.value };
-                        setSq(next);
-                        const errs = [...sqErrors];
-                        errs[i] = "";
-                        setSqErrors(errs);
-                      }}
-                      error={!!(sqErrors[i] && sq[i].questionIndex === "")}
-                      sx={{ mb: 1 }}
-                    >
-                      <MenuItem value="">— Select a question —</MenuItem>
-                      {SECURITY_QUESTIONS.map((q, idx) => (
-                        <MenuItem
-                          key={idx}
-                          value={idx}
-                          disabled={usedIndices.includes(String(idx)) && String(sq[i].questionIndex) !== String(idx)}
-                        >
-                          {q}
-                        </MenuItem>
-                      ))}
-                    </TextField>
-
-                    <TextField
-                      label="Your answer"
-                      fullWidth
-                      placeholder="Type your answer"
-                      value={sq[i].answer}
-                      onChange={(e) => {
-                        const next = [...sq];
-                        next[i] = { ...next[i], answer: e.target.value.toLowerCase() };
-                        setSq(next);
-                        const errs = [...sqErrors];
-                        errs[i] = "";
-                        setSqErrors(errs);
-                      }}
-                      error={!!(sqErrors[i] && sq[i].answer.trim().length < 4)}
-                      helperText={sqErrors[i] || "At least 4 characters."}
-                      autoComplete="off"
-                      slotProps={{ inputLabel: { shrink: true }, htmlInput: { autoCapitalize: "none", autoCorrect: "off" } }}
-                    />
-                  </Box>
-                ))}
-
-                <Box sx={{ display: "flex", gap: 1.5, mt: 1 }}>
-                  <Button
-                    type="button"
-                    variant="outlined"
-                    color="primary"
-                    onClick={() => { setStep(1); setError(""); }}
-                    disabled={loading}
-                    sx={{ height: 52, minWidth: 0, fontWeight: 600, borderRadius: "12px", flexShrink: 0, px: 3 }}
-                  >
-                    ← Back
-                  </Button>
-                  <Button
-                    type="submit"
-                    variant="contained"
-                    color="secondary"
-                    fullWidth
-                    disabled={loading}
-                    sx={{ height: 52, minWidth: 0, fontWeight: 700, fontSize: "0.9375rem", borderRadius: "12px" }}
-                  >
-                    {loading ? (
-                      <><CircularProgress size={20} color="inherit" sx={{ mr: 1 }} />Creating account…</>
-                    ) : (
-                      "Create account"
-                    )}
-                  </Button>
-                </Box>
-              </Box>
-            )}
+            </Box>
           </Box>
         </Box>
       </Box>

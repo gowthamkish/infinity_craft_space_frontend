@@ -12,6 +12,8 @@ import AdminLayout from "./AdminLayout";
 import MarkdownLite from "../blog/MarkdownLite";
 import { ToastContext } from "../../context/ToastContext";
 import { errMsg } from "../../app/baseApi";
+import api from "../../api/axios";
+import { findDeadProductLinks, deadProductLinkWarning } from "../../utils/productLink";
 import {
   useGetAdminBlogPostQuery,
   useCreateBlogPostMutation,
@@ -54,6 +56,7 @@ export default function BlogEditor() {
   const [uploadImage, { isLoading: uploading }] = useUploadBlogImageMutation();
 
   const [form, setForm] = useState(EMPTY);
+  const [linkWarning, setLinkWarning] = useState("");
   const [slugTouched, setSlugTouched] = useState(false);
   const [error, setError] = useState("");
   const textRef = useRef(null);
@@ -108,6 +111,16 @@ export default function BlogEditor() {
     setError("");
     if (!form.title.trim()) return setError("Please add a title.");
     if (!form.content.trim()) return setError("Please write the post body.");
+    // Banner/blog copy often hand-types product links; a wrong slug sends
+    // shoppers to "Product not found". Check each /product/<slug> against
+    // the catalogue and warn — but never block the save (external and
+    // category links are untouched, and a flaky network shouldn't stop
+    // publishing).
+    const dead = await findDeadProductLinks(form.content, async (slug) => {
+      const { data } = await api.get(`/api/products/${encodeURIComponent(slug)}`);
+      return !!(data?.product || data?._id);
+    });
+    setLinkWarning(deadProductLinkWarning(dead));
     const payload = {
       title: form.title, slug: form.slug || undefined, excerpt: form.excerpt, content: form.content,
       tags: form.tags, authorName: form.authorName, metaTitle: form.metaTitle, metaDescription: form.metaDescription,
@@ -140,6 +153,7 @@ export default function BlogEditor() {
       </Box>
 
       {error && <Alert severity="error" sx={{ mb: 2 }} onClose={() => setError("")}>{error}</Alert>}
+      {linkWarning && <Alert severity="warning" sx={{ mb: 2 }} onClose={() => setLinkWarning("")}>{linkWarning}</Alert>}
       {!isNew && isLoading ? <Typography color="text.secondary">Loading…</Typography> : (
         <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", lg: "1fr 1fr" }, alignItems: "start" }}>
           <Paper variant="outlined" sx={{ p: 2.5, display: "grid", gap: 2 }}>
@@ -174,7 +188,7 @@ export default function BlogEditor() {
                 <input ref={bodyImgInput} type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden onChange={onBodyImage} />
               </Box>
               <TextField inputRef={textRef} value={form.content} onChange={set("content")} multiline minRows={16} fullWidth placeholder={STARTER}
-                helperText="Formatting: ## heading · **bold** · *italic* · [text](link) · - bullet · 1. numbered · > quote · --- divider" />
+                helperText="Formatting: ## heading · **bold** · *italic* · [text](link) · - bullet · 1. numbered · > quote · --- divider. For a product link use its exact address, e.g. [Shop now](/product/exact-product-slug) — a guessed slug leads to “Product not found”." />
             </Box>
 
             <TextField label="Topics (comma separated)" value={form.tags} onChange={set("tags")} placeholder="jewellery care, artisans, gifting" fullWidth />

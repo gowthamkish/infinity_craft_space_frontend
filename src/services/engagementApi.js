@@ -6,7 +6,13 @@ export const engagementApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     // Coupon validation — a POST with no cacheable result, so a mutation.
     validateCoupon: build.mutation({
-      query: ({ code, cartTotal }) => ({ url: "/api/coupons/validate", method: "post", data: { code, cartTotal } }),
+      // guestEmail is only present for guests who have entered their
+      // checkout email (see utils/coupon.js buildCouponValidatePayload).
+      query: ({ code, cartTotal, guestEmail }) => ({
+        url: "/api/coupons/validate",
+        method: "post",
+        data: { code, cartTotal, ...(guestEmail ? { guestEmail } : {}) },
+      }),
     }),
 
     // Newsletter sign-up (home page + footer). Idempotent on the server.
