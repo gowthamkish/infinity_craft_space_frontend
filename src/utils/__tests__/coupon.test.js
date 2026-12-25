@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { couponDiscount } from "../coupon";
+import { couponDiscount, buildCouponValidatePayload } from "../coupon";
 
 describe("couponDiscount", () => {
   it("returns 0 without a coupon", () => {
@@ -21,5 +21,22 @@ describe("couponDiscount", () => {
     expect(
       couponDiscount({ discountType: "fixed", discountValue: 100, minCartValue: 500 }, 499),
     ).toBe(0);
+  });
+});
+
+describe("buildCouponValidatePayload", () => {
+  it("includes the guest email (trimmed/lowercased) when entered", () => {
+    expect(buildCouponValidatePayload({ code: " save10 ", cartTotal: 999, guestEmail: " Guest@Example.com " })).toEqual({
+      code: "SAVE10",
+      cartTotal: 999,
+      guestEmail: "guest@example.com",
+    });
+  });
+
+  it("omits guestEmail for logged-in shoppers and invalid/missing emails", () => {
+    expect(buildCouponValidatePayload({ code: "SAVE10", cartTotal: 999 })).toEqual({ code: "SAVE10", cartTotal: 999 });
+    expect(buildCouponValidatePayload({ code: "SAVE10", cartTotal: 999, guestEmail: null })).not.toHaveProperty("guestEmail");
+    expect(buildCouponValidatePayload({ code: "SAVE10", cartTotal: 999, guestEmail: "not-an-email" })).not.toHaveProperty("guestEmail");
+    expect(buildCouponValidatePayload({ code: "SAVE10", cartTotal: 999, guestEmail: "  " })).not.toHaveProperty("guestEmail");
   });
 });

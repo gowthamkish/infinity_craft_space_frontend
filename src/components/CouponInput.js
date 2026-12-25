@@ -2,10 +2,10 @@ import { useState } from "react";
 import { FiTag, FiCheck, FiX } from "react-icons/fi";
 import { useValidateCouponMutation } from "../services/engagementApi";
 import { Spinner } from "../pages/checkout/ui";
-import { couponDiscount } from "../utils/coupon";
+import { couponDiscount, buildCouponValidatePayload } from "../utils/coupon";
 
 /** Coupon box shown in the checkout summary (styles: styles/checkout.css .ck-coupon*) */
-const CouponInput = ({ cartTotal, onCouponApplied, appliedCoupon = null, onRemoveCoupon }) => {
+const CouponInput = ({ cartTotal, onCouponApplied, appliedCoupon = null, onRemoveCoupon, guestEmail = null }) => {
   const [code, setCode] = useState("");
   const [validateCoupon, { isLoading: loading }] = useValidateCouponMutation();
   const [validatedCoupon, setValidatedCoupon] = useState(appliedCoupon);
@@ -16,7 +16,7 @@ const CouponInput = ({ cartTotal, onCouponApplied, appliedCoupon = null, onRemov
     if (!code.trim()) { setError("Please enter a coupon code"); return; }
     setError(null);
     try {
-      const result = await validateCoupon({ code: code.toUpperCase(), cartTotal }).unwrap();
+      const result = await validateCoupon(buildCouponValidatePayload({ code, cartTotal, guestEmail })).unwrap();
       if (result.success) {
         setValidatedCoupon(result.data);
         setCode("");
