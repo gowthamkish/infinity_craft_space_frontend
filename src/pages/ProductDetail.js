@@ -1378,6 +1378,17 @@ const ProductDetail = () => {
               </Typography>
             </Box>
           </Stack>
+          {!allStockInCart && (
+            <Button variant="outlined" size="medium"
+              onClick={handleBuyNow} disabled={addingToCart}
+              sx={{
+                borderColor: PRIMARY, color: PRIMARY, bgcolor: "#fff",
+                borderRadius: "10px", fontWeight: 700, fontSize: "0.875rem",
+                flexShrink: 0, minHeight: 48, px: 1.75, whiteSpace: "nowrap",
+              }}>
+              Buy Now
+            </Button>
+          )}
           <Button variant="contained" size="medium"
             startIcon={addingToCart ? null : <FiShoppingCart size={15} />}
             onClick={allStockInCart ? () => navigate("/checkout") : handleAddToCart} disabled={addingToCart}
@@ -1386,7 +1397,7 @@ const ProductDetail = () => {
               background: `linear-gradient(135deg, ${PRIMARY} 0%, ${PRIMARY_DARK} 100%)`,
               "&:hover": { background: `linear-gradient(135deg, ${PRIMARY_DARK} 0%, #a63c27 100%)` },
               borderRadius: "10px", fontWeight: 600, fontSize: "0.875rem",
-              flexShrink: 0, minHeight: 48, px: 2.25, whiteSpace: "nowrap",
+              flexShrink: 0, minHeight: 48, px: 1.75, whiteSpace: "nowrap",
             }}>
             {addingToCart ? <DotsLoader size="sm" /> : allStockInCart ? "View Cart" : (quantityInCart > 0 ? `Add More (${quantityInCart})` : "Add to Cart")}
           </Button>

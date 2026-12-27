@@ -35,6 +35,7 @@ import {
   FiPackage,
   FiGift,
   FiSmartphone,
+  FiSearch,
 } from "react-icons/fi";
 import "../styles/ember.css";
 import "./home.css";
@@ -235,6 +236,7 @@ function ProductCard({ product, delay = 0 }) {
       if (needsOptions) { navigate(detailPath); return; }
       setAdding(true);
       await dispatch(optimisticAddToCart({ product, quantity: 1 }));
+      import("../native/native").then((m) => m.hapticTap()).catch(() => {});
       setAdding(false);
       setAdded(true);
       setTimeout(() => setAdded(false), 2000);
@@ -390,6 +392,20 @@ export default function Home() {
       />
       <div className="App hm">
         <Header />
+
+        {/* Mobile-only compact search (desktop header search unchanged) */}
+        <form
+          className="m-home-search"
+          role="search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const q = new FormData(e.currentTarget).get("q")?.toString().trim();
+            goShop(q ? `?q=${encodeURIComponent(q)}` : "");
+          }}
+        >
+          <FiSearch size={20} aria-hidden="true" />
+          <input name="q" type="search" placeholder="Search handmade gifts…" aria-label="Search products" />
+        </form>
 
         {/* ══ FESTIVAL BANNER ═════════════════════════════════════════════ */}
         {festival && (

@@ -1,6 +1,7 @@
 import "./styles/designTokens.css";
 import "./App.css";
 import "./styles/buttons.css";
+import "./styles/premiumMobile.css";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { ThemeProvider, CssBaseline } from "@mui/material";
 import muiTheme from "./theme/muiTheme";
@@ -48,6 +49,10 @@ const Register = lazy(() => import("./pages/Register"));
 const Checkout = lazy(() => import("./pages/Checkout"));
 const Orders = lazy(() => import("./pages/Orders"));
 const Account = lazy(() => import("./pages/Account"));
+const Categories = lazy(() => import("./pages/Categories"));
+const Wishlist = lazy(() => import("./pages/Wishlist"));
+const Cart = lazy(() => import("./pages/Cart"));
+const MobileBottomNav = lazy(() => import("./components/MobileBottomNav"));
 import ProtectedRoute from "./components/ProtectedRoute";
 import ScrollToTop from "./components/ScrollToTop";
 import RouteProgressBar from "./components/RouteProgressBar";
@@ -430,6 +435,37 @@ function App() {
                           }
                         >
                           <ProductListing />
+                        </Suspense>
+                      </RouteErrorBoundary>
+                    }
+                  />
+
+                  <Route
+                    path="/categories"
+                    element={
+                      <RouteErrorBoundary>
+                        <Suspense fallback={<LoadingFallback message="Loading categories..." />}>
+                          <Categories />
+                        </Suspense>
+                      </RouteErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/wishlist"
+                    element={
+                      <RouteErrorBoundary>
+                        <Suspense fallback={<LoadingFallback message="Loading wishlist..." />}>
+                          <Wishlist />
+                        </Suspense>
+                      </RouteErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/cart"
+                    element={
+                      <RouteErrorBoundary>
+                        <Suspense fallback={<LoadingFallback message="Loading cart..." />}>
+                          <Cart />
                         </Suspense>
                       </RouteErrorBoundary>
                     }
@@ -949,6 +985,11 @@ function App() {
                     <Footer />
                   </Suspense>
                 </div>
+                {!launchLocked && (
+                  <Suspense fallback={null}>
+                    <MobileBottomNav />
+                  </Suspense>
+                )}
                 {/* AI chat assistant — loads after page is interactive */}
                 {!launchLocked && (
                   <Suspense fallback={null}>

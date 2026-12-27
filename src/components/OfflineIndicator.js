@@ -20,9 +20,25 @@ const OfflineIndicator = () => {
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
 
+    // Inside the Capacitor app the Network plugin is more reliable than
+    // WebView online/offline events. Dynamic import: web never loads it.
+    let networkHandle;
+    try {
+      if (window.Capacitor?.isNativePlatform?.()) {
+        import('@capacitor/network').then(async ({ Network }) => {
+          const status = await Network.getStatus().catch(() => null);
+          if (status && !status.connected) handleOffline();
+          networkHandle = await Network.addListener('networkStatusChange', (st) => {
+            if (st.connected) handleOnline(); else handleOffline();
+          });
+        }).catch(() => {});
+      }
+    } catch { /* web */ }
+
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
+      networkHandle?.remove?.();
     };
   }, []);
 

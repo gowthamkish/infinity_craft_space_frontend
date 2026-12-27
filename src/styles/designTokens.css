@@ -278,6 +278,14 @@
     --m-tap-min:         40px; /* icon buttons / smallest tap target */
     --m-btn-font:        0.9375rem; /* 15px, weight 600 primary */
 
+    /* Premium mobile shell (bottom nav / sheets / cards) */
+    --m-bottom-nav-h: 64px;
+    --m-radius-card: 16px;
+    --m-radius-sheet: 20px;
+    --m-icon-nav: 22px;
+    --m-shadow-card: 0 2px 10px rgba(35, 36, 32, 0.07);
+    --m-shadow-nav: 0 -4px 20px rgba(35, 36, 32, 0.10);
+
     /* Fixed-element clearances (chat FAB: bottom 76 + 56 tall) */
     --m-fab-clearance: 148px; /* 76 + 56 + 16 gap */
 
