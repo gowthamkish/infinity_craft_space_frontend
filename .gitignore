@@ -35,3 +35,7 @@ yarn-error.log*
 key.properties
 android/app/google-services.json
 ios/App/App/GoogleService-Info.plist
+
+# Live sitemap is dynamic (vercel.json rewrite to the backend). A static
+# file here would shadow it; `npm run sitemap:snapshot` output is local-only.
+public/sitemap.xml

@@ -39,6 +39,7 @@ import SEOHead, {
 } from "../components/SEOHead";
 import { buildProductFaq, faqJsonLd } from "../utils/productFaq";
 import { productPath } from "../utils/productLink";
+import { effectiveKeywords, effectiveMetaDescription } from "../utils/seoFallback";
 import { useRecentlyViewed } from "../hooks/useRecentlyViewed";
 import { useLazySection } from "../hooks/useLazySection";
 import DeliveryEstimator from "../components/DeliveryEstimator";
@@ -608,8 +609,8 @@ const ProductDetail = () => {
     <>
       <SEOHead
         title={product.seoTitle?.trim() || `${product.name} - Infinity Craft Space`}
-        description={product.seoDescription || product.description}
-        {...(product.seoKeywords?.length > 0 ? { keywords: product.seoKeywords.join(", ") } : {})}
+        description={effectiveMetaDescription(product)}
+        keywords={effectiveKeywords(product).join(", ")}
         type="product"
         price={displayPrice}
         availability={isOutOfStock ? "https://schema.org/OutOfStock" : "https://schema.org/InStock"}

@@ -140,6 +140,179 @@ function SuggestDialog({ product, onClose, onApplied }) {
   );
 }
 
+
+/* ── "Fix all missing keywords & summaries" bulk popup ── */
+// Backend contract (POST /api/seo-agent/bulk-fix): counts + lists for the
+// things that need a human (duplicates, single photos, thin descriptions).
+// Everything is read defensively so a missing field shows as 0 / empty.
+const bulkNum = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+const bulkList = (v) => (Array.isArray(v) ? v : []);
+const bulkLabel = (item) =>
+  typeof item === "string" ? item : item?.name || item?.productName || item?.productId || "Unnamed product";
+function normaliseBulk(d) {
+  const counts = d?.counts || {};
+  const out = {
+    counts: {
+      products: bulkNum(counts.totalProducts ?? counts.products),
+      keywords: bulkNum(counts.keywordsToFill ?? counts.keywords),
+      metaDescriptions: bulkNum(counts.metaDescriptionsToFill ?? counts.metaDescriptions),
+      descriptionsFilled: bulkNum(counts.descriptionsToFill || counts.noDescriptions || counts.descriptionsFilled),
+      descriptionDrafts: bulkNum(counts.descriptionDrafts),
+      duplicateNames: bulkNum(counts.duplicateNameGroups ?? counts.duplicateNames),
+      duplicateDescriptions: bulkNum(counts.duplicateDescriptionGroups ?? counts.duplicateDescriptions),
+      singlePhoto: bulkNum(counts.singlePhoto),
+    },
+    changes: bulkList(d?.changes),
+    duplicateNames: bulkList(d?.duplicateNames),
+    duplicateDescriptions: bulkList(d?.duplicateDescriptions),
+    singlePhoto: bulkList(d?.singlePhoto),
+    descriptionDrafts: bulkList(d?.descriptionDrafts),
+  };
+  // Prefer whichever the server actually sent if a count is absent.
+  out.counts.descriptionDrafts = out.counts.descriptionDrafts || out.descriptionDrafts.length;
+  out.counts.duplicateNames = out.counts.duplicateNames || out.duplicateNames.length;
+  out.counts.duplicateDescriptions = out.counts.duplicateDescriptions || out.duplicateDescriptions.length;
+  out.counts.singlePhoto = out.counts.singlePhoto || out.singlePhoto.length;
+  return out;
+}
+
+function BulkFixDialog({ onClose, onRunAudit }) {
+  const { addToast } = useContext(ToastContext);
+  const [phase, setPhase] = useState("loading"); // loading | ready | error | applying | done
+  const [error, setError] = useState("");
+  const [preview, setPreview] = useState(null);
+  const [result, setResult] = useState(null);
+  const [applyDescriptions, setApplyDescriptions] = useState(false);
+
+  const loadPreview = useCallback(() => {
+    setPhase("loading");
+    setError("");
+    api.post("/api/seo-agent/bulk-fix", { dryRun: true })
+      .then(({ data }) => { setPreview(normaliseBulk(data)); setPhase("ready"); })
+      .catch((e) => { setError(errMsg(e, "Could not preview the bulk fix")); setPhase("error"); });
+  }, []);
+  useEffect(loadPreview, [loadPreview]);
+
+  const apply = async () => {
+    setPhase("applying");
+    setError("");
+    try {
+      const { data } = await api.post("/api/seo-agent/bulk-fix", { dryRun: false, applyDescriptions });
+      setResult(normaliseBulk(data));
+      setPhase("done");
+      addToast("Missing keywords and summaries filled", { type: "success" });
+    } catch (e) {
+      setError(errMsg(e, "Could not apply the bulk fix — nothing was changed"));
+      setPhase("ready");
+    }
+  };
+
+  const c = preview?.counts || {};
+  const toFill = (c.keywords || 0) + (c.metaDescriptions || 0) + (applyDescriptions ? c.descriptionsFilled || 0 : 0);
+  const busy = phase === "loading" || phase === "applying";
+  const countRow = (label, value, hint) => (
+    <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2, py: 0.75, borderTop: "1px solid #f1f5f9" }}>
+      <Box>
+        <Typography sx={{ fontSize: 14.5, fontWeight: 600 }}>{label}</Typography>
+        {hint && <Typography variant="caption" color="text.secondary">{hint}</Typography>}
+      </Box>
+      <Chip size="small" label={value} sx={{ fontWeight: 700 }} />
+    </Box>
+  );
+  const groupList = (title, groups, render) => groups.length > 0 && (
+    <Box sx={{ mt: 2 }}>
+      <Typography sx={{ fontWeight: 700, fontSize: 14.5, mb: 0.5 }}>{title} ({groups.length})</Typography>
+      {groups.slice(0, 20).map((g, i) => (
+        <Typography key={i} variant="body2" color="text.secondary" sx={{ py: 0.25 }}>{render(g)}</Typography>
+      ))}
+      {groups.length > 20 && <Typography variant="caption" color="text.secondary">…and {groups.length - 20} more</Typography>}
+    </Box>
+  );
+
+  return (
+    <Dialog open onClose={busy ? undefined : onClose} maxWidth="md" fullWidth scroll="paper">
+      <DialogTitle>
+        Fix all missing keywords &amp; summaries
+        <Typography variant="body2" color="text.secondary">
+          Fills only what is missing, generated from each product's own name, category, tags and colours. Nothing existing is overwritten.
+        </Typography>
+      </DialogTitle>
+      <DialogContent dividers>
+        {phase === "loading" && (
+          <Box sx={{ textAlign: "center", py: 6 }}>
+            <CircularProgress />
+            <Typography sx={{ mt: 2 }}>Checking every product…</Typography>
+          </Box>
+        )}
+        {phase === "error" && <Alert severity="error">{error}</Alert>}
+        {(phase === "ready" || phase === "applying") && preview && (
+          <Box>
+            {error && <Alert severity="error" sx={{ mb: 2 }} onClose={() => setError("")}>{error}</Alert>}
+            {countRow("Products checked", c.products || 0)}
+            {countRow("Keywords to fill", c.keywords || 0, "Products with no search keywords yet")}
+            {countRow("Search summaries to fill", c.metaDescriptions || 0, "The grey text Google shows under the title")}
+            {countRow("Empty or thin descriptions with a generated draft", c.descriptionDrafts || 0, "Drafts are listed below — thin ones are never overwritten automatically")}
+            {countRow("Duplicate product names", c.duplicateNames || 0, "Needs your review — rename so each product is distinct")}
+            {countRow("Duplicate descriptions", c.duplicateDescriptions || 0, "Needs your review — copied text makes products look identical to Google")}
+            {countRow("Products with a single photo", c.singlePhoto || 0, "Needs your review — add more photos when you can")}
+
+            <FormControlLabel
+              sx={{ mt: 2, alignItems: "flex-start" }}
+              control={<Checkbox checked={applyDescriptions} onChange={(e) => setApplyDescriptions(e.target.checked)} disabled={phase === "applying"} />}
+              label={
+                <Box>
+                  <Typography sx={{ fontSize: 14.5 }}>Also fill empty product descriptions with generated drafts (review after)</Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    Only completely empty descriptions are filled ({c.descriptionsFilled || 0} right now). Thin descriptions stay untouched.
+                  </Typography>
+                </Box>
+              }
+            />
+            <Alert severity="info" sx={{ mt: 1.5 }}>
+              Thin descriptions, duplicate names/descriptions and single photos need manual review — this fix does not change them. Nothing that already exists is overwritten.
+            </Alert>
+
+            {groupList("Duplicate names — suggested renames", preview.duplicateNames, (g) =>
+              `“${g?.name || bulkLabel(g)}” — rename to: ${bulkList(g?.products).map((p) => p?.suggestedName || bulkLabel(p)).join(" / ")}${g?.suggestion ? ` · ${g.suggestion}` : ""}`)}
+            {groupList("Duplicate descriptions", preview.duplicateDescriptions, (g) =>
+              `${bulkList(g?.products).map(bulkLabel).join(", ") || bulkLabel(g)}${g?.description || g?.text ? ` — “${String(g.description || g.text).slice(0, 120)}…”` : ""}${g?.suggestion ? ` · Suggestion: ${g.suggestion}` : ""}`)}
+            {groupList("Description drafts (empty or thin)", preview.descriptionDrafts, (g) =>
+              `${bulkLabel(g)}${g?.kind ? ` (${g.kind})` : ""}${g?.draft ? ` — “${String(g.draft).slice(0, 120)}…”` : ""}`)}
+            {groupList("Single-photo products", preview.singlePhoto, (g) => bulkLabel(g))}
+          </Box>
+        )}
+        {phase === "done" && result && (
+          <Box>
+            <Alert severity="success" sx={{ mb: 2 }}>
+              Done — filled {result.counts.keywords} keyword set{result.counts.keywords === 1 ? "" : "s"} and{" "}
+              {result.counts.metaDescriptions} search summar{result.counts.metaDescriptions === 1 ? "y" : "ies"}
+              {applyDescriptions ? `, plus ${result.counts.descriptionsFilled} empty description${result.counts.descriptionsFilled === 1 ? "" : "s"}` : ""}.
+            </Alert>
+            <Typography variant="body2" color="text.secondary">
+              Re-run the check to see the updated score. Duplicate names/descriptions, thin descriptions and
+              single-photo products still need manual review{applyDescriptions ? ", and please review the generated descriptions" : ""}.
+            </Typography>
+          </Box>
+        )}
+      </DialogContent>
+      <DialogActions sx={{ p: 2 }}>
+        {phase === "error" && <Button onClick={loadPreview} sx={{ textTransform: "none" }}>Try again</Button>}
+        <Button onClick={onClose} disabled={busy} sx={{ textTransform: "none" }}>{phase === "done" ? "Close" : "Cancel"}</Button>
+        {(phase === "ready" || phase === "applying") && (
+          <Button variant="contained" onClick={apply} disabled={phase === "applying" || toFill === 0} sx={{ textTransform: "none" }}>
+            {phase === "applying" ? "Fixing…" : toFill === 0 ? "Nothing missing to fill" : `Fill ${toFill} missing item${toFill === 1 ? "" : "s"}`}
+          </Button>
+        )}
+        {phase === "done" && (
+          <Button variant="contained" onClick={() => { onClose(); onRunAudit(); }} sx={{ textTransform: "none" }}>
+            Re-run the check now
+          </Button>
+        )}
+      </DialogActions>
+    </Dialog>
+  );
+}
+
 export default function SeoHealth() {
   const { addToast } = useContext(ToastContext);
   const [st, setSt] = useState(null); // response of /latest
@@ -153,6 +326,7 @@ export default function SeoHealth() {
   const [search, setSearch] = useState("");
   const [shown, setShown] = useState(15);
   const [suggest, setSuggest] = useState(null);
+  const [bulkOpen, setBulkOpen] = useState(false);
   const [done, setDone] = useState({}); // productId -> true once updated
   const timer = useRef(null);
 
@@ -227,9 +401,14 @@ export default function SeoHealth() {
           <Typography variant="h5" sx={{ fontWeight: 700 }}>SEO &amp; Website Health</Typography>
           <Typography variant="body2" color="text.secondary">Checks how easy it is for Google to find and understand your shop, and what to fix. Runs automatically every week.</Typography>
         </Box>
-        <Button variant="contained" startIcon={running ? <CircularProgress size={16} color="inherit" /> : <FiPlay />} onClick={runAudit} disabled={running} sx={{ textTransform: "none" }}>
-          {running ? "Checking…" : "Run a check now"}
-        </Button>
+        <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
+          <Button variant="outlined" onClick={() => setBulkOpen(true)} sx={{ textTransform: "none" }}>
+            Fix all missing keywords &amp; summaries
+          </Button>
+          <Button variant="contained" startIcon={running ? <CircularProgress size={16} color="inherit" /> : <FiPlay />} onClick={runAudit} disabled={running} sx={{ textTransform: "none" }}>
+            {running ? "Checking…" : "Run a check now"}
+          </Button>
+        </Box>
       </Box>
 
       {loadErr && <Alert severity="error" sx={{ mb: 2 }}>{loadErr}</Alert>}
@@ -375,10 +554,32 @@ export default function SeoHealth() {
             {filtered.length === 0 && <Typography color="text.secondary" sx={{ py: 2 }}>Nothing matches.</Typography>}
           </Paper>
 
-          {!st.pageSpeedConfigured && <Typography variant="caption" color="text.secondary">Tip: add a free PAGESPEED_API_KEY on the server to test real phone loading speed.</Typography>}
         </>
       )}
 
+      {st && !st.pageSpeedConfigured && (
+        <Paper variant="outlined" sx={{ p: 2.5, mb: 3 }}>
+          <Typography variant="subtitle1" sx={{ fontWeight: 700, mb: 1 }}>Turn on real phone speed tests (free, about 5 minutes)</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+            Speed scores above are estimates until a free Google PageSpeed API key is added to the server. To create one:
+          </Typography>
+          <Box component="ol" sx={{ m: 0, pl: 2.5, display: "grid", gap: 0.75 }}>
+            {[
+              "Go to Google Cloud Console (console.cloud.google.com) and sign in.",
+              "Open APIs & Services → Library.",
+              "Search for “PageSpeed Insights API”, open it and press Enable.",
+              "Open APIs & Services → Credentials → Create credentials → API key.",
+              "Restrict the key: under API restrictions choose “Restrict key” and select PageSpeed Insights API, then Save.",
+              "In Render, open the backend service → Environment, add PAGESPEED_API_KEY with the key as its value, and save.",
+              "Redeploy the backend (saving the variable usually triggers this), then re-run the check here — real mobile speed results will appear.",
+            ].map((step) => (
+              <Typography component="li" key={step} variant="body2">{step}</Typography>
+            ))}
+          </Box>
+        </Paper>
+      )}
+
+      {bulkOpen && <BulkFixDialog onClose={() => setBulkOpen(false)} onRunAudit={runAudit} />}
       {suggest && <SuggestDialog product={suggest} onClose={() => setSuggest(null)} onApplied={(id) => setDone((d) => ({ ...d, [id]: true }))} />}
     </AdminLayout>
   );

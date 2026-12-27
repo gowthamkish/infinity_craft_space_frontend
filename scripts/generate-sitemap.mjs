@@ -1,12 +1,17 @@
 /**
- * Regenerates public/sitemap.xml from the live product list on every build (npm "prebuild").
+ * MANUAL SNAPSHOT TOOL ONLY — not part of the build any more.
  *
- * Why: the sitemap Google reads is served from this site as a static file. A hand-written file only listed 5
- * pages, so Google was never told about the products or blog posts. The server already builds a complete sitemap;
- * this copies it into the build, fixing the web address so it matches the canonical host the pages declare.
+ * The live sitemap is dynamic: vercel.json rewrites /sitemap.xml to the
+ * backend's /sitemap.xml, which is generated from the current products and
+ * blog posts on every fetch (the old prebuild snapshot went stale between
+ * deploys — new blog posts were missing until the next deploy). Tradeoff:
+ * a backend cold start can delay that fetch; the backend sends cache
+ * headers so repeat fetches are served from cache.
  *
- * It can never break a deploy: if the server can't be reached or returns something odd, the existing
- * public/sitemap.xml is kept and the build carries on.
+ * Run `npm run sitemap:snapshot` only to inspect/save a point-in-time copy.
+ * Do NOT commit or deploy the public/sitemap.xml it writes: a static file
+ * at that path shadows the Vercel rewrite and brings back the stale
+ * snapshot. Delete it again after inspecting.
  *
  * Env (all optional):  SITEMAP_SOURCE_URL  where to fetch the server's sitemap   (default: production API)
  *                      SITE_URL            the public address, no trailing slash (default: https://infinitycraftspace.com)
@@ -32,7 +37,7 @@ export function normalise(xml, site = SITE) {
     return `<loc>${site}${u.pathname}${u.search.replace(/&/g, "&amp;")}</loc>`;
   });
   const count = (fixed.match(/<url>/g) || []).length;
-  if (count < MIN_URLS) throw new Error(`only ${count} URLs — refusing to overwrite the existing sitemap`);
+  if (count < MIN_URLS) throw new Error(`only ${count} URLs — refusing to write the snapshot`);
   return { xml: fixed, count };
 }
 
@@ -54,15 +59,15 @@ async function fetchWithRetry() {
 }
 
 async function main() {
-  if (process.env.SKIP_SITEMAP === "1") return log("skipped (SKIP_SITEMAP=1), keeping existing sitemap.xml");
+  if (process.env.SKIP_SITEMAP === "1") return log("skipped (SKIP_SITEMAP=1)");
   try {
     const { xml, count } = normalise(await fetchWithRetry());
     const old = await readFile(OUT, "utf8").catch(() => "");
     if (old === xml) return log(`already up to date (${count} URLs)`);
     await writeFile(OUT, xml);
-    log(`wrote ${count} URLs to public/sitemap.xml`);
+    log(`wrote ${count} URLs to public/sitemap.xml — inspection only, do not commit/deploy it (it would shadow the dynamic rewrite)`);
   } catch (e) {
-    log(`kept the existing sitemap.xml (${e.message})`);
+    log(`snapshot not written (${e.message})`);
   }
 }
 

@@ -1,6 +1,7 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
 import { productPath } from "../utils/productLink";
+import { effectiveMetaDescription } from "../utils/seoFallback";
 
 // Canonical/OG/JSON-LD always point at the production host — never
 // window.location.origin, which would leak localhost/preview/app origins
@@ -320,9 +321,12 @@ export const generateProductStructuredData = (product, reviews = []) => {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
+    // Full description when there is a real one; otherwise the same
+    // generated summary the meta tags use, never an empty/thin string.
     description:
-      product.description ||
-      `${product.name} - Handmade at Infinity Craft Space`,
+      product.description?.trim().length >= 50
+        ? product.description
+        : effectiveMetaDescription(product),
     image: [
       product.images?.[0]?.url ||
         product.image?.url ||
