@@ -7,6 +7,7 @@ import { useGetAdminOrdersQuery, useUpdateOrderStatusMutation } from "../../serv
 import { errMsg } from "../../app/baseApi";
 import { getStatusBadge } from "../../utils/statusHelpers";
 import { formatDateShort, formatCurrency } from "../../utils/formatters";
+import { orderCustomerSearchText } from "../../utils/orderCustomer";
 import FiltersBar from "./FiltersBar";
 import OrdersTable from "./OrdersTable";
 import OrdersCardList from "./OrdersCardList";
@@ -83,21 +84,9 @@ const Orders = () => {
         const orderNumber = (order.orderNumber || order._id?.slice(-6) || "")
           .toString()
           .toLowerCase();
-        const customerName = (
-          order.userId?.username ||
-          order.customerName ||
-          ""
-        ).toLowerCase();
-        const customerEmail = (
-          order.user?.email ||
-          order.customerEmail ||
-          ""
-        ).toLowerCase();
-
         return (
           orderNumber.includes(searchLower) ||
-          customerName.includes(searchLower) ||
-          customerEmail.includes(searchLower)
+          orderCustomerSearchText(order).includes(searchLower)
         );
       });
     }

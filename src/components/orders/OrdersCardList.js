@@ -5,8 +5,10 @@ import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import Button from "@mui/material/Button";
 import {
-  FiShoppingBag, FiUser, FiCalendar, FiDollarSign, FiEye, FiEdit,
+  FiShoppingBag, FiUser, FiCalendar, FiDollarSign, FiEye, FiEdit, FiMail,
 } from "react-icons/fi";
+import Chip from "@mui/material/Chip";
+import { getOrderCustomer } from "../../utils/orderCustomer";
 
 const OrdersCardList = ({
   filteredOrders,
@@ -35,16 +37,19 @@ const OrdersCardList = ({
             </Box>
 
             <Stack spacing={1} sx={{ mb: 2 }}>
-              {[
-                { icon: <FiUser color="#10b981" />, text: order.user?.name || order.customerName || "Unknown", bold: true },
+              {(() => { const customer = getOrderCustomer(order); return [
+                { icon: <FiUser color="#10b981" />, text: customer.name, bold: true,
+                  badge: customer.isGuest ? "Guest" : null },
+                ...(customer.email ? [{ icon: <FiMail color="#64748b" />, text: customer.email }] : []),
                 { icon: <FiCalendar color="#f59e0b" />, text: formatDate(order.createdAt || order.orderDate) },
                 { icon: <FiDollarSign color="#059669" />, text: formatCurrency(order.totalAmount || order.total), bold: true, color: "#059669" },
-              ].map(({ icon, text, bold, color }, i) => (
+              ]; })().map(({ icon, text, bold, color, badge }, i) => (
                 <Box key={i} sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                   {icon}
                   <Typography variant="body2" sx={{ fontWeight: bold ? 600 : 400, color: color || "text.primary", overflowWrap: "anywhere", minWidth: 0 }}>
                     {text}
                   </Typography>
+                  {badge && <Chip label={badge} size="small" variant="outlined" sx={{ height: 20, fontSize: "0.65rem" }} />}
                 </Box>
               ))}
             </Stack>
