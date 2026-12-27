@@ -843,7 +843,7 @@ const ProductListing = () => {
         onClose={() => setPriceAnchor(null)}
         anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
         transformOrigin={{ vertical: "top", horizontal: "left" }}
-        slotProps={{ paper: { sx: { mt: 1, borderRadius: 3, boxShadow: "0 8px 32px rgba(0,0,0,0.14)", border: "1px solid rgba(0,0,0,0.07)", p: { xs: 2, sm: 2.5 }, width: 320, maxWidth: "calc(100vw - 32px)", bgcolor: "#fff" } } }}
+        slotProps={{ paper: { className: "m-filter-sheet", sx: { mt: 1, borderRadius: 3, boxShadow: "0 8px 32px rgba(0,0,0,0.14)", border: "1px solid rgba(0,0,0,0.07)", p: { xs: 2, sm: 2.5 }, width: 320, maxWidth: "calc(100vw - 32px)", bgcolor: "#fff" } } }}
       >
         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 2 }}>
           <Typography sx={{ fontSize: { xs: "0.75rem", sm: "0.6875rem" }, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "text.disabled" }}>
