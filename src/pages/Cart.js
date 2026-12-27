@@ -50,7 +50,7 @@ export default function Cart() {
         noindex
       />
       <Header />
-      <main id="main-content" className="m-screen">
+      <main id="main-content" tabIndex={-1} className="m-screen">
         <h1 className="m-screen__title">Cart</h1>
         {items.length === 0 ? (
           <div className="m-empty">

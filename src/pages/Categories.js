@@ -29,7 +29,7 @@ export default function Categories() {
         subcategories: [],
       });
     }
-    const fromApi = (apiCategories || [])
+    const fromApi = (apiCategories || []).filter((c) => typeof c === "string" || c.isActive !== false)
       .map((c) => {
         const name = typeof c === "string" ? c : c.name;
         if (!name) return null;
@@ -38,7 +38,7 @@ export default function Categories() {
           name,
           img: (typeof c === "object" && (c.image?.url || c.image)) || derived?.img,
           count: derived?.count,
-          subcategories: (typeof c === "object" && c.subcategories) || [],
+          subcategories: ((typeof c === "object" && c.subcategories) || []).filter((sub) => typeof sub === "string" || sub.isActive !== false),
         };
       })
       .filter(Boolean);
@@ -55,7 +55,7 @@ export default function Categories() {
         url={`${SEO_CONFIG.SITE_URL}/categories`}
       />
       <Header />
-      <main id="main-content" className="m-screen">
+      <main id="main-content" tabIndex={-1} className="m-screen">
         <h1 className="m-screen__title">Categories</h1>
         {loading ? (
           <div className="m-cat-grid" aria-hidden="true">

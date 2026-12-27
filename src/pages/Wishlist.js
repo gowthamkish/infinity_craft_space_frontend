@@ -49,7 +49,7 @@ export default function Wishlist() {
         noindex
       />
       <Header />
-      <main id="main-content" className="m-screen">
+      <main id="main-content" tabIndex={-1} className="m-screen">
         <h1 className="m-screen__title">Wishlist</h1>
         {!isAuthenticated ? (
           <div className="m-empty">
