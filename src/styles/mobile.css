@@ -347,7 +347,7 @@
   top: var(--navbar-height, 61px);
   left: 0;
   right: 0;
-  background: var(--secondary, #0f9488);
+  background: var(--secondary, #0c7a70);
   color: white;
   text-align: center;
   padding: 0.5rem;

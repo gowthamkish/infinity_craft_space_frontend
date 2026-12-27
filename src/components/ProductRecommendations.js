@@ -17,6 +17,8 @@ import { SkeletonProductGrid } from "./SkeletonLoaders";
 import OptimizedImage from "./OptimizedImage";
 import { StarRating } from "./reviews/StarRating";
 import { BRAND } from "../theme/muiTheme";
+import { Link } from "react-router-dom";
+import { productPath } from "../utils/productLink";
 
 const EMPTY_LIST = [];
 
@@ -77,8 +79,8 @@ const ProductRecommendations = ({
           {title}
         </Typography>
         <Box
-          component="a"
-          href="/products"
+          component={Link}
+          to="/products"
           sx={{
             color: BRAND.rose[800],
             textDecoration: "none",
@@ -106,14 +108,7 @@ const ProductRecommendations = ({
 
 // Individual recommendation card component
 const ProductRecommendationCard = ({ product }) => {
-  const handleAddToCart = () => {
-    // Dispatch to cart
-    console.log("Added to cart:", product._id);
-  };
-
-  const handleViewProduct = () => {
-    window.location.href = `/product/${product._id}`;
-  };
+  const detailPath = productPath(product);
 
   return (
     <Card
@@ -121,7 +116,6 @@ const ProductRecommendationCard = ({ product }) => {
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        cursor: "pointer",
         borderRadius: "16px",
         boxShadow: "0 4px 16px rgba(210, 78, 51,0.08)",
         transition: "box-shadow 0.3s ease, transform 0.3s ease",
@@ -133,13 +127,16 @@ const ProductRecommendationCard = ({ product }) => {
     >
       {/* Image area */}
       <Box
+        component={Link}
+        to={detailPath}
+        aria-label={`View ${product.name}`}
         style={{ aspectRatio: "1" }}
         sx={{
           position: "relative",
+          display: "block",
           overflow: "hidden",
           backgroundColor: "#f5f5f5",
         }}
-        onClick={handleViewProduct}
         onMouseEnter={(e) => {
           const img = e.currentTarget.querySelector("img");
           if (img) img.style.transform = "scale(1.05)";
@@ -204,8 +201,11 @@ const ProductRecommendationCard = ({ product }) => {
       >
         <Typography
           variant="body2"
+          component={Link}
+          to={detailPath}
           sx={{
             fontWeight: 600,
+            textDecoration: "none",
             color: BRAND.charcoal[900],
             overflow: "hidden",
             textOverflow: "ellipsis",
@@ -243,7 +243,8 @@ const ProductRecommendationCard = ({ product }) => {
 
       <CardActions sx={{ p: { xs: 1.75, sm: 2 }, pt: 0 }}>
         <Button
-          onClick={handleViewProduct}
+          component={Link}
+          to={detailPath}
           fullWidth
           variant="contained"
           sx={{

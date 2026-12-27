@@ -330,6 +330,7 @@ const OrderDetailsModal = ({
           Order #{selectedOrder?.orderNumber || selectedOrder?._id?.slice(-6)}
         </Box>
         <IconButton
+          aria-label="Close order details"
           onClick={onHide}
           sx={{ color: "white", ml: 1, minWidth: 40, minHeight: 40, flexShrink: 0 }}
           size="small"
@@ -722,7 +723,7 @@ const OrderDetailsModal = ({
                 >
                   <Box
                     sx={{
-                      background: "linear-gradient(135deg, #0f9488, #d24e33)",
+                      background: "linear-gradient(135deg, #0c7a70, #c2432b)",
                       color: "white",
                       padding: "0.875rem 1.25rem",
                       display: "flex",
@@ -943,7 +944,7 @@ const OrderDetailsModal = ({
               startIcon={<FiDownload size={16} />}
               sx={{
                 flex: 1, borderRadius: 2, padding: "0.6rem 1rem", minHeight: { xs: 48, sm: "auto" }, fontWeight: 600, fontSize: "0.9rem",
-                textTransform: "none", boxShadow: "none", background: "#d24e33", color: "white",
+                textTransform: "none", boxShadow: "none", background: "#c2432b", color: "white",
                 "&:hover": { background: "#b8412a", boxShadow: "none" },
               }}
             >
@@ -960,10 +961,10 @@ const OrderDetailsModal = ({
                 padding: "0.6rem 1rem", minHeight: { xs: 48, sm: "auto" },
                 fontWeight: 600,
                 fontSize: "0.9rem",
-                background: "linear-gradient(135deg, #0f9488, #d24e33)",
+                background: "linear-gradient(135deg, #0c7a70, #c2432b)",
                 color: "white",
                 border: "none",
-                "&:hover": { background: "linear-gradient(135deg, #d24e33, #b8412a)" },
+                "&:hover": { background: "linear-gradient(135deg, #c2432b, #b8412a)" },
               }}
             >
               🚚 Track Order

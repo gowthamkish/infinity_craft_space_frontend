@@ -56,11 +56,11 @@
   border-radius: 14px;
 }
 .cdp-item-name { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 180px; font-weight: 600; font-size: 1rem; color: var(--ics-text, #232420); }
-.cdp-custom-tag { flex-shrink: 0; padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; color: var(--ics-ember-deep, #d24e33); background: rgba(232, 98, 61, .10); border: 1px solid rgba(232, 98, 61, .25); }
+.cdp-custom-tag { flex-shrink: 0; padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 700; color: var(--ics-ember-deep, #c2432b); background: rgba(232, 98, 61, .10); border: 1px solid rgba(232, 98, 61, .25); }
 .cdp-item-edd { font-size: .95rem; }
 .cdp-dates { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-weight: 600; color: var(--ics-teal-text, #0c7a70); }
 .cdp-incl { font-weight: 400; font-size: .88rem; color: var(--ics-text-2, #5b5d58); }
-.cdp-no-pin { color: var(--ics-text-3, #8a8c85); }
+.cdp-no-pin { color: var(--ics-text-3, #6f7169); }
 .cdp-unavail { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: #c0392b; }
 
 /* ── Mobile polish (≤768px) ──────────────────────────────────────────── */

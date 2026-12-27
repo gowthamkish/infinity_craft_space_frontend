@@ -22,7 +22,7 @@ export default function LaunchPage() {
       <div className="launch-blurred" inert="" aria-hidden="true">
         <Suspense fallback={<div style={{ height: 70 }} />}><Header /></Suspense>
       </div>
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <LaunchBanner />
       </main>
     </div>

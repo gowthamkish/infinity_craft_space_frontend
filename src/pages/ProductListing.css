@@ -323,7 +323,7 @@
   padding: 0.75rem 1rem;
   margin-bottom: 1.25rem;
   font-size: 0.875rem;
-  color: var(--primary, #d24e33);
+  color: var(--primary, #c2432b);
 }
 
 .pl-welcome a {
@@ -548,7 +548,7 @@
 }
 
 .pc-star--filled {
-  color: var(--gold-500, #0f9488);
+  color: var(--gold-500, #0c7a70);
 }
 
 .pc-star--empty {
@@ -557,7 +557,7 @@
 
 .pc-rating-count {
   font-size: 0.7rem;
-  color: var(--charcoal-500, #8a8c85);
+  color: var(--charcoal-500, #6f7169);
   font-weight: 500;
 }
 
@@ -615,7 +615,7 @@
 
 .pc-badge--delivery {
   background: var(--primary-subtle, rgba(210, 78, 51,0.08));
-  color: var(--primary, #d24e33);
+  color: var(--primary, #c2432b);
 }
 
 .pc-badge--custom {
@@ -1158,7 +1158,7 @@
   border-radius: 10px;
   padding: 0.65rem 1rem;
   font-size: 0.87rem;
-  color: var(--primary, #d24e33);
+  color: var(--primary, #c2432b);
   margin-bottom: 1rem;
   flex-wrap: wrap;
 }
@@ -1166,7 +1166,7 @@
 .pl-location-banner--muted {
   background: var(--bg-secondary, #f7f4ee);
   border-color: var(--border-color, #e4dfd6);
-  color: var(--charcoal-500, #8a8c85);
+  color: var(--charcoal-500, #6f7169);
 }
 
 .pl-location-banner--success {
@@ -1184,7 +1184,7 @@
   margin-left: auto;
   padding: 0.35rem 0.85rem;
   border-radius: 6px;
-  background: var(--primary, #d24e33);
+  background: var(--primary, #c2432b);
   color: #fff;
   border: none;
   font-size: 0.82rem;

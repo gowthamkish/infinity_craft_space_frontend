@@ -9,10 +9,10 @@
   /* Brand */
   --ics-ember:        #e8623d;
   --ics-ember-light:  #ff7a50;
-  --ics-ember-deep:   #d24e33;
-  --ics-teal:         #0f9488;
+  --ics-ember-deep:   #c2432b;
+  --ics-teal:         #0c7a70;
   --ics-teal-light:   #2dd4bf;
-  --ics-teal-deep:    #0c7a70;
+  --ics-teal-deep:    #0a6159;
 
   /* Light surfaces */
   --ics-bg:           #f7f4ee;   /* page */
@@ -25,7 +25,7 @@
   /* Text */
   --ics-text:         #232420;
   --ics-text-2:       #5b5d58;   /* body copy */
-  --ics-text-3:       #8a8c85;   /* captions only (3.5:1 — never for body text) */
+  --ics-text-3:       #6f7169;   /* muted text (4.51:1 on cream) */
   --ics-teal-text:    #0c7a70;   /* teal that is readable on light backgrounds */
 
   /* Gradients / effects */

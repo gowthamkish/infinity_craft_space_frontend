@@ -21,7 +21,7 @@ const P      = BRAND.rose[800];
 const BORDER = "#e7e5e4";
 
 const TYPE_CONFIG = {
-  order:    { icon: FiPackage,      color: "#d24e33", bg: "rgba(210, 78, 51,0.10)",  label: "Order"     },
+  order:    { icon: FiPackage,      color: "#c2432b", bg: "rgba(210, 78, 51,0.10)",  label: "Order"     },
   shipped:  { icon: FiTruck,        color: "#0284c7", bg: "rgba(2,132,199,0.10)",  label: "Shipped"   },
   returned: { icon: FiRotateCcw,    color: "#b45309", bg: "rgba(180,83,9,0.10)",   label: "Return"    },
   cancelled:{ icon: FiXCircle,      color: "#dc2626", bg: "rgba(220,38,38,0.10)",  label: "Cancelled" },
@@ -117,6 +117,7 @@ function NotificationRow({ n, onMarkRead, onViewOrder }) {
           <Tooltip title="Mark as read" arrow>
             <IconButton
               size="small"
+              aria-label="Mark as read"
               onClick={() => onMarkRead(n._id)}
               sx={{
                 width: 30, height: 30, borderRadius: "8px",

@@ -117,7 +117,7 @@ function StepBar({ current }) {
                   background: done
                     ? "linear-gradient(135deg,#10b981,#059669)"
                     : active
-                    ? "linear-gradient(135deg,#d24e33,#b8412a)"
+                    ? "linear-gradient(135deg,#c2432b,#b8412a)"
                     : "#e5e7eb",
                   color: done || active ? "white" : "#9ca3af",
                   transition: "all 0.25s",

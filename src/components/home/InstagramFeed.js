@@ -6,6 +6,7 @@ import { useGetInstagramFeedQuery } from "../../services/instagramApi";
 import { optimisticAddToCart } from "../../features/cartSlice";
 import { buildCloudinaryUrl } from "../OptimizedImage";
 import { PLACEHOLDER_SRC, onImgError } from "../../utils/imageFallback";
+import { productPath } from "../../utils/productLink";
 import "./instagram.css";
 
 export const IG_HANDLE = "infinity_craft_space";
@@ -36,7 +37,7 @@ export function ShopTheLook({ post, onClose }) {
 
   const add = useCallback(async (tag) => {
     const p = tag.product;
-    if (p.needsOptions) { onClose(); navigate(`/product/${p.slug || p._id}`); return; }
+    if (p.needsOptions) { onClose(); navigate(productPath(p)); return; }
     await dispatch(optimisticAddToCart({ product: p.cartProduct, quantity: 1 }));
     setAdded((a) => ({ ...a, [p._id]: true }));
     setTimeout(() => setAdded((a) => ({ ...a, [p._id]: false })), 2000);
@@ -70,12 +71,12 @@ export function ShopTheLook({ post, onClose }) {
           <ul className="ig-products">
             {post.tags.map((t, i) => {
               const p = t.product;
-              const to = `/product/${p.slug || p._id}`;
+              const to = productPath(p);
               return (
                 <li key={p._id} className={active === i ? "is-active" : ""} onMouseEnter={() => setActive(i)}>
                   <span className="ig-num" aria-hidden="true">{i + 1}</span>
                   <Link to={to} onClick={onClose} className="ig-prod-img">
-                    <img src={buildCloudinaryUrl(p.image, 160) || PLACEHOLDER_SRC} alt="" loading="lazy" onError={onImgError} />
+                    <img src={buildCloudinaryUrl(p.image, 160) || PLACEHOLDER_SRC} alt={p.name} loading="lazy" onError={onImgError} />
                   </Link>
                   <div className="ig-prod-info">
                     <Link to={to} onClick={onClose} className="ig-prod-name">{p.name}</Link>

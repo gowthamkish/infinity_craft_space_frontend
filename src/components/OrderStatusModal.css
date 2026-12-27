@@ -64,7 +64,7 @@
   height: 28px;
   border: none;
   background: rgba(0, 0, 0, 0.07);
-  color: var(--charcoal-500, #8a8c85);
+  color: var(--charcoal-500, #6f7169);
   border-radius: 50%;
   font-size: 1.1rem;
   line-height: 1;
@@ -120,7 +120,7 @@
 
 .osm-desc {
   font-size: 0.9rem;
-  color: var(--charcoal-500, #8a8c85);
+  color: var(--charcoal-500, #6f7169);
   margin: 0 0 1rem;
   line-height: 1.5;
 }
@@ -146,7 +146,7 @@
 
 .osm-status--prev {
   background: var(--bg-tertiary, #efebe3);
-  color: var(--charcoal-500, #8a8c85);
+  color: var(--charcoal-500, #6f7169);
   border-color: var(--border-color, #e4dfd6);
   text-decoration: line-through;
   opacity: 0.7;

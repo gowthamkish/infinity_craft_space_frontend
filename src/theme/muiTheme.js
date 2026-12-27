@@ -12,7 +12,7 @@ export const BRAND = {
     500: "#ff7a50",
     600: "#e8623d",
     700: "#de5637",
-    800: "#d24e33",  // ← main brand primary
+    800: "#c2432b",  // ← main brand primary
     900: "#b8412a",
   },
   // Secondary: Teal (key kept as `gold` for the same reason)
@@ -22,8 +22,8 @@ export const BRAND = {
     200: "#a9e6dd",
     300: "#6fd3c5",
     400: "#2dd4bf",
-    500: "#0f9488",  // ← main brand secondary
-    600: "#0c7a70",
+    500: "#0c7a70",  // ← main brand secondary
+    600: "#0a6159",
     700: "#0a6159",
     800: "#094d47",
     900: "#073f3a",
@@ -48,7 +48,7 @@ export const BRAND = {
     200: "#e4dfd6",
     300: "#d3ccc0",
     400: "#b4b2a8",
-    500: "#8a8c85",
+    500: "#6f7169",
     600: "#5b5d58",
     700: "#46473f",
     800: "#2f302b",

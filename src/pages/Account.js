@@ -48,6 +48,7 @@ import {
   useDeleteAccountMutation,
 } from "../services/accountApi";
 import Header from "../components/Header";
+import SEOHead from "../components/SEOHead";
 import { addToCart, clearCart } from "../features/cartSlice";
 import { logout } from "../features/authSlice";
 import { ToastContext } from "../context/ToastContext";
@@ -184,8 +185,13 @@ export default function Account() {
 
   return (
     <Box sx={{ bgcolor: "grey.50", minHeight: "100vh" }}>
+      <SEOHead
+        title="My Account | Infinity Craft Space"
+        description="Manage your Infinity Craft Space account — addresses, wishlist and order details."
+        noindex
+      />
       <Header />
-      <Container maxWidth="lg" sx={{ py: { xs: 3, sm: 4 }, px: { xs: 2, sm: 3 } }}>
+      <Container component="main" id="main-content" tabIndex={-1} maxWidth="lg" sx={{ py: { xs: 3, sm: 4 }, px: { xs: 2, sm: 3 } }}>
         {loading ? (
           <Box
             sx={{
@@ -324,7 +330,7 @@ export default function Account() {
                               flexShrink: 0,
                             }}
                           >
-                            <CardGiftcardIcon sx={{ color: "#d24e33", fontSize: 24 }} />
+                            <CardGiftcardIcon sx={{ color: "#c2432b", fontSize: 24 }} />
                           </Box>
                           <Box sx={{ flex: 1 }}>
                             <Typography variant="body2" sx={{ color: "text.secondary" }}>
@@ -347,6 +353,7 @@ export default function Account() {
                                 size="small"
                                 onClick={handleCopyReferral}
                                 title="Copy code"
+                                aria-label="Copy referral code"
                                 sx={{ minWidth: 40, minHeight: 40 }}
                               >
                                 {copiedCode ? (
@@ -357,7 +364,7 @@ export default function Account() {
                               </IconButton>
                             </Stack>
                             {credits > 0 && (
-                              <Typography variant="body2" sx={{ color: "#d24e33", mt: 0.5 }}>
+                              <Typography variant="body2" sx={{ color: "#c2432b", mt: 0.5 }}>
                                 ₹{credits} referral credits available
                               </Typography>
                             )}

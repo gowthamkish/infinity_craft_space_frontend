@@ -502,8 +502,8 @@ export default function Checkout() {
       )}
       <SEOHead
         title={`Checkout - ${currentStep === 1 ? "Review Cart" : currentStep === 2 ? "Shipping Details" : currentStep === 3 ? "Payment" : "Confirmation"}`}
-        description="Complete your craft supplies purchase with our secure checkout process. Review your order, add shipping details, and complete payment safely."
-        keywords="checkout, secure payment, craft supplies order, shipping details, order completion"
+        description="Complete your purchase with our secure checkout process. Review your order, add shipping details, and complete payment safely."
+        keywords="checkout, secure payment, handmade gifts order, shipping details, order completion"
         url={`${SEO_CONFIG.SITE_URL}/checkout`}
         noindex={true}
         canonical={`${SEO_CONFIG.SITE_URL}/checkout`}
@@ -514,7 +514,7 @@ export default function Checkout() {
         onBlurCapture={handleBlurCapture}
       >
         <Header />
-        <main className="ck-container">
+        <main className="ck-container" id="main-content" tabIndex={-1}>
           <div className="ck-top">
             <div>
               <h1 className="ck-title">Checkout</h1>

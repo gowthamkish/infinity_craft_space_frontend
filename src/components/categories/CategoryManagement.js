@@ -234,7 +234,7 @@ const CategoryManagement = () => {
         <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ justifyContent: "space-between", alignItems: { xs: "flex-start", sm: "center" }, mb: 4 }}>
           <Box>
             <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 0.5 }}>
-              <Box sx={{ width: 36, height: 36, borderRadius: 2, bgcolor: "rgba(210, 78, 51,0.08)", display: "flex", alignItems: "center", justifyContent: "center", color: "#d24e33" }}>
+              <Box sx={{ width: 36, height: 36, borderRadius: 2, bgcolor: "rgba(210, 78, 51,0.08)", display: "flex", alignItems: "center", justifyContent: "center", color: "#c2432b" }}>
                 <FiLayers size={18} />
               </Box>
               <Typography variant="h4" sx={{ fontWeight: 800, color: "#1c1917", letterSpacing: "-0.02em" }}>
@@ -251,7 +251,7 @@ const CategoryManagement = () => {
             onClick={handleAddCategory}
             sx={{
               borderRadius: 2, textTransform: "none", fontWeight: 700, px: 2.5, py: 1.125,
-              background: "linear-gradient(135deg, #d24e33 0%, #b8412a 100%)",
+              background: "linear-gradient(135deg, #c2432b 0%, #b8412a 100%)",
               boxShadow: "0 4px 12px rgba(210, 78, 51,0.28)",
               whiteSpace: "nowrap", flexShrink: 0,
               "&:hover": { background: "linear-gradient(135deg, #b8412a 0%, #a63c27 100%)" },
@@ -288,7 +288,7 @@ const CategoryManagement = () => {
               <Typography variant="h6" sx={{ color: "text.secondary", fontWeight: 600 }}>No categories found</Typography>
               <Typography variant="body2" sx={{ color: "text.secondary", mb: 2 }}>Start by adding your first category</Typography>
               <Button variant="contained" startIcon={<FiPlus size={15} />} onClick={handleAddCategory}
-                sx={{ borderRadius: 2, textTransform: "none", fontWeight: 700, background: "linear-gradient(135deg, #d24e33 0%, #b8412a 100%)" }}>
+                sx={{ borderRadius: 2, textTransform: "none", fontWeight: 700, background: "linear-gradient(135deg, #c2432b 0%, #b8412a 100%)" }}>
                 Add Category
               </Button>
             </Box>
@@ -310,7 +310,7 @@ const CategoryManagement = () => {
                       <TableRow style={{ borderLeft: "4px solid var(--primary-color)" }}>
                         <TableCell style={{ padding: "1rem", verticalAlign: "middle" }}>
                           <Box sx={{ display: "flex", alignItems: "center" }}>
-                            <div style={{ width: 40, height: 40, borderRadius: 8, background: "linear-gradient(135deg, #d24e33 0%, #b8412a 100%)", display: "flex", alignItems: "center", justifyContent: "center", marginRight: 12 }}>
+                            <div style={{ width: 40, height: 40, borderRadius: 8, background: "linear-gradient(135deg, #c2432b 0%, #b8412a 100%)", display: "flex", alignItems: "center", justifyContent: "center", marginRight: 12 }}>
                               <FiTag size={18} style={{ color: "white" }} />
                             </div>
                             <div>
@@ -330,9 +330,9 @@ const CategoryManagement = () => {
                                 sx={{ cursor: "pointer", fontSize: "0.72rem", fontWeight: 600 }} />
                             ))}
                             <Tooltip title="Add subcategory" arrow>
-                              <IconButton size="small" onClick={() => handleAddSubcategory(category)}
+                              <IconButton size="small" aria-label={`Add subcategory to ${category.name}`} onClick={() => handleAddSubcategory(category)}
                                 sx={{ width: 26, height: 26, border: "1.5px dashed #e2e8f0", color: "#94a3b8", borderRadius: "6px",
-                                  "&:hover": { borderColor: "#d24e33", color: "#d24e33", bgcolor: "rgba(210, 78, 51,0.06)" } }}>
+                                  "&:hover": { borderColor: "#c2432b", color: "#c2432b", bgcolor: "rgba(210, 78, 51,0.06)" } }}>
                                 <FiPlus size={13} />
                               </IconButton>
                             </Tooltip>
@@ -346,19 +346,19 @@ const CategoryManagement = () => {
                         <TableCell style={{ padding: "1rem", textAlign: "center", verticalAlign: "middle" }}>
                           <Stack direction="row" sx={{ justifyContent: "center" }} spacing={0.5}>
                             <Tooltip title="Edit category" arrow>
-                              <IconButton size="small" onClick={() => handleEditCategory(category)}
-                                sx={{ color: "#57534e", "&:hover": { bgcolor: "rgba(210, 78, 51,0.08)", color: "#d24e33" } }}>
+                              <IconButton size="small" aria-label={`Edit ${category.name}`} onClick={() => handleEditCategory(category)}
+                                sx={{ color: "#57534e", "&:hover": { bgcolor: "rgba(210, 78, 51,0.08)", color: "#c2432b" } }}>
                                 <FiEdit2 size={15} />
                               </IconButton>
                             </Tooltip>
                             <Tooltip title={category.isActive ? "Deactivate" : "Activate"} arrow>
-                              <IconButton size="small" onClick={() => toggleCategoryStatus(category._id, category.isActive)}
+                              <IconButton size="small" aria-label={category.isActive ? `Hide ${category.name}` : `Show ${category.name}`} onClick={() => toggleCategoryStatus(category._id, category.isActive)}
                                 sx={{ color: category.isActive ? "#d97706" : "#94a3b8", "&:hover": { bgcolor: category.isActive ? "rgba(217,119,6,0.08)" : "rgba(16,185,129,0.08)", color: category.isActive ? "#b45309" : "#059669" } }}>
                                 {category.isActive ? <FiEyeOff size={15} /> : <FiEye size={15} />}
                               </IconButton>
                             </Tooltip>
                             <Tooltip title="Delete category" arrow>
-                              <IconButton size="small" onClick={() => handleDeleteCategory(category)}
+                              <IconButton size="small" aria-label={`Delete ${category.name}`} onClick={() => handleDeleteCategory(category)}
                                 sx={{ color: "#94a3b8", "&:hover": { bgcolor: "rgba(220,38,38,0.08)", color: "#dc2626" } }}>
                                 <FiTrash2 size={15} />
                               </IconButton>
@@ -385,13 +385,13 @@ const CategoryManagement = () => {
                           <TableCell style={{ padding: "0.8rem", textAlign: "center", verticalAlign: "middle" }}>
                             <Stack direction="row" sx={{ justifyContent: "center" }} spacing={0.5}>
                               <Tooltip title="Edit subcategory" arrow>
-                                <IconButton size="small" onClick={() => handleEditSubcategory(category, subcategory)}
-                                  sx={{ color: "#57534e", "&:hover": { bgcolor: "rgba(210, 78, 51,0.08)", color: "#d24e33" } }}>
+                                <IconButton size="small" aria-label={`Edit ${subcategory.name}`} onClick={() => handleEditSubcategory(category, subcategory)}
+                                  sx={{ color: "#57534e", "&:hover": { bgcolor: "rgba(210, 78, 51,0.08)", color: "#c2432b" } }}>
                                   <FiEdit2 size={14} />
                                 </IconButton>
                               </Tooltip>
                               <Tooltip title="Delete subcategory" arrow>
-                                <IconButton size="small" onClick={() => handleDeleteSubcategory(category, subcategory)}
+                                <IconButton size="small" aria-label={`Delete ${subcategory.name}`} onClick={() => handleDeleteSubcategory(category, subcategory)}
                                   sx={{ color: "#94a3b8", "&:hover": { bgcolor: "rgba(220,38,38,0.08)", color: "#dc2626" } }}>
                                   <FiTrash2 size={14} />
                                 </IconButton>
@@ -425,7 +425,7 @@ const CategoryManagement = () => {
                 <Box sx={{
                   width: 40, height: 40, borderRadius: 2,
                   bgcolor: "rgba(210, 78, 51,0.08)",
-                  display: "flex", alignItems: "center", justifyContent: "center", color: "#d24e33", flexShrink: 0,
+                  display: "flex", alignItems: "center", justifyContent: "center", color: "#c2432b", flexShrink: 0,
                 }}>
                   <FiTag size={18} />
                 </Box>
@@ -486,7 +486,7 @@ const CategoryManagement = () => {
             <Button type="submit" variant="contained" disabled={creating || updating || !categoryForm.name.trim()}
               sx={{
                 borderRadius: 2, textTransform: "none", fontWeight: 700,
-                background: "linear-gradient(135deg, #d24e33 0%, #b8412a 100%)",
+                background: "linear-gradient(135deg, #c2432b 0%, #b8412a 100%)",
                 boxShadow: "0 4px 12px rgba(210, 78, 51,0.28)",
                 "&:hover": { background: "linear-gradient(135deg, #b8412a 0%, #a63c27 100%)" },
                 minWidth: 140,
@@ -517,7 +517,7 @@ const CategoryManagement = () => {
                 <Box sx={{
                   width: 40, height: 40, borderRadius: 2,
                   bgcolor: "rgba(210, 78, 51,0.08)",
-                  display: "flex", alignItems: "center", justifyContent: "center", color: "#d24e33", flexShrink: 0,
+                  display: "flex", alignItems: "center", justifyContent: "center", color: "#c2432b", flexShrink: 0,
                 }}>
                   <FiLayers size={18} />
                 </Box>
@@ -584,7 +584,7 @@ const CategoryManagement = () => {
             <Button type="submit" variant="contained" disabled={creating || updating || !subcategoryForm.name.trim()}
               sx={{
                 borderRadius: 2, textTransform: "none", fontWeight: 700,
-                background: "linear-gradient(135deg, #d24e33 0%, #b8412a 100%)",
+                background: "linear-gradient(135deg, #c2432b 0%, #b8412a 100%)",
                 boxShadow: "0 4px 12px rgba(210, 78, 51,0.28)",
                 "&:hover": { background: "linear-gradient(135deg, #b8412a 0%, #a63c27 100%)" },
                 minWidth: 140,

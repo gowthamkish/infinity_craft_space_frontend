@@ -29,7 +29,7 @@ const OrdersTable = ({
         <TableHead>
           <TableRow sx={{ background: "linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)" }}>
             {[
-              { icon: <FiShoppingBag style={{ color: "#d24e33" }} />, label: "Order" },
+              { icon: <FiShoppingBag style={{ color: "#c2432b" }} />, label: "Order" },
               { icon: <FiUser style={{ color: "#10b981" }} />, label: "Customer" },
               { icon: <FiCalendar style={{ color: "#f59e0b" }} />, label: "Date" },
               { icon: <FiDollarSign style={{ color: "#059669" }} />, label: "Amount" },

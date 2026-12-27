@@ -10,6 +10,7 @@ import {
   FiShoppingBag,
 } from "react-icons/fi";
 import Header from "../components/Header";
+import SEOHead from "../components/SEOHead";
 import TrackingTimeline from "../components/TrackingTimeline";
 import api from "../api/axios";
 import "./TrackOrder.css";
@@ -99,20 +100,25 @@ export default function TrackOrder() {
   if (loading) {
     return (
       <div className="to-page">
+        <SEOHead
+          title="Track Your Order | Infinity Craft Space"
+          description="Track your Infinity Craft Space order — shipment status and delivery updates."
+          noindex
+        />
         <Header />
         <div className="to-hero">
           <div className="to-hero-icon">🚚</div>
           <h1>Track Your Order</h1>
           <p>Loading shipment details…</p>
         </div>
-        <div className="to-container">
+        <main className="to-container" id="main-content" tabIndex={-1}>
           <div className="to-card">
             <div className="to-card-body">
               <div className="to-skeleton" style={{ height: 100, marginBottom: 24 }} />
               <div className="to-skeleton" style={{ height: 200 }} />
             </div>
           </div>
-        </div>
+        </main>
       </div>
     );
   }
@@ -120,8 +126,13 @@ export default function TrackOrder() {
   if (needsGuestVerification && !order) {
     return (
       <div className="to-page">
+        <SEOHead
+          title="Track Your Order | Infinity Craft Space"
+          description="Track your Infinity Craft Space order — shipment status and delivery updates."
+          noindex
+        />
         <Header />
-        <div className="to-container to-container--narrow">
+        <main className="to-container to-container--narrow" id="main-content" tabIndex={-1}>
           <div className="to-card">
             <div className="to-card-body">
               <h2>Track your order</h2>
@@ -160,7 +171,7 @@ export default function TrackOrder() {
               </form>
             </div>
           </div>
-        </div>
+        </main>
       </div>
     );
   }
@@ -168,8 +179,13 @@ export default function TrackOrder() {
   if (error && !needsGuestVerification) {
     return (
       <div className="to-page">
+        <SEOHead
+          title="Track Your Order | Infinity Craft Space"
+          description="Track your Infinity Craft Space order — shipment status and delivery updates."
+          noindex
+        />
         <Header />
-        <div className="to-container to-container--narrow">
+        <main className="to-container to-container--narrow" id="main-content" tabIndex={-1}>
           <div className="to-card to-error">
             <div className="to-error-emoji">😕</div>
             <h2>Could not load tracking</h2>
@@ -183,7 +199,7 @@ export default function TrackOrder() {
               </button>
             </div>
           </div>
-        </div>
+        </main>
       </div>
     );
   }
@@ -193,6 +209,11 @@ export default function TrackOrder() {
 
   return (
     <div className="to-page">
+      <SEOHead
+        title="Track Your Order | Infinity Craft Space"
+        description="Track your Infinity Craft Space order — shipment status and delivery updates."
+        noindex
+      />
       <Header />
 
       <div className="to-hero">
@@ -201,7 +222,7 @@ export default function TrackOrder() {
         <p>Order #{String(orderId).slice(-8).toUpperCase()}</p>
       </div>
 
-      <div className="to-container">
+      <main className="to-container" id="main-content" tabIndex={-1}>
         {/* ── Action row ── */}
         <div className="to-actions">
           <button
@@ -311,7 +332,7 @@ export default function TrackOrder() {
             </div>
           </Grid>
         </Grid>
-      </div>
+      </main>
     </div>
   );
 }

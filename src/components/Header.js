@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../features/authSlice";
 import { clearCart, syncCartToBackend } from "../features/cartSlice";
 import { useGetUnreadCountQuery } from "../services/adminApi";
-import { useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import Box from "@mui/material/Box";
@@ -77,8 +77,6 @@ function Header() {
 
   // Guests can view their cart and check out — never bounce them to login here.
   const handleCartClick = () => navigate("/checkout");
-
-  const handleBrandClick = () => navigate(user?.isAdmin ? "/admin/dashboard" : "/");
 
   useEffect(() => {
     document.body.style.overflow = drawerOpen ? "hidden" : "";
@@ -157,12 +155,12 @@ function Header() {
 
           {/* Brand */}
           <Box
-            component="button"
-            onClick={handleBrandClick}
+            component={Link}
+            to={user?.isAdmin ? "/admin/dashboard" : "/"}
             aria-label="Go to homepage"
             sx={{
               display: "flex", alignItems: "center", gap: 1,
-              background: "none", border: "none", cursor: "pointer", p: 0,
+              textDecoration: "none", p: 0,
               flexShrink: 0, mr: { xs: "auto", lg: 3 },
               [MQ_MOBILE]: { minHeight: 44, pr: 1 },
             }}
@@ -174,7 +172,7 @@ function Header() {
                 display: { xs: "none", sm: "block" },
                 fontWeight: 700, fontSize: { sm: "1rem", md: "1.1rem" },
                 fontFamily: HEAD_FONT, letterSpacing: "-0.02em",
-                background: "linear-gradient(135deg, #ff7a50, #d24e33)",
+                background: "linear-gradient(135deg, #ff7a50, #c2432b)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
@@ -190,7 +188,8 @@ function Header() {
             sx={{ display: { xs: "none", lg: "flex" }, alignItems: "center", gap: 0.5, flex: 1 }}
           >
             {visibleLinks.map(({ path, label, icon: Icon }) => (
-              <Button key={path} onClick={() => navigate(path)} sx={navLinkSx(path)}
+              <Button key={path} component={Link} to={path} sx={navLinkSx(path)}
+                aria-current={isActive(path) ? "page" : undefined}
                 startIcon={<Icon size={15} />}>
                 {label}
               </Button>
@@ -291,12 +290,13 @@ function Header() {
       >
         {/* Drawer header */}
         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", px: 2, py: 1.5, borderBottom: `1px solid ${BORDER}` }}>
-          <Box component="button" onClick={() => { handleBrandClick(); setDrawerOpen(false); }}
-            sx={{ display: "flex", alignItems: "center", gap: 1, background: "none", border: "none", cursor: "pointer", p: 0, [MQ_MOBILE]: { minHeight: 44 } }}>
+          <Box component={Link} to={user?.isAdmin ? "/admin/dashboard" : "/"} onClick={() => setDrawerOpen(false)}
+            aria-label="Go to homepage"
+            sx={{ display: "flex", alignItems: "center", gap: 1, textDecoration: "none", p: 0, [MQ_MOBILE]: { minHeight: 44 } }}>
             <img src="/ICS_Logo_160.jpeg" width="36" height="36" alt="Infinity Craft Space"
               style={{ height: 36, width: "auto", objectFit: "contain", borderRadius: 8 }} />
             <Box component="span"
-              sx={{ fontWeight: 700, fontSize: "1rem", fontFamily: HEAD_FONT, letterSpacing: "-0.02em", background: "linear-gradient(135deg, #ff7a50, #d24e33)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+              sx={{ fontWeight: 700, fontSize: "1rem", fontFamily: HEAD_FONT, letterSpacing: "-0.02em", background: "linear-gradient(135deg, #ff7a50, #c2432b)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
               InfinityCraftSpace
             </Box>
           </Box>
@@ -309,14 +309,15 @@ function Header() {
         {/* Drawer nav links */}
         <Box sx={{ p: 2, display: "flex", flexDirection: "column", gap: 0.5 }}>
           {visibleLinks.map(({ path, label, icon: Icon }) => (
-            <Box key={path} component="button"
-              onClick={() => { navigate(path); setDrawerOpen(false); }}
+            <Box key={path} component={Link} to={path}
+              aria-current={isActive(path) ? "page" : undefined}
+              onClick={() => setDrawerOpen(false)}
               sx={{
                 display: "flex", alignItems: "center", gap: 1.5,
                 background: isActive(path) ? ACCENT_BG : "transparent",
                 color: isActive(path) ? ACCENT : TEXT_2,
-                border: "none", borderRadius: "8px", px: 2, py: 1.5,
-                cursor: "pointer", fontWeight: isActive(path) ? 600 : 500,
+                borderRadius: "8px", px: 2, py: 1.5, textDecoration: "none", boxSizing: "border-box",
+                fontWeight: isActive(path) ? 600 : 500,
                 fontSize: "1rem", width: "100%", textAlign: "left",
                 [MQ_MOBILE]: { minHeight: 48 },
                 transition: "all 0.15s ease",

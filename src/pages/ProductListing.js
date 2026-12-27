@@ -2,7 +2,7 @@ import React, {
   useState, useMemo, useCallback, lazy, Suspense, useEffect, useRef,
 } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { addToCart, removeFromCart } from "../features/cartSlice";
 import { useProductFeedInfiniteQuery } from "../services/productsApi";
 import { useGetPublicCategoriesQuery } from "../services/categoriesApi";
@@ -28,6 +28,7 @@ import {
 import SEOHead, { SEO_CONFIG } from "../components/SEOHead";
 import { trackAddToCart, trackRemoveFromCart } from "../utils/analytics";
 import { buildProductFeedParams } from "../utils/productFeedParams";
+import { productPath } from "../utils/productLink";
 import { useProductPrefetch, preloadImageCarouselModal } from "../utils/prefetch";
 
 const Header             = lazy(() => import("../components/Header"));
@@ -42,7 +43,7 @@ const SORT_OPTIONS = [
 ];
 
 const PAGE_SIZE = 16;
-const ROSE = "#d24e33";
+const ROSE = "#c2432b";
 
 function UtilCircle({ icon: Icon, label, active, onClick, ariaLabel, danger, expanded }) {
   return (
@@ -87,7 +88,7 @@ function CategoryCircles({ categories, products, selectedSet, expandedId, onSele
         return (
           <button key={cat._id} type="button" className={`cc-item ${count ? "is-active" : ""}`} aria-pressed={count > 0} aria-expanded={expandedId === cat._id} onClick={() => onSelect(cat)}>
             <span className="cc-circle">
-              <img src={src} alt="" loading="lazy" decoding="async" width="80" height="80" onError={onImgError} />
+              <img src={src} alt={cat.name} loading="lazy" decoding="async" width="80" height="80" onError={onImgError} />
               <i className="cc-check" aria-hidden="true">✓</i>
               {count > 1 && <b className="cc-count">{count}</b>}
             </span>
@@ -216,7 +217,7 @@ const ProductCard = React.memo(({
 
   const handleCart = async (fn) => {
     if (requiresOptionSelection) {
-      navigate(`/product/${product._id}`);
+      navigate(productPath(product));
       return;
     }
     setCartLoading(true);
@@ -292,6 +293,7 @@ const ProductCard = React.memo(({
         <Tooltip title={isWishlisted ? "Remove from wishlist" : "Add to wishlist"} arrow>
           <IconButton
             size="small"
+            aria-label={isWishlisted ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
             onClick={handleToggleWishlist}
             disabled={wishlistLoading}
             sx={{
@@ -355,10 +357,11 @@ const ProductCard = React.memo(({
         {/* Name */}
         <Typography
           variant="body2"
-          onClick={() => navigate(`/product/${product._id}`)}
-          sx={{ fontWeight: 600, fontSize: { xs: "0.875rem", sm: "0.875rem" },
-            cursor: "pointer", lineHeight: { xs: 1.35, sm: 1.4 }, minHeight: { xs: "2.7em", sm: "auto" }, overflowWrap: "anywhere", color: "#1c1917",
-            display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden",
+          component={Link}
+          to={productPath(product)}
+          sx={{ fontWeight: 600, textDecoration: "none", display: "-webkit-box", fontSize: { xs: "0.875rem", sm: "0.875rem" },
+            lineHeight: { xs: 1.35, sm: 1.4 }, minHeight: { xs: "2.7em", sm: "auto" }, overflowWrap: "anywhere", color: "#1c1917",
+            WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden",
             "&:hover": { color: ROSE },
             transition: "color 0.15s",
           }}
@@ -463,6 +466,7 @@ const ProductCard = React.memo(({
             <Tooltip title="Remove from cart" arrow>
               <IconButton
                 size="small"
+                aria-label={`Remove ${product.name} from cart`}
                 onClick={() => handleCart(onRemoveFromCart)}
                 disabled={cartLoading}
                 sx={{ border: "1.5px solid #fecaca", borderRadius: "8px", color: "#dc2626", width: { xs: 40, sm: 38 }, height: { xs: 44, sm: 40 }, flexShrink: 0, "&:hover": { bgcolor: "#fef2f2", borderColor: "#dc2626" } }}
@@ -475,8 +479,10 @@ const ProductCard = React.memo(({
 
         {/* View details link */}
         <Typography
-          onClick={() => navigate(`/product/${product._id}`)}
-          sx={{ mt: 0.5, fontSize: { xs: "0.8125rem", sm: "0.75rem" }, fontWeight: 600, color: "#94a3b8", cursor: "pointer", textAlign: "center", minHeight: { xs: 40, sm: "auto" }, display: "flex", alignItems: "center", justifyContent: "center", "&:hover": { color: ROSE } }}
+          component={Link}
+          to={productPath(product)}
+          aria-label={`View details for ${product.name}`}
+          sx={{ mt: 0.5, textDecoration: "none", fontSize: { xs: "0.8125rem", sm: "0.75rem" }, fontWeight: 600, color: "#94a3b8", cursor: "pointer", textAlign: "center", minHeight: { xs: 40, sm: "auto" }, display: "flex", alignItems: "center", justifyContent: "center", "&:hover": { color: ROSE } }}
         >
           View details →
         </Typography>
@@ -654,16 +660,35 @@ const ProductListing = () => {
 
   const activeCategory = filters.categories?.[0] || null;
   const seoTitle = filters.searchTerm
-    ? `${filters.searchTerm} — Craft Supplies | ${SEO_CONFIG.SITE_NAME}`
+    ? `${filters.searchTerm} — Handmade Gifts | ${SEO_CONFIG.SITE_NAME}`
     : activeCategory
-    ? `${activeCategory} — Handcrafted Products | ${SEO_CONFIG.SITE_NAME}`
-    : `Premium Craft Supplies & Handmade Products | ${SEO_CONFIG.SITE_NAME}`;
+    ? `${activeCategory} — Handmade & Customisable | ${SEO_CONFIG.SITE_NAME}`
+    : `Shop Handmade & Customisable Gifts | ${SEO_CONFIG.SITE_NAME}`;
 
   const seoDescription = filters.searchTerm
-    ? `Shop ${filters.searchTerm} craft supplies at Infinity Craft Space. Handmade, artisan-crafted products delivered across India.`
+    ? `Shop handmade ${filters.searchTerm} at Infinity Craft Space — customisable crafts and gifts delivered across India.`
     : activeCategory
-    ? `Explore our ${activeCategory} collection — handcrafted, artisan-made products at Infinity Craft Space. Delivered across India.`
-    : "Browse handcrafted products at Infinity Craft Space — jewellery, resin art, custom gifts, pottery supplies and more. Delivered across India.";
+    ? `Explore our handmade ${activeCategory} collection at Infinity Craft Space — customisable crafts and gifts delivered across India.`
+    : "Browse handmade & customisable crafts at Infinity Craft Space — hair accessories, embroidery hoops, keychains, potli bags & gifts, delivered across India.";
+
+  // A single-category view is a real landing page: self-canonicalise to
+  // /products?category=X. Search/sort/price/customisable filter states are
+  // near-duplicates of the listing, so noindex them (follow, so product
+  // links still pass crawl signals) and canonicalise to the clean listing.
+  const hasFilterParams = Boolean(
+    filters.searchTerm || filters.sortBy || filters.priceRange || filters.customizable,
+  );
+  const listingCanonical =
+    activeCategory && filters.categories.length === 1 && !hasFilterParams
+      ? `${SEO_CONFIG.SITE_URL}/products?category=${encodeURIComponent(activeCategory)}`
+      : `${SEO_CONFIG.SITE_URL}/products`;
+  const pageHeading = filters.searchTerm
+    ? `Results for “${filters.searchTerm}”`
+    : activeCategory
+    ? activeCategory
+    : filters.customizable
+    ? "Customisable products"
+    : "Products";
 
   const ogImage = filteredProducts[0]?.images?.[0]?.url
     || filteredProducts[0]?.image?.url
@@ -674,7 +699,7 @@ const ProductListing = () => {
     "@type": "CollectionPage",
     name: seoTitle,
     description: seoDescription,
-    url: `${SEO_CONFIG.SITE_URL}/products`,
+    url: listingCanonical,
     provider: { "@type": "Organization", name: "Infinity Craft Space", url: SEO_CONFIG.SITE_URL },
     ...(filteredProducts.length > 0 && {
       mainEntity: {
@@ -683,7 +708,7 @@ const ProductListing = () => {
         itemListElement: filteredProducts.slice(0, 10).map((p, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          url: `${SEO_CONFIG.SITE_URL}/product/${p.slug || p._id}`,
+          url: `${SEO_CONFIG.SITE_URL}${productPath(p)}`,
           name: p.name,
         })),
       },
@@ -691,17 +716,19 @@ const ProductListing = () => {
   };
 
   return (
-    <Box sx={{ minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" }, bgcolor: "#f7f4ee" }}>
+    <>
       <SEOHead
         title={seoTitle}
         description={seoDescription}
-        url={`${SEO_CONFIG.SITE_URL}/products`}
-        canonical={`${SEO_CONFIG.SITE_URL}/products`}
+        url={listingCanonical}
+        canonical={listingCanonical}
         image={ogImage}
         type="website"
+        noindex={hasFilterParams}
         structuredData={collectionStructuredData}
       />
       <Suspense fallback={<Box sx={{ height: 70 }} />}><Header /></Suspense>
+      <Box component="main" id="main-content" tabIndex={-1} sx={{ minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" }, bgcolor: "#f7f4ee" }}>
 
       {/* ── Sticky search bar ───────────────────────────────────── */}
       {/* Sticks below the sticky header (--navbar-height = real header height) */}
@@ -890,8 +917,8 @@ const ProductListing = () => {
               <FiGrid size={17} />
             </Box>
             <Box>
-              <Typography variant="h5" component="h1" sx={{ fontWeight: 800, color: "#1c1917", lineHeight: 1.15, fontSize: { xs: "1.375rem", sm: "clamp(1rem, 1.5vw, 1.25rem)" } }}>
-                Products
+              <Typography variant="h5" component="h1" sx={{ fontWeight: 800, color: "#1c1917", lineHeight: 1.15, overflowWrap: "anywhere", fontSize: { xs: "1.375rem", sm: "clamp(1rem, 1.5vw, 1.25rem)" } }}>
+                {pageHeading}
               </Typography>
               {!loading && totalProducts != null && (
                 <Typography variant="caption" sx={{ color: "text.secondary" }}>
@@ -929,7 +956,7 @@ const ProductListing = () => {
                 <Box sx={{ width: 80, height: 80, borderRadius: "50%", bgcolor: "rgba(210, 78, 51,0.06)", display: "flex", alignItems: "center", justifyContent: "center", mx: "auto", mb: 2 }}>
                   <FiSearch size={32} color={ROSE} />
                 </Box>
-                <Typography variant="h6" sx={{ fontWeight: 700, color: "#1c1917", mb: 0.5 }}>No products found</Typography>
+                <Typography variant="h6" component="h2" sx={{ fontWeight: 700, color: "#1c1917", mb: 0.5 }}>No products found</Typography>
                 <Typography sx={{ color: "text.secondary", mb: 3, fontSize: { xs: "0.9375rem", sm: "1rem" }, overflowWrap: "anywhere" }}>
                   {filters.searchTerm ? `No results for "${filters.searchTerm}"` : "Try adjusting your filters"}
                 </Typography>
@@ -946,7 +973,7 @@ const ProductListing = () => {
                 <Box sx={{ width: 80, height: 80, borderRadius: "50%", bgcolor: "rgba(210, 78, 51,0.06)", display: "flex", alignItems: "center", justifyContent: "center", mx: "auto", mb: 2 }}>
                   <FiPackage size={32} color={ROSE} />
                 </Box>
-                <Typography variant="h6" sx={{ fontWeight: 700, color: "#1c1917", mb: 0.5 }}>No products yet</Typography>
+                <Typography variant="h6" component="h2" sx={{ fontWeight: 700, color: "#1c1917", mb: 0.5 }}>No products yet</Typography>
                 <Typography sx={{ color: "text.secondary" }}>Check back soon — new arrivals are on their way.</Typography>
               </Box>
             )}
@@ -1026,7 +1053,8 @@ const ProductListing = () => {
           </IconButton>
         </Box>
       )}
-    </Box>
+      </Box>
+    </>
   );
 };
 

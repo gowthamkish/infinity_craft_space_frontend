@@ -1,22 +1,48 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
+import { productPath } from "../utils/productLink";
 
-// Helper to get base URL (works on localhost and production)
-export const getBaseUrl = () =>
-  typeof window !== "undefined"
-    ? window.location.origin
-    : "https://infinitycraftspace.com";
+// Canonical/OG/JSON-LD always point at the production host — never
+// window.location.origin, which would leak localhost/preview/app origins
+// into canonicals and structured data.
+export const SITE_URL = "https://infinitycraftspace.com";
+export const getBaseUrl = () => SITE_URL;
+
+export const DEFAULT_TITLE =
+  "Infinity Craft Space — Handmade & Customisable Gifts";
+export const DEFAULT_DESCRIPTION =
+  "Shop handmade & customisable crafts at Infinity Craft Space — hair accessories, embroidery hoops, keychains, potli bags & gifts, delivered across India.";
+export const DEFAULT_KEYWORDS =
+  "Infinity Craft Space, infinitycraftspace, handmade gifts India, customisable gifts, hair accessories, embroidery hoops, handmade keychains, potli bags, jadabilla, personalised gifts";
+
+// Truncate at a word boundary (never mid-word), ellipsis included in `max`.
+export const truncateAtWord = (text, max) => {
+  const value = String(text || "");
+  if (value.length <= max) return value;
+  const cut = value.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
+};
+
+// Normalise a caller-supplied URL to the production host: relative paths get
+// prefixed, the bare host gains its trailing slash.
+const absoluteUrl = (value) => {
+  if (!value) return null;
+  const url = value.startsWith("/") ? `${SITE_URL}${value}` : value;
+  return url === SITE_URL ? `${SITE_URL}/` : url;
+};
 
 const SEOHead = ({
-  title = "Infinity Craft Space — Craft Supplies Online | Art, DIY & Jewelry",
-  description = "Infinity Craft Space (infinitycraftspace) — India's online destination for craft supplies, art materials, DIY kits, pottery, jewelry-making tools and handmade craft materials. Shop paints, brushes, clay, beads, sewing & knitting supplies.",
-  keywords = "Infinity Craft Space, infinitycraftspace, craft supplies online, art supplies online India, DIY craft kits, jewelry making supplies, painting supplies, pottery supplies, handmade craft materials, craft tools",
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESCRIPTION,
+  keywords = DEFAULT_KEYWORDS,
   url,
   image,
   type = "website",
   structuredData = null,
   canonical = null,
   noindex = false,
+  nofollow = false,
   author = "Infinity Craft Space",
   publishedTime = null,
   modifiedTime = null,
@@ -28,44 +54,39 @@ const SEOHead = ({
   rating = null,
   reviewCount = null,
 }) => {
-  // Ensure title is not too long for SEO
-  const optimizedTitle =
-    title.length > 60 ? title.substring(0, 57) + "..." : title;
+  const optimizedTitle = truncateAtWord(title || DEFAULT_TITLE, 60);
+  const optimizedDescription = truncateAtWord(
+    description || DEFAULT_DESCRIPTION,
+    160,
+  );
 
-  // Ensure description is optimal length for SEO
-  const optimizedDescription =
-    description.length > 160
-      ? description.substring(0, 157) + "..."
-      : description;
-
-  // Get dynamic base URL
-  const baseUrl = getBaseUrl();
-  const resolvedUrl = url || baseUrl;
   const resolvedCanonical =
-    canonical ||
+    absoluteUrl(canonical) ||
     (typeof window !== "undefined"
-      ? `https://infinitycraftspace.com${window.location.pathname === "/" ? "/" : window.location.pathname.replace(/\/+$/, "")}`
-      : null);
-  const resolvedImage = image || `${baseUrl}/ICS_Logo.jpeg`;
+      ? `${SITE_URL}${window.location.pathname === "/" ? "/" : window.location.pathname.replace(/\/+$/, "")}`
+      : `${SITE_URL}/`);
+  const resolvedUrl = absoluteUrl(url) || resolvedCanonical;
+  const resolvedImage = absoluteUrl(image) || `${SITE_URL}/ICS_Logo.jpeg`;
 
   // Generate structured data based on page type
   const generateStructuredData = () => {
     const baseOrganization = {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "Infinity Craft Space",
-      url: baseUrl,
-      logo: `${baseUrl}/ICS_Logo.jpeg`,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/ICS_Logo.jpeg`,
       description:
-        "Premium craft supplies and materials for artists and crafters",
+        "Handmade and customisable crafts and gifts — hair accessories, embroidery hoops, keychains and potli bags, delivered across India.",
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",
-        url: `${baseUrl}/contact`,
+        url: `${SITE_URL}/contact-us`,
       },
       sameAs: [
-        "https://facebook.com/infinitycraftspace",
-        "https://www.instagram.com/infinity_craft_space?igsh=MXh0cmI0czF3NXhuNg==",
+        "https://www.facebook.com/infinitycraftspace",
+        "https://www.instagram.com/infinity_craft_space/",
         "https://twitter.com/infinitycraftspace",
       ],
     };
@@ -94,7 +115,7 @@ const SEOHead = ({
               price: price,
               priceCurrency: currency,
               availability: availability || "https://schema.org/InStock",
-              url: url,
+              url: resolvedUrl,
               hasMerchantReturnPolicy:
                 "https://infinitycraftspace.com/return-policy",
               shippingDetails: {
@@ -134,13 +155,17 @@ const SEOHead = ({
       return {
         "@context": "https://schema.org",
         "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
         name: "Infinity Craft Space",
-        url: baseUrl,
+        url: `${SITE_URL}/`,
         description: optimizedDescription,
         publisher: baseOrganization,
         potentialAction: {
           "@type": "SearchAction",
-          target: `${baseUrl}/products?q={search_term_string}`,
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${SITE_URL}/products?search={search_term_string}`,
+          },
           "query-input": "required name=search_term_string",
         },
       };
@@ -162,7 +187,7 @@ const SEOHead = ({
         dateModified: modifiedTime || publishedTime,
         mainEntityOfPage: {
           "@type": "WebPage",
-          "@id": url,
+          "@id": resolvedUrl,
         },
       };
     }
@@ -184,24 +209,22 @@ const SEOHead = ({
       {resolvedCanonical && <link rel="canonical" href={resolvedCanonical} />}
 
       {/* Robots Meta */}
-      <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+      <meta name="robots" content={noindex ? `noindex, ${nofollow ? "nofollow" : "follow"}` : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
 
       {/* Open Graph Meta Tags */}
       <meta property="og:title" content={optimizedTitle} />
       <meta property="og:description" content={optimizedDescription} />
       <meta property="og:url" content={resolvedUrl} />
       <meta property="og:type" content={type} />
-      {/* Open Graph image with explicit size/type and fallback */}
+      {/* No hardcoded og:image width/height/type: product/blog images are
+          not 1200x630 JPEGs, and wrong dimensions mislead scrapers. */}
       <meta property="og:image" content={resolvedImage} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta property="og:image:type" content="image/jpeg" />
       <meta
         property="og:image:alt"
         content={`${title} - Infinity Craft Space`}
       />
       <meta property="og:site_name" content="Infinity Craft Space" />
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:locale" content="en_IN" />
 
       {/* Twitter Card Meta Tags */}
       <meta name="twitter:card" content="summary_large_image" />
@@ -263,7 +286,7 @@ export default SEOHead;
 
 // Utility function to generate product-specific structured data
 export const generateProductStructuredData = (product, reviews = []) => {
-  const baseUrl = getBaseUrl();
+  const baseUrl = SITE_URL;
   const aggregateRating =
     reviews.length > 0
       ? {
@@ -299,7 +322,7 @@ export const generateProductStructuredData = (product, reviews = []) => {
     name: product.name,
     description:
       product.description ||
-      `${product.name} - Premium craft supply from Infinity Craft Space`,
+      `${product.name} - Handmade at Infinity Craft Space`,
     image: [
       product.images?.[0]?.url ||
         product.image?.url ||
@@ -312,12 +335,12 @@ export const generateProductStructuredData = (product, reviews = []) => {
     },
     category: product.category,
     offers: (() => {
-      const url = `${baseUrl}/product/${product.slug || product._id}`;
+      const url = `${baseUrl}${productPath(product)}`;
       const availability =
         product.trackInventory === false || product.stock > 0
           ? "https://schema.org/InStock"
           : "https://schema.org/OutOfStock";
-      const seller = { "@type": "Organization", name: "Infinity Craft Space" };
+      const seller = { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: "Infinity Craft Space" };
       const priceValidUntil = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split("T")[0];
       // Jasmine / Mullai string: one offer per length, so answer engines can quote each price
       if (product.showStringSizePicker && product.stringSizes?.length > 0) {
@@ -367,18 +390,12 @@ export const generateBreadcrumbStructuredData = (breadcrumbs) => {
 // SEO constants
 export const SEO_CONFIG = {
   SITE_NAME: "Infinity Craft Space",
-  get SITE_URL() {
-    return getBaseUrl();
-  },
-  DEFAULT_DESCRIPTION:
-    "Infinity Craft Space — India's online destination for craft supplies, art materials, DIY kits, pottery and jewelry-making tools. Shop paints, brushes, clay, beads, sewing & knitting supplies.",
-  DEFAULT_KEYWORDS:
-    "Infinity Craft Space, infinitycraftspace, craft supplies online, art supplies online India, DIY craft kits, jewelry making supplies, painting supplies, pottery supplies, handmade craft materials, craft tools",
-  get DEFAULT_IMAGE() {
-    return `${getBaseUrl()}/ICS_Logo.jpeg`;
-  },
+  SITE_URL,
+  DEFAULT_TITLE,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_KEYWORDS,
+  DEFAULT_IMAGE: `${SITE_URL}/ICS_Logo.jpeg`,
   TWITTER_HANDLE: "@infinitycraftspace",
-  FACEBOOK_PAGE: "https://facebook.com/infinitycraftspace",
-  INSTAGRAM_PAGE:
-    "https://www.instagram.com/infinity_craft_space?igsh=MXh0cmI0czF3NXhuNg==",
+  FACEBOOK_PAGE: "https://www.facebook.com/infinitycraftspace",
+  INSTAGRAM_PAGE: "https://www.instagram.com/infinity_craft_space/",
 };

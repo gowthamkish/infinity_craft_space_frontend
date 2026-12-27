@@ -38,6 +38,7 @@ import SEOHead, {
   getBaseUrl,
 } from "../components/SEOHead";
 import { buildProductFaq, faqJsonLd } from "../utils/productFaq";
+import { productPath } from "../utils/productLink";
 import { useRecentlyViewed } from "../hooks/useRecentlyViewed";
 import { useLazySection } from "../hooks/useLazySection";
 import DeliveryEstimator from "../components/DeliveryEstimator";
@@ -69,7 +70,7 @@ const ReviewList = lazy(() => import("../components/reviews/ReviewList"));
 const ImageCarouselModal = lazy(() => import("../components/ImageCarouselModal"));
 
 // ─── Design tokens ──────────────────────────────────────────────────────────
-const PRIMARY      = "#d24e33";
+const PRIMARY      = "#c2432b";
 const PRIMARY_DARK = "#b8412a";
 const PRIMARY_BG   = "rgba(210, 78, 51,0.07)";
 const SUCCESS      = "#059669";
@@ -457,7 +458,7 @@ const ProductDetail = () => {
 
   const handleBuyNow = async () => {
     // All available stock already in cart: adding again would overshoot stock.
-    const inCart = cartItems.filter((i) => i.product._id === id).reduce((n, i) => n + i.quantity, 0);
+    const inCart = cartItems.filter((i) => i.product._id === product?._id).reduce((n, i) => n + i.quantity, 0);
     if (!(product?.trackInventory !== false && product?.stock > 0 && inCart >= product.stock)) {
       await handleAddToCart();
     }
@@ -529,8 +530,13 @@ const ProductDetail = () => {
   if (loading) {
     return (
       <>
+        <SEOHead
+          title={previewProduct ? `${previewProduct.name} - Infinity Craft Space` : "Loading product… | Infinity Craft Space"}
+          description={previewProduct?.description || "Loading this handmade product from Infinity Craft Space."}
+          noindex
+        />
         <Suspense fallback={null}><Header /></Suspense>
-        <Box sx={{ bgcolor: "#fafaf9", minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" }, pb: 5 }}>
+        <Box component="main" id="main-content" tabIndex={-1} sx={{ bgcolor: "#fafaf9", minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" }, pb: 5 }}>
           <Container maxWidth="lg" sx={{ pt: { xs: 3, md: 4 }, pb: 10 }}>
             {previewProduct ? <PDPPreview product={previewProduct} /> : <PDPSkeleton />}
           </Container>
@@ -543,8 +549,13 @@ const ProductDetail = () => {
   if (error || !product) {
     return (
       <>
+        <SEOHead
+          title={error ? "Couldn't load product | Infinity Craft Space" : "Product not found | Infinity Craft Space"}
+          description="This product could not be found at Infinity Craft Space. Browse our handmade and customisable crafts and gifts instead."
+          noindex
+        />
         <Suspense fallback={null}><Header /></Suspense>
-        <Box sx={{ bgcolor: "#fafaf9", minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" } }}>
+        <Box component="main" id="main-content" tabIndex={-1} sx={{ bgcolor: "#fafaf9", minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" } }}>
           <Container maxWidth="lg" sx={{ pt: { xs: 2, md: 4 }, px: { xs: 2, md: 3 } }}>
             <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
               textAlign: "center", py: 12, minHeight: "50vh" }}>
@@ -584,7 +595,7 @@ const ProductDetail = () => {
   }
 
   const images = getImages();
-  const quantityInCart = cartItems.filter((item) => item.product._id === id).reduce((n, item) => n + item.quantity, 0);
+  const quantityInCart = cartItems.filter((item) => item.product._id === product._id).reduce((n, item) => n + item.quantity, 0);
   const isOutOfStock = product.trackInventory !== false && product.stock <= 0;
   // Every available unit is already in the cart — "Add More" would be a lie.
   const allStockInCart = product.trackInventory !== false && product.stock > 0 && quantityInCart >= product.stock;
@@ -605,8 +616,8 @@ const ProductDetail = () => {
         rating={ratingStats?.averageRating}
         reviewCount={ratingStats?.reviewCount}
         image={images[0]?.url}
-        url={`${getBaseUrl()}/product/${product.slug || product._id}`}
-        canonical={`${getBaseUrl()}/product/${product.slug || product._id}`}
+        url={`${getBaseUrl()}${productPath(product)}`}
+        canonical={`${getBaseUrl()}${productPath(product)}`}
         structuredData={{
           "@context": "https://schema.org",
           "@graph": [
@@ -625,7 +636,7 @@ const ProductDetail = () => {
               { name: "Home", url: getBaseUrl() },
               { name: "Products", url: `${getBaseUrl()}/products` },
               ...(product.category ? [{ name: product.category, url: `${getBaseUrl()}/products?category=${encodeURIComponent(product.category)}` }] : []),
-              { name: product.name, url: `${getBaseUrl()}/product/${product.slug || product._id}` },
+              { name: product.name, url: `${getBaseUrl()}${productPath(product)}` },
             ]),
           ],
         }}
@@ -633,7 +644,7 @@ const ProductDetail = () => {
 
       <Suspense fallback={null}><Header /></Suspense>
 
-      <Box sx={{ bgcolor: "#fafaf9", minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" }, pb: { xs: 13, md: 10 }, overflowX: "clip" }}>
+      <Box component="main" id="main-content" tabIndex={-1} sx={{ bgcolor: "#fafaf9", minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" }, pb: { xs: 13, md: 10 }, overflowX: "clip" }}>
         <Container maxWidth="lg" sx={{ pt: { xs: 3, md: 4 } }}>
 
           <PDPBreadcrumb category={product.category} subCategory={product.subCategory} productName={product.name} />

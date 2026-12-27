@@ -26,17 +26,18 @@ import {
 } from "react-icons/fi";
 
 const QUICK_LINKS = [
-  { label: "Shop All Products",  to: "/",                    icon: FiShoppingBag  },
+  { label: "Shop All Products",  to: "/products",            icon: FiShoppingBag  },
   { label: "Behind the Craft",   to: "/blog",                icon: FiBookOpen     },
   { label: "Return Policy",      to: "/return-policy",       icon: FiRefreshCcw   },
   { label: "Terms & Conditions", to: "/terms-and-conditions",icon: FiFileText     },
   { label: "Contact Us",         to: "/contact-us",          icon: FiMessageCircle},
+  { label: "Privacy Policy",     to: "/privacy-policy",      icon: FiShield       },
 ];
 
 const TRUST_ITEMS = [
-  { icon: FiTruck,  label: "Pan-India Delivery", sub: "Shipping by distance", color: "#0f9488" },
+  { icon: FiTruck,  label: "Pan-India Delivery", sub: "Shipping by distance", color: "#0c7a70" },
   { icon: FiShield, label: "Secure Payments", sub: "100% safe checkout",    color: "#e8623d" },
-  { icon: FiAward,  label: "Quality Promise", sub: "Curated craft supplies", color: "#e8623d" },
+  { icon: FiAward,  label: "Quality Promise", sub: "Handmade with care", color: "#e8623d" },
 ];
 
 const SOCIAL_LINKS = [
@@ -128,13 +129,13 @@ export default function Footer() {
                   loading="lazy"
                 />
               </Box>
-              <Typography variant="h6" sx={{ color: "#fff", fontWeight: 700, fontSize: "1rem" }}>
+              <Typography variant="body1" component="p" sx={{ color: "#fff", fontWeight: 700, fontSize: "1rem", m: 0 }}>
                 Infinity Craft Space
               </Typography>
             </Stack>
 
             <Typography variant="body2" sx={{ color: DARK_MUTED, lineHeight: 1.8, mb: 3.5, maxWidth: 340, fontSize: "0.875rem" }}>
-              Curated craft supplies, premium materials &amp; tools for every creative mind.
+              Handmade &amp; customisable crafts and gifts — hair accessories, hoops, keychains, potli bags &amp; more.
             </Typography>
 
             {/* Contact */}
@@ -249,7 +250,7 @@ export default function Footer() {
                     sx={{
                       fontSize: "0.8125rem",
                       fontWeight: 600,
-                      color: isOpen ? "#0f9488" : "#ef4444",
+                      color: isOpen ? "#0f9488" : "#ef4444" /* teal on dark footer bg: keep the lighter shade for contrast */,
                     }}
                   >
                     {time}

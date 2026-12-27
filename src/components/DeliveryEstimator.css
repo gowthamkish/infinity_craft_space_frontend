@@ -87,7 +87,7 @@
 .de-input::-webkit-outer-spin-button { display: none; }
 
 .de-input:focus {
-  border-color: var(--primary, #d24e33);
+  border-color: var(--primary, #c2432b);
 }
 
 .de-input--error {
@@ -103,7 +103,7 @@
   border: none;
   cursor: pointer;
   padding: 0.2rem;
-  color: var(--text-muted, #8a8c85);
+  color: var(--text-muted, #6f7169);
   display: flex;
   align-items: center;
   border-radius: 50%;
@@ -117,7 +117,7 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0 1.1rem;
-  background: var(--btn-brand-grad, linear-gradient(135deg, var(--primary, #d24e33), var(--primary-dark, #b8412a)));
+  background: var(--btn-brand-grad, linear-gradient(135deg, var(--primary, #c2432b), var(--primary-dark, #b8412a)));
   color: #fff;
   border: none;
   border-radius: 0 8px 8px 0;
@@ -318,7 +318,7 @@
     border-color: var(--charcoal-700, #46473f);
   }
 
-  .de-input:focus { border-color: var(--primary, #d24e33); }
+  .de-input:focus { border-color: var(--primary, #c2432b); }
 
   .de-result {
     background: linear-gradient(135deg, rgba(46,125,50,0.18) 0%, rgba(46,125,50,0.12) 100%);

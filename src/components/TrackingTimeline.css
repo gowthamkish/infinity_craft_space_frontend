@@ -62,9 +62,9 @@
 }
 
 .tt-step-dot--active {
-  border-color: #0f9488;
+  border-color: #0c7a70;
   background: white;
-  color: #0f9488;
+  color: #0c7a70;
   box-shadow: 0 0 0 4px rgba(15, 148, 136, 0.25);
   animation: ttPulse 2s infinite;
 }
@@ -90,13 +90,13 @@
   font-size: 0.7rem;
   font-weight: 600;
   text-align: center;
-  color: var(--charcoal-500, #8a8c85);
+  color: var(--charcoal-500, #6f7169);
   line-height: 1.2;
   max-width: 80px;
 }
 
 .tt-step-label--done   { color: var(--success, #2e7d32); }
-.tt-step-label--active { color: #d24e33; }
+.tt-step-label--active { color: #c2432b; }
 .tt-step-label--cancelled { color: var(--error, #c62828); }
 
 /* ── Microcopy ───────────────────────────────────────────────── */
@@ -176,7 +176,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--charcoal-500, #8a8c85);
+  color: var(--charcoal-500, #6f7169);
 }
 
 .tt-info-value {
@@ -186,7 +186,7 @@
 }
 
 .tt-info-value a {
-  color: #d24e33;
+  color: #c2432b;
   text-decoration: none;
 }
 .tt-info-value a:hover { text-decoration: underline; }
@@ -278,7 +278,7 @@
 
 .tt-activity-location {
   font-size: 0.8rem;
-  color: var(--charcoal-500, #8a8c85);
+  color: var(--charcoal-500, #6f7169);
   margin-bottom: 0.15rem;
 }
 

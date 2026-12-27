@@ -36,7 +36,7 @@ const ROAD_ZONES = {
     perKgAbove10: 70, perKgAbove50: 58,
   },
   SOUTH: {
-    label: "South India", sublabel: "AP, Telangana, Kerala, Tamil Nadu", deliveryDays: "3–5", color: "#d24e33",
+    label: "South India", sublabel: "AP, Telangana, Kerala, Tamil Nadu", deliveryDays: "3–5", color: "#c2432b",
     rates: [
       { maxG: 250, price: 85 },  { maxG: 500, price: 110 },
       { maxG: 750, price: 135 }, { maxG: 1000, price: 160 },
@@ -49,7 +49,7 @@ const ROAD_ZONES = {
     perKgAbove10: 88, perKgAbove50: 72,
   },
   PAN_INDIA: {
-    label: "Pan-India", sublabel: "MH, GJ, Goa, Delhi, UP, MP, RJ, HR, WB & more", deliveryDays: "5–8", color: "#d24e33",
+    label: "Pan-India", sublabel: "MH, GJ, Goa, Delhi, UP, MP, RJ, HR, WB & more", deliveryDays: "5–8", color: "#c2432b",
     rates: [
       { maxG: 250, price: 120 },  { maxG: 500, price: 155 },
       { maxG: 750, price: 190 },  { maxG: 1000, price: 225 },

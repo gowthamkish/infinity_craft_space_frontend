@@ -144,7 +144,7 @@
 [class*="callout"],
 [class*="tip"] {
   background: var(--primary-subtle, rgba(210, 78, 51, 0.06)) !important;
-  border-left-color: var(--primary, #d24e33) !important;
+  border-left-color: var(--primary, #c2432b) !important;
 }
 
 /* bullet lists inside policy pages (global reset removes markers) */

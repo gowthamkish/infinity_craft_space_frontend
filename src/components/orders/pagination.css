@@ -21,7 +21,7 @@
 
 .adm-pagination-text {
   font-size: 0.9rem;
-  color: var(--charcoal-500, #8a8c85);
+  color: var(--charcoal-500, #6f7169);
   font-weight: 500;
 }
 
@@ -39,7 +39,7 @@
 
 .adm-pagination-label {
   font-size: 0.9rem;
-  color: var(--charcoal-500, #8a8c85);
+  color: var(--charcoal-500, #6f7169);
   font-weight: 500;
   margin: 0;
 }
@@ -63,7 +63,7 @@
 
 .adm-pagination-select:focus {
   outline: none;
-  border-color: var(--secondary, #0f9488);
+  border-color: var(--secondary, #0c7a70);
   box-shadow: 0 0 0 3px rgba(15, 148, 136, 0.15);
 }
 
@@ -87,7 +87,7 @@
   background: white;
   border: 1px solid var(--border-color, #e4dfd6);
   border-radius: var(--btn-radius-sm, 8px);
-  color: var(--btn-brand, #d24e33);
+  color: var(--btn-brand, #c2432b);
   font-weight: var(--btn-fw, 600);
   font-size: 0.85rem;
   cursor: pointer;
@@ -97,7 +97,7 @@
 
 .adm-pagination-btn:hover:not(:disabled) {
   background: var(--btn-brand-subtle, rgba(210, 78, 51,0.08));
-  border-color: var(--btn-brand, #d24e33);
+  border-color: var(--btn-brand, #c2432b);
   box-shadow: 0 2px 8px var(--btn-brand-glow, rgba(210, 78, 51,0.18));
   transform: translateY(-1px);
 }
@@ -148,7 +148,7 @@
   background: white;
   border: 1px solid var(--border-color, #e4dfd6);
   border-radius: var(--btn-radius-sm, 8px);
-  color: var(--charcoal-500, #8a8c85);
+  color: var(--charcoal-500, #6f7169);
   font-weight: var(--btn-fw, 600);
   font-size: 0.9rem;
   cursor: pointer;
@@ -158,12 +158,12 @@
 
 .adm-pagination-page-btn:hover {
   background: var(--btn-brand-subtle, rgba(210, 78, 51,0.08));
-  border-color: var(--btn-brand, #d24e33);
-  color: var(--btn-brand, #d24e33);
+  border-color: var(--btn-brand, #c2432b);
+  color: var(--btn-brand, #c2432b);
 }
 
 .adm-pagination-page-btn.active {
-  background: var(--btn-brand-grad, linear-gradient(135deg, #d24e33, #b8412a));
+  background: var(--btn-brand-grad, linear-gradient(135deg, #c2432b, #b8412a));
   border-color: var(--btn-brand-dark, #b8412a);
   color: white;
   box-shadow: 0 2px 8px var(--btn-brand-glow, rgba(210, 78, 51,0.25));
@@ -264,17 +264,17 @@
 
 .adm-pagination-btn:hover:not(:disabled) {
   background: var(--primary-subtle, rgba(210, 78, 51,0.06)) !important;
-  border-color: var(--primary, #d24e33) !important;
+  border-color: var(--primary, #c2432b) !important;
   box-shadow: 0 2px 8px rgba(210, 78, 51, 0.15) !important;
 }
 .adm-pagination-page-btn:hover {
-  color: var(--primary, #d24e33) !important;
+  color: var(--primary, #c2432b) !important;
   border-color: var(--rose-300, #ffab8c) !important;
   background: var(--primary-subtle, rgba(210, 78, 51,0.06)) !important;
 }
 .adm-pagination-page-btn.active {
-  background: var(--btn-brand-grad, linear-gradient(135deg, var(--primary, #d24e33), var(--primary-dark, #b8412a))) !important;
-  border-color: var(--primary, #d24e33) !important;
+  background: var(--btn-brand-grad, linear-gradient(135deg, var(--primary, #c2432b), var(--primary-dark, #b8412a))) !important;
+  border-color: var(--primary, #c2432b) !important;
   box-shadow: 0 2px 8px rgba(210, 78, 51, 0.25) !important;
 }
 

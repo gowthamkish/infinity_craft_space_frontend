@@ -2,7 +2,7 @@
 
 .not-found-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, var(--primary, #d24e33) 0%, var(--primary-dark, #b8412a) 50%, var(--blush-400, #ff9d7a) 100%);
+  background: linear-gradient(135deg, var(--primary, #c2432b) 0%, var(--primary-dark, #b8412a) 50%, var(--blush-400, #ff9d7a) 100%);
   position: relative;
   overflow: hidden;
 }
@@ -109,7 +109,7 @@
   transform: translateX(-50%);
   width: 16px;
   height: 25px;
-  background: linear-gradient(180deg, var(--gold-300, #6fd3c5) 0%, var(--gold-500, #0f9488) 100%);
+  background: linear-gradient(180deg, var(--gold-300, #6fd3c5) 0%, var(--gold-500, #0c7a70) 100%);
   border-radius: 8px 8px 2px 2px;
 }
 
@@ -124,7 +124,7 @@
   position: absolute;
   width: 8px;
   height: 8px;
-  background: var(--gold-500, #0f9488);
+  background: var(--gold-500, #0c7a70);
   border-radius: 50%;
   animation: drip 2s ease-in-out infinite;
 }
@@ -210,7 +210,7 @@
 
 .action-btn.primary-action {
   background: white !important;
-  color: var(--btn-brand, #d24e33) !important;
+  color: var(--btn-brand, #c2432b) !important;
   border: none !important;
 }
 
@@ -292,7 +292,7 @@
 .float-element.brush {
   width: 30px;
   height: 30px;
-  background: linear-gradient(135deg, var(--gold-300, #6fd3c5), var(--gold-500, #0f9488));
+  background: linear-gradient(135deg, var(--gold-300, #6fd3c5), var(--gold-500, #0c7a70));
   border-radius: 50% 50% 50% 10%;
   top: 15%;
   left: 10%;
@@ -333,7 +333,7 @@
 .float-element.diamond {
   width: 25px;
   height: 25px;
-  background: linear-gradient(135deg, var(--blush-400, #ff9d7a), #0f9488);
+  background: linear-gradient(135deg, var(--blush-400, #ff9d7a), #0c7a70);
   transform: rotate(45deg);
   border-radius: 4px;
   bottom: 30%;
@@ -403,17 +403,17 @@
 .not-found-page,
 .error-page,
 [class*="not-found"] {
-  background: linear-gradient(135deg, var(--rose-900, #8a3322) 0%, var(--primary, #d24e33) 50%, var(--primary-light, #de5637) 100%) !important;
+  background: linear-gradient(135deg, var(--rose-900, #8a3322) 0%, var(--primary, #c2432b) 50%, var(--primary-light, #de5637) 100%) !important;
 }
 
 /* Primary action button text → brand purple */
 .action-btn.primary-action {
-  color: var(--primary, #d24e33) !important;
+  color: var(--primary, #c2432b) !important;
 }
 
 /* Floating diamond → brand amber */
 .float-element.diamond {
-  background: linear-gradient(135deg, var(--gold-500, #0f9488), var(--gold-600, #a07a30)) !important;
+  background: linear-gradient(135deg, var(--gold-500, #0c7a70), var(--gold-600, #a07a30)) !important;
 }
 
 /* Worker D mobile polish (<=768px only) */

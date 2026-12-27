@@ -59,7 +59,7 @@ export default function DeleteAccount() {
       <div className={locked ? "launch-blurred" : undefined} {...(locked ? { inert: "", "aria-hidden": "true" } : {})}>
         <Header />
       </div>
-      <main className="cp-page">
+      <main className="cp-page" id="main-content" tabIndex={-1}>
         <div className="cp-container">
           {locked && (
             <p style={{ margin: "0 0 16px" }}>

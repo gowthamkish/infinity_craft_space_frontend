@@ -36,7 +36,7 @@ import {
 } from "react-icons/fi";
 
 /* ── Design tokens ─────────────────────────────────────────────── */
-const P      = "#d24e33";
+const P      = "#c2432b";
 const P_DARK = "#b8412a";
 const BORDER = "rgba(0,0,0,0.07)";
 const BG     = "#f8f9fc";
