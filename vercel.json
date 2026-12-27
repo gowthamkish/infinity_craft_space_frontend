@@ -15,6 +15,10 @@
   ],
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "https://infinity-craft-space-backend.onrender.com/sitemap.xml"
+    },
+    {
       "source": "/",
       "has": [
         {
@@ -123,15 +127,6 @@
     },
     {
       "source": "/robots.txt",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400"
-        }
-      ]
-    },
-    {
-      "source": "/sitemap.xml",
       "headers": [
         {
           "key": "Cache-Control",
