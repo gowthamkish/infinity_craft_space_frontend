@@ -1,25 +1,25 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
+import { sanitiseRecentlyViewed, RECENTLY_VIEWED_KEY, RECENTLY_VIEWED_MAX } from "../utils/recentlyViewed";
 
 // Hook for managing recently viewed products in localStorage
 export const useRecentlyViewed = () => {
   const [recentlyViewed, setRecentlyViewed] = useState([]);
 
-  const STORAGE_KEY = "recentlyViewedProducts";
-  const MAX_ITEMS = 10;
+  const STORAGE_KEY = RECENTLY_VIEWED_KEY;
+  const MAX_ITEMS = RECENTLY_VIEWED_MAX;
 
   useEffect(() => {
-    // Load from localStorage on mount
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      try {
-        setRecentlyViewed(JSON.parse(stored));
-      } catch (error) {
-        console.error("Error loading recently viewed products:", error);
-      }
+    // Load from localStorage on mount (sanitised: malformed/duplicate
+    // snapshots from older versions are dropped, never rendered)
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) setRecentlyViewed(sanitiseRecentlyViewed(JSON.parse(stored)));
+    } catch {
+      /* corrupt storage — start empty rather than crash the page */
     }
-  }, []);
+  }, [STORAGE_KEY]);
 
-  const addProduct = (product) => {
+  const addProduct = useCallback((product) => {
     setRecentlyViewed((prev) => {
       // Remove if already in list
       const filtered = prev.filter((item) => item._id !== product._id);
@@ -32,14 +32,14 @@ export const useRecentlyViewed = () => {
 
       return updated;
     });
-  };
+  }, [MAX_ITEMS, STORAGE_KEY]);
 
-  const clearAll = () => {
+  const clearAll = useCallback(() => {
     setRecentlyViewed([]);
     localStorage.removeItem(STORAGE_KEY);
-  };
+  }, [STORAGE_KEY]);
 
-  const removeProduct = (productId) => {
+  const removeProduct = useCallback((productId) => {
     setRecentlyViewed((prev) => {
       const filtered = prev.filter((item) => item._id !== productId);
       if (filtered.length === 0) {
@@ -49,7 +49,7 @@ export const useRecentlyViewed = () => {
       }
       return filtered;
     });
-  };
+  }, [STORAGE_KEY]);
 
   return {
     recentlyViewed,

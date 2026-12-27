@@ -127,7 +127,7 @@ export default function Cart() {
               <p className="m-summary__note">
                 Delivery charges and coupons are calculated at checkout.
               </p>
-              <Link className="m-btn-primary m-btn-primary--block" to="/checkout">
+              <Link className="m-btn-primary m-btn-primary--block" to="/checkout" state={{ fromCart: true }}>
                 Proceed to checkout
               </Link>
               <Link className="m-summary__continue" to="/products">Continue shopping</Link>

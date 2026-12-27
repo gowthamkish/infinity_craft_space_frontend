@@ -76,7 +76,14 @@ function Header() {
   };
 
   // Guests can view their cart and check out — never bounce them to login here.
-  const handleCartClick = () => navigate("/checkout");
+  // Mobile has a dedicated cart screen (Phase 1); desktop keeps its
+  // long-standing behaviour of going straight to checkout review.
+  const handleCartClick = () =>
+    navigate(
+      typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches
+        ? "/cart"
+        : "/checkout",
+    );
 
   useEffect(() => {
     document.body.style.overflow = drawerOpen ? "hidden" : "";

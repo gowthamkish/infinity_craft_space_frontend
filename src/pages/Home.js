@@ -21,6 +21,11 @@ import { PLACEHOLDER_SRC, onImgError } from "../utils/imageFallback";
 import { optimisticAddToCart } from "../features/cartSlice";
 import { productPath } from "../utils/productLink";
 import InstagramFeed from "../components/home/InstagramFeed";
+import RecentlyViewed from "../components/RecentlyViewed";
+import PullToRefreshIndicator from "../components/PullToRefreshIndicator";
+import { usePullToRefresh } from "../hooks/usePullToRefresh";
+import { getUpcomingFestival } from "../utils/festivals";
+import { categoryPath } from "../utils/categorySlug";
 import { useNewsletterSignup } from "../hooks/useNewsletterSignup";
 import {
   FiShoppingCart,
@@ -41,27 +46,6 @@ import "../styles/ember.css";
 import "./home.css";
 
 /* ─── Static content ───────────────────────────────────────────────────── */
-const FESTIVALS = [
-  { name: "Mother's Day",       emoji: "💐", query: "Mother",         date: new Date(2026, 4, 10) },
-  { name: "Buddha Purnima",     emoji: "🙏", query: "Buddha Purnima", date: new Date(2026, 4, 23) },
-  { name: "Eid al-Adha",        emoji: "🌙", query: "Eid",            date: new Date(2026, 5, 6) },
-  { name: "Father's Day",       emoji: "👔", query: "Father",         date: new Date(2026, 5, 21) },
-  { name: "Raksha Bandhan",     emoji: "🪢", query: "Rakhi",          date: new Date(2026, 7, 9) },
-  { name: "Independence Day",   emoji: "🇮🇳", query: "Independence",   date: new Date(2026, 7, 15) },
-  { name: "Ganesh Chaturthi",   emoji: "🐘", query: "Ganesh",         date: new Date(2026, 8, 14) },
-  { name: "Dussehra",           emoji: "🏹", query: "Dussehra",       date: new Date(2026, 9, 2) },
-  { name: "Diwali",             emoji: "🪔", query: "Diwali",         date: new Date(2026, 9, 20) },
-  { name: "Christmas",          emoji: "🎄", query: "Christmas",      date: new Date(2026, 11, 25) },
-];
-
-function getUpcomingFestival() {
-  const now = new Date();
-  const upcoming = FESTIVALS.filter((f) => f.date > now).sort((a, b) => a.date - b.date)[0];
-  if (!upcoming) return null;
-  const days = Math.ceil((upcoming.date - now) / (1000 * 60 * 60 * 24));
-  return days <= 45 ? { ...upcoming, days } : null;
-}
-
 const OCCASIONS = [
   { emoji: "🎂", label: "Birthday",    query: "Birthday" },
   { emoji: "💕", label: "Anniversary", query: "Anniversary" },
@@ -325,12 +309,12 @@ function ProductSkeletons({ count = 8 }) {
 export default function Home() {
   const navigate = useNavigate();
   const user = useSelector((state) => state.auth.user);
-  const { data: productsPage, isLoading: loading } = useGetProductsQuery(undefined, { refetchOnFocus: true });
+  const { data: productsPage, isLoading: loading, refetch: refetchProducts } = useGetProductsQuery(undefined, { refetchOnFocus: true });
   const products = productsPage?.products ?? EMPTY_LIST;
-  const { data: popularData } = useGetPopularProductsQuery({ limit: 4 });
+  const { data: popularData, refetch: refetchPopular } = useGetPopularProductsQuery({ limit: 4 });
   // Real counts/ratings/testimonials — anything the API doesn't report
   // (missing/zero/null) is hidden, never replaced with an invented number.
-  const { data: publicStats } = useGetPublicStatsQuery();
+  const { data: publicStats, refetch: refetchStats } = useGetPublicStatsQuery();
   const trustStats = buildTrustStats(publicStats);
   const testimonials = publicStats?.testimonials ?? EMPTY_LIST;
   const ratingChip = ratingChipText(publicStats);
@@ -380,6 +364,11 @@ export default function Home() {
   const festival = getUpcomingFestival();
   const goShop = (query = "") => navigate(`/products${query}`);
 
+  // Mobile pull-to-refresh: refetch the real home queries.
+  const ptr = usePullToRefresh(async () => {
+    await Promise.allSettled([refetchProducts(), refetchPopular(), refetchStats()]);
+  });
+
   return (
     <>
       <SEOHead
@@ -392,6 +381,7 @@ export default function Home() {
       />
       <div className="App hm">
         <Header />
+        <PullToRefreshIndicator offset={ptr.offset} refreshing={ptr.refreshing} progress={ptr.progress} />
 
         {/* Mobile-only compact search (desktop header search unchanged) */}
         <form
@@ -413,7 +403,7 @@ export default function Home() {
             <span className="hm-festival-emoji" aria-hidden="true">{festival.emoji}</span>
             <span>
               <strong>
-                {festival.days === 1 ? "Tomorrow is" : festival.days <= 7 ? `${festival.days} days to` : "Coming up —"}{" "}
+                {festival.days === 0 ? "Today is" : festival.days === 1 ? "Tomorrow is" : festival.days <= 7 ? `${festival.days} days to` : "Coming up —"}{" "}
                 {festival.name}
               </strong>
               {" · "}Find the perfect handcrafted gift
@@ -526,7 +516,7 @@ export default function Home() {
                         type="button"
                         delay={i * 0.06}
                         className={`hm-cat ${src ? "" : "hm-cat--plain"}`}
-                        onClick={() => goShop(`?category=${encodeURIComponent(cat.name)}`)}
+                        onClick={() => navigate(categoryPath(cat.name))}
                         aria-label={`Shop ${cat.name}`}
                       >
                         {src ? <img src={src} width="400" height="300" alt={cat.name} loading="lazy" decoding="async" onError={onImgError} /> : <span aria-hidden="true">🎨</span>}
@@ -546,6 +536,9 @@ export default function Home() {
               </div>
             </section>
           )}
+
+          {/* Recently viewed (mobile only, real validated products) */}
+          <RecentlyViewed />
 
           {/* ══ BESTSELLERS ════════════════════════════════════════════════ */}
           <section className="hm-section hm-section--alt">

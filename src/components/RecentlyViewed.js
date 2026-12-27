@@ -1,219 +1,95 @@
-import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import MuiCard from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiX } from "react-icons/fi";
 import { useRecentlyViewed } from "../hooks/useRecentlyViewed";
-import EmptyState from "./EmptyState";
-import OptimizedImage from "./OptimizedImage";
+import { useGetProductQuery } from "../services/productsApi";
+import { sanitiseRecentlyViewed, mergeLiveProduct, shouldPruneRecentlyViewed } from "../utils/recentlyViewed";
 import { productPath } from "../utils/productLink";
-import "../styles/designPatterns.css";
+import { buildCloudinaryUrl } from "./OptimizedImage";
+import { PLACEHOLDER_SRC, onImgError } from "../utils/imageFallback";
 
-/**
- * RecentlyViewed Component
- * Displays recently viewed products with ability to clear
- */
-const RecentlyViewed = ({ limit = 8 }) => {
-  const { recentlyViewed, clearAll, removeProduct } = useRecentlyViewed();
+// Recently-viewed rail (mobile home). Entries are recorded on the PDP;
+// each one is re-validated against the live product API before it renders
+// (fresh name/price/image, hidden + pruned when the product is gone or
+// deactivated). Hidden entirely when there is nothing valid to show, and
+// never rendered above 768px so desktop home is unchanged.
 
-  if (!recentlyViewed || recentlyViewed.length === 0) {
-    return null;
-  }
-
-  const displayedProducts = recentlyViewed.slice(0, limit);
-
-  return (
-    <Box
-      component="section"
-      sx={{
-        py: { xs: 4, sm: "var(--spacing-3xl)" },
-        px: { xs: 2, sm: 0 },
-        backgroundColor: "var(--bg-secondary)",
-      }}
-    >
-      <Box>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: "var(--spacing-xl)",
-          }}
-        >
-          <Box
-            component="h2"
-            sx={{
-              m: 0,
-              fontWeight: 700,
-              fontSize: { xs: "1.375rem", sm: "var(--font-size-2xl)" },
-              lineHeight: 1.2,
-            }}
-          >
-            Recently Viewed
-          </Box>
-          {recentlyViewed.length > 0 && (
-            <Box
-              component="button"
-              type="button"
-              className="ics-btn ics-btn--outline ics-btn--sm"
-              sx={{ minHeight: { xs: 44, sm: "auto" }, flexShrink: 0 }}
-              onClick={clearAll}
-            >
-              Clear History
-            </Box>
-          )}
-        </div>
-
-        <Grid container spacing={{ xs: 1.5, sm: 2 }}>
-
-          {displayedProducts.map((product) => (
-            <Grid key={product._id} size={{ xs: 6, md: 4, lg: 3 }}>
-              <RecentlyViewedCard product={product} onRemove={removeProduct} />
-            </Grid>
-          ))}
-        </Grid>
-
-        {recentlyViewed.length > limit && (
-          <div style={{ textAlign: "center", marginTop: "var(--spacing-xl)" }}>
-            <p
-              style={{
-                color: "var(--text-secondary)",
-                marginBottom: "var(--spacing-md)",
-              }}
-            >
-              +{recentlyViewed.length - limit} more
-            </p>
-            <Link to="/recently-viewed" className="ics-btn ics-btn--outline" style={{ textDecoration: "none", display: "inline-block" }}>
-              View All
-            </Link>
-          </div>
-        )}
-      </Box>
-    </Box>
+function useIsMobileViewport() {
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches,
   );
-};
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 768px)");
+    const onChange = (e) => setIsMobile(e.matches);
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, []);
+  return isMobile;
+}
 
-// Individual Recently Viewed Card
-const RecentlyViewedCard = ({ product, onRemove }) => {
-  const handleRemoveFromHistory = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
+function RecentlyViewedCard({ stored, onRemove }) {
+  const { data: live, error } = useGetProductQuery(stored._id);
 
-    if (onRemove) {
-      onRemove(product._id);
-    }
-  };
+  useEffect(() => {
+    if (shouldPruneRecentlyViewed(error)) onRemove(stored._id);
+  }, [error, onRemove, stored._id]);
 
+  const product = mergeLiveProduct(stored, live);
+  if (!product) return null; // loading, gone, or inactive — render nothing
+
+  const img = product.images?.[0]?.url || product.image?.url || product.image;
   return (
-    <MuiCard
-      className="card-elevated card-hover h-100"
-      style={{ position: "relative" }}
-    >
-      <div
-        style={{
-          position: "relative",
-          aspectRatio: "1",
-          overflow: "hidden",
-          backgroundColor: "#f5f5f5",
-        }}
+    <article className="m-recent-card">
+      <Link to={productPath(product)} className="m-recent-card__media" aria-label={`View ${product.name}`}>
+        <img
+          src={buildCloudinaryUrl(img, 320) || PLACEHOLDER_SRC}
+          alt=""
+          width="160"
+          height="160"
+          loading="lazy"
+          decoding="async"
+          onError={onImgError}
+        />
+      </Link>
+      <button
+        type="button"
+        className="m-recent-card__remove"
+        onClick={() => onRemove(product._id)}
+        aria-label={`Remove ${product.name} from recently viewed`}
       >
-        <Link
-          to={productPath(product)}
-          aria-label={`View ${product.name}`}
-          style={{ textDecoration: "none", color: "inherit", display: "block", height: "100%" }}
-        >
-          {product.images && product.images[0] ? (
-            <OptimizedImage
-              src={product.images[0].url}
-              alt={product.name}
-              width={300}
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
-            />
-          ) : (
-            <div
-              style={{
-                width: "100%",
-                height: "100%",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                backgroundColor: "#e5e5e5",
-                color: "#999",
-              }}
-            >
-              No Image
-            </div>
-          )}
-
-        </Link>
-
-          {/* Remove button */}
-          <Box
-            component="button"
-            type="button"
-            onClick={handleRemoveFromHistory}
-            aria-label={`Remove ${product.name} from recently viewed`}
-            sx={{
-              position: "absolute",
-              top: 8,
-              right: 8,
-              background: "rgba(0,0,0,0.5)",
-              border: "none",
-              borderRadius: "50%",
-              width: 40,
-              height: 40,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              cursor: "pointer",
-              color: "white",
-              opacity: { xs: 0.92, md: 0 },
-              transition: "opacity 0.3s ease",
-              padding: 0,
-              "&:hover, &:focus-visible": { opacity: 1 },
-            }}
-            title="Remove from history"
-          >
-            <FiX size={18} />
-          </Box>
-      </div>
-
-      <CardContent sx={{ p: { xs: 1.75, sm: "var(--spacing-md)" } }}>
-        <p
-          style={{
-            margin: 0,
-            marginBottom: "var(--spacing-sm)",
-            fontWeight: 600,
-            fontSize: "0.875rem",
-            lineHeight: 1.35,
-            overflowWrap: "anywhere",
-            color: "var(--text-primary)",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            WebkitLineClamp: 2,
-            display: "-webkit-box",
-            WebkitBoxOrient: "vertical",
-            minHeight: "2.7em",
-          }}
-        >
-          <Link to={productPath(product)} style={{ color: "inherit", textDecoration: "none" }}>{product.name}</Link>
-        </p>
-
-        <p
-          style={{
-            margin: 0,
-            fontSize: "var(--font-size-lg)",
-            fontWeight: 700,
-            overflowWrap: "anywhere",
-            color: "var(--color-primary)",
-          }}
-        >
-          ₹{product.price.toLocaleString()}
-        </p>
-      </CardContent>
-    </MuiCard>
+        <FiX size={14} aria-hidden="true" />
+      </button>
+      <Link to={productPath(product)} className="m-recent-card__name">{product.name}</Link>
+      {Number.isFinite(product.price) && (
+        <span className="m-recent-card__price">₹{Number(product.price).toLocaleString("en-IN")}</span>
+      )}
+    </article>
   );
-};
+}
 
-export default RecentlyViewed;
+export default function RecentlyViewed({ limit = 8 }) {
+  const isMobile = useIsMobileViewport();
+  const { recentlyViewed, clearAll, removeProduct } = useRecentlyViewed();
+  const entries = useMemo(
+    () => sanitiseRecentlyViewed(recentlyViewed, limit),
+    [recentlyViewed, limit],
+  );
+
+  if (!isMobile || entries.length === 0) return null;
+
+  return (
+    <section className="m-recent" aria-label="Recently viewed">
+      <div className="m-recent__head">
+        <h2 className="m-recent__title">Recently viewed</h2>
+        <button type="button" className="m-recent__clear" onClick={clearAll}>
+          Clear
+        </button>
+      </div>
+      <div className="m-recent-rail" data-ptr-ignore>
+        {entries.map((stored) => (
+          <RecentlyViewedCard key={stored._id} stored={stored} onRemove={removeProduct} />
+        ))}
+      </div>
+    </section>
+  );
+}

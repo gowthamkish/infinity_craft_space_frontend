@@ -36,6 +36,7 @@ describe("mobile bottom nav", () => {
     expect(activeTabFor("/")).toBe("home");
     expect(activeTabFor("/categories")).toBe("categories");
     expect(activeTabFor("/products", "?category=Hoops")).toBe("categories");
+    expect(activeTabFor("/category/embroidery-hoops")).toBe("categories");
     expect(activeTabFor("/products")).toBeNull();
     expect(activeTabFor("/wishlist")).toBe("wishlist");
     expect(activeTabFor("/cart")).toBe("cart");
