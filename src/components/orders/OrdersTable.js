@@ -14,6 +14,8 @@ import {
   FiEye,
   FiEdit,
 } from "react-icons/fi";
+import Chip from "@mui/material/Chip";
+import { getOrderCustomer } from "../../utils/orderCustomer";
 
 const OrdersTable = ({
   filteredOrders,
@@ -59,10 +61,13 @@ const OrdersTable = ({
               </TableCell>
               <TableCell>
                 <Typography variant="body2" sx={{ fontWeight: 500, color: "text.primary" }}>
-                  {order.userId?.username || order.customerName || "Unknown"}
+                  {getOrderCustomer(order).name}
+                  {getOrderCustomer(order).isGuest && (
+                    <Chip label="Guest" size="small" variant="outlined" sx={{ ml: 0.75, height: 20, fontSize: "0.65rem" }} />
+                  )}
                 </Typography>
                 <Typography variant="caption" sx={{ color: "text.secondary" }}>
-                  {order.user?.email || order.customerEmail}
+                  {getOrderCustomer(order).email || ""}
                 </Typography>
               </TableCell>
               <TableCell>

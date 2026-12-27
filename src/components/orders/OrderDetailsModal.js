@@ -15,6 +15,7 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import { productImage } from "../../pages/checkout/ui";
 import { PLACEHOLDER_SRC, onImgError } from "../../utils/imageFallback";
+import { getOrderCustomer } from "../../utils/orderCustomer";
 import {
   FiShoppingBag,
   FiUser,
@@ -441,25 +442,25 @@ const OrderDetailsModal = ({
                     </Box>
                     <CardContent sx={{ padding: "1.25rem", "&:last-child": { paddingBottom: "1.25rem" } }}>
                       <Box sx={{ mb: 1.5 }}>
-                        <label style={{ fontSize: "0.8rem", color: "#64748b", fontWeight: 500 }}>Username</label>
+                        <label style={{ fontSize: "0.8rem", color: "#64748b", fontWeight: 500 }}>
+                          {getOrderCustomer(selectedOrder).isGuest ? "Customer (Guest checkout)" : "Customer"}
+                        </label>
                         <p style={{ margin: "0.15rem 0 0 0", fontSize: "0.9rem", fontWeight: 600, color: "#1e293b" }}>
-                          {typeof selectedOrder.userId === "object"
-                            ? selectedOrder.userId?.username || selectedOrder.customerName || "Unknown Customer"
-                            : selectedOrder.customerName || "Unknown Customer"}
+                          {getOrderCustomer(selectedOrder).name === "Unknown"
+                            ? "Unknown Customer"
+                            : getOrderCustomer(selectedOrder).name}
                         </p>
                       </Box>
                       <Box sx={{ mb: 1.5 }}>
                         <label style={{ fontSize: "0.8rem", color: "#64748b", fontWeight: 500 }}>Email Address</label>
                         <p style={{ margin: "0.15rem 0 0 0", fontSize: "0.85rem", color: "#475569" }}>
-                          {typeof selectedOrder.userId === "object"
-                            ? selectedOrder.userId?.email || selectedOrder.customerEmail || "N/A"
-                            : selectedOrder.customerEmail || "N/A"}
+                          {getOrderCustomer(selectedOrder).email || "N/A"}
                         </p>
                       </Box>
                       <Box>
                         <label style={{ fontSize: "0.8rem", color: "#64748b", fontWeight: 500 }}>Phone Number</label>
                         <p style={{ margin: "0.15rem 0 0 0", fontSize: "0.85rem", color: "#475569" }}>
-                          {selectedOrder.shippingAddress?.phone || selectedOrder.phone || "N/A"}
+                          {getOrderCustomer(selectedOrder).phone || "N/A"}
                         </p>
                       </Box>
                     </CardContent>

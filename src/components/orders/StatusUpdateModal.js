@@ -17,6 +17,7 @@ import {
   FiShoppingBag, FiUser, FiCalendar, FiDollarSign,
   FiPackage, FiEdit, FiX, FiCheck,
 } from "react-icons/fi";
+import { getOrderCustomer } from "../../utils/orderCustomer";
 
 const STATUS_OPTIONS = [
   { value: "pending",    label: "📋 Pending — Order received, awaiting confirmation" },
@@ -68,7 +69,7 @@ const StatusUpdateModal = ({
                   borderRadius: 2, p: 2, border: "1px solid #e2e8f0" }}>
                 {[
                   { icon: <FiUser size={14} style={{ color: "#10b981" }} />, label: "Customer",
-                    value: selectedOrder.userId?.username || selectedOrder.customerName || "Unknown" },
+                    value: getOrderCustomer(selectedOrder).name + (getOrderCustomer(selectedOrder).isGuest ? " (Guest)" : "") },
                   { icon: <FiCalendar size={14} style={{ color: "#f59e0b" }} />, label: "Date",
                     value: formatDate(selectedOrder.createdAt || selectedOrder.orderDate)?.split(",")[0] },
                   { icon: <FiDollarSign size={14} style={{ color: "#059669" }} />, label: "Amount",
