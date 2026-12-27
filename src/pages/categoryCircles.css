@@ -67,7 +67,7 @@
   transform: scale(0.95);
 }
 .cc-item:focus-visible .cc-circle {
-  outline: 3px solid var(--ics-teal, #0f9488);
+  outline: 3px solid var(--ics-teal, #0c7a70);
   outline-offset: 2px;
 }
 .cc-item.is-active .cc-circle {
@@ -101,7 +101,7 @@
   min-width: 20px;
   height: 20px;
   border-radius: 10px;
-  background: var(--ics-teal, #0f9488);
+  background: var(--ics-teal, #0c7a70);
   color: #fff;
   font: 700 0.68rem/20px sans-serif;
   text-align: center;
@@ -194,12 +194,12 @@
 }
 .cc-pill.is-active {
   background: rgba(232, 98, 61, 0.12);
-  color: #d24e33;
+  color: #c2432b;
   border-color: rgba(232, 98, 61, 0.45);
   font-weight: 700;
 }
 .cc-pill:focus-visible {
-  outline: 3px solid var(--ics-teal, #0f9488);
+  outline: 3px solid var(--ics-teal, #0c7a70);
   outline-offset: 2px;
 }
 @keyframes cc-in {

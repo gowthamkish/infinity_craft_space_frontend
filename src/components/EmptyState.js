@@ -4,7 +4,7 @@ import {
   FiShoppingCart, FiSearch, FiBox, FiHeart, FiAlertCircle,
 } from "react-icons/fi";
 
-const P = "#d24e33";
+const P = "#c2432b";
 
 const EmptyState = ({
   icon: Icon,

@@ -91,7 +91,7 @@
 }
 
 .toast.info {
-  border-left-color: var(--primary, #d24e33);
+  border-left-color: var(--primary, #c2432b);
   background: linear-gradient(135deg, var(--primary-subtle, rgba(210, 78, 51,0.08)), var(--bg-primary, #FFFDF9));
 }
 
@@ -125,7 +125,7 @@
 
 .toast.info .toast-icon {
   background: rgba(210, 78, 51, 0.1);
-  color: var(--primary, #d24e33);
+  color: var(--primary, #c2432b);
 }
 
 /* ── Content ────────────────────────────────────────────────── */
@@ -159,7 +159,7 @@
   height: 2.5rem;
   background: none;
   border: none;
-  color: var(--text-muted, #8a8c85);
+  color: var(--text-muted, #6f7169);
   cursor: pointer;
   border-radius: var(--radius-sm, 6px);
   transition: background var(--transition-fast, 120ms), color var(--transition-fast, 120ms);
@@ -182,7 +182,7 @@
   background: none;
   border: 1.5px solid currentColor;
   border-radius: var(--radius-sm, 6px);
-  color: var(--primary, #d24e33);
+  color: var(--primary, #c2432b);
   font: inherit;
   font-size: 0.8125rem;
   font-weight: 700;
@@ -202,7 +202,7 @@
 .toast.success .toast-progress { background: var(--success, #2e7d32); }
 .toast.error   .toast-progress { background: var(--error, #c62828); }
 .toast.warning .toast-progress { background: #f59e0b; }
-.toast.info    .toast-progress { background: var(--primary, #d24e33); }
+.toast.info    .toast-progress { background: var(--primary, #c2432b); }
 
 /* ── Mobile (<=768px) ─────────────────────────────────────────
    Toasts anchor to the TOP, just below the sticky header. Bottom

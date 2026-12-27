@@ -3,7 +3,7 @@ import {
   Box, Typography, Button, Stack, Alert,
 } from "@mui/material";
 
-const P = "#d24e33";
+const P = "#c2432b";
 
 export default function CustomOrderModal({ customItems, onConfirm, onCancel }) {
   const confirmRef = useRef(null);

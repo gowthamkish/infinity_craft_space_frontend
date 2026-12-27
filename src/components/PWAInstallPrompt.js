@@ -6,7 +6,7 @@ import {
 } from "@mui/material";
 import { FiSmartphone, FiDownload, FiShare2, FiPlus } from "react-icons/fi";
 
-const P = "#d24e33"; // Ember & Teal theme
+const P = "#c2432b"; // Ember & Teal theme
 // Mobile-only sx scope (<=768px); desktop styles stay byte-identical.
 const MQ_MOBILE = "@media (max-width:768px)";
 
@@ -169,7 +169,7 @@ const PWAInstallPrompt = () => {
           },
           boxShadow: "0 8px 28px rgba(0,0,0,0.25)",
           borderRadius: "12px",
-          background: `linear-gradient(135deg, #e8623d 0%, #d24e33 100%)`,
+          background: `linear-gradient(135deg, #e8623d 0%, #c2432b 100%)`,
           color: "#fff",
           "& .MuiAlert-action": { color: "rgba(255,255,255,0.7)", alignItems: "center" },
         }}

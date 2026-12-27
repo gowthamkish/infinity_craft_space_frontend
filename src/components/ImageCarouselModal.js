@@ -219,7 +219,7 @@ const ImageCarouselModal = ({
             size="small"
             sx={{
               bgcolor: "rgba(15, 148, 136,0.2)",
-              color: "#0f9488",
+              color: "#0c7a70",
               fontWeight: 700,
               fontSize: "0.7rem",
               height: 22,
@@ -231,35 +231,35 @@ const ImageCarouselModal = ({
         <Stack direction="row" sx={{ alignItems: "center" }} spacing={0.5}>
           <Tooltip title="Zoom out (−)">
             <span>
-              <IconButton sx={toolbarBtnSx} onClick={handleZoomOut} disabled={zoomLevel <= 1} size="small">
+              <IconButton sx={toolbarBtnSx} onClick={handleZoomOut} aria-label="Zoom out" disabled={zoomLevel <= 1} size="small">
                 <FiZoomOut size={15} />
               </IconButton>
             </span>
           </Tooltip>
           <Tooltip title="Zoom in (+)">
             <span>
-              <IconButton sx={toolbarBtnSx} onClick={handleZoomIn} disabled={zoomLevel >= 5} size="small">
+              <IconButton sx={toolbarBtnSx} onClick={handleZoomIn} aria-label="Zoom in" disabled={zoomLevel >= 5} size="small">
                 <FiZoomIn size={15} />
               </IconButton>
             </span>
           </Tooltip>
           <Tooltip title="Rotate (R)">
-            <IconButton sx={toolbarBtnSx} onClick={handleRotate} size="small">
+            <IconButton sx={toolbarBtnSx} onClick={handleRotate} size="small" aria-label="Rotate image">
               <FiRotateCw size={15} />
             </IconButton>
           </Tooltip>
           <Tooltip title={isFullscreen ? "Exit fullscreen" : "Fullscreen (F)"}>
-            <IconButton sx={toolbarBtnSx} onClick={toggleFullscreen} size="small">
+            <IconButton sx={toolbarBtnSx} onClick={toggleFullscreen} size="small" aria-label="Toggle fullscreen">
               <FiMaximize2 size={15} />
             </IconButton>
           </Tooltip>
           <Tooltip title="Download">
-            <IconButton sx={toolbarBtnSx} onClick={handleDownload} size="small">
+            <IconButton sx={toolbarBtnSx} onClick={handleDownload} size="small" aria-label="Download image">
               <FiDownload size={15} />
             </IconButton>
           </Tooltip>
           <Tooltip title="Share">
-            <IconButton sx={toolbarBtnSx} onClick={handleShare} size="small">
+            <IconButton sx={toolbarBtnSx} onClick={handleShare} size="small" aria-label="Share image">
               <FiShare2 size={15} />
             </IconButton>
           </Tooltip>
@@ -328,7 +328,7 @@ const ImageCarouselModal = ({
                 bottom: 12,
                 left: 12,
                 bgcolor: "rgba(0,0,0,0.7)",
-                color: "#0f9488",
+                color: "#0c7a70",
                 px: 1.25,
                 py: 0.5,
                 borderRadius: 2,

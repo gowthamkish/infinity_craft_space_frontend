@@ -160,7 +160,7 @@ const UsersList = () => {
       <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 3 }}>
         <Box>
           <Typography variant="h5" sx={{ fontWeight: 700, display: "flex", alignItems: "center", gap: 1 }}>
-            <FiUsers size={22} style={{ color: "#d24e33" }} />
+            <FiUsers size={22} style={{ color: "#c2432b" }} />
             Users
           </Typography>
           <Typography variant="body2" sx={{ color: "text.secondary" }}>{users.length} registered accounts</Typography>
@@ -241,7 +241,7 @@ const UsersList = () => {
                             width: 36, height: 36, fontSize: "0.85rem", fontWeight: 700,
                             background: user.isAdmin
                               ? "linear-gradient(135deg, #f59e0b, #d97706)"
-                              : "linear-gradient(135deg, #d24e33, #b8412a)",
+                              : "linear-gradient(135deg, #c2432b, #b8412a)",
                           }}
                         >
                           {initials(user)}
@@ -288,7 +288,7 @@ const UsersList = () => {
                           className="adm-btn adm-btn-sm adm-btn-secondary"
                           onClick={() => openEditModal(user)}
                           title="Edit email / password"
-                          style={{ borderColor: "#d24e33", color: "#d24e33" }}
+                          style={{ borderColor: "#c2432b", color: "#c2432b" }}
                         >
                           <FiEdit2 size={12} /> Edit
                         </button>
@@ -324,14 +324,14 @@ const UsersList = () => {
       {/* Edit user modal */}
       <Dialog open={showEditModal} onClose={() => setShowEditModal(false)} maxWidth="sm" fullWidth>
         <DialogTitle sx={{ display: "flex", alignItems: "center", gap: 1, pb: 1 }}>
-          <FiEdit2 size={16} style={{ color: "#d24e33" }} />
+          <FiEdit2 size={16} style={{ color: "#c2432b" }} />
           Edit User
         </DialogTitle>
         <DialogContent>
           {editUser && (
             <Stack spacing={2} sx={{ pt: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, bgcolor: "#f8fafc", borderRadius: 2, p: 1.5 }}>
-                <Avatar sx={{ width: 36, height: 36, fontSize: "0.85rem", fontWeight: 700, background: "linear-gradient(135deg, #d24e33, #b8412a)" }}>
+                <Avatar sx={{ width: 36, height: 36, fontSize: "0.85rem", fontWeight: 700, background: "linear-gradient(135deg, #c2432b, #b8412a)" }}>
                   {initials(editUser)}
                 </Avatar>
                 <Box>
@@ -381,7 +381,7 @@ const UsersList = () => {
           <button className="adm-btn adm-btn-secondary" onClick={() => setShowEditModal(false)}>Cancel</button>
           <button
             className="adm-btn"
-            style={{ background: "#d24e33", color: "white" }}
+            style={{ background: "#c2432b", color: "white" }}
             onClick={handleEditSave}
             disabled={editLoading}
           >
@@ -400,7 +400,7 @@ const UsersList = () => {
           {deleteUser && (
             <Stack spacing={2} sx={{ pt: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, bgcolor: "#f8fafc", borderRadius: 2, p: 1.5 }}>
-                <Avatar sx={{ width: 36, height: 36, fontSize: "0.85rem", fontWeight: 700, background: "linear-gradient(135deg, #d24e33, #b8412a)" }}>
+                <Avatar sx={{ width: 36, height: 36, fontSize: "0.85rem", fontWeight: 700, background: "linear-gradient(135deg, #c2432b, #b8412a)" }}>
                   {initials(deleteUser)}
                 </Avatar>
                 <Box>
@@ -441,7 +441,7 @@ const UsersList = () => {
           {selectedUser && (
             <Stack spacing={2} sx={{ pt: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, bgcolor: "#f8fafc", borderRadius: 2, p: 1.5 }}>
-                <Avatar sx={{ width: 36, height: 36, fontSize: "0.85rem", fontWeight: 700, background: "linear-gradient(135deg, #d24e33, #b8412a)" }}>
+                <Avatar sx={{ width: 36, height: 36, fontSize: "0.85rem", fontWeight: 700, background: "linear-gradient(135deg, #c2432b, #b8412a)" }}>
                   {initials(selectedUser)}
                 </Avatar>
                 <Box>

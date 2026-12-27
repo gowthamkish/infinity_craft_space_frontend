@@ -7,6 +7,7 @@ import { FiX } from "react-icons/fi";
 import { useRecentlyViewed } from "../hooks/useRecentlyViewed";
 import EmptyState from "./EmptyState";
 import OptimizedImage from "./OptimizedImage";
+import { productPath } from "../utils/productLink";
 import "../styles/designPatterns.css";
 
 /**
@@ -83,10 +84,8 @@ const RecentlyViewed = ({ limit = 8 }) => {
             >
               +{recentlyViewed.length - limit} more
             </p>
-            <Link to="/recently-viewed" style={{ textDecoration: "none" }}>
-              <button className="ics-btn ics-btn--outline">
-                View All
-              </button>
+            <Link to="/recently-viewed" className="ics-btn ics-btn--outline" style={{ textDecoration: "none", display: "inline-block" }}>
+              View All
             </Link>
           </div>
         )}
@@ -111,17 +110,18 @@ const RecentlyViewedCard = ({ product, onRemove }) => {
       className="card-elevated card-hover h-100"
       style={{ position: "relative" }}
     >
-      <Link
-        to={`/product/${product._id}`}
-        style={{ textDecoration: "none", color: "inherit", display: "block" }}
+      <div
+        style={{
+          position: "relative",
+          aspectRatio: "1",
+          overflow: "hidden",
+          backgroundColor: "#f5f5f5",
+        }}
       >
-        <div
-          style={{
-            position: "relative",
-            aspectRatio: "1",
-            overflow: "hidden",
-            backgroundColor: "#f5f5f5",
-          }}
+        <Link
+          to={productPath(product)}
+          aria-label={`View ${product.name}`}
+          style={{ textDecoration: "none", color: "inherit", display: "block", height: "100%" }}
         >
           {product.images && product.images[0] ? (
             <OptimizedImage
@@ -145,6 +145,8 @@ const RecentlyViewedCard = ({ product, onRemove }) => {
               No Image
             </div>
           )}
+
+        </Link>
 
           {/* Remove button */}
           <Box
@@ -175,8 +177,7 @@ const RecentlyViewedCard = ({ product, onRemove }) => {
           >
             <FiX size={18} />
           </Box>
-        </div>
-      </Link>
+      </div>
 
       <CardContent sx={{ p: { xs: 1.75, sm: "var(--spacing-md)" } }}>
         <p
@@ -196,7 +197,7 @@ const RecentlyViewedCard = ({ product, onRemove }) => {
             minHeight: "2.7em",
           }}
         >
-          {product.name}
+          <Link to={productPath(product)} style={{ color: "inherit", textDecoration: "none" }}>{product.name}</Link>
         </p>
 
         <p

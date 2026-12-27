@@ -34,14 +34,14 @@ const StatusUpdateModal = ({
   return (
     <Dialog open={show} onClose={onHide} maxWidth="sm" fullWidth PaperProps={{ sx: { m: { xs: 2, sm: 4 }, width: { xs: "calc(100% - 32px)", sm: "100%" }, maxHeight: { xs: "calc(100dvh - 32px)", sm: "calc(100% - 64px)" } } }}>
       <DialogTitle sx={{ display: "flex", alignItems: "center", justifyContent: "space-between",
-          background: "linear-gradient(135deg, #d24e33 0%, #b8412a 100%)", color: "white", py: 1.5, px: { xs: 2, sm: 2.5 } }}>
+          background: "linear-gradient(135deg, #c2432b 0%, #b8412a 100%)", color: "white", py: 1.5, px: { xs: 2, sm: 2.5 } }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <Box sx={{ background: "rgba(255,255,255,0.15)", borderRadius: 1, p: 0.75, display: "flex" }}>
             <FiEdit size={16} />
           </Box>
           <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>Update Order Status</Typography>
         </Box>
-        <IconButton onClick={onHide} size="small" sx={{ color: "white", minWidth: 40, minHeight: 40 }}>
+        <IconButton onClick={onHide} size="small" aria-label="Close" sx={{ color: "white", minWidth: 40, minHeight: 40 }}>
           <CloseIcon fontSize="small" />
         </IconButton>
       </DialogTitle>
@@ -53,7 +53,7 @@ const StatusUpdateModal = ({
             <Box sx={{ width: 45, height: 45, background: "rgba(210, 78, 51,0.1)", borderRadius: "50%",
                 border: "2px solid rgba(210, 78, 51,0.3)", display: "flex", alignItems: "center",
                 justifyContent: "center", mx: "auto", mb: 1 }}>
-              <FiShoppingBag size={20} style={{ color: "#d24e33" }} />
+              <FiShoppingBag size={20} style={{ color: "#c2432b" }} />
             </Box>
             <Typography variant="subtitle2" sx={{ fontWeight: 700, color: "text.primary" }}>
               Order #{selectedOrder?.orderNumber || selectedOrder?._id?.slice(-6)}

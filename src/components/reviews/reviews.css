@@ -66,7 +66,7 @@
 
 .rating-bar-fill {
   height: 100%;
-  background: linear-gradient(135deg, var(--gold-300, #6fd3c5) 0%, var(--gold-500, #0f9488) 100%);
+  background: linear-gradient(135deg, var(--gold-300, #6fd3c5) 0%, var(--gold-500, #0c7a70) 100%);
   border-radius: 4px;
   transition: width 0.3s ease;
 }
@@ -130,7 +130,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--btn-brand-grad, linear-gradient(135deg, var(--primary, #d24e33) 0%, var(--primary-dark, #b8412a) 100%));
+  background: var(--btn-brand-grad, linear-gradient(135deg, var(--primary, #c2432b) 0%, var(--primary-dark, #b8412a) 100%));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -216,7 +216,7 @@
 }
 
 .review-image:hover {
-  border-color: var(--primary, #d24e33);
+  border-color: var(--primary, #c2432b);
   transform: scale(1.05);
 }
 
@@ -245,12 +245,12 @@
 
 .helpful-button:hover {
   background: var(--bg-secondary);
-  border-color: var(--primary, #d24e33);
-  color: var(--primary, #d24e33);
+  border-color: var(--primary, #c2432b);
+  color: var(--primary, #c2432b);
 }
 
 .helpful-button.voted {
-  background: linear-gradient(135deg, var(--gold-500, #0f9488) 0%, var(--primary, #d24e33) 100%);
+  background: linear-gradient(135deg, var(--gold-500, #0c7a70) 0%, var(--primary, #c2432b) 100%);
   color: white;
   border-color: transparent;
 }
@@ -261,7 +261,7 @@
   border-radius: 8px;
   padding: 1rem;
   margin-top: 0.75rem;
-  border-left: 3px solid var(--primary, #d24e33);
+  border-left: 3px solid var(--primary, #c2432b);
 }
 
 .admin-response-header {
@@ -273,7 +273,7 @@
 
 .admin-response-label {
   font-weight: 600;
-  color: var(--primary, #d24e33);
+  color: var(--primary, #c2432b);
   font-size: 0.85rem;
 }
 
@@ -315,12 +315,12 @@
 }
 
 .image-upload-area:hover {
-  border-color: var(--primary, #d24e33);
+  border-color: var(--primary, #c2432b);
   background: var(--primary-subtle, rgba(210, 78, 51, 0.05));
 }
 
 .image-upload-area.dragover {
-  border-color: var(--primary, #d24e33);
+  border-color: var(--primary, #c2432b);
   background: var(--primary-subtle, rgba(210, 78, 51, 0.10));
 }
 
@@ -444,7 +444,7 @@
 
 .load-more-btn:hover {
   background: var(--bg-tertiary);
-  border-color: var(--primary, #d24e33);
+  border-color: var(--primary, #c2432b);
 }
 
 /* Responsive */
@@ -485,7 +485,7 @@
 [class*="review-btn"],
 [class*="rev-cta"],
 [class*="write-review"] button {
-  background: var(--btn-brand-grad, linear-gradient(135deg, var(--primary, #d24e33), var(--primary-dark, #b8412a))) !important;
+  background: var(--btn-brand-grad, linear-gradient(135deg, var(--primary, #c2432b), var(--primary-dark, #b8412a))) !important;
   box-shadow: 0 2px 8px rgba(210, 78, 51, 0.20) !important;
 }
 

@@ -573,7 +573,7 @@
   font-family: monospace;
   font-size: 1.1rem;
   font-weight: 800;
-  color: var(--primary, #d24e33);
+  color: var(--primary, #c2432b);
   letter-spacing: 0.1em;
 }
 
@@ -583,7 +583,7 @@
   border-radius: 8px;
   padding: 0.3rem 0.5rem;
   cursor: pointer;
-  color: var(--primary, #d24e33);
+  color: var(--primary, #c2432b);
   display: flex;
   align-items: center;
   transition: background 0.15s;
@@ -617,7 +617,7 @@
 
 /* Avatar → brand purple (replaces blue/green) */
 .account-avatar {
-  background: linear-gradient(135deg, var(--primary, #d24e33), var(--primary-dark, #b8412a)) !important;
+  background: linear-gradient(135deg, var(--primary, #c2432b), var(--primary-dark, #b8412a)) !important;
   box-shadow: 0 8px 24px rgba(109, 40, 217, 0.22) !important;
 }
 
@@ -626,7 +626,7 @@
   background: linear-gradient(135deg, var(--rose-900, #8a3322), var(--primary-dark, #b8412a)) !important;
 }
 .account-card-header--wishlist {
-  background: linear-gradient(135deg, var(--primary-dark, #b8412a), var(--primary, #d24e33)) !important;
+  background: linear-gradient(135deg, var(--primary-dark, #b8412a), var(--primary, #c2432b)) !important;
 }
 
 /* Item hover → brand purple ring */
@@ -642,13 +642,13 @@
 /* Edit button → brand purple */
 .acct-btn--edit {
   background: rgba(124, 58, 237, 0.1) !important;
-  color: var(--primary, #d24e33) !important;
+  color: var(--primary, #c2432b) !important;
   border-color: rgba(124, 58, 237, 0.2) !important;
 }
 .acct-btn--edit:hover {
-  background: var(--primary, #d24e33) !important;
+  background: var(--primary, #c2432b) !important;
   color: white !important;
-  border-color: var(--primary, #d24e33) !important;
+  border-color: var(--primary, #c2432b) !important;
 }
 
 /* Modal header → brand purple */
@@ -658,19 +658,19 @@
 
 /* Input focus → brand purple */
 .acct-input:focus {
-  border-color: var(--primary, #d24e33) !important;
+  border-color: var(--primary, #c2432b) !important;
   box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12) !important;
 }
 
 /* Save button → brand purple */
 .acct-btn--save {
-  background: linear-gradient(135deg, var(--primary, #d24e33), var(--primary-dark, #b8412a)) !important;
+  background: linear-gradient(135deg, var(--primary, #c2432b), var(--primary-dark, #b8412a)) !important;
   box-shadow: 0 2px 8px rgba(109, 40, 217, 0.22) !important;
 }
 
 /* Cart button → brand purple (replaces green) */
 .acct-btn--cart {
-  background: linear-gradient(135deg, var(--primary, #d24e33), var(--primary-dark, #b8412a)) !important;
+  background: linear-gradient(135deg, var(--primary, #c2432b), var(--primary-dark, #b8412a)) !important;
   box-shadow: 0 2px 8px rgba(109, 40, 217, 0.2) !important;
 }
 .acct-btn--cart:hover {
@@ -678,7 +678,7 @@
   box-shadow: 0 4px 14px rgba(109, 40, 217, 0.28) !important;
 }
 
-/* Loyalty card — referral code already uses var(--primary, #d24e33), keep it */
+/* Loyalty card — referral code already uses var(--primary, #c2432b), keep it */
 
 /* Worker D mobile polish (<=768px only) */
 @media (max-width: 768px) {

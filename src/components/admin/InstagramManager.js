@@ -113,7 +113,7 @@ function PostEditor({ post, onClose }) {
                 <Box sx={{ position: "relative", borderRadius: 2, overflow: "hidden", cursor: "crosshair", lineHeight: 0 }} onClick={placePin} role="presentation">
                   <img src={form.imageUrl} alt="" style={{ width: "100%", display: "block" }} draggable={false} />
                   {form.tags.map((t, i) => (
-                    <Box key={i} sx={{ position: "absolute", left: `${t.x}%`, top: `${t.y}%`, transform: "translate(-50%,-50%)", width: 26, height: 26, borderRadius: "50%", bgcolor: t.product ? "#d24e33" : "#6b7280", color: "#fff", border: "2px solid #fff", fontSize: 13, fontWeight: 700, display: "grid", placeItems: "center", boxShadow: 3, pointerEvents: "none" }}>{i + 1}</Box>
+                    <Box key={i} sx={{ position: "absolute", left: `${t.x}%`, top: `${t.y}%`, transform: "translate(-50%,-50%)", width: 26, height: 26, borderRadius: "50%", bgcolor: t.product ? "#c2432b" : "#6b7280", color: "#fff", border: "2px solid #fff", fontSize: 13, fontWeight: 700, display: "grid", placeItems: "center", boxShadow: 3, pointerEvents: "none" }}>{i + 1}</Box>
                   ))}
                 </Box>
                 <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>

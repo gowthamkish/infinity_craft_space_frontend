@@ -1,10 +1,16 @@
 import Box from "@mui/material/Box";
+import { Helmet } from "react-helmet-async";
 import Header from "../Header";
 import AdminSidebar from "./AdminSidebar";
 
 export default function AdminLayout({ children }) {
   return (
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh", bgcolor: "#fafaf9" }}>
+      {/* Every admin screen is noindex. Robots-only Helmet (not SEOHead) so
+          pages that set their own title keep it. */}
+      <Helmet>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
       {/* Top AppBar */}
       <Header />
 
@@ -29,6 +35,8 @@ export default function AdminLayout({ children }) {
         {/* Main content */}
         <Box
           component="main"
+          id="main-content"
+          tabIndex={-1}
           className="adm-main-content"
           sx={{
             flex: 1,

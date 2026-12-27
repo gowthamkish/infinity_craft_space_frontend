@@ -175,7 +175,7 @@ const IdleTimeoutManager = () => {
           <Box
             sx={{
               background:
-                "linear-gradient(135deg, #d24e33 0%, #0f9488 100%)",
+                "linear-gradient(135deg, #c2432b 0%, #0c7a70 100%)",
               p: "25px 30px",
               borderRadius: "25px 25px 0 0",
               color: "white",
@@ -242,7 +242,7 @@ const IdleTimeoutManager = () => {
                 width: "120px",
                 height: "120px",
                 background:
-                  "linear-gradient(135deg, #d24e33 0%, #0f9488 100%)",
+                  "linear-gradient(135deg, #c2432b 0%, #0c7a70 100%)",
                 borderRadius: "50%",
                 boxShadow: "0 10px 30px rgba(210, 78, 51, 0.3)",
                 display: "flex",
@@ -307,7 +307,7 @@ const IdleTimeoutManager = () => {
               sx={{ fontWeight: 700, color: "#232420", mb: 3, fontSize: "1.3rem" }}
             >
               Your session will expire in{" "}
-              <Box component="span" sx={{ color: "#d24e33" }}>
+              <Box component="span" sx={{ color: "#c2432b" }}>
                 {countdown}
               </Box>{" "}
               seconds
@@ -330,8 +330,8 @@ const IdleTimeoutManager = () => {
                   width: `${(countdown / (IDLE_TIMEOUT_CONFIG.WARNING_TIME / 1000)) * 100}%`,
                   background:
                     countdown > 5
-                      ? "linear-gradient(90deg, #d24e33 0%, #0f9488 100%)"
-                      : "linear-gradient(90deg, #a63c27 0%, #d24e33 100%)",
+                      ? "linear-gradient(90deg, #c2432b 0%, #0c7a70 100%)"
+                      : "linear-gradient(90deg, #a63c27 0%, #c2432b 100%)",
                   borderRadius: "15px",
                   transition: "all 1s ease",
                   boxShadow: "0 2px 8px rgba(210, 78, 51, 0.4)",
@@ -376,7 +376,7 @@ const IdleTimeoutManager = () => {
                 width: "40px",
                 height: "40px",
                 background:
-                  "linear-gradient(135deg, #d24e33 0%, #0f9488 100%)",
+                  "linear-gradient(135deg, #c2432b 0%, #0c7a70 100%)",
                 borderRadius: "10px",
                 color: "white",
                 display: "flex",
@@ -417,8 +417,8 @@ const IdleTimeoutManager = () => {
             startIcon={<FiLogOut />}
             sx={{
               minWidth: "140px",
-              borderColor: "#d24e33",
-              color: "#d24e33",
+              borderColor: "#c2432b",
+              color: "#c2432b",
               borderRadius: "12px",
               fontWeight: 600,
               "&:hover": {
@@ -436,7 +436,7 @@ const IdleTimeoutManager = () => {
             startIcon={<FiRefreshCw />}
             sx={{
               minWidth: "160px",
-              background: "linear-gradient(135deg, #d24e33 0%, #0f9488 100%)",
+              background: "linear-gradient(135deg, #c2432b 0%, #0c7a70 100%)",
               borderRadius: "12px",
               fontWeight: 600,
               color: "white",
@@ -459,7 +459,7 @@ const IdleTimeoutManager = () => {
             bottom: "20px",
             right: "20px",
             background:
-              "linear-gradient(135deg, #d24e33 0%, #0f9488 100%)",
+              "linear-gradient(135deg, #c2432b 0%, #0c7a70 100%)",
             color: "white",
             p: "12px 16px",
             borderRadius: "15px",

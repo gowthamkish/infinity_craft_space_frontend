@@ -184,7 +184,7 @@
 }
 .status-badge--confirmed {
   background: var(--primary-subtle, rgba(210, 78, 51,0.08));
-  color: var(--primary, #d24e33);
+  color: var(--primary, #c2432b);
 }
 .status-badge--processing {
   background: var(--secondary-subtle, rgba(15, 148, 136,0.10));
@@ -232,7 +232,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--btn-brand-grad, linear-gradient(135deg, #d24e33, #b8412a));
+  background: var(--btn-brand-grad, linear-gradient(135deg, #c2432b, #b8412a));
   color: white;
   border: none;
   border-radius: var(--btn-radius, 12px);
@@ -358,16 +358,16 @@
 }
 
 /* Orders icon & search ring → brand rose */
-.orders-hero-icon { color: var(--primary, #d24e33) !important; }
+.orders-hero-icon { color: var(--primary, #c2432b) !important; }
 
 .orders-search:focus-within {
   border-color: var(--rose-300, #ffab8c) !important;
   box-shadow: 0 0 0 3px rgba(210, 78, 51, 0.12) !important;
 }
-.orders-search-clear:hover { color: var(--primary, #d24e33) !important; }
+.orders-search-clear:hover { color: var(--primary, #c2432b) !important; }
 
 .orders-empty-btn {
-  background: var(--btn-brand-grad, linear-gradient(135deg, var(--primary, #d24e33), var(--primary-dark, #b8412a))) !important;
+  background: var(--btn-brand-grad, linear-gradient(135deg, var(--primary, #c2432b), var(--primary-dark, #b8412a))) !important;
   box-shadow: 0 2px 8px rgba(210, 78, 51, 0.22) !important;
 }
 

@@ -1,7 +1,7 @@
 import { FiShoppingBag, FiArrowRight } from "react-icons/fi";
 
 export const EmptyCart = ({ navigate }) => (
-  <main className="ck-empty">
+  <main className="ck-empty" id="main-content" tabIndex={-1}>
     <div>
       <div className="ck-empty-ico" aria-hidden="true"><FiShoppingBag /></div>
       <h2>Your cart is empty</h2>

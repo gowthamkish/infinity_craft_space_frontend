@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { extractProductLinkSlugs, findDeadProductLinks, deadProductLinkWarning } from "../productLink";
+import { extractProductLinkSlugs, findDeadProductLinks, deadProductLinkWarning, productPath } from "../productLink";
 
 describe("extractProductLinkSlugs", () => {
   it("finds product slugs in markdown, plain text and full URLs, de-duplicated", () => {
@@ -32,5 +32,13 @@ describe("deadProductLinkWarning", () => {
   it("is empty when all links are fine and names the dead ones otherwise", () => {
     expect(deadProductLinkWarning([])).toBe("");
     expect(deadProductLinkWarning(["crochet-bouquet"])).toContain("/product/crochet-bouquet");
+  });
+});
+
+describe("productPath", () => {
+  it("prefers the slug and falls back to the id", () => {
+    expect(productPath({ slug: "resin-tray", _id: "abc123" })).toBe("/product/resin-tray");
+    expect(productPath({ _id: "abc123" })).toBe("/product/abc123");
+    expect(productPath({ slug: "", _id: "abc123" })).toBe("/product/abc123");
   });
 });

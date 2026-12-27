@@ -34,7 +34,7 @@ import {
   FiTrendingUp,
 } from "react-icons/fi";
 
-const PRIMARY = "#d24e33";
+const PRIMARY = "#c2432b";
 const PRIMARY_ALPHA = "rgba(210, 78, 51,0.12)";
 
 const NAV_ITEMS = [
@@ -256,7 +256,7 @@ export default function AdminSidebar() {
           sx={{
             width: 32,
             height: 32,
-            background: "linear-gradient(135deg, #d24e33, #b8412a)",
+            background: "linear-gradient(135deg, #c2432b, #b8412a)",
             fontSize: "0.75rem",
             fontWeight: 700,
             flexShrink: 0,

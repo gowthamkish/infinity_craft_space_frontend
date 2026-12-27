@@ -15,7 +15,7 @@ export function PostCard({ post, featured = false }) {
       <Link to={`/blog/${post.slug}`} className="blog-card-img" aria-label={post.title} tabIndex={-1}>
         <img
           src={post.coverImage?.url || PLACEHOLDER_SRC}
-          alt={post.coverImage?.alt || ""}
+          alt={post.coverImage?.alt || post.title}
           loading={featured ? "eager" : "lazy"}
           decoding="async"
           onError={onImgError}
@@ -58,7 +58,7 @@ export default function Blog() {
         noindex={Boolean(tag) || page > 1}
       />
       <Header />
-      <main className="blog-page">
+      <main className="blog-page" id="main-content" tabIndex={-1}>
         <div className="blog-container">
           <header className="blog-hero">
             <div className="blog-eyebrow">Behind the Craft</div>

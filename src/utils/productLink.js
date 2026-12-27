@@ -7,6 +7,15 @@
 
 // Matches /product/<slug> anywhere: markdown links, plain text, full URLs.
 // Stops at whitespace, quotes, brackets and URL punctuation.
+/**
+ * Canonical in-app path for a product: slug-based when the product has a
+ * slug (SEO-friendly, matches the PDP canonical), id as fallback for
+ * slug-less/legacy records (e.g. old recently-viewed entries).
+ */
+export function productPath(product) {
+  return `/product/${product?.slug || product?._id}`;
+}
+
 const PRODUCT_LINK_RE = /\/product\/([A-Za-z0-9][A-Za-z0-9_-]*)/g;
 
 /** Unique product slugs/ids referenced by /product/<slug> links in `text`. */

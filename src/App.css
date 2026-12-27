@@ -67,6 +67,28 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Skip-to-content link: off-screen until keyboard-focused */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 18px;
+  border-radius: 0 0 10px 10px;
+  background: #232420;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 0;
+  outline: 3px solid var(--gold-500, #0c7a70);
+  outline-offset: 2px;
+}
+
 .App {
   font-family: var(--font-family);
   color: var(--text-primary);
@@ -355,12 +377,12 @@ pre {
 }
 
 .btn-warning {
-  background: linear-gradient(135deg, var(--gold-400, #2dd4bf), var(--gold-600, #0c7a70)) !important;
+  background: linear-gradient(135deg, var(--gold-400, #2dd4bf), var(--gold-600, #0a6159)) !important;
   border-color: transparent !important;
   color: white !important;
 }
 .btn-warning:hover:not(:disabled):not(.disabled) {
-  background: linear-gradient(135deg, var(--gold-500, #0f9488), var(--gold-700, #0a6159)) !important;
+  background: linear-gradient(135deg, var(--gold-500, #0c7a70), var(--gold-700, #0a6159)) !important;
   transform: translateY(-1px);
 }
 
@@ -914,7 +936,7 @@ pre {
   background: linear-gradient(135deg, var(--primary), var(--primary-light));
 }
 .bg-gradient-secondary {
-  background: linear-gradient(135deg, var(--gold-500, #0f9488), var(--gold-300, #6fd3c5));
+  background: linear-gradient(135deg, var(--gold-500, #0c7a70), var(--gold-300, #6fd3c5));
 }
 
 /* Breadcrumbs */
@@ -1031,7 +1053,7 @@ pre {
 }
 .toast--info .toast-header,
 .toast--primary .toast-header {
-  color: var(--rose-800, #d24e33) !important;
+  color: var(--rose-800, #c2432b) !important;
 }
 
 /* Toast close button */
@@ -1054,7 +1076,7 @@ pre {
 }
 
 .modal-header {
-  background: linear-gradient(135deg, var(--rose-900, #b8412a), var(--rose-800, #d24e33));
+  background: linear-gradient(135deg, var(--rose-900, #b8412a), var(--rose-800, #c2432b));
   color: white;
   border-bottom: none !important;
   padding: 1.125rem 1.5rem !important;

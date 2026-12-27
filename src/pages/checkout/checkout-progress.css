@@ -62,8 +62,8 @@
 }
 
 .cpb-circle--active {
-  border-color: var(--primary, #d24e33);
-  color: var(--primary, #d24e33);
+  border-color: var(--primary, #c2432b);
+  color: var(--primary, #c2432b);
   box-shadow: 0 0 0 4px rgba(210, 78, 51, 0.12), 0 4px 10px rgba(210, 78, 51, 0.2);
 }
 
@@ -85,7 +85,7 @@
   line-height: 1.2;
 }
 
-.cpb-label--active { color: var(--primary, #d24e33); font-weight: 700; }
+.cpb-label--active { color: var(--primary, #c2432b); font-weight: 700; }
 .cpb-label--done   { color: var(--success, #2e7d32); }
 
 /* Connector line */

@@ -19,6 +19,7 @@ import {
 import { buildCloudinaryUrl } from "../components/OptimizedImage";
 import { PLACEHOLDER_SRC, onImgError } from "../utils/imageFallback";
 import { optimisticAddToCart } from "../features/cartSlice";
+import { productPath } from "../utils/productLink";
 import InstagramFeed from "../components/home/InstagramFeed";
 import { useNewsletterSignup } from "../hooks/useNewsletterSignup";
 import {
@@ -225,7 +226,7 @@ function ProductCard({ product, delay = 0 }) {
     (product.showStringSizePicker && product.stringSizes?.length > 0) ||
     (product.showColorPickerToUsers && (product.colors || []).some((c) => c.visibleToUsers)) ||
     product.isCustomizable;
-  const detailPath = `/product/${product._id}`;
+  const detailPath = productPath(product);
 
   const handleAdd = useCallback(
     async (e) => {
@@ -380,8 +381,8 @@ export default function Home() {
   return (
     <>
       <SEOHead
-        title={`${SEO_CONFIG.SITE_NAME} — Handcrafted Gifts & Custom Products`}
-        description="Discover premium handcrafted products at InfinityCraftSpace. Custom resin art, personalized gifts, craft supplies and more — delivered across India."
+        title={SEO_CONFIG.DEFAULT_TITLE}
+        description={SEO_CONFIG.DEFAULT_DESCRIPTION}
         url={SEO_CONFIG.SITE_URL}
         canonical={SEO_CONFIG.SITE_URL}
         type="website"
@@ -411,7 +412,7 @@ export default function Home() {
           </div>
         )}
 
-        <main>
+        <main id="main-content" tabIndex={-1}>
           {/* ══ HERO ═══════════════════════════════════════════════════════ */}
           <section className="hm-hero" aria-label="Hero">
             <div className="hm-hero-grid" aria-hidden="true" />
@@ -512,7 +513,7 @@ export default function Home() {
                         onClick={() => goShop(`?category=${encodeURIComponent(cat.name)}`)}
                         aria-label={`Shop ${cat.name}`}
                       >
-                        {src ? <img src={src} width="400" height="300" alt="" loading="lazy" decoding="async" onError={onImgError} /> : <span aria-hidden="true">🎨</span>}
+                        {src ? <img src={src} width="400" height="300" alt={cat.name} loading="lazy" decoding="async" onError={onImgError} /> : <span aria-hidden="true">🎨</span>}
                         <span className="hm-cat-body">
                           <span>
                             <span className="hm-cat-name" style={{ display: "block" }}>{cat.name}</span>

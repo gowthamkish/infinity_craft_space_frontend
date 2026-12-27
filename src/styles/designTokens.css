@@ -15,7 +15,7 @@
   --rose-500: #ff7a50;
   --rose-600: #e8623d;
   --rose-700: #de5637;
-  --rose-800: #d24e33;   /* ← primary.main */
+  --rose-800: #c2432b;   /* ← primary.main */
   --rose-900: #b8412a;
 
   /* ── BRAND: Secondary — Gold ──────────────────────────────── */
@@ -24,8 +24,8 @@
   --gold-200: #a9e6dd;
   --gold-300: #6fd3c5;
   --gold-400: #2dd4bf;
-  --gold-500: #0f9488;   /* ← secondary.main */
-  --gold-600: #0c7a70;
+  --gold-500: #0c7a70;   /* ← secondary.main */
+  --gold-600: #0a6159;
   --gold-700: #0a6159;
   --gold-800: #094d47;
   --gold-900: #073f3a;
@@ -48,7 +48,7 @@
   --charcoal-200: #e4dfd6;
   --charcoal-300: #d3ccc0;
   --charcoal-400: #b4b2a8;
-  --charcoal-500: #8a8c85;
+  --charcoal-500: #6f7169;
   --charcoal-600: #5b5d58;
   --charcoal-700: #46473f;
   --charcoal-800: #2f302b;
@@ -102,7 +102,7 @@
   /* ── TEXT ─────────────────────────────────────────────────── */
   --text-primary:   var(--charcoal-900);  /* #232420 */
   --text-secondary: var(--charcoal-600);  /* #5b5d58 warm brown */
-  --text-muted:     var(--charcoal-500);  /* #8a8c85 */
+  --text-muted:     var(--charcoal-500);  /* #6f7169 */
   --text-disabled:  var(--charcoal-300);
   --text-inverse:   #ffffff;
   --text-on-primary: #ffffff;

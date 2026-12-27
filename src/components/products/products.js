@@ -184,7 +184,7 @@ const ProductList = () => {
       <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 3 }}>
         <Box>
           <Typography variant="h5" sx={{ fontWeight: 700, display: "flex", alignItems: "center", gap: 1 }}>
-            <FiPackage size={22} style={{ color: "#d24e33" }} />
+            <FiPackage size={22} style={{ color: "#c2432b" }} />
             Products
           </Typography>
           <Typography variant="body2" sx={{ color: "text.secondary" }}>{totalProducts} total products</Typography>
@@ -334,7 +334,7 @@ const ProductList = () => {
                       <TableCell align="center">
                         <Stack direction="row" spacing={0.5} sx={{ justifyContent: "center" }}>
                           <Tooltip title="Edit">
-                            <button className="adm-btn-icon" onClick={() => handleEdit(product)} style={{ color: "#d24e33" }}>
+                            <button className="adm-btn-icon" onClick={() => handleEdit(product)} style={{ color: "#c2432b" }}>
                               <FiEdit2 size={14} />
                             </button>
                           </Tooltip>

@@ -54,7 +54,7 @@ const ImgBtn = ({ label, onClick, disabled, children, danger }) => (
   </Box>
 );
 
-const P       = "#d24e33";
+const P       = "#c2432b";
 const P_DARK  = "#b8412a";
 const P_LIGHT = "rgba(210, 78, 51,0.07)";
 const BORDER  = "rgba(0,0,0,0.08)";

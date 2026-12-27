@@ -27,8 +27,13 @@ export default function BlogPost() {
   if (isLoading || !post) {
     return (
       <>
+        <SEOHead
+          title={isError ? "Story unavailable | Infinity Craft Space" : "Loading story… | Infinity Craft Space"}
+          description="Loading this story from Infinity Craft Space — handmade crafts, gifting ideas and care tips."
+          noindex
+        />
         <Header />
-        <main className="blog-page"><div className="blog-container blog-container--narrow">
+        <main className="blog-page" id="main-content" tabIndex={-1}><div className="blog-container blog-container--narrow">
           {isError ? <p className="blog-empty">We couldn't load this story. Please try again.</p> : <div className="blog-skeleton blog-skeleton--article" aria-busy="true" />}
         </div></main>
       </>
@@ -75,7 +80,7 @@ export default function BlogPost() {
         structuredData={structuredData}
       />
       <Header />
-      <main className="blog-page">
+      <main className="blog-page" id="main-content" tabIndex={-1}>
         <article className="blog-container blog-container--narrow">
           <Link to="/blog" className="blog-back"><FiArrowLeft size={15} /> All stories</Link>
           <header className="blog-article-head">
@@ -90,7 +95,7 @@ export default function BlogPost() {
           {post.coverImage?.url && (
             <figure className="blog-cover">
               {/* width/height reserve the cover's space before it loads (no layout shift / scroll jump); CSS caps display height. */}
-              <img src={post.coverImage.url} alt={post.coverImage.alt || post.title} width="1600" height="900" decoding="async" />
+              <img src={post.coverImage.url} alt={post.coverImage.alt || post.title} width="1600" height="900" loading="eager" fetchPriority="high" decoding="async" />
             </figure>
           )}
 

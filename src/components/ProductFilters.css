@@ -348,7 +348,7 @@
 }
 
 .pf-chip--search {
-  background: linear-gradient(135deg, var(--gold-500, #0f9488), var(--gold-300, #6fd3c5));
+  background: linear-gradient(135deg, var(--gold-500, #0c7a70), var(--gold-300, #6fd3c5));
 }
 
 .pf-chip--sort {

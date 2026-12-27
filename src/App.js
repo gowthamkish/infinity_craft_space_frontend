@@ -98,6 +98,29 @@ const LoadingFallback = ({ message }) => (
   <PageLoader label={message || "Loading…"} variant="section" />
 );
 
+// Skip link: visible on keyboard focus. Pages with a <main> expose
+// #main-content; pages without one fall back to their first <main>/heading
+// so the link never dead-ends.
+const SkipToContent = () => (
+  <a
+    className="skip-link"
+    href="#main-content"
+    onClick={(e) => {
+      const target =
+        document.getElementById("main-content") ||
+        document.querySelector("main") ||
+        document.querySelector("h1");
+      if (!target) return;
+      e.preventDefault();
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+      target.scrollIntoView();
+    }}
+  >
+    Skip to main content
+  </a>
+);
+
 const STATUS_TOAST_CONFIG = {
   confirmed: { emoji: "✅", label: "Order Confirmed", type: "success" },
   processing: { emoji: "⏳", label: "Being Processed", type: "info" },
@@ -328,6 +351,7 @@ function App() {
         <ErrorBoundary>
           <HelmetProvider>
             <Router>
+              <SkipToContent />
               <NativeBridge />
               <ScrollToTop />
               {/* Route-change feedback: RR v7 transitions keep the old page
