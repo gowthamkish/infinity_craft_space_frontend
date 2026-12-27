@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
+import { useFocusTrap } from "../hooks/useFocusTrap";
 import {
   Box, Typography, Button, Stack, Alert,
 } from "@mui/material";
@@ -6,15 +7,9 @@ import {
 const P = "#c2432b";
 
 export default function CustomOrderModal({ customItems, onConfirm, onCancel }) {
-  const confirmRef = useRef(null);
-
-  useEffect(() => { confirmRef.current?.focus(); }, []);
-
-  useEffect(() => {
-    const handler = (e) => { if (e.key === "Escape") onCancel(); };
-    document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
-  }, [onCancel]);
+  // Focus trap + restore + Escape (shared hook; MUI Dialog does this
+  // natively, this hand-rolled modal previously only handled Escape).
+  const trapRef = useFocusTrap({ onEscape: onCancel });
 
   return (
     <Box
@@ -30,6 +25,7 @@ export default function CustomOrderModal({ customItems, onConfirm, onCancel }) {
       }}
     >
       <Box
+        ref={trapRef}
         onClick={(e) => e.stopPropagation()}
         sx={{
           width: "100%", maxWidth: 420, borderRadius: "20px",
@@ -115,7 +111,7 @@ export default function CustomOrderModal({ customItems, onConfirm, onCancel }) {
             ← Back to Cart
           </Button>
           <Button
-            ref={confirmRef}
+            data-autofocus
             fullWidth variant="contained"
             onClick={onConfirm}
             sx={{

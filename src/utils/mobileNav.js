@@ -33,7 +33,7 @@ export function shouldShowBottomNav(pathname = "/") {
 
 export function activeTabId(pathname = "/") {
   if (pathname === "/" || pathname === "/home") return "home";
-  if (pathname.startsWith("/categories")) return "categories";
+  if (pathname.startsWith("/categories") || pathname.startsWith("/category/")) return "categories";
   if (pathname.startsWith("/wishlist")) return "wishlist";
   if (pathname.startsWith("/cart")) return "cart";
   if (pathname.startsWith("/account") || pathname.startsWith("/orders") || pathname.startsWith("/track")) {

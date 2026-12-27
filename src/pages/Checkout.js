@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback, Fragment } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { FiLock, FiCheck, FiArrowRight } from "react-icons/fi";
 import "../styles/ember.css";
 import "../styles/checkout.css";
@@ -38,6 +38,7 @@ import CustomOrderModal from "../components/CustomOrderModal";
 import { buildGuestPayload, validateGuestDetails, isValidGuestEmail } from "../utils/guestCheckout";
 import { inr } from "./checkout/ui";
 import { isCustomItem } from "../components/CheckoutDeliveryPanel";
+import { initialCheckoutStep } from "../utils/checkoutStart";
 
 // A cart line is handcrafted if the product is flagged customizable (or matches the legacy keywords)
 const isCustomProduct = isCustomItem;
@@ -48,10 +49,21 @@ const STEPS = ["Cart Review", "Shipping", "Payment", "Confirmation"];
 export default function Checkout() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
   const cartItems = useSelector((state) => state.cart.items);
   const user = useSelector((state) => state.auth.user);
 
-  const [currentStep, setCurrentStep] = useState(1);
+  // Mobile /cart already reviewed the items — start at Shipping instead
+  // of repeating Cart Review (see utils/checkoutStart.js; Back returns
+  // to review/coupon, custom-item carts keep the full flow).
+  const [currentStep, setCurrentStep] = useState(() =>
+    initialCheckoutStep({
+      fromCart: Boolean(location.state?.fromCart),
+      isMobile: typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches,
+      hasCustomItems: cartItems.some(isCustomProduct),
+      itemCount: cartItems.length,
+    }),
+  );
   const [orderData, setOrderData] = useState(null);
   const [paymentData, setPaymentData] = useState(null);
   const [appliedCoupon, setAppliedCoupon] = useState(null);
@@ -177,6 +189,9 @@ export default function Checkout() {
   useEffect(() => {
     if (cartItems.length > 0 && currentStep === 1) {
       trackViewCart(cartItems, total);
+    } else if (cartItems.length > 0 && currentStep === 2) {
+      // Arrived from the mobile cart screen, which was the review.
+      trackBeginCheckout(cartItems, total);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

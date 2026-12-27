@@ -42,3 +42,32 @@ These are uploaded to the stores directly and are **not** produced by
 - App Store: iPhone screenshots (6.9″/6.7″ sizes)
 
 See the store checklists in `docs/mobile-app.md`.
+
+## Designer refresh spec (Phase 2 note)
+
+Current state: this folder holds only this README — no source PNGs are in
+the repo, and binary assets cannot be pushed through the Muse GitHub App,
+so a designer refresh is an upload step for Gowtham, not a code change.
+
+Brief for the designer (brand tokens from `src/styles/designTokens.css`):
+
+- Colours: primary `#c2432b`, secondary teal `#0c7a70`, cream background
+  `#f7f4ee`, ink `#232420`. White text only on the primary/teal (WCAG AA).
+- Icon: handmade/customisable gift motif (not craft supplies), legible at
+  48px, no text smaller than ~1/6 of the canvas, logo inside the middle
+  66% for the adaptive-icon foreground.
+- Splash: logo centred on `#f7f4ee` (matches `capacitor.config.json`
+  background + status bar, so there is no colour flash on launch);
+  optional dark variant on `#232420`.
+- Deliverables: the five PNGs in the table above, plus Play icon
+  512×512, feature graphic 1024×500, and the held 1200×630 OG share
+  image for `public/og-image.png` (wire `og:image` only once uploaded).
+
+Upload steps (Gowtham): add the PNGs to this folder on GitHub (web upload
+or local commit), run `npx capacitor-assets generate --android --ios`,
+rebuild, and check circle/squircle masks + splash on a real device
+before the next Play release.
+
+Push notifications remain out of scope until Firebase
+(`google-services.json`) and APNs are configured in the same change —
+the plugin alone crashed the app on launch previously.

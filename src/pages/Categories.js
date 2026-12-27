@@ -6,14 +6,20 @@ import { useGetPublicCategoriesQuery } from "../services/categoriesApi";
 import { useGetProductsQuery } from "../services/productsApi";
 import { buildCloudinaryUrl } from "../components/OptimizedImage";
 import { PLACEHOLDER_SRC, onImgError } from "../utils/imageFallback";
+import { categoryPath } from "../utils/categorySlug";
+import PullToRefreshIndicator from "../components/PullToRefreshIndicator";
+import { usePullToRefresh } from "../hooks/usePullToRefresh";
 
 // Mobile-first categories screen. Data is real only: category names from
 // the public categories API, imagery/counts from the live catalogue.
 // Falls back to catalogue-derived categories if the API list is empty.
 export default function Categories() {
-  const { data: apiCategories = [], isLoading: catsLoading, isError: catsError } =
+  const { data: apiCategories = [], isLoading: catsLoading, isError: catsError, refetch: refetchCategories } =
     useGetPublicCategoriesQuery();
-  const { data: productsPage, isLoading: productsLoading } = useGetProductsQuery(undefined);
+  const { data: productsPage, isLoading: productsLoading, refetch: refetchProducts } = useGetProductsQuery(undefined);
+  const ptr = usePullToRefresh(async () => {
+    await Promise.allSettled([refetchCategories(), refetchProducts()]);
+  });
   const products = productsPage?.products ?? [];
 
   const categories = useMemo(() => {
@@ -55,6 +61,7 @@ export default function Categories() {
         url={`${SEO_CONFIG.SITE_URL}/categories`}
       />
       <Header />
+      <PullToRefreshIndicator offset={ptr.offset} refreshing={ptr.refreshing} progress={ptr.progress} />
       <main id="main-content" tabIndex={-1} className="m-screen">
         <h1 className="m-screen__title">Categories</h1>
         {loading ? (
@@ -76,7 +83,7 @@ export default function Categories() {
             {categories.map((cat) => (
               <div key={cat.name} className="m-cat-card">
                 <Link
-                  to={`/products?category=${encodeURIComponent(cat.name)}`}
+                  to={categoryPath(cat.name)}
                   className="m-cat-card__main"
                   aria-label={`Shop ${cat.name}`}
                 >
@@ -105,7 +112,7 @@ export default function Categories() {
                         <Link
                           key={subName}
                           className="m-chip"
-                          to={`/products?category=${encodeURIComponent(subName)}`}
+                          to={categoryPath(subName)}
                         >
                           {subName}
                         </Link>

@@ -2,7 +2,7 @@ import React, {
   useState, useMemo, useCallback, lazy, Suspense, useEffect, useRef,
 } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { addToCart, removeFromCart } from "../features/cartSlice";
 import { useProductFeedInfiniteQuery } from "../services/productsApi";
 import { useGetPublicCategoriesQuery } from "../services/categoriesApi";
@@ -30,6 +30,9 @@ import { trackAddToCart, trackRemoveFromCart } from "../utils/analytics";
 import { buildProductFeedParams } from "../utils/productFeedParams";
 import { productPath } from "../utils/productLink";
 import { useProductPrefetch, preloadImageCarouselModal } from "../utils/prefetch";
+import { categoryPath, resolveCategorySlug } from "../utils/categorySlug";
+import PullToRefreshIndicator from "../components/PullToRefreshIndicator";
+import { usePullToRefresh } from "../hooks/usePullToRefresh";
 
 const Header             = lazy(() => import("../components/Header"));
 const ImageCarouselModal = lazy(() => import("../components/ImageCarouselModal"));
@@ -538,8 +541,29 @@ const ProductListing = () => {
     return () => clearTimeout(t);
   }, [searchInput, filters.searchTerm]);
 
-  const { data: publicCategories = [] } = useGetPublicCategoriesQuery();
+  const { data: publicCategories = [], isLoading: categoriesLoading, refetch: refetchCategories } = useGetPublicCategoriesQuery();
   const activeCategories = useMemo(() => publicCategories.filter((c) => c.isActive !== false), [publicCategories]);
+
+  // Category landing route /category/:slug — same listing, category preset
+  // from the slug once the category tree loads. Applied once per slug so
+  // tapping another category circle afterwards behaves like the listing.
+  const { slug: categorySlugParam } = useParams();
+  const resolvedCategory = useMemo(
+    () => (categorySlugParam ? resolveCategorySlug(categorySlugParam, activeCategories) : null),
+    [categorySlugParam, activeCategories],
+  );
+  const appliedSlugRef = useRef(null);
+  useEffect(() => {
+    if (!categorySlugParam || !resolvedCategory) return;
+    if (appliedSlugRef.current === categorySlugParam) return;
+    appliedSlugRef.current = categorySlugParam;
+    setFilters((prev) =>
+      prev.categories[0] === resolvedCategory.name
+        ? prev
+        : { ...prev, categories: [resolvedCategory.name] },
+    );
+  }, [categorySlugParam, resolvedCategory]);
+  const unknownCategorySlug = Boolean(categorySlugParam && !categoriesLoading && !resolvedCategory);
 
   // Server-side search/filter/sort: the backend filters the whole catalogue,
   // not just the pages already scrolled into view.
@@ -555,7 +579,10 @@ const ProductListing = () => {
     fetchNextPage,
     hasNextPage: hasMore,
     isFetchingNextPage: loadingMore,
-  } = useProductFeedInfiniteQuery(feedParams);
+    refetch: refetchFeed,
+  } = useProductFeedInfiniteQuery(feedParams, {
+    skip: Boolean(categorySlugParam && categoriesLoading && !resolvedCategory),
+  });
   const loading = isLoading || (isFetching && !productPages);
   const products = useMemo(() => productPages?.pages.flatMap((p) => p.products) ?? [], [productPages]);
   const totalProducts = productPages?.pages[0]?.total;
@@ -584,6 +611,11 @@ const ProductListing = () => {
   const [showToast, setShowToast] = useState(false);
   const [toastMsg, setToastMsg]   = useState("");
   const [toastType, setToastType] = useState("success");
+
+  const ptr = usePullToRefresh(
+    async () => { await Promise.allSettled([refetchFeed(), refetchCategories()]); },
+    { disabled: Boolean(priceAnchor || sortOpen || showImageModal) },
+  );
 
   const cartItems       = useSelector((s) => s.cart.items);
   const isAuthenticated = useSelector((s) => !!s.auth.user);
@@ -671,16 +703,19 @@ const ProductListing = () => {
     ? `Explore our handmade ${activeCategory} collection at Infinity Craft Space — customisable crafts and gifts delivered across India.`
     : "Browse handmade & customisable crafts at Infinity Craft Space — hair accessories, embroidery hoops, keychains, potli bags & gifts, delivered across India.";
 
-  // A single-category view is a real landing page: self-canonicalise to
-  // /products?category=X. Search/sort/price/customisable filter states are
+  // A single-category view is a real landing page (see canonical below).
+  // Search/sort/price/customisable filter states are
   // near-duplicates of the listing, so noindex them (follow, so product
   // links still pass crawl signals) and canonicalise to the clean listing.
   const hasFilterParams = Boolean(
     filters.searchTerm || filters.sortBy || filters.priceRange || filters.customizable,
   );
+  // Single-category views canonicalise to the /category/:slug landing
+  // route — including legacy /products?category=X links, which keep
+  // working but point search engines at the clean URL.
   const listingCanonical =
     activeCategory && filters.categories.length === 1 && !hasFilterParams
-      ? `${SEO_CONFIG.SITE_URL}/products?category=${encodeURIComponent(activeCategory)}`
+      ? `${SEO_CONFIG.SITE_URL}${categoryPath(activeCategory)}`
       : `${SEO_CONFIG.SITE_URL}/products`;
   const pageHeading = filters.searchTerm
     ? `Results for “${filters.searchTerm}”`
@@ -724,10 +759,11 @@ const ProductListing = () => {
         canonical={listingCanonical}
         image={ogImage}
         type="website"
-        noindex={hasFilterParams}
+        noindex={hasFilterParams || unknownCategorySlug}
         structuredData={collectionStructuredData}
       />
       <Suspense fallback={<Box sx={{ height: 70 }} />}><Header /></Suspense>
+      <PullToRefreshIndicator offset={ptr.offset} refreshing={ptr.refreshing} progress={ptr.progress} />
       <Box component="main" id="main-content" tabIndex={-1} sx={{ minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" }, bgcolor: "#f7f4ee" }}>
 
       {/* ── Sticky search bar ───────────────────────────────────── */}

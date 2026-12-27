@@ -4,6 +4,7 @@ import {
   Box, Typography, Button, Stack, Chip, IconButton,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
+import { useFocusTrap } from "../hooks/useFocusTrap";
 
 const STATUS_CONFIG = {
   confirmed:        { emoji: "✅", label: "Order Confirmed",   color: "#10b981", bg: "#ecfdf5", desc: "Your order has been confirmed and is being prepared."   },
@@ -22,10 +23,11 @@ export default function OrderStatusModal({ event, onClose }) {
 
   const { order, previousStatus } = event || {};
   const cfg     = STATUS_CONFIG[order?.status];
+  const trapRef = useFocusTrap({ active: Boolean(order && cfg), onEscape: onClose });
   const prevCfg = previousStatus ? STATUS_CONFIG[previousStatus] : null;
 
   useEffect(() => {
-    if (!cfg) return;
+    if (!cfg) return undefined;
     timerRef.current = setTimeout(onClose, 10_000);
     if (progressRef.current) {
       progressRef.current.style.transition = "width 10s linear";
@@ -44,6 +46,9 @@ export default function OrderStatusModal({ event, onClose }) {
     /* Backdrop */
     <Box
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Order update: ${cfg.label}`}
       sx={{
         position: "fixed", inset: 0, zIndex: 2000,
         display: "flex", alignItems: "center", justifyContent: "center",
@@ -53,6 +58,7 @@ export default function OrderStatusModal({ event, onClose }) {
     >
       {/* Panel */}
       <Box
+        ref={trapRef}
         onClick={(e) => e.stopPropagation()}
         sx={{
           width: "100%", maxWidth: 400, borderRadius: "20px",

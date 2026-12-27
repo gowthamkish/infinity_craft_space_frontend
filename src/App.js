@@ -55,6 +55,7 @@ const Cart = lazy(() => import("./pages/Cart"));
 const MobileBottomNav = lazy(() => import("./components/MobileBottomNav"));
 import ProtectedRoute from "./components/ProtectedRoute";
 import ScrollToTop from "./components/ScrollToTop";
+import RouteTransition from "./components/RouteTransition";
 import RouteProgressBar from "./components/RouteProgressBar";
 import { scheduleIdlePrefetch } from "./utils/prefetch";
 import AdminRoute from "./components/AdminRoute";
@@ -359,6 +360,7 @@ function App() {
               <SkipToContent />
               <NativeBridge />
               <ScrollToTop />
+              <RouteTransition />
               {/* Route-change feedback: RR v7 transitions keep the old page
                   visible while a lazy chunk loads, so Suspense fallbacks
                   alone give the user no sign their click registered. */}
@@ -427,6 +429,21 @@ function App() {
 
                   <Route
                     path="/products"
+                    element={
+                      <RouteErrorBoundary>
+                        <Suspense
+                          fallback={
+                            <LoadingFallback message="Loading products..." />
+                          }
+                        >
+                          <ProductListing />
+                        </Suspense>
+                      </RouteErrorBoundary>
+                    }
+                  />
+
+                  <Route
+                    path="/category/:slug"
                     element={
                       <RouteErrorBoundary>
                         <Suspense

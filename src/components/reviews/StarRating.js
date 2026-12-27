@@ -34,30 +34,89 @@ export const StarRating = ({ rating, size = "1rem", showValue = false }) => {
   );
 };
 
-export const StarRatingInput = ({ rating, onRatingChange, size = "2rem" }) => {
+export const StarRatingInput = ({ rating, onRatingChange, size = "2rem", label = "Your rating" }) => {
   const [hoverRating, setHoverRating] = React.useState(0);
+  const starRefs = React.useRef([]);
+  // Roving tabindex: the selected star (or the first) is the tab stop.
+  const tabStop = rating >= 1 && rating <= 5 ? rating : 1;
+
+  const selectAndFocus = (star) => {
+    const next = Math.min(5, Math.max(1, star));
+    onRatingChange(next);
+    starRefs.current[next - 1]?.focus();
+  };
+
+  const onKeyDown = (e, star) => {
+    switch (e.key) {
+      case "ArrowRight":
+      case "ArrowUp":
+        e.preventDefault();
+        selectAndFocus(star + 1);
+        break;
+      case "ArrowLeft":
+      case "ArrowDown":
+        e.preventDefault();
+        selectAndFocus(star - 1);
+        break;
+      case "Home":
+        e.preventDefault();
+        selectAndFocus(1);
+        break;
+      case "End":
+        e.preventDefault();
+        selectAndFocus(5);
+        break;
+      case " ":
+      case "Enter":
+        e.preventDefault();
+        onRatingChange(star);
+        break;
+      default:
+        break;
+    }
+  };
 
   return (
     <Box
-      className="star-rating-input" sx={{ display: "flex", gap: { xs: 0, md: "4px" }, cursor: "pointer" }}
+      className="star-rating-input"
+      role="radiogroup"
+      aria-label={label}
+      sx={{ display: "flex", gap: { xs: 0, md: "4px" } }}
       onMouseLeave={() => setHoverRating(0)}
     >
       {[1, 2, 3, 4, 5].map((star) => {
         const active = (hoverRating || rating) >= star;
         return (
-          <FiStar
-            className="star"
+          <Box
+            component="button"
+            type="button"
+            role="radio"
+            aria-checked={rating === star}
+            aria-label={`${star} star${star === 1 ? "" : "s"}`}
+            tabIndex={star === tabStop ? 0 : -1}
+            ref={(el) => { starRefs.current[star - 1] = el; }}
             key={star}
-            style={{
-              fontSize: size,
-              color: active ? GOLD : GOLD_EMPTY,
-              fill: active ? GOLD : "none",
-              cursor: "pointer",
-              transition: "all 0.15s ease",
-            }}
             onMouseEnter={() => setHoverRating(star)}
+            onFocus={() => setHoverRating(star)}
+            onBlur={() => setHoverRating(0)}
             onClick={() => onRatingChange(star)}
-          />
+            onKeyDown={(e) => onKeyDown(e, star)}
+            sx={{
+              border: 0, background: "transparent", cursor: "pointer",
+              padding: { xs: "6px", md: "2px" }, lineHeight: 0, borderRadius: "8px",
+              "&:focus-visible": { outline: `2px solid ${GOLD}`, outlineOffset: 2 },
+            }}
+          >
+            <FiStar
+              aria-hidden="true"
+              style={{
+                fontSize: size,
+                color: active ? GOLD : GOLD_EMPTY,
+                fill: active ? GOLD : "none",
+                transition: "all 0.15s ease",
+              }}
+            />
+          </Box>
         );
       })}
     </Box>

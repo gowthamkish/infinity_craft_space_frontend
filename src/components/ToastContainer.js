@@ -27,9 +27,7 @@ const Toast = ({ toast, onClose }) => {
   return (
     <div
       className={`toast ${toast.type} ${toast.isExiting ? "exiting" : ""}`}
-      role="alert"
-      aria-live="polite"
-      aria-atomic="true"
+      role={toast.type === "error" ? "alert" : "status"}
     >
       <div className="toast-icon">{getToastIcon(toast.type)}</div>
 
@@ -73,7 +71,7 @@ const ToastContainer = ({ toasts, onClose, position = "top-right" }) => {
   const centerClass = position.includes("center") ? "center" : "";
 
   return (
-    <div className={`toast-container ${positionClass} ${centerClass}`}>
+    <div className={`toast-container ${positionClass} ${centerClass}`} aria-live="polite" aria-atomic="false">
       {toasts.map((toast) => (
         <Toast key={toast.id} toast={toast} onClose={onClose} />
       ))}
