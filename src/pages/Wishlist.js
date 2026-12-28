@@ -1,13 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { FiHeart, FiShoppingCart, FiTrash2 } from "react-icons/fi";
 import Header from "../components/Header";
 import SEOHead, { SEO_CONFIG } from "../components/SEOHead";
-import {
-  useGetWishlistQuery,
-  useRemoveFromWishlistMutation,
-} from "../services/accountApi";
+import useWishlist from "../hooks/useWishlist";
+import { ToastContext } from "../context/ToastContext";
 import { optimisticAddToCart } from "../features/cartSlice";
 import { productPath } from "../utils/productLink";
 import { buildCloudinaryUrl } from "../components/OptimizedImage";
@@ -16,16 +14,20 @@ import { PLACEHOLDER_SRC, onImgError } from "../utils/imageFallback";
 const inr = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 
 // Dedicated wishlist screen (also still available inside Account).
-// Wishlist is an authenticated API: guests get a sign-in prompt, never
-// fake/local wishlist data.
+// Guests see their localStorage wishlist; it merges on sign-in.
 export default function Wishlist() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const isAuthenticated = useSelector((s) => !!s.auth.user);
-  const { data: wishlist = [], isLoading, isError } = useGetWishlistQuery(undefined, {
-    skip: !isAuthenticated,
-  });
-  const [removeFromWishlist] = useRemoveFromWishlistMutation();
+  const { items: wishlist, isLoading, isError, isAuthenticated, remove } = useWishlist();
+  const toast = useContext(ToastContext);
+  const handleRemove = async (product) => {
+    try {
+      await remove(product._id);
+      toast?.addSuccess("Removed from wishlist", "Wishlist");
+    } catch {
+      toast?.addError("Could not update wishlist. Try again.", "Wishlist");
+    }
+  };
   const [addingId, setAddingId] = useState(null);
 
   const addToCart = async (product) => {
@@ -51,13 +53,12 @@ export default function Wishlist() {
       <Header />
       <main id="main-content" tabIndex={-1} className="m-screen">
         <h1 className="m-screen__title">Wishlist</h1>
-        {!isAuthenticated ? (
-          <div className="m-empty">
-            <FiHeart size={40} aria-hidden="true" />
-            <p>Sign in to see the products you have saved.</p>
-            <Link className="m-btn-primary" to="/login">Sign in</Link>
-          </div>
-        ) : isLoading ? (
+        {!isAuthenticated && wishlist.length > 0 && (
+          <p className="m-screen__hint">
+            Saved on this device. <Link to="/login">Sign in</Link> to keep them in your account.
+          </p>
+        )}
+        {isLoading ? (
           <div className="m-prod-grid" aria-hidden="true">
             {Array.from({ length: 4 }).map((_, i) => <div key={i} className="m-skel-card" />)}
           </div>
@@ -103,7 +104,7 @@ export default function Wishlist() {
                     <button
                       type="button"
                       className="m-icon-btn"
-                      onClick={() => removeFromWishlist(product._id)}
+                      onClick={() => handleRemove(product)}
                       aria-label={`Remove ${product.name} from wishlist`}
                     >
                       <FiTrash2 size={18} aria-hidden="true" />

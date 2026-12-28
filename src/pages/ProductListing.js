@@ -6,11 +6,7 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import { addToCart, removeFromCart } from "../features/cartSlice";
 import { useProductFeedInfiniteQuery } from "../services/productsApi";
 import { useGetPublicCategoriesQuery } from "../services/categoriesApi";
-import {
-  useGetWishlistQuery,
-  useAddToWishlistMutation,
-  useRemoveFromWishlistMutation,
-} from "../services/accountApi";
+import useWishlist from "../hooks/useWishlist";
 import { errMsg } from "../app/baseApi";
 import { onImgError, PLACEHOLDER_SRC } from "../utils/imageFallback";
 import { buildCloudinaryUrl } from "../components/OptimizedImage";
@@ -166,15 +162,13 @@ const ProductCard = React.memo(({
   onImageClick, onShowToast, isWishlisted, priority = false,
 }) => {
   const navigate = useNavigate();
-  const isAuthenticated = useSelector((s) => !!s.auth.user);
   // Warm the PDP chunk + product detail fetch on hover/pointerdown/focus so
   // "View details" navigates to an already-loading (or loaded) page.
   const prefetchHandlers = useProductPrefetch(product._id);
   const [cartLoading, setCartLoading] = useState(false);
   const [wishlistLoading, setWishlistLoading] = useState(false);
-  // Optimistic: the heart flips instantly via the shared wishlist cache; rolled back on failure.
-  const [addToWishlist] = useAddToWishlistMutation();
-  const [removeFromWishlist] = useRemoveFromWishlistMutation();
+  // Guest + account wishlist via one hook; heart flips instantly.
+  const { toggle: toggleWishlist } = useWishlist();
 
   const isOutOfStock = product.trackInventory !== false && product.stock <= 0;
   const isLowStock   = product.trackInventory !== false && product.stock > 0 && product.stock <= (product.lowStockThreshold || 5);
@@ -207,18 +201,14 @@ const ProductCard = React.memo(({
     if (imgRef.current?.complete) setImgLoaded(true);
   }, []);
 
-  const handleToggleWishlist = async () => {
-    if (!isAuthenticated) { navigate("/login"); return; }
+  const handleToggleWishlist = async (e) => {
+    e.stopPropagation();
+    e.preventDefault();
     setWishlistLoading(true);
     try {
-      if (isWishlisted) {
-        await removeFromWishlist(product._id).unwrap();
-        onShowToast("Removed from wishlist", "success");
-      } else {
-        await addToWishlist({ product }).unwrap();
-        onShowToast("Added to wishlist ♡", "success");
-      }
-    } catch { onShowToast("Wishlist action failed", "error"); }
+      const { added } = await toggleWishlist(product);
+      onShowToast(added ? "Added to wishlist ♡" : "Removed from wishlist", "success");
+    } catch (err) { onShowToast(err?.message || "Wishlist action failed", "error"); }
     finally { setWishlistLoading(false); }
   };
 
@@ -287,7 +277,7 @@ const ProductCard = React.memo(({
           onMouseEnter={preloadImageCarouselModal}
           onClick={() => onImageClick?.(product)}
           sx={{
-            position: "absolute", inset: 0, bgcolor: "rgba(0,0,0,0.36)",
+            position: "absolute", inset: 0, zIndex: 1, bgcolor: "rgba(0,0,0,0.36)",
             display: "flex", alignItems: "center", justifyContent: "center",
             opacity: 0, transition: "opacity 0.22s", cursor: "pointer",
           }}
@@ -302,10 +292,12 @@ const ProductCard = React.memo(({
           <IconButton
             size="small"
             aria-label={isWishlisted ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
+            aria-pressed={isWishlisted}
             onClick={handleToggleWishlist}
+            onPointerDown={(e) => e.stopPropagation()}
             disabled={wishlistLoading}
             sx={{
-              position: "absolute", top: 8, right: 8,
+              position: "absolute", top: 8, right: 8, zIndex: 3,
               width: 40, height: 40, /* tap target */
               bgcolor: "rgba(255,255,255,0.92)",
               backdropFilter: "blur(4px)",
@@ -651,9 +643,8 @@ const ProductListing = () => {
   const cartItemsMap   = useMemo(() => { const m = new Map(); cartItems.forEach((i) => m.set(i.product._id, i.quantity)); return m; }, [cartItems]);
   const getQty = useCallback((id) => cartItemsMap.get(id) || 0, [cartItemsMap]);
 
-  // One shared wishlist query for every card (previously one fetch per page visit)
-  const { data: wishlist } = useGetWishlistQuery(undefined, { skip: !isAuthenticated });
-  const wishlistIds = useMemo(() => new Set((wishlist || []).map((p) => (typeof p === "object" ? p._id : p))), [wishlist]);
+  // Guest + account wishlist ids for every card (one shared source).
+  const { ids: wishlistIds } = useWishlist();
 
   useEffect(() => {
     const pr = filters.priceRange;
