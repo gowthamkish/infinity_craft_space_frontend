@@ -474,3 +474,55 @@
     .m-recent-rail { scroll-snap-type: none; }
   }
 }
+
+/* ── Account / Address Book: compact premium mobile (<=768px) ──
+   Fixes nested edge-to-edge cards and oversized flex-grown action
+   buttons. Desktop layout is untouched. */
+@media (max-width: 768px) {
+  .account-page { padding-left: 16px !important; padding-right: 16px !important; }
+  .account-hero .MuiAvatar-root { width: 52px !important; height: 52px !important; font-size: 1.125rem !important; margin-bottom: 10px !important; }
+  .account-hero h4, .account-hero .MuiTypography-h4 { font-size: 1.25rem !important; margin-bottom: 4px !important; }
+  .account-hero .MuiTypography-body1 { font-size: 0.875rem !important; }
+
+  /* Flatten the outer section card: one card level, not card-in-card */
+  .account-section {
+    border: 0 !important; background: transparent !important;
+    box-shadow: none !important; border-radius: 0 !important; height: auto !important;
+  }
+  .account-section__head {
+    padding: 4px 0 12px !important; gap: 10px !important;
+    border-bottom: 0 !important; background: transparent !important;
+  }
+  .account-section__head > .MuiSvgIcon-root { font-size: 22px !important; }
+  .account-section__head .MuiTypography-h6 { font-size: 1.25rem !important; line-height: 1.25 !important; }
+  .account-section__head .MuiTypography-body2 { font-size: 0.8125rem !important; line-height: 1.45 !important; }
+  .account-section__body { padding: 0 !important; }
+
+  .account-address-card, .account-wishlist-card {
+    padding: 16px !important; border-radius: var(--m-radius-card, 16px) !important;
+    box-shadow: var(--m-shadow-card, 0 2px 10px rgba(35,36,32,0.07)) !important;
+    background: #fffdf9 !important;
+  }
+  .account-address-card__label { font-size: 1rem !important; line-height: 1.35 !important; }
+  .account-address-card__body { font-size: 0.875rem !important; line-height: 1.55 !important; }
+  .account-address-card__phone { font-size: 0.8125rem !important; line-height: 1.5 !important; }
+  .account-default-chip { height: 22px !important; font-size: 0.6875rem !important; font-weight: 700 !important; }
+  .account-default-chip .MuiChip-icon { font-size: 14px !important; margin-left: 6px !important; }
+  .account-default-chip .MuiChip-label { padding-left: 4px !important; padding-right: 8px !important; }
+
+  /* Compact action row: natural width, never full-width stacked */
+  .account-actions { margin-top: 14px !important; gap: 8px !important; flex-wrap: nowrap !important; }
+  .account-action {
+    flex: 0 1 auto !important; min-height: 40px !important; height: 40px !important;
+    padding: 0 14px !important; font-size: 0.8125rem !important; font-weight: 600 !important;
+    border-radius: 10px !important; white-space: nowrap !important;
+  }
+  .account-action .MuiButton-startIcon { margin-right: 6px !important; }
+  .account-action .MuiButton-startIcon .MuiSvgIcon-root { font-size: 17px !important; }
+  .account-action--delete { margin-left: auto !important; }
+
+  .account-danger { border-radius: var(--m-radius-card, 16px) !important; }
+  .account-danger .MuiCardContent-root { padding: 16px !important; }
+  .account-danger .MuiTypography-h6 { font-size: 1.0625rem !important; }
+  .account-danger .MuiTypography-body2 { font-size: 0.875rem !important; line-height: 1.55 !important; }
+}

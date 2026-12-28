@@ -191,7 +191,7 @@ export default function Account() {
         noindex
       />
       <Header />
-      <Container component="main" id="main-content" tabIndex={-1} maxWidth="lg" sx={{ py: { xs: 3, sm: 4 }, px: { xs: 2, sm: 3 } }}>
+      <Container component="main" id="main-content" tabIndex={-1} maxWidth="lg" className="account-page" sx={{ py: { xs: 2, sm: 4 }, px: { xs: 2, sm: 3 } }}>
         {loading ? (
           <Box
             sx={{
@@ -214,7 +214,7 @@ export default function Account() {
         ) : (
           <>
             {/* Hero */}
-            <Box sx={{ textAlign: "center", mb: { xs: 3, sm: 4 } }}>
+            <Box className="account-hero" sx={{ textAlign: "center", mb: { xs: 2, sm: 4 } }}>
               <Avatar
                 sx={{
                   width: { xs: 64, sm: 72 },
@@ -387,10 +387,12 @@ export default function Account() {
               <Grid size={{ xs: 12, md: 6 }}>
                 <Card
                   elevation={0}
+                  className="account-section"
                   sx={{ border: "1px solid", borderColor: "divider", borderRadius: 2, height: "100%" }}
                 >
                   <CardContent sx={{ p: 0 }}>
                     <Box
+                      className="account-section__head"
                       sx={{
                         p: { xs: 2, sm: 3 },
                         display: "flex",
@@ -412,7 +414,7 @@ export default function Account() {
                       </Box>
                     </Box>
 
-                    <Box sx={{ p: { xs: 2, sm: 3 } }}>
+                    <Box className="account-section__body" sx={{ p: { xs: 2, sm: 3 } }}>
                       {addresses.length === 0 ? (
                         <Box
                           sx={{
@@ -430,9 +432,10 @@ export default function Account() {
                           </Typography>
                         </Box>
                       ) : (
-                        <Stack spacing={2}>
+                        <Stack spacing={{ xs: 1.5, sm: 2 }} className="account-address-list">
                           {addresses.map((a) => (
                             <Paper
+                              className="account-address-card"
                               key={a._id}
                               elevation={0}
                               sx={{
@@ -446,11 +449,12 @@ export default function Account() {
                               <Stack direction="row" sx={{ alignItems: "flex-start", justifyContent: "space-between" }}>
                                 <Box>
                                   <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 0.5, flexWrap: "wrap", rowGap: 0.5 }}>
-                                    <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                                    <Typography variant="subtitle2" className="account-address-card__label" sx={{ fontWeight: 700 }}>
                                       {a.label || `${a.city}, ${a.state}`}
                                     </Typography>
                                     {a.isDefault && (
                                       <Chip
+                                        className="account-default-chip"
                                         icon={<CheckCircleIcon />}
                                         label="Default"
                                         size="small"
@@ -460,20 +464,21 @@ export default function Account() {
                                   </Stack>
                                   <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", mb: 0.5 }}>
                                     <MapIcon sx={{ fontSize: 14, color: "text.secondary", flexShrink: 0, mt: 0.25 }} />
-                                    <Typography variant="body2" sx={{ color: "text.secondary", overflowWrap: "anywhere", minWidth: 0 }}>
+                                    <Typography variant="body2" className="account-address-card__body" sx={{ color: "text.secondary", overflowWrap: "anywhere", minWidth: 0 }}>
                                       {a.street}, {a.city}, {a.state} {a.zipCode}
                                     </Typography>
                                   </Stack>
                                   <Stack direction="row" sx={{ alignItems: "center" }} spacing={0.5}>
                                     <PhoneIcon sx={{ fontSize: 14, color: "text.secondary", flexShrink: 0 }} />
-                                    <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                                    <Typography variant="body2" className="account-address-card__phone" sx={{ color: "text.secondary" }}>
                                       {a.phone}
                                     </Typography>
                                   </Stack>
                                 </Box>
                               </Stack>
-                              <Stack direction="row" spacing={1} sx={{ mt: 2, flexWrap: "wrap" }}>
+                              <Stack direction="row" spacing={1} className="account-actions" sx={{ mt: 2, flexWrap: "wrap" }}>
                                 <Button
+                                  className="account-action"
                                   size="small"
                                   variant="outlined"
                                   startIcon={<EditIcon />}
@@ -482,7 +487,9 @@ export default function Account() {
                                 >
                                   Edit
                                 </Button>
+                                {!a.isDefault && (
                                 <Button
+                                  className="account-action"
                                   size="small"
                                   variant="outlined"
                                   color="success"
@@ -492,7 +499,9 @@ export default function Account() {
                                 >
                                   Set Default
                                 </Button>
+                                )}
                                 <Button
+                                  className="account-action account-action--delete"
                                   size="small"
                                   variant="outlined"
                                   color="error"
@@ -516,10 +525,12 @@ export default function Account() {
               <Grid size={{ xs: 12, md: 6 }}>
                 <Card
                   elevation={0}
+                  className="account-section"
                   sx={{ border: "1px solid", borderColor: "divider", borderRadius: 2, height: "100%" }}
                 >
                   <CardContent sx={{ p: 0 }}>
                     <Box
+                      className="account-section__head"
                       sx={{
                         p: { xs: 2, sm: 3 },
                         display: "flex",
@@ -541,7 +552,7 @@ export default function Account() {
                       </Box>
                     </Box>
 
-                    <Box sx={{ p: { xs: 2, sm: 3 } }}>
+                    <Box className="account-section__body" sx={{ p: { xs: 2, sm: 3 } }}>
                       {wishlist.length === 0 ? (
                         <Box
                           sx={{
@@ -559,9 +570,10 @@ export default function Account() {
                           </Typography>
                         </Box>
                       ) : (
-                        <Stack spacing={2}>
+                        <Stack spacing={{ xs: 1.5, sm: 2 }}>
                           {wishlist.map((p) => (
                             <Paper
+                              className="account-wishlist-card"
                               key={p._id}
                               elevation={0}
                               sx={{
@@ -579,6 +591,7 @@ export default function Account() {
                               </Typography>
                               <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }}>
                                 <Button
+                                  className="account-action"
                                   size="small"
                                   variant="contained"
                                   color="primary"
@@ -589,6 +602,7 @@ export default function Account() {
                                   Add to Cart
                                 </Button>
                                 <Button
+                                  className="account-action account-action--delete"
                                   size="small"
                                   variant="outlined"
                                   color="error"
@@ -612,6 +626,7 @@ export default function Account() {
             {/* Danger zone: account deletion (Google Play requirement) */}
             <Card
               elevation={0}
+              className="account-danger"
               sx={{
                 border: "1px solid",
                 borderColor: "error.main",
@@ -629,6 +644,7 @@ export default function Account() {
                   law requires it. This cannot be undone.
                 </Typography>
                 <Button
+                  className="account-action"
                   variant="outlined"
                   color="error"
                   startIcon={<DeleteIcon />}
