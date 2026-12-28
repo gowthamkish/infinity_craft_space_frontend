@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { FiMinus, FiPlus, FiShoppingCart, FiTrash2 } from "react-icons/fi";
@@ -12,6 +12,10 @@ import {
 import { productPath } from "../utils/productLink";
 import { buildCloudinaryUrl } from "../components/OptimizedImage";
 import { PLACEHOLDER_SRC, onImgError } from "../utils/imageFallback";
+import CouponInput from "../components/CouponInput";
+import { couponDiscount, loadAppliedCoupon, saveAppliedCoupon, clearAppliedCoupon } from "../utils/coupon";
+import "../styles/ember.css";
+import "../styles/checkout.css";
 
 const inr = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 
@@ -23,6 +27,8 @@ export default function Cart() {
   const dispatch = useDispatch();
   const items = useSelector((s) => s.cart.items);
   const subtotal = items.reduce((sum, item) => sum + (item.totalPrice || 0), 0);
+  const [appliedCoupon, setAppliedCoupon] = useState(() => loadAppliedCoupon());
+  const discount = couponDiscount(appliedCoupon, subtotal);
 
   const setQuantity = (item, quantity) => {
     dispatch(updateCartItemQuantity({
@@ -124,8 +130,24 @@ export default function Cart() {
                 <span>Subtotal</span>
                 <strong>{inr(subtotal)}</strong>
               </div>
+              {discount > 0 && (
+                <div className="m-summary__row m-summary__row--discount">
+                  <span>Coupon ({appliedCoupon.code})</span>
+                  <strong>−{inr(discount)}</strong>
+                </div>
+              )}
+              <div className="m-summary__row m-summary__row--total">
+                <span>Total</span>
+                <strong>{inr(Math.max(0, subtotal - discount))}</strong>
+              </div>
+              <CouponInput
+                cartTotal={subtotal}
+                appliedCoupon={appliedCoupon}
+                onCouponApplied={(c) => setAppliedCoupon(saveAppliedCoupon(c))}
+                onRemoveCoupon={() => { clearAppliedCoupon(); setAppliedCoupon(null); }}
+              />
               <p className="m-summary__note">
-                Delivery charges and coupons are calculated at checkout.
+                Delivery charges are calculated at checkout. Applied coupon carries over.
               </p>
               <Link className="m-btn-primary m-btn-primary--block" to="/checkout" state={{ fromCart: true }}>
                 Proceed to checkout

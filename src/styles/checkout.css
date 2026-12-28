@@ -213,8 +213,8 @@
 
 /* ── Coupon ────────────────────────────────────────────────────────────────── */
 .ck-coupon { display: grid; gap: 10px; }
-.ck-coupon-form { display: flex; gap: 10px; }
-.ck-coupon-form .ck-btn { min-height: 52px; padding: 0 22px; }
+.ck-coupon-form { display: flex; gap: 8px; align-items: stretch; }
+.ck-coupon-form .ck-btn { min-height: 48px; padding: 0 20px; flex: 0 0 auto; width: auto; }
 .ck-coupon-input { position: relative; flex: 1; min-width: 0; }
 .ck-coupon-input svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--ics-ember-deep); pointer-events: none; }
 .ck-coupon-input .ck-input { padding-left: 44px; letter-spacing: .08em; font-weight: 600; text-transform: uppercase; }
@@ -365,4 +365,16 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .ck *, .ck *::before, .ck *::after { animation: none !important; transition-duration: .01ms !important; }
+}
+
+/* Coupon row must never be squeezed by the mobile full-width button rule:
+   the input flexes, Apply stays compact. (Root cause of the missing-input
+   screenshot: @media .ck-btn{width:100%} inside this flex form.) */
+.ck-coupon-form .ck-coupon-input { flex: 1 1 auto; min-width: 0; }
+.ck-coupon-form .ck-input { width: 100%; min-width: 0; height: 48px; background: #fff; }
+@media (max-width: 600px) {
+  .ck-coupon-form .ck-btn { width: auto !important; flex: 0 0 auto; padding: 0 18px; }
+  .ck-coupon { gap: 8px; }
+  .ck-card-body { padding: 16px; }
+  .ck-items { padding: 0 16px; }
 }
