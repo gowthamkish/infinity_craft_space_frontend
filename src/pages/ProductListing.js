@@ -21,7 +21,7 @@ import {
 } from "@mui/material";
 import { DotsLoader } from "../components/Loader";
 import {
-  FiGrid, FiShoppingCart, FiX, FiHeart, FiTrash2,
+  FiGrid, FiShoppingCart, FiX, FiHeart, FiMinus, FiPlus,
   FiSearch, FiPackage, FiCheck, FiAlertCircle, FiEye, FiStar,
   FiChevronDown, FiArrowUp, FiArrowDown, FiType, FiTag,
 } from "react-icons/fi";
@@ -187,6 +187,10 @@ const ProductCard = React.memo(({
     (product.showStringSizePicker && product.stringSizes?.length > 0) ||
     (product.showColorPickerToUsers && (product.colors || []).some((c) => c.visibleToUsers)) ||
     product.isCustomizable;
+  // In-cart (non-variant) cards show a quantity stepper instead of
+  // Add + trash: the trash button squeezed "Add to Cart" onto two lines.
+  const showStepper = quantityInCart > 0 && !requiresOptionSelection && !isOutOfStock;
+  const atStockCap = product.trackInventory !== false && product.stock > 0 && quantityInCart >= product.stock;
   const rawImageUrl  = product.images?.[0]?.url || product.image?.url || product.image || null;
   const imgCount     = product.images?.length || 0;
   // Native loading="lazy" handles deferral; gating `src` behind an IntersectionObserver
@@ -238,6 +242,7 @@ const ProductCard = React.memo(({
         bgcolor: "#fff",
         display: "flex",
         flexDirection: "column",
+        height: "100%",
         transition: "box-shadow 0.22s ease, transform 0.22s ease",
         "&:hover": {
           boxShadow: "0 12px 32px rgba(210, 78, 51,0.12)",
@@ -428,7 +433,7 @@ const ProductCard = React.memo(({
               </Typography>
             )}
           </Box>
-          {quantityInCart > 0 && (
+          {quantityInCart > 0 && !showStepper && (
             <Stack direction="row" spacing={0.4}
               sx={{ alignItems: "center", bgcolor: "rgba(16,185,129,0.1)", border: "1px solid #86efac", borderRadius: "6px", px: 0.75, py: 0.375, flexShrink: 0 }}>
               <FiShoppingCart size={11} color="#15803d" style={{ display: "block" }} />
@@ -439,13 +444,48 @@ const ProductCard = React.memo(({
           )}
         </Stack>
 
-        {/* CTA buttons */}
-        <Stack direction="row" spacing={0.75} sx={{ mt: 1.25 }}>
+        {/* CTA: Add / Select Options, or a quantity stepper once in cart.
+            Fixed height + nowrap so neighbouring cards stay aligned and
+            the label never wraps in the 2-column mobile grid. */}
+        <Box sx={{ mt: 1.25 }}>
           {isOutOfStock ? (
             <Button variant="outlined" disabled fullWidth size="small"
-              sx={{ borderRadius: "8px", textTransform: "none", fontSize: { xs: "0.8125rem", sm: "0.8rem" }, fontWeight: 600, py: 0.875, minHeight: { xs: 44, sm: 40 }, lineHeight: 1.2, whiteSpace: "normal", px: { xs: 0.5, sm: 1 } }}>
+              sx={{ borderRadius: "8px", textTransform: "none", fontSize: { xs: "0.8125rem", sm: "0.8rem" }, fontWeight: 600, height: { xs: 44, sm: 40 }, lineHeight: 1, whiteSpace: "nowrap", px: 0.5 }}>
               Out of Stock
             </Button>
+          ) : showStepper ? (
+            <Box
+              role="group"
+              aria-label={`Quantity of ${product.name} in cart`}
+              sx={{
+                display: "flex", alignItems: "stretch", width: "100%",
+                height: { xs: 44, sm: 40 }, borderRadius: "8px",
+                border: `1.5px solid ${ROSE}`, overflow: "hidden", bgcolor: "#fff",
+              }}
+            >
+              <IconButton
+                aria-label={quantityInCart <= 1 ? `Remove ${product.name} from cart` : `Decrease quantity of ${product.name}`}
+                onClick={() => handleCart(onRemoveFromCart)}
+                disabled={cartLoading}
+                sx={{ width: 44, flexShrink: 0, borderRadius: 0, color: ROSE, "&:hover": { bgcolor: "rgba(194,67,43,0.08)" } }}
+              >
+                <FiMinus size={16} />
+              </IconButton>
+              <Typography
+                component="span" aria-live="polite" aria-label={`${quantityInCart} in cart`}
+                sx={{ flexGrow: 1, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: "0.9375rem", color: "#1c1917", lineHeight: 1 }}
+              >
+                {cartLoading ? <CircularProgress size={14} sx={{ color: ROSE }} /> : quantityInCart}
+              </Typography>
+              <IconButton
+                aria-label={`Increase quantity of ${product.name}`}
+                onClick={() => handleCart(onAddToCart)}
+                disabled={cartLoading || atStockCap}
+                sx={{ width: 44, flexShrink: 0, borderRadius: 0, color: ROSE, "&:hover": { bgcolor: "rgba(194,67,43,0.08)" }, "&.Mui-disabled": { color: "#d6d3d1" } }}
+              >
+                <FiPlus size={16} />
+              </IconButton>
+            </Box>
           ) : (
             <Button
               variant="contained"
@@ -453,9 +493,10 @@ const ProductCard = React.memo(({
               fullWidth
               onClick={() => handleCart(onAddToCart)}
               disabled={cartLoading}
-              startIcon={cartLoading ? null : requiresOptionSelection ? <FiEye size={13} /> : <FiShoppingCart size={13} />}
+              startIcon={cartLoading ? null : requiresOptionSelection ? <FiEye size={14} /> : <FiShoppingCart size={14} />}
               sx={{
-                borderRadius: "8px", textTransform: "none", fontSize: { xs: "0.8125rem", sm: "0.8rem" }, fontWeight: 700, py: 0.875, minHeight: { xs: 44, sm: 40 }, lineHeight: 1.2, whiteSpace: "normal", px: { xs: 0.5, sm: 1 },
+                borderRadius: "8px", textTransform: "none", fontSize: { xs: "0.8125rem", sm: "0.8rem" }, fontWeight: 700, height: { xs: 44, sm: 40 }, lineHeight: 1, whiteSpace: "nowrap", px: 0.5,
+                "& .MuiButton-startIcon": { marginRight: "6px", marginLeft: 0 },
                 background: `linear-gradient(135deg, ${ROSE} 0%, #b8412a 100%)`,
                 boxShadow: "0 3px 10px rgba(210, 78, 51,0.25)",
                 "&:hover": { background: "linear-gradient(135deg, #b8412a 0%, #a63c27 100%)" },
@@ -464,21 +505,7 @@ const ProductCard = React.memo(({
               {cartLoading ? <CircularProgress size={14} color="inherit" /> : requiresOptionSelection ? "Select Options" : "Add to Cart"}
             </Button>
           )}
-
-          {quantityInCart > 0 && !isOutOfStock && (
-            <Tooltip title="Remove from cart" arrow>
-              <IconButton
-                size="small"
-                aria-label={`Remove ${product.name} from cart`}
-                onClick={() => handleCart(onRemoveFromCart)}
-                disabled={cartLoading}
-                sx={{ border: "1.5px solid #fecaca", borderRadius: "8px", color: "#dc2626", width: { xs: 40, sm: 38 }, height: { xs: 44, sm: 40 }, flexShrink: 0, "&:hover": { bgcolor: "#fef2f2", borderColor: "#dc2626" } }}
-              >
-                <FiTrash2 size={13} />
-              </IconButton>
-            </Tooltip>
-          )}
-        </Stack>
+        </Box>
 
         {/* View details link */}
         <Typography
