@@ -1,7 +1,8 @@
 import { configureStore, createListenerMiddleware, isAnyOf } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
 import { baseApi } from "./baseApi";
-import authReducer, { logout, autoLogout } from "../features/authSlice";
+import authReducer, { logout, autoLogout, loginUser, register, fetchCurrentUser } from "../features/authSlice";
+import guestWishlistReducer, { mergeGuestWishlist } from "../features/guestWishlistSlice";
 import cartReducer, { syncCartToBackend } from "../features/cartSlice";
 
 // Cart actions that should trigger a debounced sync to backend
@@ -88,6 +89,15 @@ const serializationMiddleware = {
 // timeout) so one account's orders / wishlist / admin data can never show up for the next.
 const authCacheListener = createListenerMiddleware();
 authCacheListener.startListening({
+  // Guest wishlist merges into the account on login/register/session-restore.
+  matcher: isAnyOf(loginUser.fulfilled, register.fulfilled, fetchCurrentUser.fulfilled),
+  effect: (_action, listenerApi) => {
+    if (listenerApi.getState().guestWishlist.items.length) {
+      listenerApi.dispatch(mergeGuestWishlist());
+    }
+  },
+});
+authCacheListener.startListening({
   matcher: isAnyOf(logout, autoLogout),
   effect: (_action, listenerApi) => {
     listenerApi.dispatch(baseApi.util.resetApiState());
@@ -99,6 +109,7 @@ export const store = configureStore({
     [baseApi.reducerPath]: baseApi.reducer,
     auth: authReducer,
     cart: cartReducer,
+    guestWishlist: guestWishlistReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

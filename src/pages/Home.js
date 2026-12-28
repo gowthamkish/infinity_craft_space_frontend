@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo, useCallback } from "react";
+import { useEffect, useState, useMemo, useCallback, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import Header from "../components/Header";
@@ -11,11 +11,8 @@ import {
   marqueeRatingText,
   browseStepText,
 } from "../utils/publicStats";
-import {
-  useGetWishlistQuery,
-  useAddToWishlistMutation,
-  useRemoveFromWishlistMutation,
-} from "../services/accountApi";
+import useWishlist from "../hooks/useWishlist";
+import { ToastContext } from "../context/ToastContext";
 import { buildCloudinaryUrl } from "../components/OptimizedImage";
 import { PLACEHOLDER_SRC, onImgError } from "../utils/imageFallback";
 import { optimisticAddToCart } from "../features/cartSlice";
@@ -184,15 +181,12 @@ function Stat({ value, decimals = 0, suffix, label, icon, animate }) {
 function ProductCard({ product, delay = 0 }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const isAuthenticated = useSelector((s) => !!s.auth.user);
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState(false);
 
-  // Shared, de-duplicated wishlist query: hearts show the real saved state and flip optimistically.
-  const { data: wishlist } = useGetWishlistQuery(undefined, { skip: !isAuthenticated });
-  const wishlisted = !!wishlist?.some((p) => (typeof p === "object" ? p._id : p) === product._id);
-  const [addToWishlist] = useAddToWishlistMutation();
-  const [removeFromWishlist] = useRemoveFromWishlistMutation();
+  const { isWishlisted, toggle: toggleWishlist } = useWishlist();
+  const wishlisted = isWishlisted(product._id);
+  const toast = useContext(ToastContext);
 
   const imgSrc =
     buildCloudinaryUrl(product.images?.[0]?.url || product.image?.url || product.image, 520) ||
@@ -230,11 +224,13 @@ function ProductCard({ product, delay = 0 }) {
 
   const handleHeart = async (e) => {
     e.stopPropagation();
-    if (!isAuthenticated) { navigate("/login"); return; }
+    e.preventDefault();
     try {
-      if (wishlisted) await removeFromWishlist(product._id).unwrap();
-      else await addToWishlist({ product }).unwrap();
-    } catch { /* optimistic change is rolled back automatically */ }
+      const { added } = await toggleWishlist(product);
+      toast?.addSuccess(added ? "Added to wishlist" : "Removed from wishlist", "Wishlist");
+    } catch (err) {
+      toast?.addError(err?.message || "Could not update wishlist. Try again.", "Wishlist");
+    }
   };
 
   return (

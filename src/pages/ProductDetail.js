@@ -24,11 +24,7 @@ import { addToCart } from "../features/cartSlice";
 import { StarRating } from "../components/reviews/StarRating";
 import { useGetProductQuery, useNotifyBackInStockMutation } from "../services/productsApi";
 import { useGetRatingSummaryQuery } from "../services/reviewsApi";
-import {
-  useGetWishlistQuery,
-  useAddToWishlistMutation,
-  useRemoveFromWishlistMutation,
-} from "../services/accountApi";
+import useWishlist from "../hooks/useWishlist";
 import { errMsg } from "../app/baseApi";
 import { onImgError } from "../utils/imageFallback";
 import { buildCloudinaryUrl } from "../components/OptimizedImage";
@@ -368,10 +364,8 @@ const ProductDetail = () => {
   const [addingToCart, setAddingToCart] = useState(false);
   const { data: ratingStatsData } = useGetRatingSummaryQuery(id, { skip: !id });
   const ratingStats = ratingStatsData ?? null;
-  const { data: wishlist } = useGetWishlistQuery(undefined, { skip: !isAuthenticated });
-  const isWishlisted = !!product && !!wishlist?.some((p) => (typeof p === "object" ? p._id : p) === product._id);
-  const [addToWishlist] = useAddToWishlistMutation();
-  const [removeFromWishlist] = useRemoveFromWishlistMutation();
+  const { isWishlisted: checkWishlisted, toggle: toggleWishlist } = useWishlist();
+  const isWishlisted = !!product && checkWishlisted(product._id);
   const [notifyBackInStock] = useNotifyBackInStockMutation();
   const [notifyEmail, setNotifyEmail] = useState("");
   const [notifyStatus, setNotifyStatus] = useState(null);
@@ -466,18 +460,12 @@ const ProductDetail = () => {
   };
 
   const handleWishlistToggle = async () => {
-    if (!isAuthenticated) { navigate("/login"); return; }
     setWishlistLoading(true);
     try {
-      if (isWishlisted) {
-        await removeFromWishlist(product._id).unwrap();
-        addSuccess("Removed from wishlist", "Wishlist");
-      } else {
-        await addToWishlist({ product }).unwrap();
-        addSuccess("Saved to wishlist!", "Wishlist");
-      }
-    } catch {
-      addError("Could not update wishlist. Try again.", "Error");
+      const { added } = await toggleWishlist(product);
+      addSuccess(added ? "Saved to wishlist!" : "Removed from wishlist", "Wishlist");
+    } catch (err) {
+      addError(err?.message || "Could not update wishlist. Try again.", "Error");
     } finally {
       setWishlistLoading(false);
     }
@@ -1210,6 +1198,7 @@ const ProductDetail = () => {
                           startIcon={<FiHeart size={14} style={{ fill: isWishlisted ? "currentColor" : "none" }} />}
                           onClick={handleWishlistToggle} disabled={wishlistLoading}
                           aria-label={isWishlisted ? "Remove from wishlist" : "Save to wishlist"}
+                          aria-pressed={isWishlisted}
                           sx={{
                             color: isWishlisted ? DANGER : "text.secondary", minHeight: { xs: 40, md: "auto" },
                             fontSize: "0.8125rem", fontWeight: 500, borderRadius: "8px", textTransform: "none",

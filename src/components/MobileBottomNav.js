@@ -2,7 +2,7 @@ import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { FiHome, FiGrid, FiHeart, FiShoppingCart, FiUser } from "react-icons/fi";
-import { useGetWishlistQuery } from "../services/accountApi";
+import useWishlist from "../hooks/useWishlist";
 import {
   BOTTOM_NAV_TABS,
   shouldShowBottomNav,
@@ -25,16 +25,15 @@ const ICONS = {
 export default function MobileBottomNav() {
   const { pathname, search } = useLocation();
   const cartItems = useSelector((s) => s.cart.items);
-  const isAuthenticated = useSelector((s) => !!s.auth.user);
-  // Wishlist API is authenticated-only; guests get no badge.
-  const { data: wishlist } = useGetWishlistQuery(undefined, { skip: !isAuthenticated });
+  // Guest wishlist counts too — badge must match the hearts.
+  const { count: wishlistCount } = useWishlist();
 
   if (!shouldShowBottomNav(pathname)) return null;
 
   const active = activeTabFor(pathname, search);
   const badges = {
     cart: badgeLabel(cartItemCount(cartItems)),
-    wishlist: badgeLabel(wishlist?.length),
+    wishlist: badgeLabel(wishlistCount),
   };
 
   const onTap = () => {
