@@ -45,6 +45,13 @@ export function sanitizeProductSnapshot(product) {
   if (typeof product.isCustomizable === "boolean") {
     snapshot.isCustomizable = product.isCustomizable;
   }
+  if (isFiniteNumber(product.compareAtPrice) && product.compareAtPrice > product.price) {
+    snapshot.compareAtPrice = product.compareAtPrice;
+  }
+  if (typeof product.showHoopSizePicker === "boolean") snapshot.showHoopSizePicker = product.showHoopSizePicker;
+  if (Array.isArray(product.hoopSizes)) snapshot.hoopSizes = product.hoopSizes.slice(0, 20);
+  if (typeof product.showStringSizePicker === "boolean") snapshot.showStringSizePicker = product.showStringSizePicker;
+  if (Array.isArray(product.stringSizes)) snapshot.stringSizes = product.stringSizes.slice(0, 20);
   if (isFiniteNumber(product.stock)) snapshot.stock = product.stock;
   if (isFiniteNumber(product.lowStockThreshold)) {
     snapshot.lowStockThreshold = product.lowStockThreshold;

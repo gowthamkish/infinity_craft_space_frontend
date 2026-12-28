@@ -1,7 +1,7 @@
 import React, { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { FiHeart, FiShoppingCart, FiTrash2 } from "react-icons/fi";
+import { FiHeart, FiShoppingCart, FiX } from "react-icons/fi";
 import Header from "../components/Header";
 import SEOHead, { SEO_CONFIG } from "../components/SEOHead";
 import useWishlist from "../hooks/useWishlist";
@@ -30,12 +30,13 @@ export default function Wishlist() {
   };
   const [addingId, setAddingId] = useState(null);
 
+  const needsOptions = (product) =>
+    product.isCustomizable ||
+    (product.showHoopSizePicker && product.hoopSizes?.length > 0) ||
+    (product.showStringSizePicker && product.stringSizes?.length > 0);
+
   const addToCart = async (product) => {
-    const needsOptions =
-      product.isCustomizable ||
-      (product.showHoopSizePicker && product.hoopSizes?.length > 0) ||
-      (product.showStringSizePicker && product.stringSizes?.length > 0);
-    if (needsOptions) { navigate(productPath(product)); return; }
+    if (needsOptions(product)) { navigate(productPath(product)); return; }
     setAddingId(product._id);
     await dispatch(optimisticAddToCart({ product, quantity: 1 }));
     import("../native/native").then((m) => m.hapticTap()).catch(() => {});
@@ -51,8 +52,10 @@ export default function Wishlist() {
         noindex
       />
       <Header />
-      <main id="main-content" tabIndex={-1} className="m-screen">
-        <h1 className="m-screen__title">Wishlist</h1>
+      <main id="main-content" tabIndex={-1} className="m-screen m-screen--wishlist">
+        <h1 className="m-screen__title m-screen__title--compact">
+          Wishlist{wishlist.length > 0 && <span className="m-screen__count"> · {wishlist.length} {wishlist.length === 1 ? "item" : "items"}</span>}
+        </h1>
         {!isAuthenticated && wishlist.length > 0 && (
           <p className="m-screen__hint">
             Saved on this device. <Link to="/login">Sign in</Link> to keep them in your account.
@@ -75,43 +78,55 @@ export default function Wishlist() {
           </div>
         ) : (
           <div className="m-prod-grid">
-            {wishlist.map((product) => (
+            {wishlist.map((product) => {
+              const discountPct = product.compareAtPrice && product.compareAtPrice > product.price
+                ? Math.round((1 - product.price / product.compareAtPrice) * 100) : 0;
+              const outOfStock = product.trackInventory !== false && product.stock <= 0;
+              const options = needsOptions(product);
+              return (
               <article key={product._id} className="m-prod-card">
-                <Link to={productPath(product)} className="m-prod-card__media">
-                  <img
-                    src={buildCloudinaryUrl(product.images?.[0]?.url || product.image?.url || product.image, 520) || PLACEHOLDER_SRC}
-                    alt={product.name}
-                    width="400"
-                    height="400"
-                    loading="lazy"
-                    decoding="async"
-                    onError={onImgError}
-                  />
-                </Link>
+                <div className="m-prod-card__media" style={{ aspectRatio: "4 / 5" }}>
+                  <Link to={productPath(product)} aria-label={product.name}>
+                    <img
+                      src={buildCloudinaryUrl(product.images?.[0]?.url || product.image?.url || product.image, 520) || PLACEHOLDER_SRC}
+                      alt={product.name}
+                      loading="lazy"
+                      decoding="async"
+                      onError={onImgError}
+                    />
+                  </Link>
+                  {discountPct > 0 && <span className="m-prod-card__badge">{discountPct}% OFF</span>}
+                  <button
+                    type="button"
+                    className="m-prod-card__remove"
+                    onClick={() => handleRemove(product)}
+                    aria-label={`Remove ${product.name} from wishlist`}
+                  >
+                    <FiX size={16} aria-hidden="true" />
+                  </button>
+                </div>
                 <div className="m-prod-card__body">
                   <Link to={productPath(product)} className="m-prod-card__name">{product.name}</Link>
-                  <span className="m-prod-card__price">{inr(product.price)}</span>
+                  <div className="m-prod-card__price-row">
+                    <span className="m-prod-card__price">{inr(product.price)}</span>
+                    {discountPct > 0 && <span className="m-prod-card__was">{inr(product.compareAtPrice)}</span>}
+                  </div>
+                  {outOfStock && <span className="m-prod-card__stock">Out of stock</span>}
                   <div className="m-prod-card__actions">
                     <button
                       type="button"
                       className="m-btn-primary m-btn-primary--sm"
                       onClick={() => addToCart(product)}
-                      disabled={addingId === product._id}
+                      disabled={addingId === product._id || outOfStock}
                     >
                       <FiShoppingCart size={15} aria-hidden="true" />
-                      {addingId === product._id ? "Adding…" : "Add to cart"}
-                    </button>
-                    <button
-                      type="button"
-                      className="m-icon-btn"
-                      onClick={() => handleRemove(product)}
-                      aria-label={`Remove ${product.name} from wishlist`}
-                    >
-                      <FiTrash2 size={18} aria-hidden="true" />
+                      {outOfStock ? "Out of stock" : addingId === product._id ? "Adding…" : options ? "Select options" : "Add to cart"}
                     </button>
                   </div>
                 </div>
               </article>
+              );
+            })}
             ))}
           </div>
         )}
