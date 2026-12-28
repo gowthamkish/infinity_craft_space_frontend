@@ -48,7 +48,7 @@ const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
 const Checkout = lazy(() => import("./pages/Checkout"));
 const Orders = lazy(() => import("./pages/Orders"));
-const Account = lazy(() => import("./pages/Account"));
+const Account = lazy(() => import("./pages/AccountGate"));
 const Categories = lazy(() => import("./pages/Categories"));
 const Wishlist = lazy(() => import("./pages/Wishlist"));
 const Cart = lazy(() => import("./pages/Cart"));
@@ -737,9 +737,9 @@ function App() {
                             <LoadingFallback message="Loading account..." />
                           }
                         >
-                          <ProtectedRoute>
-                            <Account />
-                          </ProtectedRoute>
+                          {/* Guests get a Login/Sign Up landing (AccountGate),
+                              not a silent bounce to /login */}
+                          <Account />
                         </Suspense>
                       </RouteErrorBoundary>
                     }

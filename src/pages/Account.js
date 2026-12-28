@@ -49,8 +49,9 @@ import {
 } from "../services/accountApi";
 import Header from "../components/Header";
 import SEOHead from "../components/SEOHead";
-import { addToCart, clearCart } from "../features/cartSlice";
+import { addToCart, clearCart, syncCartToBackend } from "../features/cartSlice";
 import { logout } from "../features/authSlice";
+import api from "../api/axios";
 import { ToastContext } from "../context/ToastContext";
 import { errMsg } from "../app/baseApi";
 
@@ -91,6 +92,17 @@ export default function Account() {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deletePassword, setDeletePassword] = useState("");
   const [deleteError, setDeleteError] = useState("");
+
+  // Logout used to live only in the mobile drawer (removed 2026-12-28);
+  // the Account tab is its home now. Mirrors Header's logout.
+  const handleLogout = async () => {
+    try { await dispatch(syncCartToBackend()); } catch { /* ignore */ }
+    try { await api.post("/api/auth/logout"); } catch { /* proceed */ }
+    dispatch(logout());
+    dispatch(clearCart());
+    try { localStorage.removeItem("redirectAfterLogin"); } catch { /* ignore */ }
+    navigate("/login");
+  };
 
   const closeDeleteModal = () => {
     if (deletingAccount) return;
@@ -234,6 +246,18 @@ export default function Account() {
               <Typography variant="body1" sx={{ color: "text.secondary", fontSize: { xs: "0.9375rem", sm: "1rem" } }}>
                 Manage your addresses and wishlist
               </Typography>
+              {/* Links displaced from the removed mobile drawer */}
+              <Stack direction="row" spacing={1} sx={{ justifyContent: "center", flexWrap: "wrap", mt: 2 }}>
+                <Button variant="outlined" onClick={() => navigate("/orders")} sx={{ minHeight: 44, textTransform: "none", fontWeight: 600 }}>
+                  My Orders
+                </Button>
+                <Button variant="outlined" onClick={() => navigate("/blog")} sx={{ minHeight: 44, textTransform: "none", fontWeight: 600 }}>
+                  Stories
+                </Button>
+                <Button variant="outlined" color="error" onClick={handleLogout} sx={{ minHeight: 44, textTransform: "none", fontWeight: 600 }}>
+                  Logout
+                </Button>
+              </Stack>
             </Box>
 
             {/* Loyalty + Referral strip — hidden until the programme is built (SHOW_LOYALTY) */}

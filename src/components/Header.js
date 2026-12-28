@@ -90,6 +90,15 @@ function Header() {
     return () => { document.body.style.overflow = ""; };
   }, [drawerOpen]);
 
+  // Drawer is tablet-only now; never leave it open on a phone viewport
+  // (e.g. after rotation/resize from tablet width).
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 768px)");
+    const onChange = (e) => { if (e.matches) setDrawerOpen(false); };
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, []);
+
   const visibleLinks = NAV_LINKS.filter((link) => {
     if (user?.isAdmin) return false;
     if (link.showWhen === "auth" && !isAuthenticated) return false;
@@ -151,9 +160,16 @@ function Header() {
       >
         <Toolbar disableGutters sx={{ width: "100%", maxWidth: 1280, mx: "auto", px: { xs: 2, sm: 3, md: 4 }, minHeight: { xs: 60, md: 68 }, gap: 1 }}>
 
-          {/* Hamburger — mobile only */}
+          {/* Hamburger — tablet only. Phones (<=768px) use the bottom nav
+              as primary navigation, so the sidebar/drawer was removed
+              there (2026-12-28); desktop has inline nav links. */}
           <IconButton
-            sx={{ ...iconBtnSx, display: { xs: "flex", lg: "none" }, mr: 1 }}
+            sx={{
+              ...iconBtnSx,
+              display: "none",
+              "@media (min-width:769px) and (max-width:1199.95px)": { display: "flex" },
+              mr: 1,
+            }}
             onClick={() => setDrawerOpen(true)}
             aria-label="Open navigation menu"
           >
@@ -164,7 +180,7 @@ function Header() {
           <Box
             component={Link}
             to={user?.isAdmin ? "/admin/dashboard" : "/"}
-            aria-label="Go to homepage"
+            aria-label={user?.isAdmin ? "Infinity Craft Space admin dashboard" : "Infinity Craft Space — home"}
             sx={{
               display: "flex", alignItems: "center", gap: 1,
               textDecoration: "none", p: 0,
