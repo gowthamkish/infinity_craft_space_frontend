@@ -127,7 +127,6 @@ export default function Wishlist() {
               </article>
               );
             })}
-            ))}
           </div>
         )}
       </main>
