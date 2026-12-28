@@ -662,9 +662,14 @@ export default function Home() {
                       <li key={pt.text}><span aria-hidden="true">{pt.icon}</span>{pt.text}</li>
                     ))}
                   </ul>
-                  <button type="button" className="hm-btn hm-btn--primary" onClick={() => goShop()}>
-                    Discover our craft <FiArrowRight />
-                  </button>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+                    <button type="button" className="hm-btn hm-btn--primary" onClick={() => goShop()}>
+                      Discover our craft <FiArrowRight />
+                    </button>
+                    <Link to="/blog" className="hm-btn hm-btn--ghost">
+                      Read our stories <FiArrowRight />
+                    </Link>
+                  </div>
                 </div>
                 {trustStats.length > 0 && (
                   <div className="hm-stats" ref={statsRef}>
