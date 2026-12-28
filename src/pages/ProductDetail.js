@@ -74,9 +74,9 @@ const ImageCarouselModal = lazy(() => import("../components/ImageCarouselModal")
 const PRIMARY      = "#c2432b";
 const PRIMARY_DARK = "#b8412a";
 const PRIMARY_BG   = "rgba(210, 78, 51,0.07)";
-const SUCCESS      = "#059669";
+const SUCCESS      = "#065f46";
 const SUCCESS_BG   = "#d1fae5";
-const WARNING      = "#d97706";
+const WARNING      = "#92400e";
 const WARNING_BG   = "#fef3c7";
 const DANGER       = "#dc2626";
 const DANGER_BG    = "#fee2e2";
@@ -85,8 +85,8 @@ const BORDER       = "rgba(0,0,0,0.08)";
 // ─── Type-scale helpers ──────────────────────────────────────────────────────
 const T = {
   label:      { fontSize: "0.8125rem", fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.06em", color: "text.secondary" },
-  body:       { fontSize: { xs: "0.9375rem", md: "0.875rem" }, lineHeight: 1.7, color: "text.secondary" },
-  supporting: { fontSize: { xs: "0.8125rem", md: "0.75rem" }, color: "text.disabled" },
+  body:       { fontSize: { xs: "0.875rem", md: "0.875rem" }, lineHeight: 1.6, color: "#46473f" },
+  supporting: { fontSize: { xs: "0.8125rem", md: "0.75rem" }, color: "#5b5d58", lineHeight: 1.45 },
   badge:      { fontSize: { xs: "0.75rem", md: "0.6875rem" } },
 };
 
@@ -112,7 +112,7 @@ function PDPSkeleton() {
     <Box sx={{ mt: 2 }}>
       <Grid container spacing={4} sx={{ alignItems: "flex-start" }}>
         <Grid size={{ xs: 12, md: 7 }}>
-          <Skeleton variant="rectangular" width="100%" style={{ aspectRatio: "4/5" }} sx={{ borderRadius: "12px" }} />
+          <Skeleton variant="rectangular" width="100%" sx={{ aspectRatio: { xs: "1 / 1", md: "4 / 5" }, borderRadius: "12px" }} />
           <Stack direction="row" spacing={1} sx={{ mt: 1.5 }}>
             {[0, 1, 2].map((i) => (
               <Skeleton key={i} variant="rectangular" width={68} height={68} sx={{ borderRadius: "8px", flexShrink: 0 }} />
@@ -154,9 +154,8 @@ function PDPPreview({ product }) {
         <Grid size={{ xs: 12, md: 7 }}>
           <Paper
             elevation={0}
-            style={{ aspectRatio: "4/5" }}
             sx={{
-              position: "relative", borderRadius: "12px", bgcolor: "#fff",
+              position: "relative", aspectRatio: { xs: "1 / 1", md: "4 / 5" }, borderRadius: "12px", bgcolor: "#fff",
               overflow: "hidden", border: `0.5px solid ${BORDER}`,
             }}
           >
@@ -168,7 +167,7 @@ function PDPPreview({ product }) {
                 fetchPriority="high"
                 loading="eager"
                 onError={onImgError}
-                sx={{ width: "100%", height: "100%", objectFit: "contain", p: { xs: 2, md: 3 } }}
+                sx={{ width: "100%", height: "100%", objectFit: { xs: "cover", md: "contain" }, p: { xs: 0, md: 3 } }}
               />
             ) : (
               <Skeleton variant="rectangular" width="100%" height="100%" />
@@ -231,21 +230,21 @@ function PDPPreview({ product }) {
 // ─── Breadcrumb ──────────────────────────────────────────────────────────────
 function PDPBreadcrumb({ category, subCategory, productName }) {
   return (
-    <Breadcrumbs aria-label="breadcrumb" sx={{ mb: { xs: 2, md: 3 }, "& .MuiBreadcrumbs-separator": { color: "text.disabled" }, "& .MuiBreadcrumbs-ol": { rowGap: 0 }, "& .MuiBreadcrumbs-li a": { display: "inline-flex", alignItems: "center", minHeight: { xs: 40, md: "auto" } } }}>
+    <Breadcrumbs aria-label="breadcrumb" sx={{ mb: { xs: 1.5, md: 3 }, overflowX: "auto", scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" }, "& .MuiBreadcrumbs-separator": { color: "#6f7169", mx: 0.5 }, "& .MuiBreadcrumbs-ol": { flexWrap: "nowrap", rowGap: 0 }, "& .MuiBreadcrumbs-li": { whiteSpace: "nowrap" }, "& .MuiBreadcrumbs-li a": { display: "inline-flex", alignItems: "center", minHeight: { xs: 32, md: "auto" } } }}>
       <MuiLink component={RouterLink} to="/" underline="hover"
-        sx={{ fontSize: "0.8125rem", color: "text.secondary" }}>Home</MuiLink>
+        sx={{ fontSize: { xs: "0.75rem", md: "0.8125rem" }, color: "#5b5d58" }}>Home</MuiLink>
       <MuiLink component={RouterLink} to="/products" underline="hover"
-        sx={{ fontSize: "0.8125rem", color: "text.secondary" }}>Products</MuiLink>
+        sx={{ fontSize: { xs: "0.75rem", md: "0.8125rem" }, color: "#5b5d58" }}>Products</MuiLink>
       {category && (
         <MuiLink component={RouterLink} to={`/products?category=${encodeURIComponent(category)}`} underline="hover"
-          sx={{ fontSize: "0.8125rem", color: "text.secondary" }}>{category}</MuiLink>
+          sx={{ fontSize: { xs: "0.75rem", md: "0.8125rem" }, color: "#5b5d58" }}>{category}</MuiLink>
       )}
       {subCategory && (
         <MuiLink component={RouterLink} to={`/products?category=${encodeURIComponent(category)}&subCategory=${encodeURIComponent(subCategory)}`} underline="hover"
-          sx={{ fontSize: "0.8125rem", color: "text.secondary" }}>{subCategory}</MuiLink>
+          sx={{ fontSize: { xs: "0.75rem", md: "0.8125rem" }, color: "#5b5d58" }}>{subCategory}</MuiLink>
       )}
       {productName && (
-        <Typography sx={{ fontSize: "0.8125rem", fontWeight: 500, color: "text.primary", maxWidth: { xs: 140, md: 200 }, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+        <Typography sx={{ fontSize: "0.8125rem", fontWeight: 500, color: "text.primary", maxWidth: { xs: 110, md: 200 }, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
           {productName}
         </Typography>
       )}
@@ -299,7 +298,7 @@ function TrustGrid() {
       <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
         {TRUST_ITEMS.map((item, i) => (
           <Box key={item.label} sx={{
-            p: { xs: 2, md: 1.75 },
+            p: { xs: 1.5, md: 1.75 },
             display: "flex", alignItems: "flex-start", gap: 1.25,
             borderRight: i % 2 === 0 ? `0.5px solid ${BORDER}` : "none",
             borderBottom: i < 2 ? `0.5px solid ${BORDER}` : "none",
@@ -646,12 +645,12 @@ const ProductDetail = () => {
       <Suspense fallback={null}><Header /></Suspense>
 
       <Box component="main" id="main-content" tabIndex={-1} sx={{ bgcolor: "#fafaf9", minHeight: "100vh", "@supports (height: 100dvh)": { minHeight: "100dvh" }, pb: { xs: 13, md: 10 }, overflowX: "clip" }}>
-        <Container maxWidth="lg" sx={{ pt: { xs: 3, md: 4 } }}>
+        <Container maxWidth="lg" sx={{ pt: { xs: 1.5, md: 4 }, px: { xs: 2, md: 3 } }}>
 
           <PDPBreadcrumb category={product.category} subCategory={product.subCategory} productName={product.name} />
 
           {/* ══ HERO: Gallery + Info ══════════════════════════════════════════ */}
-          <Grid container spacing={{ xs: 3, md: 4 }} sx={{ alignItems: "flex-start" }}>
+          <Grid container spacing={{ xs: 2, md: 4 }} sx={{ alignItems: "flex-start" }}>
 
             {/* ── IMAGE GALLERY (left ~55%) ────────────────────────────────── */}
             <Grid size={{ xs: 12, md: 7 }} onKeyDown={handleKeyNav} tabIndex={-1} sx={{ outline: "none" }}>
@@ -676,10 +675,10 @@ const ProductDetail = () => {
                 onClick={() => { if (!swipedRef.current && images.length > 0) setShowImageModal(true); }}
                 role="button" tabIndex={0} aria-label="Open full-screen image viewer"
                 onKeyDown={(e) => e.key === "Enter" && setShowImageModal(true)}
-                style={{ aspectRatio: "4/5" }}
                 sx={{
                   position: "relative",
-                  borderRadius: "12px",
+                  aspectRatio: { xs: "1 / 1", md: "4 / 5" },
+                  borderRadius: { xs: "16px", md: "12px" },
                   bgcolor: "#fff",
                   overflow: "hidden",
                   cursor: images.length > 0 ? "zoom-in" : "default",
@@ -698,7 +697,7 @@ const ProductDetail = () => {
                     alt={`${product.name} — image ${selectedImageIndex + 1}`}
                     fetchPriority={selectedImageIndex === 0 ? "high" : "auto"}
                     loading={selectedImageIndex === 0 ? "eager" : "lazy"}
-                    sx={{ width: "100%", height: "100%", objectFit: "contain", p: { xs: 2, md: 3 },
+                    sx={{ width: "100%", height: "100%", objectFit: { xs: "cover", md: "contain" }, p: { xs: 0, md: 3 },
                       transition: "transform 400ms cubic-bezier(0.25,0.46,0.45,0.94)" }}
                   />
                 ) : (
@@ -745,7 +744,7 @@ const ProductDetail = () => {
                       sx={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%) scale(0.9)",
                         bgcolor: "rgba(255,255,255,0.95)", border: `0.5px solid ${BORDER}`,
                         boxShadow: "0 2px 8px rgba(0,0,0,0.10)", opacity: 0, transition: "all 120ms", zIndex: 2,
-                        width: { xs: 44, md: 40 }, height: { xs: 44, md: 40 }, "@media (hover: none)": { opacity: 1, transform: "translateY(-50%) scale(1)" }, "&:hover": { bgcolor: "#fff", boxShadow: "0 4px 16px rgba(0,0,0,0.14)" } }}>
+                        width: { xs: 36, md: 40 }, height: { xs: 36, md: 40 }, "@media (hover: none)": { opacity: 1, transform: "translateY(-50%) scale(1)" }, "&:hover": { bgcolor: "#fff", boxShadow: "0 4px 16px rgba(0,0,0,0.14)" } }}>
                       <FiChevronLeft size={17} />
                     </IconButton>
                     <IconButton className="gallery-arrow"
@@ -754,7 +753,7 @@ const ProductDetail = () => {
                       sx={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%) scale(0.9)",
                         bgcolor: "rgba(255,255,255,0.95)", border: `0.5px solid ${BORDER}`,
                         boxShadow: "0 2px 8px rgba(0,0,0,0.10)", opacity: 0, transition: "all 120ms", zIndex: 2,
-                        width: { xs: 44, md: 40 }, height: { xs: 44, md: 40 }, "@media (hover: none)": { opacity: 1, transform: "translateY(-50%) scale(1)" }, "&:hover": { bgcolor: "#fff", boxShadow: "0 4px 16px rgba(0,0,0,0.14)" } }}>
+                        width: { xs: 36, md: 40 }, height: { xs: 36, md: 40 }, "@media (hover: none)": { opacity: 1, transform: "translateY(-50%) scale(1)" }, "&:hover": { bgcolor: "#fff", boxShadow: "0 4px 16px rgba(0,0,0,0.14)" } }}>
                       <FiChevronRight size={17} />
                     </IconButton>
                   </>
@@ -790,7 +789,7 @@ const ProductDetail = () => {
                       aria-label={`View image ${index + 1}`} aria-pressed={index === selectedImageIndex}
                       elevation={0}
                       sx={{
-                        width: 68, height: 68, flexShrink: 0, borderRadius: "8px",
+                        width: { xs: 56, md: 68 }, height: { xs: 56, md: 68 }, flexShrink: 0, borderRadius: "8px",
                         border: "2px solid",
                         borderColor: index === selectedImageIndex ? PRIMARY : "transparent",
                         bgcolor: "#fff", cursor: "pointer", p: 0.5, overflow: "hidden", outline: "none",
@@ -815,18 +814,18 @@ const ProductDetail = () => {
 
                   {/* ── GROUP 1: Identity ─────────────────────────────────── */}
                   {/* Category pills */}
-                  <Stack direction="row" sx={{ flexWrap: "wrap", gap: 0.75, mb: 1.5 }}>
+                  <Stack direction="row" sx={{ flexWrap: "wrap", gap: 0.75, mb: 1 }}>
                     {product.category && (
                       <Chip label={product.category} size="small"
                         component={RouterLink} to={`/products?category=${encodeURIComponent(product.category)}`} clickable
                         sx={{ bgcolor: PRIMARY_BG, color: PRIMARY, border: `1px solid rgba(210, 78, 51,0.2)`,
-                          fontWeight: 500, ...T.badge, height: { xs: 40, md: 24 }, "&:hover": { bgcolor: "rgba(210, 78, 51,0.12)", color: PRIMARY_DARK } }} />
+                          fontWeight: 500, ...T.badge, height: { xs: 32, md: 24 }, "&:hover": { bgcolor: "rgba(210, 78, 51,0.12)", color: PRIMARY_DARK } }} />
                     )}
                     {product.subCategory && (
                       <Chip label={product.subCategory} size="small"
                         component={RouterLink} to={`/products?category=${encodeURIComponent(product.category)}&subCategory=${encodeURIComponent(product.subCategory)}`} clickable
                         sx={{ bgcolor: "#fafaf9", color: "text.secondary", border: `1px solid ${BORDER}`,
-                          fontWeight: 500, ...T.badge, height: { xs: 40, md: 24 }, "&:hover": { borderColor: PRIMARY, color: PRIMARY, bgcolor: PRIMARY_BG } }} />
+                          fontWeight: 500, ...T.badge, height: { xs: 32, md: 24 }, "&:hover": { borderColor: PRIMARY, color: PRIMARY, bgcolor: PRIMARY_BG } }} />
                     )}
                     {product.isCustomizable && (
                       <Chip label="✦ Customizable" size="small"
@@ -837,8 +836,8 @@ const ProductDetail = () => {
 
                   {/* Product name */}
                   <Typography component="h1"
-                    sx={{ fontSize: { xs: "1.5rem", md: "1.5rem" }, fontWeight: 600, color: "text.primary",
-                      lineHeight: 1.3, mb: 1.25, overflowWrap: "anywhere" }}>
+                    sx={{ fontSize: { xs: "1.375rem", md: "1.5rem" }, fontWeight: 650, color: "text.primary",
+                      lineHeight: 1.25, mb: 0.75, overflowWrap: "anywhere" }}>
                     {product.name}
                   </Typography>
 
@@ -853,15 +852,15 @@ const ProductDetail = () => {
                   )}
 
                   {/* Price block */}
-                  <Box sx={{ mb: 2 }}>
-                    <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", gap: 1.25, mb: 0.5 }}>
-                      <Typography sx={{ fontSize: "1.875rem", fontWeight: 700, color: PRIMARY,
+                  <Box sx={{ mb: 1.25 }}>
+                    <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", gap: 1, mb: 0.375 }}>
+                      <Typography sx={{ fontSize: { xs: "1.5rem", md: "1.875rem" }, fontWeight: 750, color: PRIMARY,
                         lineHeight: 1, letterSpacing: "-0.02em" }}>
                         ₹{displayPrice.toLocaleString("en-IN")}
                       </Typography>
                       {!hasStringSizes && product.compareAtPrice > product.price && (
                         <>
-                          <Typography sx={{ fontSize: "1.0625rem", fontWeight: 400, color: "#94a3b8",
+                          <Typography sx={{ fontSize: "1.0625rem", fontWeight: 400, color: "#6f7169",
                             textDecoration: "line-through", lineHeight: 1 }}>
                             ₹{product.compareAtPrice.toLocaleString("en-IN")}
                           </Typography>
@@ -873,14 +872,14 @@ const ProductDetail = () => {
                         </>
                       )}
                     </Stack>
-                    <Typography sx={{ ...T.supporting, color: "text.disabled" }}>
+                    <Typography sx={T.supporting}>
                       No taxes added · shipping calculated at checkout
                     </Typography>
                   </Box>
 
                   {/* Stock badge */}
                   {product.trackInventory !== false && (
-                    <Box sx={{ mb: 2.5 }}>
+                    <Box sx={{ mb: 1.75 }}>
                       {isOutOfStock ? (
                         <Chip icon={<FiPackage size={12} />} label="Out of Stock" size="small"
                           sx={{ bgcolor: DANGER_BG, color: DANGER, fontWeight: 600, ...T.badge, borderRadius: 9999 }} />
@@ -889,7 +888,7 @@ const ProductDetail = () => {
                           sx={{ bgcolor: WARNING_BG, color: WARNING, fontWeight: 600, ...T.badge, borderRadius: 9999 }} />
                       ) : (
                         <Chip icon={<FiCheck size={12} />} label="In Stock" size="small"
-                          sx={{ bgcolor: SUCCESS_BG, color: SUCCESS, fontWeight: 600, ...T.badge, borderRadius: 9999 }} />
+                          sx={{ bgcolor: SUCCESS_BG, color: SUCCESS, height: 28, fontWeight: 600, ...T.badge, borderRadius: 9999 }} />
                       )}
                     </Box>
                   )}
@@ -897,11 +896,11 @@ const ProductDetail = () => {
                   <Divider sx={{ borderColor: BORDER, mb: 2.5 }} />
 
                   {/* ── GROUP 2: Description ──────────────────────────────── */}
-                  <Box sx={{ mb: 2.5 }}>
+                  <Box sx={{ mb: 1.75 }}>
                     <Typography sx={{
                       ...T.body,
                       ...(isLongDesc && !descExpanded
-                        ? { display: "-webkit-box", WebkitLineClamp: 5, WebkitBoxOrient: "vertical", overflow: "hidden" }
+                        ? { display: "-webkit-box", WebkitLineClamp: 4, WebkitBoxOrient: "vertical", overflow: "hidden" }
                         : {}),
                     }}>
                       {product.description}
@@ -1082,8 +1081,8 @@ const ProductDetail = () => {
                   {/* Customization textarea */}
                   {product.isCustomizable && (
                     <Paper elevation={0} sx={{ bgcolor: "#fdf8f2", border: "0.5px solid #e4dfd6",
-                      borderRadius: "12px", p: 2, mb: 2.5 }}>
-                      <Stack direction="row" sx={{ alignItems: "flex-start", mb: 1.5 }} spacing={1.25}>
+                      borderRadius: "12px", p: { xs: 1.75, md: 2 }, mb: 2 }}>
+                      <Stack direction="row" sx={{ alignItems: "flex-start", mb: 1 }} spacing={1.25}>
                         <Typography sx={{ fontSize: "1rem", color: PRIMARY, lineHeight: 1.4, flexShrink: 0 }}>✦</Typography>
                         <Box>
                           <Typography sx={{ fontSize: "0.875rem", fontWeight: 600, color: PRIMARY, mb: 0.25 }}>
@@ -1094,7 +1093,7 @@ const ProductDetail = () => {
                           </Typography>
                         </Box>
                       </Stack>
-                      <TextField multiline rows={3} fullWidth
+                      <TextField multiline rows={2} fullWidth
                         slotProps={{ htmlInput: { maxLength: 300 } }}
                         placeholder={`e.g. "For Priya, with love"`}
                         value={customNote} onChange={(e) => setCustomNote(e.target.value)}
@@ -1158,7 +1157,7 @@ const ProductDetail = () => {
                       )}
                     </Box>
                   ) : (
-                    <Stack spacing={1.75}>
+                    <Stack spacing={1.25}>
                       {/* Quantity row */}
                       <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 1.25 }}>
                         <Typography sx={{ fontSize: "0.875rem", fontWeight: 600, color: "text.secondary" }}>
@@ -1178,17 +1177,17 @@ const ProductDetail = () => {
                       </Box>
 
                       {/* Primary CTAs */}
-                      <Stack spacing={1.25}>
+                      <Stack direction={{ xs: "row", md: "column" }} spacing={1}>
                         <Button variant="contained" fullWidth size="large"
                           startIcon={addingToCart ? null : <FiShoppingCart size={17} />}
                           onClick={allStockInCart ? () => navigate("/checkout") : handleAddToCart} disabled={addingToCart}
                           sx={{
-                            height: { xs: 52, md: 50 }, bgcolor: PRIMARY,
+                            height: { xs: 48, md: 50 }, flex: { xs: 1, md: "none" }, px: { xs: 1, md: 2 }, whiteSpace: "nowrap", bgcolor: PRIMARY,
                             background: `linear-gradient(135deg, ${PRIMARY} 0%, ${PRIMARY_DARK} 100%)`,
                             "&:hover": { background: `linear-gradient(135deg, ${PRIMARY_DARK} 0%, #a63c27 100%)`,
                               transform: "translateY(-1px)", boxShadow: "0 6px 20px rgba(210, 78, 51,0.32)" },
                             boxShadow: "0 4px 14px rgba(210, 78, 51,0.22)",
-                            borderRadius: "12px", fontWeight: 600, fontSize: "0.9375rem",
+                            borderRadius: "12px", fontWeight: 650, fontSize: { xs: "0.875rem", md: "0.9375rem" },
                             textTransform: "none", transition: "all 180ms",
                           }}>
                           {addingToCart ? <DotsLoader size="sm" /> : allStockInCart ? "In Cart — View Cart" : (quantityInCart > 0 ? "Add More to Cart" : "Add to Cart")}
@@ -1196,8 +1195,8 @@ const ProductDetail = () => {
                         <Button variant="outlined" fullWidth size="large"
                           onClick={handleBuyNow} disabled={addingToCart}
                           sx={{
-                            height: { xs: 52, md: 50 }, color: PRIMARY, borderColor: PRIMARY, borderRadius: "12px",
-                            fontWeight: 600, fontSize: "0.9375rem", textTransform: "none",
+                            height: { xs: 48, md: 50 }, flex: { xs: 1, md: "none" }, px: { xs: 1, md: 2 }, whiteSpace: "nowrap", color: PRIMARY, borderColor: PRIMARY, borderRadius: "12px",
+                            fontWeight: 650, fontSize: { xs: "0.875rem", md: "0.9375rem" }, textTransform: "none",
                             "&:hover": { bgcolor: PRIMARY_BG, borderColor: PRIMARY_DARK, transform: "translateY(-1px)" },
                             transition: "all 180ms",
                           }}>
@@ -1212,7 +1211,7 @@ const ProductDetail = () => {
                           onClick={handleWishlistToggle} disabled={wishlistLoading}
                           aria-label={isWishlisted ? "Remove from wishlist" : "Save to wishlist"}
                           sx={{
-                            color: isWishlisted ? DANGER : "text.secondary", minHeight: { xs: 44, md: "auto" },
+                            color: isWishlisted ? DANGER : "text.secondary", minHeight: { xs: 40, md: "auto" },
                             fontSize: "0.8125rem", fontWeight: 500, borderRadius: "8px", textTransform: "none",
                             border: `1px solid ${BORDER}`,
                             "&:hover": { bgcolor: isWishlisted ? DANGER_BG : PRIMARY_BG,
@@ -1224,7 +1223,7 @@ const ProductDetail = () => {
                           startIcon={<FiShare2 size={14} />}
                           onClick={handleShare} aria-label="Share product"
                           sx={{
-                            color: "text.secondary", fontSize: "0.8125rem", fontWeight: 500, minHeight: { xs: 44, md: "auto" },
+                            color: "text.secondary", fontSize: "0.8125rem", fontWeight: 500, minHeight: { xs: 40, md: "auto" },
                             borderRadius: "8px", textTransform: "none", border: `1px solid ${BORDER}`,
                             "&:hover": { bgcolor: PRIMARY_BG, color: PRIMARY, borderColor: "transparent" },
                           }}>
@@ -1239,9 +1238,9 @@ const ProductDetail = () => {
                   </Box>
 
                   {/* ── GROUP 5: Delivery + Trust ─────────────────────────── */}
-                  <Stack spacing={2}>
+                  <Stack spacing={1.5}>
                     <Paper elevation={0}
-                      sx={{ border: `0.5px solid ${BORDER}`, borderRadius: "12px", p: 2, bgcolor: "#fff" }}>
+                      sx={{ border: `0.5px solid ${BORDER}`, borderRadius: "12px", p: { xs: 1.75, md: 2 }, bgcolor: "#fff" }}>
                       <DeliveryEstimator
                         productId={product._id}
                         isCustomizable={product.isCustomizable}
@@ -1277,14 +1276,14 @@ const ProductDetail = () => {
           {/* ══ QUICK ANSWERS (AEO): visible text that matches the FAQPage markup ══ */}
           {productFaq.length > 0 && (
             <Paper elevation={0} component="section" aria-labelledby="pdp-quick-answers"
-              sx={{ mt: { xs: 4, md: 6 }, p: { xs: 2, md: 3.5 }, borderRadius: "12px", border: `0.5px solid ${BORDER}`, bgcolor: "#fff" }}>
-              <Typography id="pdp-quick-answers" component="h2" sx={{ fontSize: { xs: "1.25rem", md: "1.125rem" }, fontWeight: 700, mb: 1.5, overflowWrap: "anywhere" }}>
+              sx={{ mt: { xs: 3, md: 6 }, p: { xs: 2, md: 3.5 }, borderRadius: "12px", border: `0.5px solid ${BORDER}`, bgcolor: "#fff" }}>
+              <Typography id="pdp-quick-answers" component="h2" sx={{ fontSize: { xs: "1.125rem", md: "1.125rem" }, fontWeight: 700, mb: 1, overflowWrap: "anywhere" }}>
                 Quick answers about {product.name}
               </Typography>
               {productFaq.map((f) => (
                 <Box key={f.q} sx={{ py: 1.25, borderTop: `1px solid ${BORDER}`, "&:first-of-type": { borderTop: "none" } }}>
-                  <Typography component="h3" sx={{ fontSize: { xs: "1.0625rem", md: "0.9375rem" }, fontWeight: 600 }}>{f.q}</Typography>
-                  <Typography sx={{ fontSize: { xs: "0.9375rem", md: "0.875rem" }, color: "text.secondary", mt: 0.25 }}>{f.a}</Typography>
+                  <Typography component="h3" sx={{ fontSize: { xs: "0.9375rem", md: "0.9375rem" }, fontWeight: 650 }}>{f.q}</Typography>
+                  <Typography sx={{ fontSize: "0.875rem", color: "#46473f", lineHeight: 1.55, mt: 0.25 }}>{f.a}</Typography>
                 </Box>
               ))}
             </Paper>
@@ -1292,7 +1291,7 @@ const ProductDetail = () => {
 
           {/* ══ REVIEWS + Q&A ════════════════════════════════════════════════ */}
           <Paper elevation={0}
-            sx={{ mt: { xs: 4, md: 6 }, borderRadius: "12px", border: `0.5px solid ${BORDER}`, bgcolor: "#fff", overflow: "hidden" }}>
+            sx={{ mt: { xs: 3, md: 6 }, borderRadius: "12px", border: `0.5px solid ${BORDER}`, bgcolor: "#fff", overflow: "hidden" }}>
 
             {/* Tab header */}
             <Box sx={{
@@ -1355,7 +1354,7 @@ const ProductDetail = () => {
           sx={{
             position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 200,
             display: { xs: "flex", md: "none" },
-            alignItems: "center", gap: 1.25, px: 2, py: 1.25,
+            alignItems: "center", gap: 1, px: 1.5, py: 1,
             pb: "calc(10px + env(safe-area-inset-bottom))",
             bgcolor: "rgba(255,255,255,0.97)", backdropFilter: "blur(16px)",
             WebkitBackdropFilter: "blur(16px)",
@@ -1369,7 +1368,7 @@ const ProductDetail = () => {
                   border: `0.5px solid ${BORDER}`, bgcolor: "#fff", flexShrink: 0, p: 0.4 }} />
             )}
             <Box sx={{ minWidth: 0 }}>
-              <Typography sx={{ fontSize: "0.8125rem", fontWeight: 500, color: "text.primary",
+              <Typography sx={{ display: { xs: "none", sm: "block" }, fontSize: "0.8125rem", fontWeight: 500, color: "text.primary",
                 overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 {product.name}
               </Typography>
@@ -1384,7 +1383,7 @@ const ProductDetail = () => {
               sx={{
                 borderColor: PRIMARY, color: PRIMARY, bgcolor: "#fff",
                 borderRadius: "10px", fontWeight: 700, fontSize: "0.875rem",
-                flexShrink: 0, minHeight: 48, px: 1.75, whiteSpace: "nowrap",
+                flexShrink: 0, minHeight: 44, px: 1.25, whiteSpace: "nowrap",
               }}>
               Buy Now
             </Button>
@@ -1397,7 +1396,7 @@ const ProductDetail = () => {
               background: `linear-gradient(135deg, ${PRIMARY} 0%, ${PRIMARY_DARK} 100%)`,
               "&:hover": { background: `linear-gradient(135deg, ${PRIMARY_DARK} 0%, #a63c27 100%)` },
               borderRadius: "10px", fontWeight: 600, fontSize: "0.875rem",
-              flexShrink: 0, minHeight: 48, px: 1.75, whiteSpace: "nowrap",
+              flexShrink: 0, minHeight: 44, px: 1.25, whiteSpace: "nowrap",
             }}>
             {addingToCart ? <DotsLoader size="sm" /> : allStockInCart ? "View Cart" : (quantityInCart > 0 ? `Add More (${quantityInCart})` : "Add to Cart")}
           </Button>

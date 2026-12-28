@@ -101,7 +101,9 @@ export default function ChatWidget() {
               right:  { xs: 16,  sm: 32 },
               // <=768: sit above sticky CTAs (76px) + home-indicator safe area
               [MQ_MOBILE]: {
-                bottom: "calc(76px + env(safe-area-inset-bottom))",
+                bottom: pathname.startsWith("/product/")
+                  ? "calc(88px + env(safe-area-inset-bottom))"
+                  : "calc(76px + env(safe-area-inset-bottom))",
                 right: "calc(16px + env(safe-area-inset-right))",
               },
               zIndex: theme.zIndex.snackbar - 1,

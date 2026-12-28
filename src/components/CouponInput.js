@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FiTag, FiCheck, FiX } from "react-icons/fi";
 import { useValidateCouponMutation } from "../services/engagementApi";
 import { Spinner } from "../pages/checkout/ui";
@@ -9,6 +9,8 @@ const CouponInput = ({ cartTotal, onCouponApplied, appliedCoupon = null, onRemov
   const [code, setCode] = useState("");
   const [validateCoupon, { isLoading: loading }] = useValidateCouponMutation();
   const [validatedCoupon, setValidatedCoupon] = useState(appliedCoupon);
+  // Stay in sync when the parent restores/removes a coupon (cart -> checkout).
+  useEffect(() => { setValidatedCoupon(appliedCoupon); }, [appliedCoupon]);
   const [error, setError] = useState(null);
 
   const handleValidate = async (e) => {
@@ -73,7 +75,7 @@ const CouponInput = ({ cartTotal, onCouponApplied, appliedCoupon = null, onRemov
               aria-invalid={!!error}
             />
           </div>
-          <button type="submit" className="ck-btn ck-btn--ghost" disabled={loading || !code.trim()}>
+          <button type="submit" className="ck-btn ck-btn--primary ck-coupon-apply" disabled={loading || !code.trim()}>
             {loading ? <Spinner /> : "Apply"}
           </button>
         </form>

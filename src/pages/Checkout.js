@@ -12,7 +12,7 @@ import {
 } from "../features/cartSlice";
 import Header from "../components/Header";
 import api from "../api/axios";
-import { couponDiscount, buildCouponValidatePayload } from "../utils/coupon";
+import { couponDiscount, buildCouponValidatePayload, loadAppliedCoupon, saveAppliedCoupon, clearAppliedCoupon } from "../utils/coupon";
 import { useValidateCouponMutation } from "../services/engagementApi";
 import { baseApi, errMsg } from "../app/baseApi";
 import {
@@ -66,7 +66,7 @@ export default function Checkout() {
   );
   const [orderData, setOrderData] = useState(null);
   const [paymentData, setPaymentData] = useState(null);
-  const [appliedCoupon, setAppliedCoupon] = useState(null);
+  const [appliedCoupon, setAppliedCoupon] = useState(() => loadAppliedCoupon());
 
   const [shippingAddress, setShippingAddress] = useState({
     street: "",
@@ -218,12 +218,13 @@ export default function Checkout() {
       isGuest && isValidGuestEmail(guestDetails.email)
         ? guestDetails.email.trim().toLowerCase()
         : null;
-    setAppliedCoupon(coupon);
+    setAppliedCoupon(saveAppliedCoupon(coupon));
     setError(null);
   };
 
   const handleRemoveCoupon = () => {
     couponEmailRef.current = null;
+    clearAppliedCoupon();
     setAppliedCoupon(null);
   };
 
@@ -240,15 +241,17 @@ export default function Checkout() {
         if (cancelled) return;
         if (result.success) {
           couponEmailRef.current = email;
-          setAppliedCoupon(result.data);
+          setAppliedCoupon(saveAppliedCoupon(result.data));
         } else {
           couponEmailRef.current = null;
+          clearAppliedCoupon();
           setAppliedCoupon(null);
           setError(`${result.error || "This coupon can't be used with this email."} The coupon has been removed — please review your total.`);
         }
       } catch (err) {
         if (cancelled) return;
         couponEmailRef.current = null;
+        clearAppliedCoupon();
         setAppliedCoupon(null);
         setError(`${err?.data?.error || "This coupon can't be used with this email."} The coupon has been removed — please review your total.`);
       }
@@ -397,6 +400,7 @@ export default function Checkout() {
       console.error("Error details:", error.response?.data || error.message);
       if (error.response?.data?.couponError) {
         // Coupon no longer valid (expired, limit reached, already used…) — drop it so the total shown is what will be charged
+        clearAppliedCoupon();
         setAppliedCoupon(null);
         setError(`${error.response.data.message}. The coupon has been removed — please review your total and pay again.`);
       } else {
@@ -453,6 +457,7 @@ export default function Checkout() {
         guest: verifiedOrder?.guest || verifiedOrder?.guestDetails || guestPayload || null,
       };
       // Clears Redux cart and the persisted guest cart (localStorage).
+      clearAppliedCoupon();
       dispatch(clearCart());
       paymentInFlightRef.current = false;
       if (verifiedOrder) setBackendOrder(verifiedOrder);

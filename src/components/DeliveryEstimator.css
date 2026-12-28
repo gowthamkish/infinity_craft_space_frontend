@@ -74,9 +74,9 @@
   border-right: none;
   border-radius: 8px 0 0 8px;
   font-size: 0.92rem;
-  font-family: "JetBrains Mono", "Courier New", monospace;
-  letter-spacing: 0.06em;
-  background: var(--bg-primary, #FFFDF9);
+  font-family: inherit;
+  letter-spacing: 0.02em;
+  background: #fff;
   color: var(--text-primary, #232420);
   transition: border-color 0.15s;
   outline: none;
@@ -117,7 +117,7 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0 1.1rem;
-  background: var(--btn-brand-grad, linear-gradient(135deg, var(--primary, #c2432b), var(--primary-dark, #b8412a)));
+  background: #c2432b;
   color: #fff;
   border: none;
   border-radius: 0 8px 8px 0;
@@ -134,7 +134,7 @@
 }
 
 .de-check-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.75;
   cursor: not-allowed;
   transform: none;
 }
@@ -304,47 +304,10 @@
 .de-result-custom-note {
   margin: 0.4rem 0 0;
   font-size: 0.8rem;
-  color: #b45309;
+  color: #92400e;
   background: #fef3c7;
   border-radius: 6px;
   padding: 0.3rem 0.5rem;
-}
-
-/* ── Dark mode ───────────────────────────────────────────────── */
-@media (prefers-color-scheme: dark) {
-  .de-input {
-    background: var(--charcoal-800, #2f302b);
-    color: var(--charcoal-50, #f7f4ee);
-    border-color: var(--charcoal-700, #46473f);
-  }
-
-  .de-input:focus { border-color: var(--primary, #c2432b); }
-
-  .de-result {
-    background: linear-gradient(135deg, rgba(46,125,50,0.18) 0%, rgba(46,125,50,0.12) 100%);
-    border-color: rgba(46, 125, 50, 0.35);
-  }
-
-  .de-result-headline,
-  .de-result-dates,
-  .de-result-icon,
-  .de-breakdown li,
-  .de-zone-info { color: var(--success-light, #60ad5e); }
-
-  .de-zone-tag {
-    background: rgba(46, 125, 50, 0.2);
-    border-color: rgba(46, 125, 50, 0.35);
-    color: var(--success-light, #60ad5e);
-  }
-
-  .de-custom-banner {
-    background: linear-gradient(135deg, rgba(245, 158, 11,0.2) 0%, rgba(245, 158, 11,0.12) 100%);
-    border-color: rgba(245, 158, 11, 0.4);
-    color: #fde68a;
-  }
-
-  .de-custom-banner strong { color: #fde68a; }
-  .de-custom-sub { color: #fcd34d; }
 }
 
 /* ── Mobile ──────────────────────────────────────────────────── */

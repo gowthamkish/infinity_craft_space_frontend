@@ -26,3 +26,34 @@ export function buildCouponValidatePayload({ code, cartTotal, guestEmail } = {})
   if (email && GUEST_EMAIL_REGEX.test(email)) payload.guestEmail = email;
   return payload;
 }
+
+/** Applied-coupon persistence (cart -> checkout). Session-scoped: a coupon
+ *  applied on /cart must still price the checkout the shopper proceeds to,
+ *  but should not linger across browser sessions. Only the display/pricing
+ *  fields are kept; the server re-validates at payment. */
+export const APPLIED_COUPON_KEY = "ics_applied_coupon_v1";
+const COUPON_FIELDS = ["code", "discountType", "discountValue", "maxDiscount", "minCartValue"];
+export function sanitizeAppliedCoupon(coupon) {
+  if (!coupon || typeof coupon.code !== "string" || !coupon.code.trim()) return null;
+  const out = {};
+  for (const f of COUPON_FIELDS) if (coupon[f] !== undefined) out[f] = coupon[f];
+  out.code = coupon.code.trim().toUpperCase();
+  return out;
+}
+export function saveAppliedCoupon(coupon, storage = globalThis.sessionStorage) {
+  try {
+    const clean = sanitizeAppliedCoupon(coupon);
+    if (clean) storage?.setItem(APPLIED_COUPON_KEY, JSON.stringify(clean));
+    else storage?.removeItem(APPLIED_COUPON_KEY);
+    return clean;
+  } catch { return sanitizeAppliedCoupon(coupon); }
+}
+export function loadAppliedCoupon(storage = globalThis.sessionStorage) {
+  try {
+    const raw = storage?.getItem(APPLIED_COUPON_KEY);
+    return raw ? sanitizeAppliedCoupon(JSON.parse(raw)) : null;
+  } catch { return null; }
+}
+export function clearAppliedCoupon(storage = globalThis.sessionStorage) {
+  try { storage?.removeItem(APPLIED_COUPON_KEY); } catch { /* noop */ }
+}

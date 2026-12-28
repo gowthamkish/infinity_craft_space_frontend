@@ -526,3 +526,7 @@
   .account-danger .MuiTypography-h6 { font-size: 1.0625rem !important; }
   .account-danger .MuiTypography-body2 { font-size: 0.875rem !important; line-height: 1.55 !important; }
 }
+
+.m-summary__row--discount strong { color: #166534; }
+.m-summary__row--total { font-size: 16px; border-top: 1px solid rgba(0,0,0,.08); padding-top: 10px; }
+.m-summary .ck-coupon { margin: 4px 0; }
