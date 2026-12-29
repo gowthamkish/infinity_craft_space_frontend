@@ -731,7 +731,7 @@ export default function Orders() {
         />
       )}
 
-      <Box sx={{ maxWidth: 1100, mx: "auto", px: { xs: 2, md: 3 }, py: { xs: 3, sm: 4 } }}>
+      <Box className="wp-orders" sx={{ maxWidth: 1100, mx: "auto", px: { xs: 2, md: 3 }, py: { xs: 3, sm: 4 } }}>
         {/* Hero */}
         <Stack sx={{ alignItems: "center", mb: { xs: 3, sm: 4 }, textAlign: "center" }}>
           <Box sx={{ color: "primary.main", mb: 1 }}>
