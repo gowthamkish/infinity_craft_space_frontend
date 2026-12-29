@@ -4,6 +4,10 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { Box, Button, CircularProgress, Typography } from "@mui/material";
 import { googleExchangeLogin } from "../features/authSlice";
 import usePostLogin from "../hooks/usePostLogin";
+import {
+  readGoogleCodeVerifier,
+  clearGoogleCodeVerifier,
+} from "../utils/googleAuth";
 import SEOHead, { SEO_CONFIG } from "../components/SEOHead";
 
 // Landing route for the Android Google flow deep link
@@ -22,6 +26,11 @@ export default function GoogleAuthCallback() {
     if (started.current) return;
     started.current = true;
     const code = params.get("code");
+    // Strip the one-time code from the URL immediately so it cannot leak
+    // via history, screenshots or analytics page_location.
+    try {
+      window.history.replaceState(null, "", window.location.pathname);
+    } catch { /* ignore */ }
     if (!code) {
       setError("Google sign-in expired. Please try again.");
       return;
@@ -35,9 +44,14 @@ export default function GoogleAuthCallback() {
         } catch {
           /* web / already closed */
         }
-        const data = await dispatch(googleExchangeLogin(code)).unwrap();
+        const codeVerifier = await readGoogleCodeVerifier();
+        const data = await dispatch(
+          googleExchangeLogin({ code, codeVerifier }),
+        ).unwrap();
+        await clearGoogleCodeVerifier();
         await finishLogin(data);
       } catch (err) {
+        await clearGoogleCodeVerifier();
         setError(
           typeof err === "string"
             ? err

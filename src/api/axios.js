@@ -1,4 +1,5 @@
 import axios from "axios";
+import { getAccessToken, setAccessToken, clearAccessToken } from "./tokenStore";
 
 // API origin. In production this MUST be set (Vercel env) to the backend
 // origin; when unset we fall back to same-origin relative URLs (which the
@@ -64,7 +65,14 @@ async function ensureCsrfToken() {
 
 // Native app: refresh cookie is unreliable in WebView, so the backend
 // returns the refresh token in the body for Capacitor clients only.
-// Persist it in native Preferences (Keychain/Keystore-backed on device).
+// Persist it in native Preferences. NOTE: Preferences is plain
+// SharedPreferences/UserDefaults, NOT Keychain/Keystore-encrypted.
+// Mitigations in place: cleared on logout (below), android:allowBackup
+// is false so it is excluded from device backups, and the backend
+// rotates + revokes refresh tokens. Moving to a secure-storage plugin
+// is deferred: adding a new native plugin without a device test risks
+// a crash-on-launch (see the push-notifications removal in native.js);
+// do it in a change that can be tested on a real device.
 async function nativeStoreRefreshToken(token) {
   if (!IS_NATIVE_APP || !token) return;
   try {
@@ -72,6 +80,21 @@ async function nativeStoreRefreshToken(token) {
     await Preferences.set({ key: "_refresh_token", value: token });
   } catch { /* ignore */ }
 }
+export async function nativeClearRefreshToken() {
+  if (!IS_NATIVE_APP) return;
+  try {
+    const { Preferences } = await import("@capacitor/preferences");
+    await Preferences.remove({ key: "_refresh_token" });
+  } catch { /* ignore */ }
+}
+
+/** Clear every locally held credential: in-memory access token + native refresh token. */
+export function clearSessionTokens() {
+  clearAccessToken();
+  // Fire-and-forget: logout UI must never block on native storage.
+  nativeClearRefreshToken();
+}
+
 async function nativeReadRefreshToken() {
   if (!IS_NATIVE_APP) return null;
   try {
@@ -95,15 +118,12 @@ const processQueue = (error, token = null) => {
 // Request interceptor — cookies are sent automatically via withCredentials
 api.interceptors.request.use(
   async (config) => {
-    // iOS Safari ITP fallback: send access token as Bearer if available in sessionStorage
-    // (cross-origin httpOnly cookies are blocked by ITP, so Bearer is more reliable)
-    try {
-      const storedToken = sessionStorage.getItem("_access_token");
-      if (storedToken && !config.headers["Authorization"]) {
-        config.headers["Authorization"] = `Bearer ${storedToken}`;
-      }
-    } catch {
-      /* sessionStorage unavailable */
+    // iOS Safari ITP fallback: send the in-memory access token as Bearer
+    // (cross-origin httpOnly cookies are blocked by ITP, so Bearer is more
+    // reliable). Memory-only — never read from web storage (audit item 4).
+    const storedToken = getAccessToken();
+    if (storedToken && !config.headers["Authorization"]) {
+      config.headers["Authorization"] = `Bearer ${storedToken}`;
     }
 
     // Attach CSRF token to all state-changing requests
@@ -131,8 +151,13 @@ api.interceptors.request.use(
 // Response interceptor for handling errors
 api.interceptors.response.use(
   (response) => {
+    // Keep any access token the backend returns in memory only.
+    if (response.data?.accessToken) setAccessToken(response.data.accessToken);
     if (IS_NATIVE_APP && response.data?.refreshToken) {
       nativeStoreRefreshToken(response.data.refreshToken);
+    }
+    if ((response.config?.url || "").includes("/api/auth/logout")) {
+      clearSessionTokens();
     }
     return response;
   },
@@ -205,21 +230,19 @@ api.interceptors.response.use(
         if (refreshRes.data?.refreshToken) {
           await nativeStoreRefreshToken(refreshRes.data.refreshToken);
         }
-        // Update sessionStorage with the new access token for iOS Safari ITP fallback
+        // Keep the new access token in memory only (iOS Safari ITP Bearer fallback).
         if (refreshRes.data?.accessToken) {
-          try {
-            sessionStorage.setItem(
-              "_access_token",
-              refreshRes.data.accessToken,
-            );
-          } catch {
-            /* ignore */
-          }
+          setAccessToken(refreshRes.data.accessToken);
         }
         processQueue(null, null);
         return api(originalRequest);
       } catch (refreshError) {
         processQueue(refreshError, null);
+        // Session truly rejected (not a transient network failure): drop
+        // local credentials so a dead refresh token is not kept around.
+        if ([401, 403].includes(refreshError.response?.status)) {
+          clearSessionTokens();
+        }
 
         // Refresh failed — only redirect to /login for protected data calls,
         // not for profile checks (those are just hydration probes).

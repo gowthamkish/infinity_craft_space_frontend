@@ -1,6 +1,5 @@
 import { useState, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import * as XLSX from "xlsx";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
@@ -91,22 +90,47 @@ function parseCsv(text) {
   return { headers, rows };
 }
 
-/* ── Excel parser (uses SheetJS, reads first sheet) ─────────────── */
-function parseExcel(arrayBuffer) {
-  const wb = XLSX.read(arrayBuffer, { type: "array" });
+/* ── Excel parser (ExcelJS, lazy-loaded; replaces SheetJS `xlsx` 0.18.5
+   which has unpatched high-severity CVEs — audit item 12). Only the
+   modern .xlsx format is supported; legacy .xls must be saved as .xlsx
+   or .csv first. ─────────────────────────────────────────────────── */
+const MAX_IMPORT_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
+const MAX_IMPORT_ROWS = 500;
+
+function cellText(value) {
+  if (value == null) return "";
+  if (value instanceof Date) return value.toISOString().slice(0, 10);
+  if (typeof value === "object") {
+    if (Array.isArray(value.richText)) return value.richText.map((r) => r.text).join("");
+    if (value.text != null) return String(value.text);
+    if (value.result != null) return String(value.result);
+    return "";
+  }
+  return String(value);
+}
+
+async function parseExcel(arrayBuffer) {
+  const { default: ExcelJS } = await import("exceljs");
+  const wb = new ExcelJS.Workbook();
+  await wb.xlsx.load(arrayBuffer);
   // Skip an "Instructions" sheet if present, use the first data sheet
-  const sheetName = wb.SheetNames.find(n => n.toLowerCase() !== "instructions") || wb.SheetNames[0];
-  const ws = wb.Sheets[sheetName];
-  // header:1 → first row is headers; defval:"" fills empty cells
-  const raw = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+  const ws =
+    wb.worksheets.find((w) => w.name.toLowerCase() !== "instructions") ||
+    wb.worksheets[0];
+  if (!ws) return { headers: [], rows: [] };
+
+  const raw = [];
+  ws.eachRow({ includeEmpty: false }, (row) => {
+    // row.values is 1-indexed; slice off the empty first slot
+    raw.push((row.values || []).slice(1).map((v) => cellText(v).trim()));
+  });
   if (raw.length < 2) return { headers: [], rows: [] };
 
-  const headers = raw[0].map(h => String(h).trim());
+  const headers = raw[0].map((h) => String(h).trim());
   const rows = [];
   for (let i = 1; i < raw.length; i++) {
     const cells = raw[i];
-    // skip completely empty rows
-    if (cells.every(c => c === "" || c == null)) continue;
+    if (cells.every((c) => c === "")) continue;
     const obj = {};
     headers.forEach((h, idx) => { obj[h] = String(cells[idx] ?? "").trim(); });
     rows.push(obj);
@@ -141,14 +165,20 @@ export default function BulkImport() {
   /* ── parse file (CSV or Excel) ───────────────────────────────── */
   const handleFile = useCallback((file) => {
     if (!file) return;
-    const isExcel = /\.(xlsx|xls)$/i.test(file.name);
+    const isExcel = /\.xlsx$/i.test(file.name);
     const isCsv   = /\.csv$/i.test(file.name);
     if (!isExcel && !isCsv) {
-      setFileError("Please upload a .csv, .xlsx, or .xls file"); return;
+      setFileError("Please upload a .csv or .xlsx file (legacy .xls is no longer supported — save it as .xlsx or .csv first)"); return;
+    }
+    if (file.size > MAX_IMPORT_FILE_BYTES) {
+      setFileError("File is too large — maximum 5 MB per import"); return;
     }
     setFileError("");
 
     const processRows = ({ headers: h, rows }) => {
+      if (rows.length > MAX_IMPORT_ROWS) {
+        setFileError(`Too many rows — maximum ${MAX_IMPORT_ROWS} products per import`); return;
+      }
       const missing = REQUIRED_COLS.filter(c => !h.includes(c));
       if (missing.length) {
         setFileError(`File is missing required columns: ${missing.join(", ")}`); return;
@@ -166,9 +196,9 @@ export default function BulkImport() {
 
     const reader = new FileReader();
     if (isExcel) {
-      reader.onload = (e) => {
+      reader.onload = async (e) => {
         try {
-          processRows(parseExcel(e.target.result));
+          processRows(await parseExcel(e.target.result));
         } catch (err) {
           setFileError("Could not read Excel file: " + err.message);
         }
@@ -215,23 +245,35 @@ export default function BulkImport() {
     }
   };
 
-  // Generated client-side with SheetJS — there is no static .xlsx in /public,
-  // and linking to a missing file makes the SPA fallback serve index.html.
-  const downloadExcelTemplate = () => {
-    const wb = XLSX.utils.book_new();
-
-    const products = XLSX.utils.aoa_to_sheet([ALL_COLS, SAMPLE_ROW]);
-    products["!cols"] = ALL_COLS.map((c) => ({ wch: Math.max(14, c.length + 2) }));
-    XLSX.utils.book_append_sheet(wb, products, "Products");
-
-    const instructions = XLSX.utils.aoa_to_sheet([
-      ["Column", "Required", "Notes"],
-      ...ALL_COLS.map((c) => [c, REQUIRED_COLS.includes(c) ? "Yes" : "No", COL_NOTES[c] || ""]),
-    ]);
-    instructions["!cols"] = [{ wch: 20 }, { wch: 10 }, { wch: 60 }];
-    XLSX.utils.book_append_sheet(wb, instructions, "Instructions");
-
-    XLSX.writeFile(wb, "products_template.xlsx");
+  // Generated client-side with ExcelJS (lazy-loaded) — there is no static
+  // .xlsx in /public, and linking to a missing file makes the SPA
+  // fallback serve index.html.
+  const downloadExcelTemplate = async () => {
+    try {
+      const { default: ExcelJS } = await import("exceljs");
+      const wb = new ExcelJS.Workbook();
+      const products = wb.addWorksheet("Products");
+      products.addRow(ALL_COLS);
+      products.addRow(SAMPLE_ROW);
+      products.columns = ALL_COLS.map((c) => ({ width: Math.max(14, c.length + 2) }));
+      const instructions = wb.addWorksheet("Instructions");
+      instructions.addRow(["Column", "Required", "Notes"]);
+      ALL_COLS.forEach((c) =>
+        instructions.addRow([c, REQUIRED_COLS.includes(c) ? "Yes" : "No", COL_NOTES[c] || ""]),
+      );
+      instructions.columns = [{ width: 20 }, { width: 10 }, { width: 60 }];
+      const buffer = await wb.xlsx.writeBuffer();
+      const url = URL.createObjectURL(
+        new Blob([buffer], {
+          type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        }),
+      );
+      const a = document.createElement("a");
+      a.href = url; a.download = "products_template.xlsx"; a.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      setFileError("Could not generate the Excel template — please use the CSV template.");
+    }
   };
 
   const reset = () => { setCsvRows([]); setHeaders([]); setRowErrors({}); setResult(null); setFileError(""); setStep("upload"); };
@@ -290,7 +332,7 @@ export default function BulkImport() {
                       "Fill in your products (images can be added later via Edit Product)",
                       "Use semicolons (;) to separate multiple tags and SEO keywords",
                       "Required columns: name, category, price",
-                      "Upload the completed .xlsx, .xls, or .csv file",
+                      "Upload the completed .xlsx or .csv file (max 5 MB)",
                     ].map((t, i) => (
                       <Typography key={i} component="li" sx={{ fontSize: "0.825rem", color: "#374151" }}>{t}</Typography>
                     ))}
@@ -326,13 +368,13 @@ export default function BulkImport() {
                   transition: "all 0.2s",
                   "&:hover": { borderColor: P, bgcolor: `${P}05` },
                 }}>
-                <input ref={fileRef} type="file" accept=".csv,.xlsx,.xls" onChange={onFileChange} style={{ display: "none" }} />
+                <input ref={fileRef} type="file" accept=".csv,.xlsx" onChange={onFileChange} style={{ display: "none" }} />
                 <FiUploadCloud size={36} style={{ color: dragOver ? P : "#94a3b8", marginBottom: 12 }} />
                 <Typography sx={{ fontWeight: 600, color: "#0f172a", mb: 0.5 }}>
                   Drop your CSV file here, or click to browse
                 </Typography>
                 <Typography sx={{ fontSize: "0.8rem", color: "#6b7280" }}>
-                  .xlsx · .xls · .csv · Maximum 500 products per import
+                  .xlsx · .csv · Maximum 500 products / 5 MB per import
                 </Typography>
               </Box>
               {fileError && (

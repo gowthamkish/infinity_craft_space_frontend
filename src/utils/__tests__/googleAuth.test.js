@@ -2,6 +2,9 @@ import { describe, it, expect } from "vitest";
 import {
   parseGoogleAuthDeepLink,
   googleCallbackRoute,
+  generateCodeVerifier,
+  codeChallengeFor,
+  base64UrlEncode,
 } from "../googleAuth";
 
 describe("parseGoogleAuthDeepLink", () => {
@@ -35,5 +38,25 @@ describe("parseGoogleAuthDeepLink", () => {
       "/login?googleError=nope",
     );
     expect(googleCallbackRoute(null)).toBeNull();
+  });
+});
+
+describe("Google deep-link PKCE binding", () => {
+  it("base64url-encodes without padding or unsafe chars", () => {
+    expect(base64UrlEncode(new Uint8Array([251, 255, 254]))).toBe("-__-");
+  });
+
+  it("generates a 43-char verifier from 32 random bytes", () => {
+    const v = generateCodeVerifier(new Uint8Array(32).fill(7));
+    expect(v).toHaveLength(43);
+    expect(v).toMatch(/^[A-Za-z0-9_-]+$/);
+  });
+
+  it("challenge is the base64url SHA-256 of the verifier (RFC 7636 vector)", async () => {
+    // RFC 7636 appendix B test vector
+    const challenge = await codeChallengeFor(
+      "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+    );
+    expect(challenge).toBe("E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM");
   });
 });

@@ -10,10 +10,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      id="brand-font"
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
       media="print"
-      onload="this.media='all'"
     />
     <noscript>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" />
@@ -21,36 +21,9 @@
 
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
 
-    <!-- Hero collage: pick 4 random images from a curated set synchronously, and preload
-         the first one, so the LCP image starts downloading before any JS bundle or API call. -->
-    <script>
-      (function () {
-        if (location.pathname !== "/") return; // hero only exists on the home page
-        var base = "https://res.cloudinary.com/dr6wxx5gi/image/upload/f_auto,q_auto,w_520,c_limit/infinity_craft_products/";
-        var pool = [
-          ["Pearl Hairband", "product_1794923974688_0.jpg"],
-          ["Lotus Jadabilla", "product_1794923721130_0.png"],
-          ["Mullai Kemp Jadabilla", "product_1794923498120_0.jpg"],
-          ["Two Layer Kemp Jadabilla", "product_1794923050526_0.png"],
-          ["Heart Keychain", "product_1794922353387_0.png"],
-          ["Sunflower Keychain", "product_1794922203696_0.png"],
-          ["Wedding Reception Hoop", "product_1794032416337_0.png"],
-          ["Mom Embroidered Hoop", "product_1787067230489_0.png"],
-          ["Golden Potli Combo", "product_1794917142029_0.png"]
-        ];
-        // Fisher–Yates shuffle, keep 4
-        for (var i = pool.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
-        }
-        var picks = pool.slice(0, 4).map(function (x) { return { name: x[0], src: base + x[1] }; });
-        window.__HERO__ = picks;
-        // Only the first tile is above the fold on mobile; preload just that one
-        var l = document.createElement("link");
-        l.rel = "preload"; l.as = "image"; l.href = picks[0].src; l.fetchPriority = "high";
-        document.head.appendChild(l);
-      })();
-    </script>
+    <!-- Hero preload + font flip + GA stub: external file so CSP needs no
+         script-src 'unsafe-inline'. -->
+    <script src="/head-bootstrap.js"></script>
 
     <!-- Preconnect to external domains for faster loading -->
     <link
@@ -92,21 +65,6 @@
     <meta name="application-name" content="Infinity Craft" />
 
     <title data-rh="true">Infinity Craft Space — Handmade & Customisable Gifts</title>
-
-    <!-- Defer non-critical scripts to improve page load performance -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-GXBTKCX0Y6"
-    ></script>
-
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-GXBTKCX0Y6");
-    </script>
 
     <!-- JSON-LD Structured Data for Organization -->
     <script type="application/ld+json">

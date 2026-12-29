@@ -218,7 +218,6 @@ export const ShippingStep = ({
   registerStickyAction,
 }) => {
   const phoneInputRef = useRef(null);
-  const itiRef = useRef(null);
   const [localError, setLocalError] = useState(null);
   const [pincodeLoading, setPincodeLoading] = useState(false);
   const [pincodeAutoFilled, setPincodeAutoFilled] = useState(false);
@@ -305,84 +304,29 @@ export const ShippingStep = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shippingAddress.zipCode]);
 
-  useEffect(() => {
-    const input = phoneInputRef.current;
-    if (!input) return;
-    const CSS_HREF = "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.css";
-    const SCRIPT_SRC = "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js";
-    const UTILS_SRC = "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/utils.js";
-
-    if (!document.querySelector(`link[href='${CSS_HREF}']`)) {
-      const link = document.createElement("link");
-      link.rel = "stylesheet"; link.href = CSS_HREF;
-      document.head.appendChild(link);
-    }
-
-    const ensureScript = () => new Promise((resolve, reject) => {
-      if (window.intlTelInput) return resolve();
-      const existing = document.querySelector(`script[src='${SCRIPT_SRC}']`);
-      if (existing) { existing.addEventListener("load", resolve); existing.addEventListener("error", reject); return; }
-      const script = document.createElement("script");
-      script.src = SCRIPT_SRC; script.async = true;
-      script.onload = resolve; script.onerror = reject;
-      document.body.appendChild(script);
-    });
-
-    let mounted = true;
-
-    // Keep the phone number in form state whether or not the intl-tel-input script loads
-    // (it comes from a CDN — if that is blocked or slow the field must still work).
-    const handleChange = () => {
-      setShippingAddress((prev) => ({ ...prev, phone: input.value, country: "India", countryCode: "+91" }));
-    };
-    input.addEventListener("change", handleChange);
-    input.addEventListener("blur", handleChange);
-    input.addEventListener("keyup", handleChange);
-    input.addEventListener("input", handleChange);
-    input.__iti_handle_change = handleChange;
-
-    ensureScript().then(() => {
-      if (!mounted) return;
-      const iti = window.intlTelInput(input, {
-        initialCountry: "in",
-        separateDialCode: true,
-        utilsScript: UTILS_SRC,
-        onlyCountries: ["in"],
-        preferredCountries: ["in"],
-      });
-      itiRef.current = iti;
-
-      const flagContainer = input.parentElement?.querySelector(".iti__flag-container");
-      const countryListBtn = input.parentElement?.querySelector(".iti__selected-flag");
-      if (flagContainer) { flagContainer.style.cursor = "not-allowed"; flagContainer.onclick = (e) => { e.preventDefault(); e.stopPropagation(); }; }
-      if (countryListBtn) { countryListBtn.style.pointerEvents = "none"; countryListBtn.style.cursor = "not-allowed"; }
-
-      if (shippingAddress?.phone) {
-        let phoneValue = shippingAddress.phone.toString().trim();
-        if (phoneValue.startsWith("+91")) phoneValue = phoneValue.substring(3);
-        input.value = phoneValue;
-      }
-    }).catch(() => {});
-
-    return () => {
-      mounted = false;
-      const hc = input.__iti_handle_change;
-      if (hc) { input.removeEventListener("change", hc); input.removeEventListener("blur", hc); input.removeEventListener("keyup", hc); input.removeEventListener("input", hc); delete input.__iti_handle_change; }
-      if (itiRef.current) { try { itiRef.current.destroy(); } catch (e) {} }
-      itiRef.current = null;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shippingAddress.country, setShippingAddress, isGuest]);
-
-  const validatePhone = () => {
-    const input = phoneInputRef.current;
-    if (!input || !input.value) return false;
-    const ph = input.value.toString().trim();
-    // Tolerates +91/spaces (autofill) as well as the bare 10 digits iti shows
-    const fallback = normalizeGuestPhone(ph) !== null;
-    if (itiRef.current) { try { return itiRef.current.isValidNumber() || fallback; } catch { return fallback; } }
-    return fallback;
+  // Phone field is a plain local input with a fixed +91 prefix (delivery is
+  // India-only). It used to load a third-party phone-input script/CSS from
+  // a CDN on the checkout page with no SRI — an external script on the
+  // payment path (audit item 10). No external dependency now; validation
+  // is the same normalizeGuestPhone check guests already used.
+  const phoneDigits = (() => {
+    let d = String(shippingAddress.phone || "").replace(/\D/g, "");
+    if (d.length === 12 && d.startsWith("91")) d = d.slice(2);
+    else if (d.length === 11 && d.startsWith("0")) d = d.slice(1);
+    return d.slice(0, 10);
+  })();
+  const handlePhoneChange = (e) => {
+    const digits = e.target.value.replace(/\D/g, "").slice(0, 10);
+    setShippingAddress((prev) => ({
+      ...prev,
+      phone: digits,
+      country: "India",
+      countryCode: "+91",
+    }));
   };
+
+  const validatePhone = () =>
+    normalizeGuestPhone(shippingAddress.phone || "") !== null;
 
   const handleSubmit = async (e) => {
     if (e) { e.preventDefault(); e.stopPropagation(); }
@@ -423,22 +367,27 @@ export const ShippingStep = ({
   const phoneField = (
     <div className="ck-field">
       <label className="ck-label" htmlFor="co-phone">Phone number <small>(India · 10 digits)</small></label>
-      <input
-        ref={phoneInputRef}
-        id="co-phone"
-        className={`ck-input ${showGuestError("phone") ? "is-error" : ""}`}
-        type="tel"
-        name="phone"
-        form="ck-shipping-form"
-        defaultValue={shippingAddress.phone}
-        placeholder="9876543210"
-        required
-        autoComplete="tel"
-        inputMode="tel"
-        aria-invalid={!!showGuestError("phone")}
-        aria-describedby={showGuestError("phone") ? "co-phone-error" : undefined}
-        onBlur={() => isGuest && setGuestTouched((t) => ({ ...t, phone: true }))}
-      />
+      <div className={`ck-phone ${showGuestError("phone") ? "is-error" : ""}`}>
+        <span className="ck-phone-prefix" aria-hidden="true">🇮🇳 +91</span>
+        <input
+          ref={phoneInputRef}
+          id="co-phone"
+          className="ck-phone-input"
+          type="tel"
+          name="phone"
+          form="ck-shipping-form"
+          value={phoneDigits}
+          onChange={handlePhoneChange}
+          placeholder="9876543210"
+          required
+          autoComplete="tel-national"
+          inputMode="tel"
+          maxLength={10}
+          aria-invalid={!!showGuestError("phone")}
+          aria-describedby={showGuestError("phone") ? "co-phone-error" : undefined}
+          onBlur={() => isGuest && setGuestTouched((t) => ({ ...t, phone: true }))}
+        />
+      </div>
       {showGuestError("phone") && (
         <span className="ck-help ck-help--err" id="co-phone-error" role="alert">{guestErrors.phone}</span>
       )}
