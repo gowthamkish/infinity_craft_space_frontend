@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
-import { logout } from "../../features/authSlice";
-import { clearCart, syncCartToBackend } from "../../features/cartSlice";
-import api from "../../api/axios";
+import { Link, NavLink } from "react-router-dom";
+import { useSelector } from "react-redux";
+import useLogout from "../../hooks/useLogout";
+import { ADMIN_NAV_ITEMS } from "./adminNav";
 import Box from "@mui/material/Box";
 import List from "@mui/material/List";
 import ListItemButton from "@mui/material/ListItemButton";
@@ -15,80 +14,35 @@ import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import Avatar from "@mui/material/Avatar";
 import {
-  FiGrid,
-  FiPackage,
-  FiPlusSquare,
-  FiShoppingBag,
-  FiUsers,
-  FiTag,
-  FiBarChart2,
-  FiBell,
-  FiShield,
   FiChevronLeft,
   FiChevronRight,
   FiLogOut,
-  FiUploadCloud,
-  FiBookOpen,
-  FiInstagram,
-  FiSearch,
-  FiTrendingUp,
+  FiX,
+  FiHome,
 } from "react-icons/fi";
 
 const PRIMARY = "#c2432b";
 const PRIMARY_ALPHA = "rgba(210, 78, 51,0.12)";
 
-const NAV_ITEMS = [
-  {
-    section: "Overview",
-    links: [
-      { label: "Dashboard",   icon: FiGrid,        to: "/admin/dashboard" },
-      { label: "Analytics",   icon: FiBarChart2,    to: "/admin/analytics"  },
-    ],
-  },
-  {
-    section: "Catalog",
-    links: [
-      { label: "Products",    icon: FiPackage,     to: "/admin/products"    },
-      { label: "Add Product", icon: FiPlusSquare,   to: "/admin/addProduct"  },
-      { label: "Bulk Import", icon: FiUploadCloud,  to: "/admin/bulkImport"  },
-      { label: "Categories",  icon: FiTag,          to: "/admin/categories"  },
-    ],
-  },
-  {
-    section: "Commerce",
-    links: [
-      { label: "Orders",        icon: FiShoppingBag, to: "/admin/orders"       },
-      { label: "Users",         icon: FiUsers,       to: "/admin/users"        },
-      { label: "Notifications", icon: FiBell,        to: "/admin/notifications"},
-      { label: "Moderation",    icon: FiShield,      to: "/admin/moderation"   },
-      { label: "Blog",          icon: FiBookOpen,    to: "/admin/blog"         },
-      { label: "Instagram",     icon: FiInstagram,   to: "/admin/instagram"    },
-      { label: "SEO Health",    icon: FiSearch,      to: "/admin/seo"          },
-      { label: "Marketing",     icon: FiTrendingUp,  to: "/admin/marketing"    },
-    ],
-  },
-];
 
-export default function AdminSidebar() {
-  const [collapsed, setCollapsed] = useState(false);
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
+/**
+ * Desktop: fixed sidebar (variant="sidebar", collapsible).
+ * Mobile/tablet (<900px, where AdminLayout hides the sidebar): the same
+ * nav + user/logout footer rendered inside a drawer (variant="drawer")
+ * so every admin section, back-to-store and logout stay reachable.
+ */
+export default function AdminSidebar({ variant = "sidebar", onNavigate, onClose } = {}) {
+  const isDrawer = variant === "drawer";
+  const [collapsedState, setCollapsed] = useState(false);
+  const collapsed = isDrawer ? false : collapsedState;
   const user = useSelector((state) => state.auth.user);
-
-  const handleLogout = async () => {
-    try { await dispatch(syncCartToBackend()); } catch { /* ignore */ }
-    try { await api.post("/api/auth/logout"); } catch { /* proceed */ }
-    dispatch(logout()); // also wipes the RTK Query cache (store listener)
-    dispatch(clearCart());
-    localStorage.removeItem("redirectAfterLogin");
-    navigate("/login");
-  };
+  const handleLogout = useLogout();
 
   const initials = user?.name
     ? user.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
     : "A";
 
-  const sidebarWidth = collapsed ? 64 : 240;
+  const sidebarWidth = isDrawer ? "100%" : collapsed ? 64 : 240;
 
   return (
     <Box
@@ -147,22 +101,23 @@ export default function AdminSidebar() {
         )}
         <IconButton
           size="small"
-          onClick={() => setCollapsed((c) => !c)}
+          onClick={isDrawer ? onClose : () => setCollapsed((c) => !c)}
           sx={{
             ml: collapsed ? 0 : 0.5,
             color: "#57534e",
             flexShrink: 0,
             "&:hover": { bgcolor: PRIMARY_ALPHA, color: PRIMARY },
+            ...(isDrawer ? { minWidth: 44, minHeight: 44 } : {}),
           }}
-          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-label={isDrawer ? "Close admin menu" : collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
-          {collapsed ? <FiChevronRight size={16} /> : <FiChevronLeft size={16} />}
+          {isDrawer ? <FiX size={20} /> : collapsed ? <FiChevronRight size={16} /> : <FiChevronLeft size={16} />}
         </IconButton>
       </Box>
 
       {/* Nav groups */}
       <Box sx={{ flex: 1, overflowY: "auto", overflowX: "hidden", py: 1, scrollbarWidth: "none", "&::-webkit-scrollbar": { display: "none" } }}>
-        {NAV_ITEMS.map(({ section, links }) => (
+        {ADMIN_NAV_ITEMS.map(({ section, links }) => (
           <Box key={section} sx={{ mb: 0.5 }}>
             {!collapsed && (
               <Typography
@@ -188,6 +143,7 @@ export default function AdminSidebar() {
                 <NavLink
                   key={to}
                   to={to}
+                  onClick={onNavigate}
                   end={to === "/admin/dashboard"}
                   style={{ textDecoration: "none" }}
                 >
@@ -207,7 +163,7 @@ export default function AdminSidebar() {
                             color: PRIMARY,
                           },
                           transition: "background 150ms ease, color 150ms ease",
-                          minHeight: 40,
+                          minHeight: isDrawer ? 48 : 40,
                         }}
                       >
                         <ListItemIcon
@@ -239,6 +195,37 @@ export default function AdminSidebar() {
           </Box>
         ))}
       </Box>
+
+      {isDrawer && (
+        <Box sx={{ px: 2, pb: 1.5, display: "flex", flexDirection: "column", gap: 1 }}>
+          <Box
+            component={Link}
+            to="/"
+            onClick={onNavigate}
+            sx={{
+              display: "flex", alignItems: "center", justifyContent: "center", gap: 1,
+              minHeight: 48, borderRadius: "12px", textDecoration: "none",
+              border: "1px solid #EAD9C2", bgcolor: "#FAF3E7", color: "#3B2416",
+              fontSize: "0.875rem", fontWeight: 600,
+            }}
+          >
+            <FiHome size={16} /> Back to store
+          </Box>
+          <Box
+            component="button"
+            type="button"
+            onClick={handleLogout}
+            sx={{
+              display: "flex", alignItems: "center", justifyContent: "center", gap: 1,
+              minHeight: 48, borderRadius: "12px", cursor: "pointer",
+              border: "1px solid rgba(194,67,43,0.45)", bgcolor: "#FFFDF8", color: "#9E3319",
+              fontSize: "0.875rem", fontWeight: 700, fontFamily: "inherit",
+            }}
+          >
+            <FiLogOut size={16} /> Logout
+          </Box>
+        </Box>
+      )}
 
       {/* User info + logout */}
       <Divider sx={{ borderColor: "#e7e5e4" }} />
@@ -281,6 +268,7 @@ export default function AdminSidebar() {
             sx={{
               color: "#a8a29e",
               flexShrink: 0,
+              ...(isDrawer ? { minWidth: 44, minHeight: 44 } : {}),
               "&:hover": { bgcolor: "rgba(220,38,38,0.08)", color: "#dc2626" },
             }}
             aria-label="Logout"
