@@ -157,7 +157,12 @@
 .ck-ship-bar-note { display: block; margin-top: 7px; font-size: .74rem; color: #4d7c5f; }
 @media (prefers-reduced-motion: reduce) { .ck-ship-bar-fill { transition: none; } }
 .ck-help--err { color: #c0392b; font-weight: 600; }
-.ck .iti { width: 100%; display: block; }
+.ck-phone { display: flex; align-items: stretch; width: 100%; height: 52px; border: 1px solid var(--ics-border-strong); border-radius: 12px; background: #fff; overflow: hidden; transition: border-color .2s ease, box-shadow .2s ease; }
+.ck-phone:focus-within { border-color: var(--ics-maroon); box-shadow: 0 0 0 4px rgba(155, 44, 61,.14); }
+.ck-phone.is-error { border-color: #c0392b; }
+.ck-phone-prefix { display: flex; align-items: center; padding: 0 12px; background: var(--ics-bg); color: var(--ics-text-2); font-size: .95rem; font-weight: 600; white-space: nowrap; border-right: 1px solid var(--ics-border-strong); }
+.ck-phone-input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 0 16px; background: transparent; color: var(--ics-text); font: inherit; font-size: 1rem; }
+.ck-phone-input::placeholder { color: var(--ics-text-3); }
 .ck-chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .ck-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--ics-border-strong); background: #fff; color: var(--ics-text-2); font-size: .95rem; font-weight: 500; transition: all .2s ease; }
 .ck-chip:hover { border-color: var(--ics-maroon); color: var(--ics-maroon-deep); }

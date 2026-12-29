@@ -9,6 +9,7 @@
 import { useState, useCallback, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import api from "../../api/axios";
+import { getAccessToken } from "../../api/tokenStore";
 import { v4 as uuid } from "uuid";
 import { fetchUserCart } from "../cartSlice";
 
@@ -39,12 +40,8 @@ async function ensureCsrf() {
 // The login lives in an httpOnly cookie, but browsers that block cross-site cookies (iOS Safari, some
 // privacy settings) never send it — the rest of the site falls back to a Bearer header, so chat must too.
 function getBearerHeader() {
-  try {
-    const t = sessionStorage.getItem("_access_token");
-    return t ? { Authorization: `Bearer ${t}` } : {};
-  } catch {
-    return {};
-  }
+  const t = getAccessToken(); // memory-only token (never web storage)
+  return t ? { Authorization: `Bearer ${t}` } : {};
 }
 
 // The access token lasts 2 hours. The shared API client renews it on a 401, but chat uses a plain fetch and would

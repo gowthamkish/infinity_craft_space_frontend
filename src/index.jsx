@@ -15,7 +15,11 @@ window.addEventListener("vite:preloadError", (event) => {
   reloadOnceForChunkError();
 });
 
-// Restore session from httpOnly cookie — no localStorage needed.
+// Restore session: the access token is memory-only, so on reload this
+// profile call goes out with just the httpOnly cookies; if the access
+// cookie has expired the axios interceptor exchanges the refresh cookie
+// (or, in the app, the native-stored refresh token) for a fresh access
+// token and retries — no token is ever read from web storage.
 // On mobile (iOS Safari ITP), cookies may not be immediately available after login.
 // Retry once after a short delay if the first attempt fails.
 store.dispatch(fetchCurrentUser()).then((result) => {

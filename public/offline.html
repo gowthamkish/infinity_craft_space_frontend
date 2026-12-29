@@ -22,7 +22,9 @@
       img { width: 96px; height: 96px; border-radius: 20px; margin-bottom: 20px; }
       h1 { font-size: 1.35rem; margin: 0 0 8px; color: #8B1A4A; }
       p { margin: 0 0 24px; color: #6b5a50; line-height: 1.5; }
-      button {
+      .retry {
+        display: inline-block;
+        text-decoration: none;
         background: #8B1A4A;
         color: #fff;
         border: 0;
@@ -39,7 +41,7 @@
       <img src="/icons/icon-192.png" alt="Infinity Craft Space" />
       <h1>You're offline</h1>
       <p>Check your internet connection and try again.</p>
-      <button onclick="location.reload()">Try again</button>
+      <a class="retry" href="/">Try again</a>
     </main>
   </body>
 </html>

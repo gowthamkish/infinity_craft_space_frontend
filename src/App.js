@@ -4,7 +4,7 @@ import "./styles/buttons.css";
 import "./styles/premiumMobile.css";
 import "./styles/mobileTypography.css";
 import "./styles/warmPremium.css";
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { ThemeProvider, CssBaseline } from "@mui/material";
 import muiTheme from "./theme/muiTheme";
 import {
@@ -33,6 +33,18 @@ import {
   useAckStatusUpdatesMutation,
 } from "./services/ordersApi";
 import { Analytics } from "@vercel/analytics/react";
+import { trackPageView, isSensitivePath, stripUrlQuery } from "./utils/analytics";
+
+// Manual GA page views (automatic collection is off in head-bootstrap.js):
+// query strings are stripped and admin/checkout/auth routes are suppressed
+// inside trackPageView.
+function AnalyticsPageViews() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    trackPageView(pathname, document.title);
+  }, [pathname]);
+  return null;
+}
 
 // Lazy-load everything that is NOT needed to render the first visible frame.
 // Each of these defers JS parse cost until after the page is interactive.
@@ -355,11 +367,22 @@ function App() {
   return (
     <ThemeProvider theme={muiTheme}>
       <CssBaseline enableColorScheme={false} />
-      <Analytics />
+      <Analytics
+        beforeSend={(event) => {
+          try {
+            const path = new URL(event.url).pathname;
+            if (isSensitivePath(path)) return null;
+            return { ...event, url: stripUrlQuery(event.url) };
+          } catch {
+            return event;
+          }
+        }}
+      />
       <div className="App">
         <ErrorBoundary>
           <HelmetProvider>
             <Router>
+              <AnalyticsPageViews />
               <SkipToContent />
               <NativeBridge />
               <ScrollToTop />

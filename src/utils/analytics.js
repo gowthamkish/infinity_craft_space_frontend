@@ -1,55 +1,82 @@
 /**
  * Analytics Service for E-commerce Tracking
  *
- * Implements Google Analytics 4 (GA4) Enhanced E-commerce events:
- * - Add to Cart
- * - Remove from Cart
- * - View Cart
- * - Begin Checkout
- * - Add Shipping Info
- * - Add Payment Info
- * - Purchase (Revenue Tracking)
+ * Implements Google Analytics 4 (GA4) Enhanced E-commerce events.
  *
- * Also supports Facebook Pixel if configured.
+ * Privacy guards (security audit 2026-12-29, item 10):
+ * - GA script is injected lazily on the first non-sensitive page view;
+ *   it never loads on admin / checkout / auth-callback routes.
+ * - Page views are suppressed entirely on those sensitive routes.
+ * - Every event carries page_location/page_path with the query string
+ *   and hash stripped, so auth codes, order ids and search terms in the
+ *   URL never reach GA. (Deliberate e-commerce events such as purchase
+ *   still fire from checkout with that stripped location; they contain
+ *   no URL query data.)
  */
 
-// Check if gtag is available
+export const GA_MEASUREMENT_ID = "G-GXBTKCX0Y6";
+
+const SENSITIVE_PREFIXES = ["/admin", "/checkout", "/auth/"];
+
+export function isSensitivePath(pathname = "") {
+  const path = String(pathname).split(/[?#]/)[0];
+  return SENSITIVE_PREFIXES.some((prefix) => {
+    const base = prefix.replace(/\/$/, "");
+    return path === base || path.startsWith(`${base}/`);
+  });
+}
+
+/** Origin + pathname only — never query string or hash. */
+export function stripUrlQuery(url) {
+  try {
+    const u = new URL(url, "https://infinitycraftspace.com");
+    return `${u.origin}${u.pathname}`;
+  } catch {
+    return String(url || "").split(/[?#]/)[0];
+  }
+}
+
+const currentPath = () =>
+  typeof window !== "undefined" ? window.location.pathname : "";
+
+let gaScriptInjected = false;
+function ensureGtagScript() {
+  if (gaScriptInjected || typeof document === "undefined") return;
+  if (isSensitivePath(currentPath())) return; // never load GA on sensitive routes
+  gaScriptInjected = true;
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+  document.head.appendChild(script);
+}
+
 const isGtagAvailable = () =>
   typeof window !== "undefined" && typeof window.gtag === "function";
 
-// Check if Facebook Pixel is available
 const isFbqAvailable = () =>
   typeof window !== "undefined" && typeof window.fbq === "function";
 
-/**
- * Send event to Google Analytics
- */
 const sendGAEvent = (eventName, params = {}) => {
-  if (!isGtagAvailable()) {
-    console.warn("Google Analytics not available");
-    return;
-  }
-
+  if (!isGtagAvailable()) return;
+  if (eventName === "page_view" && isSensitivePath(currentPath())) return;
+  ensureGtagScript();
   try {
-    window.gtag("event", eventName, params);
-    if (process.env.NODE_ENV === "development") {
-      console.log(`📊 GA Event: ${eventName}`, params);
-    }
-  } catch (error) {
-    console.error("Analytics error:", error);
+    window.gtag("event", eventName, {
+      ...params,
+      page_location: stripUrlQuery(window.location.href),
+      page_path: currentPath(),
+    });
+  } catch {
+    /* analytics must never break the store */
   }
 };
 
-/**
- * Send event to Facebook Pixel
- */
 const sendFBEvent = (eventName, params = {}) => {
-  if (!isFbqAvailable()) return;
-
+  if (!isFbqAvailable() || isSensitivePath(currentPath())) return;
   try {
     window.fbq("track", eventName, params);
-  } catch (error) {
-    console.error("FB Pixel error:", error);
+  } catch {
+    /* ignore */
   }
 };
 
@@ -359,8 +386,10 @@ export const trackLogin = (method = "email") => {
  * Track page view
  */
 export const trackPageView = (pagePath, pageTitle) => {
+  const path = String(pagePath || currentPath()).split(/[?#]/)[0];
+  if (isSensitivePath(path)) return;
   sendGAEvent("page_view", {
-    page_path: pagePath,
+    page_path: path,
     page_title: pageTitle,
   });
 };

@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import api from "../api/axios";
+import api, { clearSessionTokens } from "../api/axios";
+import { setAccessToken } from "../api/tokenStore";
 
 export const loginUser = createAsyncThunk(
   "auth/login",
@@ -43,9 +44,17 @@ export const googleLogin = createAsyncThunk(
 // Google sign-in (Android app): one-time code from the deep link.
 export const googleExchangeLogin = createAsyncThunk(
   "auth/googleExchange",
-  async (code, { rejectWithValue }) => {
+  async (arg, { rejectWithValue }) => {
+    // { code, codeVerifier } — the verifier proves this device started the
+    // flow (its SHA-256 challenge was sent to /google/start). A bare string
+    // is still accepted for older callers.
+    const { code, codeVerifier } =
+      typeof arg === "string" ? { code: arg } : arg || {};
     try {
-      const res = await api.post("/api/auth/google/exchange", { code });
+      const res = await api.post("/api/auth/google/exchange", {
+        code,
+        ...(codeVerifier ? { code_verifier: codeVerifier } : {}),
+      });
       return res.data;
     } catch (error) {
       return rejectWithValue(
@@ -106,8 +115,9 @@ const authSlice = createSlice({
     logout: (state) => {
       state.user = null;
       state.error = null;
-      try { sessionStorage.removeItem("_access_token"); } catch { /* ignore */ }
-      // Token cookies are cleared by the backend /api/auth/logout endpoint
+      // Memory access token + native refresh token cleared locally;
+      // token cookies are cleared by the backend /api/auth/logout endpoint.
+      clearSessionTokens();
     },
     autoLogout: (state, action) => {
       console.log(
@@ -116,7 +126,7 @@ const authSlice = createSlice({
       );
       state.user = null;
       state.error = null;
-      try { sessionStorage.removeItem("_access_token"); } catch { /* ignore */ }
+      clearSessionTokens();
     },
     clearError: (state) => {
       state.error = null;
@@ -134,10 +144,8 @@ const authSlice = createSlice({
         state.user = u._id ? u : { ...u, _id: u.id };
         state.loading = false;
         state.error = null;
-        // Also store in sessionStorage for iOS Safari ITP fallback (Bearer header)
-        if (action.payload.accessToken) {
-          try { sessionStorage.setItem("_access_token", action.payload.accessToken); } catch { /* ignore */ }
-        }
+        // In-memory only (iOS Safari ITP Bearer fallback) — never web storage.
+        if (action.payload.accessToken) setAccessToken(action.payload.accessToken);
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
@@ -157,18 +165,14 @@ const authSlice = createSlice({
         state.user = u._id ? u : { ...u, _id: u.id };
         state.loading = false;
         state.error = null;
-        if (action.payload.accessToken) {
-          try { sessionStorage.setItem("_access_token", action.payload.accessToken); } catch { /* ignore */ }
-        }
+        if (action.payload.accessToken) setAccessToken(action.payload.accessToken);
       })
       .addCase(googleExchangeLogin.fulfilled, (state, action) => {
         const u = action.payload.user || {};
         state.user = u._id ? u : { ...u, _id: u.id };
         state.loading = false;
         state.error = null;
-        if (action.payload.accessToken) {
-          try { sessionStorage.setItem("_access_token", action.payload.accessToken); } catch { /* ignore */ }
-        }
+        if (action.payload.accessToken) setAccessToken(action.payload.accessToken);
       })
       .addCase(googleLogin.rejected, (state, action) => {
         state.loading = false;
@@ -187,9 +191,7 @@ const authSlice = createSlice({
         state.user = u._id ? u : { ...u, _id: u.id };
         state.loading = false;
         state.error = null;
-        if (action.payload.accessToken) {
-          try { sessionStorage.setItem("_access_token", action.payload.accessToken); } catch { /* ignore */ }
-        }
+        if (action.payload.accessToken) setAccessToken(action.payload.accessToken);
       })
       .addCase(register.rejected, (state, action) => {
         state.loading = false;

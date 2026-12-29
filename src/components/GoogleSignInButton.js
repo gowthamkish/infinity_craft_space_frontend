@@ -5,6 +5,7 @@ import {
   GOOGLE_CLIENT_ID,
   isGoogleConfigured,
   loadGoogleIdentityServices,
+  beginGooglePkce,
 } from "../utils/googleAuth";
 
 const IS_NATIVE_APP = (() => {
@@ -81,8 +82,14 @@ export default function GoogleSignInButton({ onCredential, onError, disabled }) 
       setBusy(true);
       try {
         const { Browser } = await import("@capacitor/browser");
+        // Device-bound flow: send only the SHA-256 challenge now; the
+        // verifier stays on this device and is presented at exchange.
+        const challenge = await beginGooglePkce();
+        const startUrl = challenge
+          ? `${API_BASE_URL}/api/auth/google/start?code_challenge=${encodeURIComponent(challenge)}&code_challenge_method=S256`
+          : `${API_BASE_URL}/api/auth/google/start`;
         await Browser.open({
-          url: `${API_BASE_URL}/api/auth/google/start`,
+          url: startUrl,
           presentationStyle: "popover",
         });
       } catch {
