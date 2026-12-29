@@ -195,18 +195,40 @@
   }
 
   /* ── Listing: search, chips, filters ──────────────────────────── */
-  .cc-pill, .cc-item {
+  .cc-pill {
     background: var(--wp-card); border: 1.5px solid var(--wp-border);
     color: var(--wp-body); border-radius: 999px; min-height: 44px;
     font-weight: 600;
   }
-  .cc-pill.is-active, .cc-item.is-active {
+  .cc-pill.is-active {
     background: var(--wp-grad-terra); border-color: transparent; color: #fff;
     box-shadow: 0 6px 16px rgba(194, 67, 43, 0.30);
   }
-  .cc-circle { border: 2px solid var(--wp-border); background: var(--wp-card); }
-  .cc-item.is-active .cc-circle, .cc-circle--all { border-color: var(--wp-gold); }
-  .cc-label { color: var(--wp-brown); font-weight: 700; }
+  /* Category/util items are circle + label, NOT pills: the button itself
+     stays transparent so the active state never fills it as an oval. */
+  .cc-item {
+    background: transparent; border: 0; border-radius: 0;
+    box-shadow: none; padding: 0; width: 64px; flex: 0 0 auto;
+  }
+  .cc-item.is-active { background: transparent; box-shadow: none; }
+  .cc-circle {
+    width: 56px; height: 56px; aspect-ratio: 1/1; border-radius: 50%;
+    border: 2px solid var(--wp-border); background: var(--wp-card);
+    box-sizing: border-box; flex: 0 0 auto;
+  }
+  .cc-circle--all {
+    background: var(--wp-gold-tint); color: var(--wp-terra-deep);
+    border-color: var(--wp-gold);
+  }
+  .cc-circle--util { background: var(--wp-cream-2); color: var(--wp-muted); border-color: transparent; }
+  .cc-item.is-active .cc-circle {
+    border-color: var(--wp-terra);
+    box-shadow: 0 0 0 3px var(--wp-gold-tint), 0 6px 14px rgba(194, 67, 43, 0.25);
+  }
+  .cc-item.is-active .cc-circle--util { background: var(--wp-terra-tint); color: var(--wp-terra-deep); }
+  .cc-check { background: var(--wp-terra); }
+  .cc-label { color: var(--wp-muted); font-weight: 600; max-width: 64px; }
+  .cc-item.is-active .cc-label { color: var(--wp-terra-deep); font-weight: 800; }
   .cc-count { background: var(--wp-gold-tint); color: var(--wp-gold-dark); font-weight: 800; }
   .m-filter-sheet {
     background: var(--wp-cream); border-radius: 24px 24px 0 0;
