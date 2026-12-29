@@ -8,9 +8,11 @@
    which guards against iOS focus-zoom). Any page class rule wins over
    this base — that is intentional. Desktop (>768px) is untouched.
 
-   TYPE        body 15px/1.55 · secondary 13px · caption 12px
+   TYPE        body 14px/1.5 · secondary 13px · caption 12px
                micro 11px floor (legal/badges only, never body copy)
-               h1 28 · h2 22 · h3 18 · h4 16 · h5 15 · h6 13
+               h1 22 · h2 19 · h3 16 · h4 15 · h5 14 · h6 13
+               (compact scale 2026-12-29; page/MUI normalisation in
+               styles/mobileTypography.css, imported last)
                (MUI Typography variants keep theme sizes — class
                selectors beat this element base, by design.)
    SPACING     page side padding 16px · section gap 36px (32–40)
@@ -43,7 +45,7 @@
     /* Legacy aliases, now aligned to the system above */
     --app-gap: 1rem;
     --font-size-small: var(--m-text-secondary, 0.8125rem);
-    --font-size-medium: var(--m-text-body, 0.9375rem);
+    --font-size-medium: var(--m-text-body, 0.875rem);
     --btn-padding-vertical: 0.625rem;
     --btn-padding-horizontal: 1rem;
   }
@@ -55,8 +57,8 @@
   }
 
   body {
-    font-size: var(--m-text-body, 0.9375rem);
-    line-height: 1.55;
+    font-size: var(--m-text-body, 0.875rem);
+    line-height: 1.5;
     overflow-wrap: break-word;
   }
 
@@ -79,9 +81,9 @@
   body h2 { font-size: var(--m-h2, 1.375rem); line-height: 1.25; }
   body h3 { font-size: var(--m-h3, 1.125rem); line-height: 1.3; }
   body h4 { font-size: var(--m-h4, 1rem);     line-height: 1.35; }
-  body h5 { font-size: 0.9375rem;             line-height: 1.4; }
+  body h5 { font-size: 0.875rem;             line-height: 1.4; }
   body h6 { font-size: 0.8125rem;             line-height: 1.4; }
-  body p  { font-size: var(--m-text-body, 0.9375rem); line-height: 1.55; }
+  body p  { font-size: var(--m-text-body, 0.875rem); line-height: 1.5; }
 
   /* ── Page padding ─────────────────────────────────────────────
      `body .container` beats App.css .container (12px / 8px). */
@@ -100,13 +102,13 @@
   .dropdown-item {
     min-height: var(--m-btn-secondary-h, 44px);
     padding: var(--btn-padding-vertical) var(--btn-padding-horizontal);
-    font-size: var(--m-text-body, 0.9375rem);
+    font-size: var(--m-text-body, 0.875rem);
   }
 
   .btn-primary,
   .btn-success {
     min-height: var(--m-btn-primary-h, 48px);
-    font-size: var(--m-btn-font, 0.9375rem);
+    font-size: var(--m-btn-font, 0.875rem);
     font-weight: 600;
   }
 
@@ -442,7 +444,7 @@
   }
 
   .image-carousel-modal .modal-title {
-    font-size: var(--m-text-body, 0.9375rem);
+    font-size: var(--m-text-body, 0.875rem);
   }
 
   .image-carousel-modal .btn-close-custom {

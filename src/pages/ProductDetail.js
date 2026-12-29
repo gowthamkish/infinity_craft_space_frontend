@@ -188,14 +188,14 @@ function PDPPreview({ product }) {
               />
             )}
             <Typography
-              component="h1"
+              component="h1" className="mt-pdp-title"
               sx={{ fontSize: "1.5rem", fontWeight: 600, color: "text.primary", lineHeight: 1.3, overflowWrap: "anywhere" }}
             >
               {product.name}
             </Typography>
             {product.price != null && (
               <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", gap: 1.25 }}>
-                <Typography sx={{ fontSize: "1.875rem", fontWeight: 700, color: PRIMARY, lineHeight: 1, letterSpacing: "-0.02em" }}>
+                <Typography className="mt-pdp-price" sx={{ fontSize: "1.875rem", fontWeight: 700, color: PRIMARY, lineHeight: 1, letterSpacing: "-0.02em" }}>
                   ₹{product.price.toLocaleString("en-IN")}
                 </Typography>
                 {hasDiscount && (
@@ -823,7 +823,7 @@ const ProductDetail = () => {
                   </Stack>
 
                   {/* Product name */}
-                  <Typography component="h1"
+                  <Typography component="h1" className="mt-pdp-title"
                     sx={{ fontSize: { xs: "1.375rem", md: "1.5rem" }, fontWeight: 650, color: "text.primary",
                       lineHeight: 1.25, mb: 0.75, overflowWrap: "anywhere" }}>
                     {product.name}
@@ -842,7 +842,7 @@ const ProductDetail = () => {
                   {/* Price block */}
                   <Box sx={{ mb: 1.25 }}>
                     <Stack direction="row" sx={{ alignItems: "center", flexWrap: "wrap", gap: 1, mb: 0.375 }}>
-                      <Typography sx={{ fontSize: { xs: "1.5rem", md: "1.875rem" }, fontWeight: 750, color: PRIMARY,
+                      <Typography className="mt-pdp-price" sx={{ fontSize: { xs: "1.5rem", md: "1.875rem" }, fontWeight: 750, color: PRIMARY,
                         lineHeight: 1, letterSpacing: "-0.02em" }}>
                         ₹{displayPrice.toLocaleString("en-IN")}
                       </Typography>
