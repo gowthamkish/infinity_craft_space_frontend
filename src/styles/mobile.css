@@ -158,7 +158,23 @@
     border-radius: 8px;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    min-width: 0;
   }
+
+  /* Every table scrolls sideways on mobile instead of clipping columns.
+     Covers MUI TableContainer, custom .adm-table and plain tables. */
+  .MuiTableContainer-root {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .MuiTableContainer-root > .MuiTable-root { min-width: 640px; }
+  .adm-table-wrap, .table-responsive { max-width: 100%; min-width: 0; }
+  .adm-table { min-width: 640px; }
+  .adm-main-content, .adm-main-content .MuiCard-root,
+  .adm-main-content .MuiPaper-root { min-width: 0; max-width: 100%; }
 
   /* ── Product cards (legacy class; page CSS overrides) ─────────── */
   .product-card {

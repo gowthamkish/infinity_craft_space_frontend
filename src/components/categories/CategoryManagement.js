@@ -294,7 +294,7 @@ const CategoryManagement = () => {
             </Box>
           ) : (
             <div className="table-responsive">
-              <MuiTable>
+              <MuiTable sx={{ minWidth: 760 }}>
                 <TableHead style={{ background: "linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)" }}>
                   <TableRow>
                     {["Category", "Description", "Subcategories", "Status", "Actions"].map((h) => (

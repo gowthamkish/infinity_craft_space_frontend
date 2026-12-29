@@ -217,7 +217,7 @@ const UsersList = () => {
           </Box>
         ) : (
           <TableContainer>
-            <Table size="small">
+            <Table size="small" sx={{ minWidth: 760 }}>
               <TableHead>
                 <TableRow sx={{ bgcolor: "#f8fafc" }}>
                   {["User", "Email", "Role", "Status", "Actions"].map((h, i) => (

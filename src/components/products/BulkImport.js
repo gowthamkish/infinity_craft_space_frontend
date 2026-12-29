@@ -420,7 +420,7 @@ export default function BulkImport() {
             {/* table */}
             <SC sx={{ overflow: "hidden" }}>
               <TableContainer sx={{ maxHeight: 480, overflow: "auto" }}>
-                <Table size="small" stickyHeader>
+                <Table size="small" stickyHeader sx={{ minWidth: 760 }}>
                   <TableHead>
                     <TableRow>
                       <TableCell sx={{ fontWeight: 700, fontSize: "0.75rem", bgcolor: "#f8fafc", width: 50 }}>#</TableCell>
@@ -527,7 +527,7 @@ export default function BulkImport() {
                   Failed rows ({result.failed.length})
                 </Typography>
                 <TableContainer>
-                  <Table size="small">
+                  <Table size="small" sx={{ minWidth: 600 }}>
                     <TableHead>
                       <TableRow>
                         {["Row #","Product name","Reason"].map(h => (

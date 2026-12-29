@@ -450,7 +450,13 @@ const muiTheme = createTheme({
         root: {
           borderRadius: 12,
           border: `1px solid ${BRAND.charcoal[200]}`,
-          overflow: "hidden",
+          // Tables must scroll horizontally on narrow screens instead of
+          // clipping columns (Users screenshot 2026-12-29).
+          overflowX: "auto",
+          overflowY: "hidden",
+          WebkitOverflowScrolling: "touch",
+          maxWidth: "100%",
+          minWidth: 0,
         },
       },
     },
