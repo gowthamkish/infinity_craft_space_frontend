@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.infinitycraftspace.app",
+      "sha256_cert_fingerprints": [
+        "62:91:9D:A1:0F:3C:8C:A5:65:08:D8:4F:A9:09:53:65:B8:36:D8:91:65:62:81:6F:01:FB:0E:80:97:57:BC:21"
+      ]
+    }
+  }
+]
