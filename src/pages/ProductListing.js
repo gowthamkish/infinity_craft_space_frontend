@@ -1,6 +1,7 @@
 import React, {
-  useState, useMemo, useCallback, lazy, Suspense, useEffect, useRef,
+  useState, useMemo, useCallback, Suspense, useEffect, useRef,
 } from "react";
+import { lazyWithRetry as lazy } from "../utils/lazyWithRetry";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { addToCart, removeFromCart } from "../features/cartSlice";

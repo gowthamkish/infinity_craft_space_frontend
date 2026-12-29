@@ -13,6 +13,7 @@ import {
   FiChevronDown,
   FiChevronUp,
 } from "react-icons/fi";
+import { isChunkLoadError, reloadOnceForChunkError } from "../utils/lazyWithRetry";
 
 /**
  * ErrorBoundary component to catch JavaScript errors in child component tree.
@@ -45,7 +46,9 @@ class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    // Log the error to console (could be sent to error reporting service)
+    // Stale hashed chunk after a new deploy: reload once for fresh assets
+    // instead of stranding the user on this error screen.
+    if (isChunkLoadError(error) && reloadOnceForChunkError()) return;
     console.error("ErrorBoundary caught an error:", error, errorInfo);
 
     this.setState({

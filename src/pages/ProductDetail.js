@@ -1,4 +1,5 @@
-import { useState, useEffect, lazy, Suspense, useRef, useContext } from "react";
+import { useState, useEffect, Suspense, useRef, useContext } from "react";
+import { lazyWithRetry as lazy } from "../utils/lazyWithRetry";
 import { useParams, useNavigate, Link as RouterLink } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { DotsLoader, PageLoader } from "../components/Loader";

@@ -11,11 +11,11 @@ import {
   useEffect,
   useRef,
   Suspense,
-  lazy,
   useContext,
   useState,
   useCallback,
 } from "react";
+import { lazyWithRetry as lazy } from "./utils/lazyWithRetry";
 import { useSelector } from "react-redux";
 import { PageLoader } from "./components/Loader";
 import { HelmetProvider } from "react-helmet-async";
