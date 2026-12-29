@@ -65,7 +65,7 @@ export default function Footer() {
   if (location.pathname.startsWith("/admin")) return null;
 
   return (
-    <Box component="footer">
+    <Box component="footer" className="wp-footer">
       {/* ── Trust Bar ─────────────────────────────────────────────── */}
       <Paper
         elevation={0}

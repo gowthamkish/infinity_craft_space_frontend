@@ -1339,7 +1339,7 @@ const ProductDetail = () => {
 
       {/* ── Sticky mobile CTA bar ──────────────────────────────────────────── */}
       {!isOutOfStock && (
-        <Paper elevation={0} aria-label="Quick add to cart"
+        <Paper elevation={0} className="wp-pdp-sticky" aria-label="Quick add to cart"
           sx={{
             position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 200,
             display: { xs: "flex", md: "none" },
