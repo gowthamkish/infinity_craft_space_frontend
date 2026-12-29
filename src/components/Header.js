@@ -47,7 +47,7 @@ const HEAD_FONT = '"Space Grotesk", "Inter", system-ui, sans-serif';
 // Mobile-only sx scope (<=768px); desktop styles stay byte-identical.
 const MQ_MOBILE = "@media (max-width:768px)";
 
-function Header() {
+function Header({ onAdminLogoutRequest } = {}) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
@@ -253,6 +253,31 @@ function Header() {
                   sx={{ "& .MuiBadge-badge": { fontSize: "0.65rem", minWidth: 16, height: 16, p: 0, [MQ_MOBILE]: { fontSize: "0.6875rem", minWidth: 18, height: 18 } } }}>
                   <FiBell size={18} />
                 </Badge>
+              </IconButton>
+            )}
+
+            {/* Admin logout — icon only, flex end next to the bell.
+                Below md (900px) the admin sidebar is hidden and the
+                labelled Logout button below is desktop-only, so this
+                is the only logout on phones/tablets in admin. Only
+                rendered when AdminLayout supplies the handler (it owns
+                the confirmation dialog); storefront header unchanged. */}
+            {user?.isAdmin && onAdminLogoutRequest && (
+              <IconButton
+                onClick={onAdminLogoutRequest}
+                aria-label="Logout"
+                sx={{
+                  ...iconBtnSx,
+                  display: { xs: "flex", md: "none" },
+                  minWidth: 44,
+                  minHeight: 44,
+                  background: "#FFFDF8",
+                  color: "#9E3319",
+                  border: "1px solid rgba(194,67,43,0.45)",
+                  "&:hover": { background: "#FBE9DD", color: "#9E3319", borderColor: "#C2432B" },
+                }}
+              >
+                <FiLogOut size={18} />
               </IconButton>
             )}
 

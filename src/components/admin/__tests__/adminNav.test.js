@@ -1,10 +1,10 @@
 import { describe, it, expect } from "vitest";
 import { ADMIN_NAV_ITEMS } from "../adminNav";
 
-describe("admin navigation (desktop sidebar + mobile drawer)", () => {
+describe("admin navigation (desktop sidebar)", () => {
   const links = ADMIN_NAV_ITEMS.flatMap((s) => s.links);
 
-  it("covers every admin section, so mobile drawer reaches all of them", () => {
+  it("covers every admin section in the sidebar", () => {
     expect(links.map((l) => l.to)).toEqual([
       "/admin/dashboard", "/admin/analytics",
       "/admin/products", "/admin/addProduct", "/admin/bulkImport", "/admin/categories",

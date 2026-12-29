@@ -6,7 +6,7 @@ import api from "../api/axios";
 
 /**
  * Single logout path shared by Header, Account and the admin surfaces
- * (desktop sidebar + mobile admin bar/drawer): sync the cart, tell the
+ * (desktop sidebar + mobile admin header icon): sync the cart, tell the
  * backend (revokes the refresh token), clear local auth/cart state,
  * then land on /login. Every step is best-effort — a network failure
  * must never trap the user in a signed-in UI.
