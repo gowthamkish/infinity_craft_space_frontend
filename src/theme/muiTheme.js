@@ -56,7 +56,8 @@ export const BRAND = {
   },
 };
 
-const HEADING_FONT = "'Space Grotesk', 'Inter', 'Noto Sans', sans-serif";
+const HEADING_FONT = "'Playfair Display', Georgia, 'Times New Roman', serif";
+const BODY_FONT = "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 
 const muiTheme = createTheme({
   palette: {
@@ -103,11 +104,11 @@ const muiTheme = createTheme({
   },
 
   typography: {
-    fontFamily: "'Inter', 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-    h1: { fontFamily: HEADING_FONT, fontWeight: 700, fontSize: "clamp(1.75rem, 4vw, 2.75rem)", letterSpacing: "-0.02em", lineHeight: 1.15 },
-    h2: { fontFamily: HEADING_FONT, fontWeight: 700, fontSize: "clamp(1.5rem, 3vw, 2.25rem)", letterSpacing: "-0.015em", lineHeight: 1.2  },
-    h3: { fontFamily: HEADING_FONT, fontWeight: 700, fontSize: "clamp(1.25rem, 2.5vw, 1.875rem)", letterSpacing: "-0.01em", lineHeight: 1.25 },
-    h4: { fontFamily: HEADING_FONT, fontWeight: 700, fontSize: "clamp(1.1rem, 2vw, 1.5rem)", letterSpacing: "-0.008em", lineHeight: 1.3 },
+    fontFamily: BODY_FONT,
+    h1: { fontFamily: HEADING_FONT, fontWeight: 700, fontSize: "clamp(1.75rem, 4vw, 2.75rem)", letterSpacing: "0", lineHeight: 1.2 },
+    h2: { fontFamily: HEADING_FONT, fontWeight: 700, fontSize: "clamp(1.5rem, 3vw, 2.25rem)", letterSpacing: "0", lineHeight: 1.25  },
+    h3: { fontFamily: HEADING_FONT, fontWeight: 700, fontSize: "clamp(1.25rem, 2.5vw, 1.875rem)", letterSpacing: "0", lineHeight: 1.3 },
+    h4: { fontFamily: HEADING_FONT, fontWeight: 700, fontSize: "clamp(1.1rem, 2vw, 1.5rem)", letterSpacing: "0", lineHeight: 1.35 },
     h5: { fontFamily: HEADING_FONT, fontWeight: 600, fontSize: "clamp(1rem, 1.5vw, 1.25rem)", lineHeight: 1.4 },
     h6: { fontFamily: HEADING_FONT, fontWeight: 600, fontSize: "1rem", lineHeight: 1.4 },
     subtitle1: { fontWeight: 500, lineHeight: 1.6, letterSpacing: "0.005em" },
@@ -149,7 +150,7 @@ const muiTheme = createTheme({
         body: {
           backgroundColor: BRAND.charcoal[50],
           color: BRAND.charcoal[900],
-          fontFamily: "'Inter', 'Noto Sans', sans-serif",
+          fontFamily: BODY_FONT,
         },
         a: { textDecoration: "none", color: "inherit" },
         ":focus-visible": {

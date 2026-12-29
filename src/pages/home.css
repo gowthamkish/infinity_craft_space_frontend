@@ -22,7 +22,7 @@
 .hm h1, .hm h2, .hm h3, .hm h4 {
   font-family: var(--ics-font-head);
   line-height: 1.12;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   margin: 0;
   color: var(--ics-text);
 }

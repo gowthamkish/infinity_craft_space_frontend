@@ -466,7 +466,7 @@ const IdleTimeoutManager = () => {
             fontSize: "13px",
             fontWeight: "600",
             zIndex: 9999,
-            fontFamily: "system-ui, -apple-system, sans-serif",
+            fontFamily: "Poppins, system-ui, -apple-system, sans-serif",
             boxShadow: "0 8px 25px rgba(210, 78, 51, 0.3)",
             border: "1px solid rgba(255,255,255,0.2)",
             backdropFilter: "blur(10px)",

@@ -38,9 +38,10 @@
   --ics-shadow-ember: 0 10px 30px rgba(232, 98, 61, 0.35);
 
   /* Type */
-  --ics-font-head:    "Space Grotesk", "Inter", system-ui, sans-serif;
-  --ics-font-body:    "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --ics-font-mono:    "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ics-font-head:    "Playfair Display", Georgia, "Times New Roman", serif;
+  --ics-font-body:    "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Prices/numbers use Poppins (var name kept: many price/stat rules consume it) */
+  --ics-font-mono:    "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Radii */
   --ics-r-sm: 10px;

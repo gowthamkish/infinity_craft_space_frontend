@@ -12,7 +12,7 @@
      gold          #D9A441    (brown text on it 6.44:1) — badges/accents
      gold dark     #8A5A00    (5.37:1 on cream) — small gold labels/ratings
      border        #EAD9C2
-   Display font: Cinzel (already loaded in index.html), body: Inter.
+   Display font: Playfair Display, body: Poppins (loaded in index.html).
    Phase A: header/bottom nav/home/categories/listing/PDP/footer.
    Phase B: cart/checkout/wishlist. Phase C: account/orders/address/
    auth/stories/track/contact/policies/404. Single --wp-* token set.
@@ -34,7 +34,7 @@
     --wp-gold-tint: #f7ead0;
     --wp-border: #ead9c2;
     --wp-success: #0c7a70;
-    --wp-font-display: "Cinzel", "Playfair Display", Georgia, serif;
+    --wp-font-display: "Playfair Display", Georgia, "Times New Roman", serif;
     --wp-shadow-card: 0 2px 6px rgba(59, 36, 22, 0.06), 0 10px 24px rgba(59, 36, 22, 0.08);
     --wp-shadow-lift: 0 4px 10px rgba(59, 36, 22, 0.08), 0 16px 36px rgba(59, 36, 22, 0.13);
     --wp-shadow-nav: 0 -6px 24px rgba(59, 36, 22, 0.12);
@@ -83,7 +83,7 @@
   .m-screen { background: var(--wp-cream); }
   .m-screen__title {
     font-family: var(--wp-font-display); font-weight: 700;
-    color: var(--wp-brown); letter-spacing: 0.01em;
+    color: var(--wp-brown); letter-spacing: 0;
   }
   .m-btn-primary {
     background: var(--wp-grad-terra); color: #fff;
@@ -102,7 +102,7 @@
   .hm { background: var(--wp-cream); color: var(--wp-body); }
   .hm h1, .hm h2, .hm h3, .hm h4 {
     font-family: var(--wp-font-display); color: var(--wp-brown);
-    letter-spacing: 0.005em;
+    letter-spacing: 0;
   }
   .hm-section--alt { background: var(--wp-cream-2); border-block: 1px solid var(--wp-border); }
   .hm-eyebrow {
@@ -310,7 +310,7 @@
   .m-screen{background:var(--wp-cream)}
   .m-screen__title,.mt-page-title,.ck-title,.auth-title,.mt-auth-title,
   .blog-hero h1,.blog-article-head h1,.to-hero h1,.cp-title{
-    font-family:var(--wp-font-display);color:var(--wp-brown);letter-spacing:.01em}
+    font-family:var(--wp-font-display);color:var(--wp-brown);letter-spacing:0}
   .m-screen__hint,.m-screen__count{color:var(--wp-muted)}
   .m-btn-primary,.ck-btn--primary,.auth-btn--primary,.to-btn--primary,.blog-btn{
     background:var(--wp-grad-terra)!important;color:#fff!important;border:none!important;

@@ -99,12 +99,17 @@ body {
 }
 
 /* ── SEMANTIC HEADING HIERARCHY ────────────────────────── */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: var(--font-family-head);
+  letter-spacing: 0;
+}
 h1,
 .h1 {
   font-size: clamp(var(--font-size-2xl), 5vw, var(--font-size-4xl));
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 h2,
@@ -112,7 +117,7 @@ h2,
   font-size: clamp(var(--font-size-xl), 3.5vw, var(--font-size-3xl));
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-snug);
-  letter-spacing: -0.005em;
+  letter-spacing: 0;
 }
 
 h3,

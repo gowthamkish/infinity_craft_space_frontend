@@ -25,7 +25,7 @@
 .ck :focus-visible { outline: 2px solid var(--ics-ember); outline-offset: 2px; border-radius: 8px; }
 
 /* Headings: styles/mobile.css forces h1–h3 tiny on phones with !important, so opt out here */
-.ck h1, .ck h2, .ck h3, .ck h4 { font-family: var(--ics-font-head); letter-spacing: -0.02em; line-height: 1.2; color: var(--ics-text); }
+.ck h1, .ck h2, .ck h3, .ck h4 { font-family: var(--ics-font-head); letter-spacing: 0; line-height: 1.2; color: var(--ics-text); }
 
 .ck-container { width: 100%; max-width: var(--ics-maxw); margin: 0 auto; padding: var(--ics-sp-7) var(--ics-gutter) var(--ics-sp-9); }
 

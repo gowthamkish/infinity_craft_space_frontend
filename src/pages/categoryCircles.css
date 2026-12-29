@@ -84,7 +84,7 @@
   border-radius: 50%;
   background: var(--ics-ember, #e8623d);
   color: #fff;
-  font: 700 0.72rem/22px sans-serif;
+  font: 700 0.72rem/22px 'Poppins', sans-serif;
   text-align: center;
   font-style: normal;
   border: 2px solid #fff;
@@ -103,7 +103,7 @@
   border-radius: 10px;
   background: var(--ics-teal, #0c7a70);
   color: #fff;
-  font: 700 0.68rem/20px sans-serif;
+  font: 700 0.68rem/20px 'Poppins', sans-serif;
   text-align: center;
   border: 2px solid #fff;
   padding: 0 4px;

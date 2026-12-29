@@ -43,7 +43,7 @@ const TEXT_2 = "#5b5d58";
 const BORDER = "rgba(20, 24, 30, 0.10)";
 const BORDER_STRONG = "rgba(20, 24, 30, 0.18)";
 const EMBER_GRAD = "linear-gradient(135deg, #c4482a, #b8412a)";
-const HEAD_FONT = '"Space Grotesk", "Inter", system-ui, sans-serif';
+const HEAD_FONT = '"Playfair Display", Georgia, serif';
 // Mobile-only sx scope (<=768px); desktop styles stay byte-identical.
 const MQ_MOBILE = "@media (max-width:768px)";
 
@@ -195,7 +195,7 @@ function Header({ onAdminLogoutRequest } = {}) {
               sx={{
                 display: { xs: "none", sm: "block" },
                 fontWeight: 700, fontSize: { sm: "1rem", md: "1.1rem" },
-                fontFamily: HEAD_FONT, letterSpacing: "-0.02em",
+                fontFamily: HEAD_FONT, letterSpacing: "0",
                 background: "linear-gradient(135deg, #ff7a50, #c2432b)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
@@ -345,7 +345,7 @@ function Header({ onAdminLogoutRequest } = {}) {
             <img src="/ICS_Logo_160.jpeg" width="36" height="36" alt="Infinity Craft Space"
               style={{ height: 36, width: "auto", objectFit: "contain", borderRadius: 8 }} />
             <Box component="span"
-              sx={{ fontWeight: 700, fontSize: "1rem", fontFamily: HEAD_FONT, letterSpacing: "-0.02em", background: "linear-gradient(135deg, #ff7a50, #c2432b)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+              sx={{ fontWeight: 700, fontSize: "1rem", fontFamily: HEAD_FONT, letterSpacing: "0", background: "linear-gradient(135deg, #ff7a50, #c2432b)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
               InfinityCraftSpace
             </Box>
           </Box>
