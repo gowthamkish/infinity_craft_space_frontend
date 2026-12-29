@@ -14,6 +14,11 @@ describe("isChunkLoadError", () => {
     expect(isChunkLoadError(chunkError)).toBe(true);
   });
 
+  it("detects CSS/preload chunk failures", () => {
+    expect(isChunkLoadError(new Error("Loading CSS chunk 12 failed."))).toBe(true);
+    expect(isChunkLoadError(new Error("Unable to preload CSS for /assets/x.css"))).toBe(true);
+  });
+
   it("does not match ordinary runtime errors", () => {
     expect(isChunkLoadError(new TypeError("Cannot read properties of undefined"))).toBe(false);
     expect(isChunkLoadError(null)).toBe(false);
@@ -21,10 +26,20 @@ describe("isChunkLoadError", () => {
 });
 
 describe("shouldReloadForChunkError", () => {
-  it("reloads first time, then guards against loops for a minute", () => {
+  it("allows repeat reloads across rapid deploys, caps loops", () => {
     const now = 1_000_000;
     expect(shouldReloadForChunkError(null, now)).toBe(true);
-    expect(shouldReloadForChunkError(String(now - 5_000), now)).toBe(false);
-    expect(shouldReloadForChunkError(String(now - 61_000), now)).toBe(true);
+    expect(shouldReloadForChunkError([now - 5_000], now)).toBe(true);
+    expect(shouldReloadForChunkError([now - 5_000, now - 4_000], now)).toBe(true);
+    expect(
+      shouldReloadForChunkError([now - 5_000, now - 4_000, now - 3_000], now),
+    ).toBe(false);
+    // Old reloads outside the window no longer count.
+    expect(
+      shouldReloadForChunkError(
+        [now - 400_000, now - 390_000, now - 380_000],
+        now,
+      ),
+    ).toBe(true);
   });
 });

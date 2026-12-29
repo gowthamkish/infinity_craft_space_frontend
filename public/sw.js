@@ -9,7 +9,7 @@
 //    so auth, cart and payment always hit the network.
 //
 // Bump VERSION to force old caches to be cleared.
-const VERSION = "v3"; // v3: purge runtime caches poisoned with SPA-fallback HTML for deleted chunks
+const VERSION = "v4"; // v4: purge shells cached across the 2026-12-29 multi-deploy day (PDP chunk crashes)
 const SHELL_CACHE = `ics-shell-${VERSION}`;
 const RUNTIME_CACHE = `ics-runtime-${VERSION}`;
 const OFFLINE_URL = "/offline.html";

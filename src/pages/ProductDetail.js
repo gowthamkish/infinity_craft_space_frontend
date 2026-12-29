@@ -363,7 +363,7 @@ const ProductDetail = () => {
   const [showImageModal, setShowImageModal] = useState(false);
   const [wishlistLoading, setWishlistLoading] = useState(false);
   const [addingToCart, setAddingToCart] = useState(false);
-  const { data: ratingStatsData } = useGetRatingSummaryQuery(product?._id || id, { skip: !id });
+  const { data: ratingStatsData } = useGetRatingSummaryQuery(product?._id, { skip: !product?._id });
   const ratingStats = ratingStatsData ?? null;
   const { isWishlisted: checkWishlisted, toggle: toggleWishlist } = useWishlist();
   const isWishlisted = !!product && checkWishlisted(product._id);
