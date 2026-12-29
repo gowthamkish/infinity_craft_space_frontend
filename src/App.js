@@ -48,6 +48,7 @@ const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const Home = lazy(() => import("./pages/Home"));
 const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
+const GoogleAuthCallback = lazy(() => import("./pages/GoogleAuthCallback"));
 const Checkout = lazy(() => import("./pages/Checkout"));
 const Orders = lazy(() => import("./pages/Orders"));
 const Account = lazy(() => import("./pages/AccountGate"));
@@ -514,6 +515,20 @@ function App() {
                           }
                         >
                           <Login />
+                        </Suspense>
+                      </RouteErrorBoundary>
+                    }
+                  />
+                  <Route
+                    path="/auth/google/callback"
+                    element={
+                      <RouteErrorBoundary>
+                        <Suspense
+                          fallback={
+                            <LoadingFallback message="Signing in with Google..." />
+                          }
+                        >
+                          <GoogleAuthCallback />
                         </Suspense>
                       </RouteErrorBoundary>
                     }

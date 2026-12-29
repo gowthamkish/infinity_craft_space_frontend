@@ -1,5 +1,7 @@
 import { useDispatch } from "react-redux";
-import { register } from "../features/authSlice";
+import { register, googleLogin } from "../features/authSlice";
+import GoogleSignInButton from "../components/GoogleSignInButton";
+import usePostLogin from "../hooks/usePostLogin";
 import { validateRegister } from "../utils/validation";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -120,6 +122,7 @@ export default function Register() {
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const finishLogin = usePostLogin();
 
   const strength = getStrength(form.password);
   const missing = [!form.username && "a username", !form.email && "your email", !form.password && "a password"].filter(Boolean);
@@ -155,6 +158,16 @@ export default function Register() {
       } else {
         setError(err?.error || "Registration failed. Please try again.");
       }
+    }
+  };
+
+  const handleGoogleCredential = async (idToken) => {
+    setError("");
+    try {
+      const data = await dispatch(googleLogin(idToken)).unwrap();
+      await finishLogin(data);
+    } catch (err) {
+      setError(typeof err === "string" ? err : "Google sign-in failed. Please try again.");
     }
   };
 
@@ -203,6 +216,19 @@ export default function Register() {
                 {error}
               </Alert>
             )}
+
+            <Box sx={{ mb: 2 }}>
+              <GoogleSignInButton
+                onCredential={handleGoogleCredential}
+                onError={setError}
+                disabled={loading}
+              />
+            </Box>
+            <Divider sx={{ mb: 2 }}>
+              <Typography variant="caption" sx={{ color: "text.secondary" }}>
+                or create account with email
+              </Typography>
+            </Divider>
 
             <Box component="form" onSubmit={handleSubmit} noValidate sx={{ "@media (max-width: 768px)": { "& .MuiInputBase-input": { fontSize: 16 }, "& .MuiIconButton-root": { minWidth: 40, minHeight: 40 }, "& .MuiFormHelperText-root": { fontSize: "0.8125rem" } } }}>
                 <TextField

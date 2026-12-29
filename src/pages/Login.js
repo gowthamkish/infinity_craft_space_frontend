@@ -1,10 +1,8 @@
 import { useDispatch, useSelector } from "react-redux";
-import { loginUser, clearError } from "../features/authSlice";
-import {
-  fetchUserCart,
-  mergeGuestCart,
-  syncCartToBackend,
-} from "../features/cartSlice";
+import { loginUser, googleLogin, clearError } from "../features/authSlice";
+import GoogleSignInButton from "../components/GoogleSignInButton";
+import usePostLogin from "../hooks/usePostLogin";
+import { useSearchParams } from "react-router-dom";
 import { validateLogin } from "../utils/validation";
 import { useState, useEffect, useContext } from "react";
 import { useNavigate } from "react-router-dom";
@@ -119,6 +117,10 @@ export default function Login() {
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const finishLogin = usePostLogin();
+  const [searchParams] = useSearchParams();
+  const [googleMsg, setGoogleMsg] = useState("");
+  const googleError = googleMsg || searchParams.get("googleError");
   const { addSuccess } = useContext(ToastContext);
   const { loading, error } = useSelector((state) => state.auth);
   const guestCartItems = useSelector((state) => state.cart.items);
@@ -150,23 +152,20 @@ export default function Login() {
     try {
       const preLoginCart = [...guestCartItems];
       const data = await dispatch(loginUser({ email, password })).unwrap();
-      sessionStorage.setItem("authLoginTime", String(Date.now()));
-      await dispatch(fetchUserCart());
-      if (preLoginCart.length > 0) {
-        dispatch(mergeGuestCart(preLoginCart));
-        dispatch(syncCartToBackend());
-      }
-      const redirect = localStorage.getItem("redirectAfterLogin");
-      if (data?.user?.isAdmin) {
-        navigate("/admin/dashboard");
-      } else if (redirect) {
-        localStorage.removeItem("redirectAfterLogin");
-        navigate(redirect);
-      } else {
-        navigate("/products");
-      }
+      await finishLogin(data, preLoginCart);
     } catch {
       // error handled by Redux state (authSlice.error)
+    }
+  };
+
+  const handleGoogleCredential = async (idToken) => {
+    dispatch(clearError());
+    try {
+      const preLoginCart = [...guestCartItems];
+      const data = await dispatch(googleLogin(idToken)).unwrap();
+      await finishLogin(data, preLoginCart);
+    } catch {
+      // error shown from Redux state
     }
   };
 
@@ -213,11 +212,24 @@ export default function Login() {
               Sign in to continue shopping
             </Typography>
 
-            {error && (
+            {(error || googleError) && (
               <Alert severity="error" sx={{ mb: 2 }}>
-                {error}
+                {error || googleError}
               </Alert>
             )}
+
+            <Box sx={{ mb: 2 }}>
+              <GoogleSignInButton
+                onCredential={handleGoogleCredential}
+                onError={setGoogleMsg}
+                disabled={loading}
+              />
+            </Box>
+            <Divider sx={{ mb: 2 }}>
+              <Typography variant="caption" sx={{ color: "text.secondary" }}>
+                or sign in with email
+              </Typography>
+            </Divider>
 
             <Box component="form" onSubmit={handleSubmit} noValidate sx={{ "@media (max-width: 768px)": { "& .MuiInputBase-input": { fontSize: 16 }, "& .MuiIconButton-root": { minWidth: 40, minHeight: 40 }, "& .MuiFormHelperText-root": { fontSize: "0.8125rem" } } }}>
               <TextField
