@@ -240,7 +240,7 @@ export default function Account() {
               >
                 IC
               </Avatar>
-              <Typography variant="h4" sx={{ fontWeight: 700, fontSize: { xs: "1.6875rem", sm: "2.125rem" }, lineHeight: 1.25 }} gutterBottom>
+              <Typography variant="h4" className="mt-page-title" sx={{ fontWeight: 700, fontSize: { xs: "1.6875rem", sm: "2.125rem" }, lineHeight: 1.25 }} gutterBottom>
                 My Account
               </Typography>
               <Typography variant="body1" sx={{ color: "text.secondary", fontSize: { xs: "0.9375rem", sm: "1rem" } }}>

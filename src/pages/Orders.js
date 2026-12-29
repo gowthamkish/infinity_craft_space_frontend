@@ -737,7 +737,7 @@ export default function Orders() {
           <Box sx={{ color: "primary.main", mb: 1 }}>
             <FiShoppingBag size={40} />
           </Box>
-          <Typography variant="h4" sx={{ fontWeight: 800, fontSize: { xs: "1.6875rem", sm: "2.125rem" }, lineHeight: 1.25 }}>
+          <Typography variant="h4" className="mt-page-title" sx={{ fontWeight: 800, fontSize: { xs: "1.6875rem", sm: "2.125rem" }, lineHeight: 1.25 }}>
             My Orders
           </Typography>
           <Typography sx={{ color: "text.secondary" }}>

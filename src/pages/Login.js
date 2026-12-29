@@ -206,7 +206,7 @@ export default function Login() {
           }}
         >
           <Box sx={{ width: "100%", maxWidth: 420 }}>
-            <Typography variant="h5" sx={{ fontWeight: 800, mb: 0.5, fontSize: { xs: "1.625rem", sm: "1.5rem" }, lineHeight: 1.25, overflowWrap: "anywhere" }}>
+            <Typography variant="h5" className="mt-auth-title" sx={{ fontWeight: 800, mb: 0.5, fontSize: { xs: "1.625rem", sm: "1.5rem" }, lineHeight: 1.25, overflowWrap: "anywhere" }}>
               Welcome back
             </Typography>
             <Typography variant="body2" sx={{ color: "text.secondary", mb: 2.5, fontSize: { xs: "0.9375rem", sm: "0.875rem" }, lineHeight: 1.55 }}>
