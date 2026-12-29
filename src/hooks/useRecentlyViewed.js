@@ -24,11 +24,19 @@ export const useRecentlyViewed = () => {
       // Remove if already in list
       const filtered = prev.filter((item) => item._id !== product._id);
 
-      // Add to front
-      const updated = [product, ...filtered].slice(0, MAX_ITEMS);
-
-      // Persist to localStorage
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      // Add to front — slim snapshot only: full product objects bloat
+      // localStorage and a quota throw inside this updater would crash
+      // the PDP render. Storage failure must never break the page.
+      const slim = {
+        _id: product._id, slug: product.slug, name: product.name,
+        price: product.price, compareAtPrice: product.compareAtPrice,
+        category: product.category,
+        images: (product.images || []).slice(0, 1),
+      };
+      const updated = [slim, ...filtered].slice(0, MAX_ITEMS);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      } catch { /* quota/unavailable — history is best-effort */ }
 
       return updated;
     });
@@ -42,11 +50,10 @@ export const useRecentlyViewed = () => {
   const removeProduct = useCallback((productId) => {
     setRecentlyViewed((prev) => {
       const filtered = prev.filter((item) => item._id !== productId);
-      if (filtered.length === 0) {
-        localStorage.removeItem(STORAGE_KEY);
-      } else {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
-      }
+      try {
+        if (filtered.length === 0) localStorage.removeItem(STORAGE_KEY);
+        else localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+      } catch { /* best-effort */ }
       return filtered;
     });
   }, [STORAGE_KEY]);

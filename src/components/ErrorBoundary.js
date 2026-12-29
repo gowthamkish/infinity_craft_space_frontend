@@ -13,7 +13,7 @@ import {
   FiChevronDown,
   FiChevronUp,
 } from "react-icons/fi";
-import { isChunkLoadError, reloadOnceForChunkError } from "../utils/lazyWithRetry";
+import { isChunkLoadError, reloadOnceForChunkError, purgeAppCaches } from "../utils/lazyWithRetry";
 
 /**
  * ErrorBoundary component to catch JavaScript errors in child component tree.
@@ -50,6 +50,16 @@ class ErrorBoundary extends Component {
     // instead of stranding the user on this error screen.
     if (isChunkLoadError(error) && reloadOnceForChunkError()) return;
     console.error("ErrorBoundary caught an error:", error, errorInfo);
+    // Diagnostics: keep the last error locally and show a short reference
+    // on screen so a screenshot is enough to identify the failure.
+    try {
+      localStorage.setItem("ics_last_error", JSON.stringify({
+        at: new Date().toISOString(),
+        path: window.location.pathname,
+        name: error?.name || "Error",
+        message: String(error?.message || error || "").slice(0, 300),
+      }));
+    } catch { /* ignore */ }
 
     this.setState({
       error,
@@ -73,7 +83,12 @@ class ErrorBoundary extends Component {
     window.location.href = "/";
   };
 
-  handleRefreshPage = () => {
+  handleRefreshPage = async () => {
+    // A plain reload can reuse a poisoned cached shell; purge first.
+    await Promise.race([
+      purgeAppCaches(),
+      new Promise((r) => setTimeout(r, 800)),
+    ]).catch(() => {});
     window.location.reload();
   };
 
@@ -148,6 +163,12 @@ class ErrorBoundary extends Component {
                   Refresh Page
                 </Button>
               </Stack>
+
+              {error && (
+                <Typography sx={{ color: "text.secondary", fontSize: "0.75rem", mb: 2, overflowWrap: "anywhere" }}>
+                  {error.name || "Error"}: {String(error.message || error).slice(0, 160)}
+                </Typography>
+              )}
 
               {process.env.NODE_ENV === "development" && error && (
                 <Box sx={{ mt: 3 }}>
