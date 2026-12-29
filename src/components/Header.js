@@ -34,16 +34,16 @@ const NAV_LINKS = [
   { path: "/account", label: "My Account", icon: FiUser, showWhen: "auth" },
 ];
 
-// Ember & Teal theme (tokens live in styles/ember.css)
+// Maroon & Teal theme (tokens live in styles/ember.css)
 const NAV_BG = "rgba(247, 244, 238, 0.82)";
-const ACCENT = "#a63a24";                       // active link text
-const ACCENT_BG = "rgba(232, 98, 61, 0.10)";
+const ACCENT = "#5e1420";                       // active link text
+const ACCENT_BG = "rgba(155, 44, 61, 0.10)";
 const TEXT = "#232420";
 const TEXT_2 = "#5b5d58";
 const BORDER = "rgba(20, 24, 30, 0.10)";
 const BORDER_STRONG = "rgba(20, 24, 30, 0.18)";
-const EMBER_GRAD = "linear-gradient(135deg, #c4482a, #b8412a)";
-const HEAD_FONT = '"Space Grotesk", "Inter", system-ui, sans-serif';
+const MAROON_GRAD = "linear-gradient(135deg, #7b1e2b, #6d1a27)";
+const HEAD_FONT = '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 // Mobile-only sx scope (<=768px); desktop styles stay byte-identical.
 const MQ_MOBILE = "@media (max-width:768px)";
 
@@ -136,7 +136,7 @@ function Header({ onAdminLogoutRequest } = {}) {
     "&:hover": {
       background: "#fffdf9",
       color: ACCENT,
-      borderColor: "#e8623d",
+      borderColor: "#9b2c3d",
       transform: "translateY(-1px)",
     },
     transition: "all 0.2s ease",
@@ -145,6 +145,7 @@ function Header({ onAdminLogoutRequest } = {}) {
   return (
     <>
       <AppBar
+        className="wp-header"
         position="sticky"
         elevation={0}
         sx={{
@@ -194,8 +195,8 @@ function Header({ onAdminLogoutRequest } = {}) {
               sx={{
                 display: { xs: "none", sm: "block" },
                 fontWeight: 700, fontSize: { sm: "1rem", md: "1.1rem" },
-                fontFamily: HEAD_FONT, letterSpacing: "-0.02em",
-                background: "linear-gradient(135deg, #ff7a50, #c2432b)",
+                fontFamily: HEAD_FONT, letterSpacing: "0",
+                background: "linear-gradient(135deg, #c65d6e, #7b1e2b)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
@@ -272,9 +273,9 @@ function Header({ onAdminLogoutRequest } = {}) {
                   minWidth: 44,
                   minHeight: 44,
                   background: "#FFFDF8",
-                  color: "#9E3319",
-                  border: "1px solid rgba(194,67,43,0.45)",
-                  "&:hover": { background: "#FBE9DD", color: "#9E3319", borderColor: "#C2432B" },
+                  color: "#5e1420",
+                  border: "1px solid rgba(123, 30, 43,0.45)",
+                  "&:hover": { background: "#f7e6e4", color: "#5e1420", borderColor: "#7b1e2b" },
                 }}
               >
                 <FiLogOut size={18} />
@@ -301,17 +302,17 @@ function Header({ onAdminLogoutRequest } = {}) {
                     color: TEXT, border: `1px solid ${BORDER_STRONG}`, background: "#fffdf9",
                     borderRadius: "10px", textTransform: "none", fontWeight: 600,
                     fontSize: "0.875rem", px: 2.25,
-                    "&:hover": { borderColor: "#e8623d", color: ACCENT, background: "#fffdf9" },
+                    "&:hover": { borderColor: "#9b2c3d", color: ACCENT, background: "#fffdf9" },
                   }}>
                   Login
                 </Button>
                 <Button onClick={() => navigate("/register")}
                   sx={{
-                    background: EMBER_GRAD,
+                    background: MAROON_GRAD,
                     color: "#fff", borderRadius: "10px", textTransform: "none",
                     fontWeight: 600, fontSize: "0.875rem", px: 2.25, border: "none",
-                    boxShadow: "0 8px 22px rgba(232,98,61,0.32)",
-                    "&:hover": { background: EMBER_GRAD, boxShadow: "0 12px 28px rgba(232,98,61,0.45)", transform: "translateY(-1px)" },
+                    boxShadow: "0 8px 22px rgba(155, 44, 61,0.32)",
+                    "&:hover": { background: MAROON_GRAD, boxShadow: "0 12px 28px rgba(155, 44, 61,0.45)", transform: "translateY(-1px)" },
                   }}>
                   Sign Up
                 </Button>
@@ -344,7 +345,7 @@ function Header({ onAdminLogoutRequest } = {}) {
             <img src="/ICS_Logo_160.jpeg" width="36" height="36" alt="Infinity Craft Space"
               style={{ height: 36, width: "auto", objectFit: "contain", borderRadius: 8 }} />
             <Box component="span"
-              sx={{ fontWeight: 700, fontSize: "1rem", fontFamily: HEAD_FONT, letterSpacing: "-0.02em", background: "linear-gradient(135deg, #ff7a50, #c2432b)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+              sx={{ fontWeight: 700, fontSize: "1rem", fontFamily: HEAD_FONT, letterSpacing: "0", background: "linear-gradient(135deg, #c65d6e, #7b1e2b)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
               InfinityCraftSpace
             </Box>
           </Box>
@@ -392,7 +393,7 @@ function Header({ onAdminLogoutRequest } = {}) {
                 border: `1px solid ${BORDER_STRONG}`, borderRadius: "10px",
                 background: "#fffdf9", color: TEXT, px: 2, py: 1.5,
                 cursor: "pointer", fontWeight: 500, fontSize: "1rem", width: "100%",
-                "&:hover": { borderColor: "#e8623d", color: ACCENT },
+                "&:hover": { borderColor: "#9b2c3d", color: ACCENT },
                 transition: "all 0.15s ease",
               }}
             >
@@ -401,11 +402,11 @@ function Header({ onAdminLogoutRequest } = {}) {
           ) : (
             <>
               <Box component="button" onClick={() => { navigate("/login"); setDrawerOpen(false); }}
-                sx={{ border: `1px solid ${BORDER_STRONG}`, borderRadius: "10px", background: "#fffdf9", color: TEXT, px: 2, py: 1.5, cursor: "pointer", fontWeight: 600, fontSize: "1rem", width: "100%", transition: "all 0.15s ease", "&:hover": { borderColor: "#e8623d", color: ACCENT } }}>
+                sx={{ border: `1px solid ${BORDER_STRONG}`, borderRadius: "10px", background: "#fffdf9", color: TEXT, px: 2, py: 1.5, cursor: "pointer", fontWeight: 600, fontSize: "1rem", width: "100%", transition: "all 0.15s ease", "&:hover": { borderColor: "#9b2c3d", color: ACCENT } }}>
                 Login
               </Box>
               <Box component="button" onClick={() => { navigate("/register"); setDrawerOpen(false); }}
-                sx={{ background: EMBER_GRAD, borderRadius: "10px", border: "none", color: "white", px: 2, py: 1.5, cursor: "pointer", fontWeight: 600, fontSize: "1rem", width: "100%", boxShadow: "0 8px 22px rgba(232,98,61,0.32)", transition: "all 0.15s ease", "&:hover": { boxShadow: "0 12px 28px rgba(232,98,61,0.45)" } }}>
+                sx={{ background: MAROON_GRAD, borderRadius: "10px", border: "none", color: "white", px: 2, py: 1.5, cursor: "pointer", fontWeight: 600, fontSize: "1rem", width: "100%", boxShadow: "0 8px 22px rgba(155, 44, 61,0.32)", transition: "all 0.15s ease", "&:hover": { boxShadow: "0 12px 28px rgba(155, 44, 61,0.45)" } }}>
                 Sign Up
               </Box>
             </>

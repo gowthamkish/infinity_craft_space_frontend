@@ -9,10 +9,10 @@
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    var(--primary, #c2432b),
-    var(--primary-dark, #b8412a)
+    var(--primary, #7b1e2b),
+    var(--primary-dark, #6d1a27)
   );
-  box-shadow: 0 1px 6px var(--primary-glow, rgba(210, 78, 51, 0.35));
+  box-shadow: 0 1px 6px var(--primary-glow, rgba(123, 30, 43, 0.35));
   border-radius: 0 3px 3px 0;
   /* Trickle toward 85% and hold there until the route commits. */
   animation: route-progress-trickle 6s cubic-bezier(0.1, 0.7, 0.1, 1) forwards;

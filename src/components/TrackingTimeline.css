@@ -96,7 +96,7 @@
 }
 
 .tt-step-label--done   { color: var(--success, #2e7d32); }
-.tt-step-label--active { color: #c2432b; }
+.tt-step-label--active { color: #7b1e2b; }
 .tt-step-label--cancelled { color: var(--error, #c62828); }
 
 /* ── Microcopy ───────────────────────────────────────────────── */
@@ -146,8 +146,8 @@
 }
 
 .tt-info-bar--shipped {
-  background: linear-gradient(135deg, var(--primary-subtle, rgba(210, 78, 51,0.08)) 0%, rgba(210, 78, 51,0.04) 100%);
-  border-color: rgba(210, 78, 51, 0.2);
+  background: linear-gradient(135deg, var(--primary-subtle, rgba(123, 30, 43,0.08)) 0%, rgba(123, 30, 43,0.04) 100%);
+  border-color: rgba(123, 30, 43, 0.2);
 }
 
 .tt-info-bar--delivered {
@@ -186,7 +186,7 @@
 }
 
 .tt-info-value a {
-  color: #c2432b;
+  color: #7b1e2b;
   text-decoration: none;
 }
 .tt-info-value a:hover { text-decoration: underline; }

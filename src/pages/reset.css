@@ -35,8 +35,8 @@
 }
 
 .reset-step-circle--active {
-  border-color: var(--primary, #c2432b);
-  background: var(--primary, #c2432b);
+  border-color: var(--primary, #7b1e2b);
+  background: var(--primary, #7b1e2b);
   color: #fff;
 }
 
@@ -55,7 +55,7 @@
   white-space: nowrap;
 }
 
-.reset-step-label--active { color: var(--primary, #c2432b); }
+.reset-step-label--active { color: var(--primary, #7b1e2b); }
 .reset-step-label--done   { color: var(--success, #2e7d32); }
 
 .reset-step-connector {
@@ -205,12 +205,12 @@
   display: flex;
   gap: 0.5rem;
   align-items: flex-start;
-  background: var(--primary-subtle, rgba(210, 78, 51,0.06));
-  border: 1px solid rgba(210, 78, 51,0.18);
+  background: var(--primary-subtle, rgba(123, 30, 43,0.06));
+  border: 1px solid rgba(123, 30, 43,0.18);
   border-radius: 8px;
   padding: 0.75rem 0.9rem;
   font-size: 0.8rem;
-  color: var(--primary, #c2432b);
+  color: var(--primary, #7b1e2b);
   margin-bottom: 1.25rem;
   line-height: 1.5;
 }

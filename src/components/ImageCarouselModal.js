@@ -270,7 +270,7 @@ const ImageCarouselModal = ({
             sx={{
               ...toolbarBtnSx,
               ml: 0.5,
-              "&:hover": { bgcolor: "rgba(210, 78, 51,0.5)", color: "#fff" },
+              "&:hover": { bgcolor: "rgba(123, 30, 43,0.5)", color: "#fff" },
             }}
           >
             <FiX size={16} />

@@ -10,10 +10,10 @@ const STATUS_CONFIG = {
   confirmed:        { emoji: "✅", label: "Order Confirmed",   color: "#10b981", bg: "#ecfdf5", desc: "Your order has been confirmed and is being prepared."   },
   processing:       { emoji: "⏳", label: "Order in Progress", color: "#6366f1", bg: "#eef2ff", desc: "Our team is carefully packing your items."               },
   shipped:          { emoji: "🚚", label: "Order Shipped",     color: "#3b82f6", bg: "#eff6ff", desc: "Your order is on its way to you!"                         },
-  out_for_delivery: { emoji: "🛵", label: "Out for Delivery",  color: "#f59e0b", bg: "#fffbeb", desc: "Your order will be delivered today."                      },
+  out_for_delivery: { emoji: "🛵", label: "Out for Delivery",  color: "#8a5a00", bg: "#fffbeb", desc: "Your order will be delivered today."                      },
   delivered:        { emoji: "🎉", label: "Order Delivered",   color: "#10b981", bg: "#ecfdf5", desc: "Your order has been delivered. Enjoy!"                    },
   cancelled:        { emoji: "❌", label: "Order Cancelled",   color: "#ef4444", bg: "#fef2f2", desc: "Your order has been cancelled."                           },
-  returned:         { emoji: "🔄", label: "Return Initiated",  color: "#f59e0b", bg: "#fffbeb", desc: "Your return request is being processed."                  },
+  returned:         { emoji: "🔄", label: "Return Initiated",  color: "#8a5a00", bg: "#fffbeb", desc: "Your return request is being processed."                  },
 };
 
 export default function OrderStatusModal({ event, onClose }) {

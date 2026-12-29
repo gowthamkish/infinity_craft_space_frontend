@@ -21,9 +21,9 @@ const P      = BRAND.rose[800];
 const BORDER = "#e7e5e4";
 
 const TYPE_CONFIG = {
-  order:    { icon: FiPackage,      color: "#c2432b", bg: "rgba(210, 78, 51,0.10)",  label: "Order"     },
+  order:    { icon: FiPackage,      color: "#7b1e2b", bg: "rgba(123, 30, 43,0.10)",  label: "Order"     },
   shipped:  { icon: FiTruck,        color: "#0284c7", bg: "rgba(2,132,199,0.10)",  label: "Shipped"   },
-  returned: { icon: FiRotateCcw,    color: "#b45309", bg: "rgba(180,83,9,0.10)",   label: "Return"    },
+  returned: { icon: FiRotateCcw,    color: "#8a5a00", bg: "rgba(180,83,9,0.10)",   label: "Return"    },
   cancelled:{ icon: FiXCircle,      color: "#dc2626", bg: "rgba(220,38,38,0.10)",  label: "Cancelled" },
   delivered:{ icon: FiCheckCircle,  color: "#16a34a", bg: "rgba(22,163,74,0.10)",  label: "Delivered" },
   default:  { icon: FiBell,         color: "#64748b", bg: "#f1f5f9",               label: "System"    },
@@ -71,7 +71,7 @@ function NotificationRow({ n, onMarkRead, onViewOrder }) {
         px: 2.5,
         py: 2,
         position: "relative",
-        bgcolor: n.read ? "transparent" : "rgba(210, 78, 51,0.025)",
+        bgcolor: n.read ? "transparent" : "rgba(123, 30, 43,0.025)",
         transition: "background 150ms ease",
         "&:hover": { bgcolor: "#fafaf9" },
       }}
@@ -107,7 +107,7 @@ function NotificationRow({ n, onMarkRead, onViewOrder }) {
             sx={{
               fontSize: "0.75rem", fontWeight: 600, textTransform: "none",
               color: P, borderRadius: "8px", px: 1.25, py: 0.5,
-              "&:hover": { bgcolor: "rgba(210, 78, 51,0.08)" },
+              "&:hover": { bgcolor: "rgba(123, 30, 43,0.08)" },
             }}
           >
             View
@@ -192,7 +192,7 @@ export default function Notifications() {
         <Stack direction="row" sx={{ alignItems: "center", gap: 1.5 }}>
           <Box sx={{
             width: 44, height: 44, borderRadius: "12px",
-            bgcolor: "rgba(210, 78, 51,0.10)", color: P,
+            bgcolor: "rgba(123, 30, 43,0.10)", color: P,
             display: "flex", alignItems: "center", justifyContent: "center",
             flexShrink: 0, position: "relative",
           }}>
@@ -284,7 +284,7 @@ export default function Notifications() {
                 <Box component="span" sx={{
                   display: "inline-flex", alignItems: "center", justifyContent: "center",
                   minWidth: 18, height: 18, borderRadius: "9px", px: 0.5,
-                  bgcolor: active ? "rgba(255,255,255,0.25)" : "rgba(210, 78, 51,0.10)",
+                  bgcolor: active ? "rgba(255,255,255,0.25)" : "rgba(123, 30, 43,0.10)",
                   color: active ? "#fff" : P,
                   fontSize: "0.65rem", fontWeight: 800,
                 }}>
@@ -314,7 +314,7 @@ export default function Notifications() {
           <Box sx={{ textAlign: "center", py: 8, px: 3 }}>
             <Box sx={{
               width: 64, height: 64, borderRadius: "50%", mx: "auto", mb: 2,
-              bgcolor: "rgba(210, 78, 51,0.06)",
+              bgcolor: "rgba(123, 30, 43,0.06)",
               display: "flex", alignItems: "center", justifyContent: "center", color: P,
             }}>
               <FiInbox size={28} />

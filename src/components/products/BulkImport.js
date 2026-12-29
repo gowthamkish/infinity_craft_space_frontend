@@ -25,8 +25,8 @@ import AdminLayout from "../admin/AdminLayout";
 import api from "../../api/axios";
 
 /* ── tokens ─────────────────────────────────────────────────────── */
-const P      = "#c2432b";
-const P_DARK = "#b8412a";
+const P      = "#7b1e2b";
+const P_DARK = "#6d1a27";
 const BORDER = "rgba(0,0,0,0.08)";
 
 const REQUIRED_COLS = ["name", "category", "price"];

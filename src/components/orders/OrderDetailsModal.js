@@ -48,7 +48,7 @@ const REASON_LABELS = {
 };
 
 const RETURN_STATUS_STYLE = {
-  requested:  { bg: "#fef3c7", color: "#92400e", label: "Pending Review" },
+  requested:  { bg: "#fef3c7", color: "#6b4a00", label: "Pending Review" },
   approved:   { bg: "#d1fae5", color: "#065f46", label: "Approved"       },
   rejected:   { bg: "#fee2e2", color: "#991b1b", label: "Rejected"       },
   in_transit: { bg: "#dbeafe", color: "#1e40af", label: "In Transit"     },
@@ -177,7 +177,7 @@ function ReturnRequestPanel({ returnRequestId, onStatusChanged }) {
       </div>
 
       {/* Reason */}
-      <div style={{ marginBottom: "1rem", background: "#f8fafc", borderRadius: "8px", padding: "0.75rem 1rem", borderLeft: "4px solid #f59e0b" }}>
+      <div style={{ marginBottom: "1rem", background: "#f8fafc", borderRadius: "8px", padding: "0.75rem 1rem", borderLeft: "4px solid #c9a227" }}>
         <div style={{ fontSize: "0.78rem", color: "#64748b", fontWeight: 600, marginBottom: "0.25rem" }}>REASON</div>
         <div style={{ fontWeight: 700, color: "#1e293b", fontSize: "0.9rem" }}>{REASON_LABELS[data.reason] || data.reason}</div>
         {data.reasonDetails && (
@@ -479,7 +479,7 @@ const OrderDetailsModal = ({
                     <Box
                       sx={{
                         background:
-                          "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)",
+                          "linear-gradient(135deg, #c9a227 0%, #8a5a00 100%)",
                         color: "white",
                         padding: "0.875rem 1.25rem",
                       }}
@@ -616,7 +616,7 @@ const OrderDetailsModal = ({
                                   "Unknown Product"}
                               </h6>
                               {item.customNote && (
-                                <div style={{ fontSize: "0.8rem", color: "#b45309", margin: "0 0 0.35rem 0" }}>
+                                <div style={{ fontSize: "0.8rem", color: "#8a5a00", margin: "0 0 0.35rem 0" }}>
                                   <b>Customisation:</b> {item.customNote}
                                 </div>
                               )}
@@ -724,7 +724,7 @@ const OrderDetailsModal = ({
                 >
                   <Box
                     sx={{
-                      background: "linear-gradient(135deg, #0c7a70, #c2432b)",
+                      background: "linear-gradient(135deg, #0c7a70, #7b1e2b)",
                       color: "white",
                       padding: "0.875rem 1.25rem",
                       display: "flex",
@@ -790,7 +790,7 @@ const OrderDetailsModal = ({
                 >
                   <Box
                     sx={{
-                      background: "linear-gradient(135deg, #f59e0b, #d97706)",
+                      background: "linear-gradient(135deg, #c9a227, #8a5a00)",
                       color: "white",
                       padding: "0.875rem 1.25rem",
                     }}
@@ -945,8 +945,8 @@ const OrderDetailsModal = ({
               startIcon={<FiDownload size={16} />}
               sx={{
                 flex: 1, borderRadius: 2, padding: "0.6rem 1rem", minHeight: { xs: 48, sm: "auto" }, fontWeight: 600, fontSize: "0.9rem",
-                textTransform: "none", boxShadow: "none", background: "#c2432b", color: "white",
-                "&:hover": { background: "#b8412a", boxShadow: "none" },
+                textTransform: "none", boxShadow: "none", background: "#7b1e2b", color: "white",
+                "&:hover": { background: "#6d1a27", boxShadow: "none" },
               }}
             >
               {invoiceBusy ? "Preparing…" : "Download invoice"}
@@ -962,10 +962,10 @@ const OrderDetailsModal = ({
                 padding: "0.6rem 1rem", minHeight: { xs: 48, sm: "auto" },
                 fontWeight: 600,
                 fontSize: "0.9rem",
-                background: "linear-gradient(135deg, #0c7a70, #c2432b)",
+                background: "linear-gradient(135deg, #0c7a70, #7b1e2b)",
                 color: "white",
                 border: "none",
-                "&:hover": { background: "linear-gradient(135deg, #c2432b, #b8412a)" },
+                "&:hover": { background: "linear-gradient(135deg, #7b1e2b, #6d1a27)" },
               }}
             >
               🚚 Track Order

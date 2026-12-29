@@ -33,7 +33,7 @@ function BrandPanel({ title, subtitle, perks }) {
       sx={{
         display: { xs: "none", lg: "flex" },
         flex: "0 0 420px",
-        background: "linear-gradient(135deg, #151a21 0%, #1b2029 45%, #b8412a 100%)",
+        background: "linear-gradient(135deg, #151a21 0%, #1b2029 45%, #6d1a27 100%)",
         alignItems: "center",
         justifyContent: "center",
         p: "3rem 2.5rem",
@@ -59,7 +59,7 @@ function BrandPanel({ title, subtitle, perks }) {
           variant="h5"
           sx={{
             fontWeight: 800, mb: 0.75,
-            background: "linear-gradient(135deg, #fff 0%, #ff9d7a 100%)",
+            background: "linear-gradient(135deg, #fff 0%, #d98e96 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             backgroundClip: "text",
@@ -117,7 +117,7 @@ function StepBar({ current }) {
                   background: done
                     ? "linear-gradient(135deg,#10b981,#059669)"
                     : active
-                    ? "linear-gradient(135deg,#c2432b,#b8412a)"
+                    ? "linear-gradient(135deg,#7b1e2b,#6d1a27)"
                     : "#e5e7eb",
                   color: done || active ? "white" : "#9ca3af",
                   transition: "all 0.25s",
@@ -129,7 +129,7 @@ function StepBar({ current }) {
                 variant="caption"
                 sx={{
                   fontWeight: 600,
-                  color: done ? "#059669" : active ? "#b8412a" : "#9ca3af",
+                  color: done ? "#059669" : active ? "#6d1a27" : "#9ca3af",
                   fontSize: { xs: "0.75rem", sm: "0.72rem" }, whiteSpace: "nowrap",
                 }}
               >

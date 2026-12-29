@@ -62,7 +62,7 @@ function CartItemRow({ item, handleQuantityChange, handleRemoveItem }) {
                 ) : (
                   <span className="ck-meta" style={{ margin: 0, fontStyle: "italic" }}>No personalization added yet</span>
                 )}
-                <button type="button" className="ck-link ck-link--ember" onClick={() => { setNoteValue(item.customNote || ""); setNoteOpen(true); }}>
+                <button type="button" className="ck-link ck-link--maroon" onClick={() => { setNoteValue(item.customNote || ""); setNoteOpen(true); }}>
                   <FiEdit2 size={15} /> {item.customNote ? "Edit" : "Personalize"}
                 </button>
               </div>

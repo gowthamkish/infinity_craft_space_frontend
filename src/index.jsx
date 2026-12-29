@@ -7,6 +7,13 @@ import { store } from "./app/store";
 import { ToastProvider } from "./context/ToastContext";
 import { fetchCurrentUser } from "./features/authSlice";
 import { fetchUserCart } from "./features/cartSlice";
+import { reloadOnceForChunkError } from "./utils/lazyWithRetry";
+
+// Vite fires this when a preloaded chunk 404s after a new deploy.
+window.addEventListener("vite:preloadError", (event) => {
+  event.preventDefault();
+  reloadOnceForChunkError();
+});
 
 // Restore session from httpOnly cookie — no localStorage needed.
 // On mobile (iOS Safari ITP), cookies may not be immediately available after login.

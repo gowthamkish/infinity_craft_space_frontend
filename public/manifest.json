@@ -34,7 +34,7 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
-  "theme_color": "#e8623d",
+  "theme_color": "#9b2c3d",
   "background_color": "#f7f4ee",
   "lang": "en-IN",
   "dir": "ltr",

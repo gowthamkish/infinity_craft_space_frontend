@@ -36,7 +36,7 @@ const ROAD_ZONES = {
     perKgAbove10: 70, perKgAbove50: 58,
   },
   SOUTH: {
-    label: "South India", sublabel: "AP, Telangana, Kerala, Tamil Nadu", deliveryDays: "3–5", color: "#c2432b",
+    label: "South India", sublabel: "AP, Telangana, Kerala, Tamil Nadu", deliveryDays: "3–5", color: "#7b1e2b",
     rates: [
       { maxG: 250, price: 85 },  { maxG: 500, price: 110 },
       { maxG: 750, price: 135 }, { maxG: 1000, price: 160 },
@@ -49,7 +49,7 @@ const ROAD_ZONES = {
     perKgAbove10: 88, perKgAbove50: 72,
   },
   PAN_INDIA: {
-    label: "Pan-India", sublabel: "MH, GJ, Goa, Delhi, UP, MP, RJ, HR, WB & more", deliveryDays: "5–8", color: "#c2432b",
+    label: "Pan-India", sublabel: "MH, GJ, Goa, Delhi, UP, MP, RJ, HR, WB & more", deliveryDays: "5–8", color: "#7b1e2b",
     rates: [
       { maxG: 250, price: 120 },  { maxG: 500, price: 155 },
       { maxG: 750, price: 190 },  { maxG: 1000, price: 225 },
@@ -62,7 +62,7 @@ const ROAD_ZONES = {
     perKgAbove10: 130, perKgAbove50: 108,
   },
   REMOTE: {
-    label: "Remote / Hilly Areas", sublabel: "NE States, Andaman, J&K, Ladakh, HP", deliveryDays: "7–12", color: "#b45309",
+    label: "Remote / Hilly Areas", sublabel: "NE States, Andaman, J&K, Ladakh, HP", deliveryDays: "7–12", color: "#8a5a00",
     rates: [
       { maxG: 250, price: 145 },  { maxG: 500, price: 188 },
       { maxG: 750, price: 232 },  { maxG: 1000, price: 275 },
@@ -131,7 +131,7 @@ function ShippingWidget({ zoneKey, weightKg, rate, originalRate = null, dispatch
         </div>
         <div className="ck-ship-sub">
           Arrives {deliveryRange}
-          {dispatchBuffer > 0 && <strong style={{ color: "#b45309", marginLeft: 6 }}>+ 10–12 days handcraft time</strong>}
+          {dispatchBuffer > 0 && <strong style={{ color: "#8a5a00", marginLeft: 6 }}>+ 10–12 days handcraft time</strong>}
         </div>
         <div className="ck-ship-sub">
           {zone.sublabel} · {weightKg < 1 ? `${Math.round(weightKg * 1000)} g` : `${weightKg.toFixed(2)} kg`}
@@ -513,7 +513,7 @@ export const ShippingStep = ({
         {/* ── Saved addresses ─────────────────────────────────────────── */}
         {loadingAddresses ? (
           <Card icon={FiBookmark} title="Saved addresses" subtitle="Loading your saved addresses…">
-            <div style={{ display: "flex", justifyContent: "center", padding: "8px 0", color: "var(--ics-ember-deep)" }}><Spinner /></div>
+            <div style={{ display: "flex", justifyContent: "center", padding: "8px 0", color: "var(--ics-maroon-deep)" }}><Spinner /></div>
           </Card>
         ) : (
           savedAddresses.length > 0 && (

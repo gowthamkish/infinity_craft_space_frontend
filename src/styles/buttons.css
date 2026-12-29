@@ -38,13 +38,13 @@
 /* ── DESIGN TOKENS ────────────────────────────────────────────────────────── */
 :root {
   /* Brand — Deep Rose */
-  --btn-brand:          var(--primary, #c2432b);
-  --btn-brand-dark:     var(--primary-dark, #b8412a);
-  --btn-brand-darker:   var(--rose-900, #8a3322);
-  --btn-brand-glow:     rgba(210, 78, 51, 0.28);
-  --btn-brand-subtle:   var(--primary-subtle, rgba(210, 78, 51, 0.08));
-  --btn-brand-grad:     linear-gradient(135deg, var(--primary, #c2432b) 0%, var(--primary-dark, #b8412a) 100%);
-  --btn-brand-grad-h:   linear-gradient(135deg, var(--primary-dark, #b8412a) 0%, var(--rose-900, #8a3322) 100%);
+  --btn-brand:          var(--primary, #7b1e2b);
+  --btn-brand-dark:     var(--primary-dark, #6d1a27);
+  --btn-brand-darker:   var(--rose-900, #4a0f19);
+  --btn-brand-glow:     rgba(123, 30, 43, 0.28);
+  --btn-brand-subtle:   var(--primary-subtle, rgba(123, 30, 43, 0.08));
+  --btn-brand-grad:     linear-gradient(135deg, var(--primary, #7b1e2b) 0%, var(--primary-dark, #6d1a27) 100%);
+  --btn-brand-grad-h:   linear-gradient(135deg, var(--primary-dark, #6d1a27) 0%, var(--rose-900, #4a0f19) 100%);
 
   /* Success — Green */
   --btn-success:        var(--success, #2e7d32);
@@ -91,7 +91,7 @@
   --btn-px-xl:   36px;
 
   /* Typography */
-  --btn-font:        'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --btn-font:        'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --btn-font-xs:     0.75rem;    /* 12px */
   --btn-font-sm:     0.8125rem;  /* 13px */
   --btn-font-md:     0.875rem;   /* 14px */

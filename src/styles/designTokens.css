@@ -7,16 +7,16 @@
 
 :root {
   /* ── BRAND: Primary — Deep Rose / Maroon ──────────────────── */
-  --rose-50:  #fff3ee;
-  --rose-100: #ffe6dc;
-  --rose-200: #ffcdb9;
-  --rose-300: #ffab8c;
-  --rose-400: #ff8d66;
-  --rose-500: #ff7a50;
-  --rose-600: #e8623d;
-  --rose-700: #de5637;
-  --rose-800: #c2432b;   /* ← primary.main */
-  --rose-900: #b8412a;
+  --rose-50:  #fdf3f2;
+  --rose-100: #f7e6e4;
+  --rose-200: #f3d9d7;
+  --rose-300: #e3a7ad;
+  --rose-400: #d98e96;
+  --rose-500: #c65d6e;
+  --rose-600: #a83a4a;
+  --rose-700: #8e2434;
+  --rose-800: #7b1e2b;   /* ← primary.main */
+  --rose-900: #6d1a27;
 
   /* ── BRAND: Secondary — Gold ──────────────────────────────── */
   --gold-50:  #effaf8;
@@ -31,16 +31,16 @@
   --gold-900: #073f3a;
 
   /* ── BRAND: Accent — Blush Pink ───────────────────────────── */
-  --blush-50:  #fff6f2;
-  --blush-100: #ffe9e0;
-  --blush-200: #ffd3c2;
-  --blush-300: #ffb399;
-  --blush-400: #ff9d7a;  /* ← accent.main */
-  --blush-500: #ff7a50;
-  --blush-600: #e8623d;
-  --blush-700: #c9472d;
-  --blush-800: #a63c27;
-  --blush-900: #8a3322;
+  --blush-50:  #fdf6f4;
+  --blush-100: #f7e6e4;
+  --blush-200: #f3d9d7;
+  --blush-300: #e8b4b8;
+  --blush-400: #d98e96;  /* ← accent.main */
+  --blush-500: #c65d6e;
+  --blush-600: #9b2c3d;
+  --blush-700: #7b1e2b;
+  --blush-800: #5e1420;
+  --blush-900: #4a0f19;
 
   /* ── BRAND: Neutral — Warm Charcoal ───────────────────────── */
   --charcoal-50:  #f7f4ee;  /* ← background.default / cream */
@@ -59,8 +59,8 @@
   --primary:        var(--rose-800);
   --primary-dark:   var(--rose-900);
   --primary-light:  var(--rose-600);
-  --primary-subtle: rgba(210, 78, 51, 0.08);
-  --primary-glow:   rgba(210, 78, 51, 0.35);
+  --primary-subtle: rgba(123, 30, 43, 0.08);
+  --primary-glow:   rgba(123, 30, 43, 0.35);
 
   /* Secondary / Gold */
   --secondary:        var(--gold-500);
@@ -84,10 +84,10 @@
   --error-light:    #ff5f52;
   --error-subtle:   rgba(198, 40, 40, 0.08);
 
-  --warning:        #e65100;
-  --warning-dark:   #ac1900;
-  --warning-light:  #ff833a;
-  --warning-subtle: rgba(230, 81, 0, 0.08);
+  --warning:        #9a7b0a;
+  --warning-dark:   #6b4a00;
+  --warning-light:  #d9a441;
+  --warning-subtle: rgba(138, 90, 0, 0.08);
 
   --info:           #0277bd;
   --info-dark:      #004c8c;
@@ -123,12 +123,12 @@
   --border-success: var(--success);
 
   /* ── ELEVATION / SHADOWS (rose-tinted) ───────────────────── */
-  --shadow-xs:  0 1px 2px 0 rgba(210, 78, 51,0.04);
-  --shadow-sm:  0 1px 4px 0 rgba(210, 78, 51,0.06), 0 1px 2px -1px rgba(0,0,0,0.05);
-  --shadow-md:  0 4px 12px -2px rgba(210, 78, 51,0.10), 0 2px 6px -2px rgba(0,0,0,0.07);
-  --shadow-lg:  0 10px 28px -4px rgba(210, 78, 51,0.12), 0 4px 8px -4px rgba(0,0,0,0.07);
-  --shadow-xl:  0 20px 48px -10px rgba(210, 78, 51,0.16);
-  --shadow-2xl: 0 24px 60px rgba(210, 78, 51,0.22);
+  --shadow-xs:  0 1px 2px 0 rgba(123, 30, 43,0.04);
+  --shadow-sm:  0 1px 4px 0 rgba(123, 30, 43,0.06), 0 1px 2px -1px rgba(0,0,0,0.05);
+  --shadow-md:  0 4px 12px -2px rgba(123, 30, 43,0.10), 0 2px 6px -2px rgba(0,0,0,0.07);
+  --shadow-lg:  0 10px 28px -4px rgba(123, 30, 43,0.12), 0 4px 8px -4px rgba(0,0,0,0.07);
+  --shadow-xl:  0 20px 48px -10px rgba(123, 30, 43,0.16);
+  --shadow-2xl: 0 24px 60px rgba(123, 30, 43,0.22);
 
   --elevation-1: var(--shadow-sm);
   --elevation-2: var(--shadow-md);
@@ -178,8 +178,8 @@
   --card-padding-sm: var(--space-4);
 
   /* ── TYPOGRAPHY ───────────────────────────────────────────── */
-  --font-family: 'Inter', 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-family-head: 'Space Grotesk', 'Inter', 'Noto Sans', sans-serif;
+  --font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family-head: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-family-mono: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
 
   --font-size-xs:   0.75rem;   /* 12px */

@@ -2,18 +2,18 @@ import { createTheme, alpha } from "@mui/material/styles";
 
 // ── Brand design tokens ────────────────────────────────────────────────────
 export const BRAND = {
-  // Primary: Ember orange (key kept as `rose` so existing BRAND.rose[...] usages keep working)
+  // Primary: Deep maroon (key kept as `rose` so existing BRAND.rose[...] usages keep working)
   rose: {
-    50:  "#fff3ee",
-    100: "#ffe6dc",
-    200: "#ffcdb9",
-    300: "#ffab8c",
-    400: "#ff8d66",
-    500: "#ff7a50",
-    600: "#e8623d",
-    700: "#de5637",
-    800: "#c2432b",  // ← main brand primary
-    900: "#b8412a",
+    50:  "#fdf3f2",
+    100: "#f7e6e4",
+    200: "#f3d9d7",
+    300: "#e3a7ad",
+    400: "#d98e96",
+    500: "#c65d6e",
+    600: "#a83a4a",
+    700: "#8e2434",
+    800: "#7b1e2b",  // ← main brand primary
+    900: "#6d1a27",
   },
   // Secondary: Teal (key kept as `gold` for the same reason)
   gold: {
@@ -28,18 +28,18 @@ export const BRAND = {
     800: "#094d47",
     900: "#073f3a",
   },
-  // Accent: Peach tints of the ember
+  // Accent: Rose tints of the maroon
   blush: {
-    50:  "#fff6f2",
-    100: "#ffe9e0",
-    200: "#ffd3c2",
-    300: "#ffb399",
-    400: "#ff9d7a",  // ← main accent
-    500: "#ff7a50",
-    600: "#e8623d",
-    700: "#c9472d",
-    800: "#a63c27",
-    900: "#8a3322",
+    50:  "#fdf6f4",
+    100: "#f7e6e4",
+    200: "#f3d9d7",
+    300: "#e8b4b8",
+    400: "#d98e96",  // ← main accent
+    500: "#c65d6e",
+    600: "#9b2c3d",
+    700: "#7b1e2b",
+    800: "#5e1420",
+    900: "#4a0f19",
   },
   // Neutral: warm paper → charcoal
   charcoal: {
@@ -56,7 +56,8 @@ export const BRAND = {
   },
 };
 
-const HEADING_FONT = "'Space Grotesk', 'Inter', 'Noto Sans', sans-serif";
+const HEADING_FONT = "'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+const BODY_FONT = "'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 
 const muiTheme = createTheme({
   palette: {
@@ -74,7 +75,7 @@ const muiTheme = createTheme({
       contrastText: "#ffffff",
     },
     error:   { main: "#c62828", dark: "#8e0000", light: "#ff5f52" },
-    warning: { main: "#e65100", dark: "#ac1900", light: "#ff833a" },
+    warning: { main: "#9a7b0a", dark: "#6b4a00", light: "#d9a441" },
     info:    { main: "#0277bd", dark: "#004c8c", light: "#58a5f0" },
     success: { main: "#2e7d32", dark: "#005005", light: "#60ad5e" },
 
@@ -103,11 +104,11 @@ const muiTheme = createTheme({
   },
 
   typography: {
-    fontFamily: "'Inter', 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-    h1: { fontFamily: HEADING_FONT, fontWeight: 700, fontSize: "clamp(1.75rem, 4vw, 2.75rem)", letterSpacing: "-0.02em", lineHeight: 1.15 },
-    h2: { fontFamily: HEADING_FONT, fontWeight: 700, fontSize: "clamp(1.5rem, 3vw, 2.25rem)", letterSpacing: "-0.015em", lineHeight: 1.2  },
-    h3: { fontFamily: HEADING_FONT, fontWeight: 700, fontSize: "clamp(1.25rem, 2.5vw, 1.875rem)", letterSpacing: "-0.01em", lineHeight: 1.25 },
-    h4: { fontFamily: HEADING_FONT, fontWeight: 700, fontSize: "clamp(1.1rem, 2vw, 1.5rem)", letterSpacing: "-0.008em", lineHeight: 1.3 },
+    fontFamily: BODY_FONT,
+    h1: { fontFamily: HEADING_FONT, fontWeight: 700, fontSize: "clamp(1.75rem, 4vw, 2.75rem)", letterSpacing: "0", lineHeight: 1.2 },
+    h2: { fontFamily: HEADING_FONT, fontWeight: 700, fontSize: "clamp(1.5rem, 3vw, 2.25rem)", letterSpacing: "0", lineHeight: 1.25  },
+    h3: { fontFamily: HEADING_FONT, fontWeight: 700, fontSize: "clamp(1.25rem, 2.5vw, 1.875rem)", letterSpacing: "0", lineHeight: 1.3 },
+    h4: { fontFamily: HEADING_FONT, fontWeight: 700, fontSize: "clamp(1.1rem, 2vw, 1.5rem)", letterSpacing: "0", lineHeight: 1.35 },
     h5: { fontFamily: HEADING_FONT, fontWeight: 600, fontSize: "clamp(1rem, 1.5vw, 1.25rem)", lineHeight: 1.4 },
     h6: { fontFamily: HEADING_FONT, fontWeight: 600, fontSize: "1rem", lineHeight: 1.4 },
     subtitle1: { fontWeight: 500, lineHeight: 1.6, letterSpacing: "0.005em" },
@@ -123,17 +124,17 @@ const muiTheme = createTheme({
 
   shadows: [
     "none",
-    "0 1px 2px 0 rgba(210, 78, 51,0.04)",
-    "0 1px 4px 0 rgba(210, 78, 51,0.06), 0 1px 2px -1px rgba(0,0,0,0.05)",
-    "0 2px 8px -1px rgba(210, 78, 51,0.08), 0 2px 4px -2px rgba(0,0,0,0.06)",
-    "0 4px 12px -2px rgba(210, 78, 51,0.10), 0 2px 6px -2px rgba(0,0,0,0.07)",
-    "0 8px 20px -4px rgba(210, 78, 51,0.12), 0 4px 8px -4px rgba(0,0,0,0.07)",
-    "0 12px 28px -6px rgba(210, 78, 51,0.14), 0 6px 12px -4px rgba(0,0,0,0.08)",
-    "0 16px 36px -8px rgba(210, 78, 51,0.15), 0 8px 16px -6px rgba(0,0,0,0.09)",
-    "0 20px 48px -10px rgba(210, 78, 51,0.16)",
-    "0 24px 60px -12px rgba(210, 78, 51,0.18)",
-    "0 32px 72px -12px rgba(210, 78, 51,0.20)",
-    "0 40px 80px -16px rgba(210, 78, 51,0.22)",
+    "0 1px 2px 0 rgba(123, 30, 43,0.04)",
+    "0 1px 4px 0 rgba(123, 30, 43,0.06), 0 1px 2px -1px rgba(0,0,0,0.05)",
+    "0 2px 8px -1px rgba(123, 30, 43,0.08), 0 2px 4px -2px rgba(0,0,0,0.06)",
+    "0 4px 12px -2px rgba(123, 30, 43,0.10), 0 2px 6px -2px rgba(0,0,0,0.07)",
+    "0 8px 20px -4px rgba(123, 30, 43,0.12), 0 4px 8px -4px rgba(0,0,0,0.07)",
+    "0 12px 28px -6px rgba(123, 30, 43,0.14), 0 6px 12px -4px rgba(0,0,0,0.08)",
+    "0 16px 36px -8px rgba(123, 30, 43,0.15), 0 8px 16px -6px rgba(0,0,0,0.09)",
+    "0 20px 48px -10px rgba(123, 30, 43,0.16)",
+    "0 24px 60px -12px rgba(123, 30, 43,0.18)",
+    "0 32px 72px -12px rgba(123, 30, 43,0.20)",
+    "0 40px 80px -16px rgba(123, 30, 43,0.22)",
     ...Array(13).fill("none"),
   ],
 
@@ -149,7 +150,7 @@ const muiTheme = createTheme({
         body: {
           backgroundColor: BRAND.charcoal[50],
           color: BRAND.charcoal[900],
-          fontFamily: "'Inter', 'Noto Sans', sans-serif",
+          fontFamily: BODY_FONT,
         },
         a: { textDecoration: "none", color: "inherit" },
         ":focus-visible": {
@@ -395,8 +396,8 @@ const muiTheme = createTheme({
           color: "#8e0000",
         },
         colorWarning: {
-          backgroundColor: alpha("#e65100", 0.1),
-          color: "#ac1900",
+          backgroundColor: alpha("#9a7b0a", 0.1),
+          color: "#6b4a00",
         },
         colorInfo: {
           backgroundColor: alpha(BRAND.blush[400], 0.15),

@@ -26,7 +26,7 @@ import { BRAND } from "../../theme/muiTheme";
 const STAT_COLORS = {
   blue:  { bg: "rgba(37,99,235,0.10)",  icon: BRAND.rose[800], gradient: `linear-gradient(135deg,${BRAND.gold[500]},${BRAND.rose[900]})` },
   green: { bg: "rgba(16,185,129,0.10)", icon: "#10b981",       gradient: "linear-gradient(135deg,#10b981,#059669)" },
-  amber: { bg: "rgba(245,158,11,0.10)", icon: "#f59e0b",       gradient: "linear-gradient(135deg,#f59e0b,#d97706)" },
+  amber: { bg: "rgba(201, 162, 39,0.10)", icon: "#c9a227",       gradient: "linear-gradient(135deg,#c9a227,#8a5a00)" },
 };
 
 const STAT_CARDS = [
@@ -189,7 +189,7 @@ export default function Dashboard() {
                           "&:hover": {
                             borderColor: BRAND.rose[800],
                             color: BRAND.rose[800],
-                            bgcolor: `rgba(210, 78, 51,0.08)`,
+                            bgcolor: `rgba(123, 30, 43,0.08)`,
                             transform: "translateY(-1px)",
                           },
                           transition: "all 150ms ease",

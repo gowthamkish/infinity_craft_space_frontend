@@ -1,4 +1,5 @@
-import { lazy, Suspense } from "react";
+import { Suspense } from "react";
+import { lazyWithRetry as lazy } from "../utils/lazyWithRetry";
 import SEOHead, { SEO_CONFIG } from "../components/SEOHead";
 import LaunchBanner from "../components/LaunchBanner";
 

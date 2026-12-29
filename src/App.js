@@ -3,6 +3,7 @@ import "./App.css";
 import "./styles/buttons.css";
 import "./styles/premiumMobile.css";
 import "./styles/mobileTypography.css";
+import "./styles/warmPremium.css";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import { ThemeProvider, CssBaseline } from "@mui/material";
 import muiTheme from "./theme/muiTheme";
@@ -10,11 +11,11 @@ import {
   useEffect,
   useRef,
   Suspense,
-  lazy,
   useContext,
   useState,
   useCallback,
 } from "react";
+import { lazyWithRetry as lazy } from "./utils/lazyWithRetry";
 import { useSelector } from "react-redux";
 import { PageLoader } from "./components/Loader";
 import { HelmetProvider } from "react-helmet-async";

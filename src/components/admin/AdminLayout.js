@@ -17,8 +17,8 @@ import useLogout from "../../hooks/useLogout";
 const CREAM = "#FAF3E7";
 const CARD = "#FFFDF8";
 const BROWN = "#3B2416";
-const TERRA = "#C2432B";
-const TERRA_DEEP = "#9E3319";
+const MAROON = "#7b1e2b";
+const MAROON_DEEP = "#5e1420";
 const BORDER = "#EAD9C2";
 
 const dialogBtnSx = {
@@ -83,8 +83,8 @@ export default function AdminLayout({ children }) {
               ...dialogBtnSx,
               fontWeight: 700,
               color: "#fff",
-              bgcolor: TERRA,
-              "&:hover": { bgcolor: TERRA_DEEP },
+              bgcolor: MAROON,
+              "&:hover": { bgcolor: MAROON_DEEP },
             }}
           >
             Logout

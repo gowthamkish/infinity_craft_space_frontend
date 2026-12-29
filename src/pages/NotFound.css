@@ -2,7 +2,7 @@
 
 .not-found-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, var(--primary, #c2432b) 0%, var(--primary-dark, #b8412a) 50%, var(--blush-400, #ff9d7a) 100%);
+  background: linear-gradient(135deg, var(--primary, #7b1e2b) 0%, var(--primary-dark, #6d1a27) 50%, var(--blush-400, #d98e96) 100%);
   position: relative;
   overflow: hidden;
 }
@@ -80,7 +80,7 @@
 .craft-icon {
   width: clamp(60px, 15vw, 140px);
   height: clamp(60px, 15vw, 140px);
-  background: linear-gradient(145deg, var(--primary-subtle, rgba(210, 78, 51,0.06)) 0%, rgba(210, 78, 51,0.12) 100%);
+  background: linear-gradient(145deg, var(--primary-subtle, rgba(123, 30, 43,0.06)) 0%, rgba(123, 30, 43,0.12) 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -95,7 +95,7 @@
 .paint-brush {
   width: 8px;
   height: 50%;
-  background: linear-gradient(180deg, var(--blush-400, #ff9d7a) 0%, var(--rose-700, #de5637) 100%);
+  background: linear-gradient(180deg, var(--blush-400, #d98e96) 0%, var(--rose-700, #a83a4a) 100%);
   border-radius: 4px;
   position: relative;
   transform: rotate(-30deg);
@@ -210,7 +210,7 @@
 
 .action-btn.primary-action {
   background: white !important;
-  color: var(--btn-brand, #c2432b) !important;
+  color: var(--btn-brand, #7b1e2b) !important;
   border: none !important;
 }
 
@@ -302,7 +302,7 @@
 .float-element.palette {
   width: 40px;
   height: 25px;
-  background: linear-gradient(135deg, var(--blush-400, #ff9d7a), var(--blush-300, #ffcdb9));
+  background: linear-gradient(135deg, var(--blush-400, #d98e96), var(--blush-300, #f3d9d7));
   border-radius: 50%;
   top: 25%;
   right: 15%;
@@ -333,7 +333,7 @@
 .float-element.diamond {
   width: 25px;
   height: 25px;
-  background: linear-gradient(135deg, var(--blush-400, #ff9d7a), #0c7a70);
+  background: linear-gradient(135deg, var(--blush-400, #d98e96), #0c7a70);
   transform: rotate(45deg);
   border-radius: 4px;
   bottom: 30%;
@@ -403,12 +403,12 @@
 .not-found-page,
 .error-page,
 [class*="not-found"] {
-  background: linear-gradient(135deg, var(--rose-900, #8a3322) 0%, var(--primary, #c2432b) 50%, var(--primary-light, #de5637) 100%) !important;
+  background: linear-gradient(135deg, var(--rose-900, #4a0f19) 0%, var(--primary, #7b1e2b) 50%, var(--primary-light, #a83a4a) 100%) !important;
 }
 
 /* Primary action button text → brand purple */
 .action-btn.primary-action {
-  color: var(--primary, #c2432b) !important;
+  color: var(--primary, #7b1e2b) !important;
 }
 
 /* Floating diamond → brand amber */

@@ -86,13 +86,13 @@
 }
 
 .toast.warning {
-  border-left-color: #f59e0b;
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.10), var(--bg-primary, #FFFDF9));
+  border-left-color: #c9a227;
+  background: linear-gradient(135deg, rgba(201, 162, 39, 0.10), var(--bg-primary, #FFFDF9));
 }
 
 .toast.info {
-  border-left-color: var(--primary, #c2432b);
-  background: linear-gradient(135deg, var(--primary-subtle, rgba(210, 78, 51,0.08)), var(--bg-primary, #FFFDF9));
+  border-left-color: var(--primary, #7b1e2b);
+  background: linear-gradient(135deg, var(--primary-subtle, rgba(123, 30, 43,0.08)), var(--bg-primary, #FFFDF9));
 }
 
 /* ── Icon ───────────────────────────────────────────────────── */
@@ -119,13 +119,13 @@
 }
 
 .toast.warning .toast-icon {
-  background: rgba(245, 158, 11, 0.14);
-  color: #b45309;
+  background: rgba(201, 162, 39, 0.14);
+  color: #8a5a00;
 }
 
 .toast.info .toast-icon {
-  background: rgba(210, 78, 51, 0.1);
-  color: var(--primary, #c2432b);
+  background: rgba(123, 30, 43, 0.1);
+  color: var(--primary, #7b1e2b);
 }
 
 /* ── Content ────────────────────────────────────────────────── */
@@ -182,13 +182,13 @@
   background: none;
   border: 1.5px solid currentColor;
   border-radius: var(--radius-sm, 6px);
-  color: var(--primary, #c2432b);
+  color: var(--primary, #7b1e2b);
   font: inherit;
   font-size: 0.8125rem;
   font-weight: 700;
   cursor: pointer;
 }
-.toast-action:hover { background: rgba(210, 78, 51, 0.08); }
+.toast-action:hover { background: rgba(123, 30, 43, 0.08); }
 
 /* ── Progress bar ───────────────────────────────────────────── */
 .toast-progress {
@@ -201,8 +201,8 @@
 
 .toast.success .toast-progress { background: var(--success, #2e7d32); }
 .toast.error   .toast-progress { background: var(--error, #c62828); }
-.toast.warning .toast-progress { background: #f59e0b; }
-.toast.info    .toast-progress { background: var(--primary, #c2432b); }
+.toast.warning .toast-progress { background: #c9a227; }
+.toast.info    .toast-progress { background: var(--primary, #7b1e2b); }
 
 /* ── Mobile (<=768px) ─────────────────────────────────────────
    Toasts anchor to the TOP, just below the sticky header. Bottom

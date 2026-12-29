@@ -19,8 +19,8 @@ import {
   FiLogOut,
 } from "react-icons/fi";
 
-const PRIMARY = "#c2432b";
-const PRIMARY_ALPHA = "rgba(210, 78, 51,0.12)";
+const PRIMARY = "#7b1e2b";
+const PRIMARY_ALPHA = "rgba(123, 30, 43,0.12)";
 
 
 /**
@@ -206,7 +206,7 @@ export default function AdminSidebar() {
           sx={{
             width: 32,
             height: 32,
-            background: "linear-gradient(135deg, #c2432b, #b8412a)",
+            background: "linear-gradient(135deg, #7b1e2b, #6d1a27)",
             fontSize: "0.75rem",
             fontWeight: 700,
             flexShrink: 0,

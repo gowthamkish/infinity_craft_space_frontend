@@ -63,7 +63,7 @@ export const PaymentStep = ({
               {shippingAddress.phone && <><br />📞 {shippingAddress.phone}</>}
               {isGuest && guestDetails?.email && <><br />✉️ {guestDetails.email}</>}
             </div>
-            <button type="button" className="ck-link ck-link--ember" onClick={() => setCurrentStep(2)}>
+            <button type="button" className="ck-link ck-link--maroon" onClick={() => setCurrentStep(2)}>
               <FiEdit2 size={15} /> Change
             </button>
           </div>

@@ -23,12 +23,12 @@ import { errMsg } from "../../app/baseApi";
 import { ToastContext } from "../../context/ToastContext";
 
 const when = (d) => (d ? new Date(d).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST" : "—");
-const scoreColor = (n) => (n >= 80 ? "#16a34a" : n >= 60 ? "#d97706" : "#dc2626");
+const scoreColor = (n) => (n >= 80 ? "#16a34a" : n >= 60 ? "#8a5a00" : "#dc2626");
 const scoreWord = (n) => (n >= 80 ? "Healthy" : n >= 60 ? "Needs work" : "Needs attention");
 const SEV = { critical: { color: "error", label: "Critical" }, warning: { color: "warning", label: "Warning" }, info: { color: "default", label: "Tip" } };
 const STATUS_ICON = {
   pass: <FiCheckCircle color="#16a34a" size={18} />,
-  warn: <FiAlertTriangle color="#d97706" size={18} />,
+  warn: <FiAlertTriangle color="#8a5a00" size={18} />,
   fail: <FiXCircle color="#dc2626" size={18} />,
   info: <FiInfo color="#64748b" size={18} />,
 };

@@ -1,6 +1,7 @@
 import React, {
-  useState, useMemo, useCallback, lazy, Suspense, useEffect, useRef,
+  useState, useMemo, useCallback, Suspense, useEffect, useRef,
 } from "react";
+import { lazyWithRetry as lazy } from "../utils/lazyWithRetry";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { addToCart, removeFromCart } from "../features/cartSlice";
@@ -42,7 +43,7 @@ const SORT_OPTIONS = [
 ];
 
 const PAGE_SIZE = 16;
-const ROSE = "#c2432b";
+const ROSE = "#7b1e2b";
 
 function UtilCircle({ icon: Icon, label, active, onClick, ariaLabel, danger, expanded }) {
   return (
@@ -235,7 +236,7 @@ const ProductCard = React.memo(({
         height: "100%",
         transition: "box-shadow 0.22s ease, transform 0.22s ease",
         "&:hover": {
-          boxShadow: "0 12px 32px rgba(210, 78, 51,0.12)",
+          boxShadow: "0 12px 32px rgba(123, 30, 43,0.12)",
           transform: "translateY(-3px)",
           "& .card-img": { transform: "scale(1.05)" },
           "& .card-overlay": { opacity: 1 },
@@ -293,6 +294,7 @@ const ProductCard = React.memo(({
             size="small"
             aria-label={isWishlisted ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
             aria-pressed={isWishlisted}
+            className="wp-heart"
             onClick={handleToggleWishlist}
             onPointerDown={(e) => e.stopPropagation()}
             disabled={wishlistLoading}
@@ -316,7 +318,7 @@ const ProductCard = React.memo(({
         {/* Status / discount badges — top left */}
         <Stack spacing={0.5} sx={{ position: "absolute", top: 8, left: 8, zIndex: 2, maxWidth: "calc(100% - 64px)", alignItems: "flex-start" }}>
           {discountPct > 0 && (
-            <Box sx={{ display: "inline-flex", alignItems: "center", bgcolor: "#dc2626", color: "#fff", fontSize: { xs: "0.75rem", sm: "0.68rem" }, fontWeight: 700, px: 1, py: 0.3, borderRadius: "6px", lineHeight: 1.3, overflowWrap: "break-word", letterSpacing: "0.03em" }}>
+            <Box className="wp-badge-off" sx={{ display: "inline-flex", alignItems: "center", bgcolor: "#dc2626", color: "#fff", fontSize: { xs: "0.75rem", sm: "0.68rem" }, fontWeight: 700, px: 1, py: 0.3, borderRadius: "6px", lineHeight: 1.3, overflowWrap: "break-word", letterSpacing: "0.03em" }}>
               {discountPct}% OFF
             </Box>
           )}
@@ -326,7 +328,7 @@ const ProductCard = React.memo(({
             </Box>
           )}
           {!isOutOfStock && isLowStock && (
-            <Box sx={{ display: "inline-flex", alignItems: "center", bgcolor: "#f59e0b", color: "#fff", fontSize: { xs: "0.75rem", sm: "0.68rem" }, fontWeight: 700, px: 1, py: 0.3, borderRadius: "6px", lineHeight: 1.3, overflowWrap: "break-word" }}>
+            <Box sx={{ display: "inline-flex", alignItems: "center", bgcolor: "#c9a227", color: "#3b2416", fontSize: { xs: "0.75rem", sm: "0.68rem" }, fontWeight: 700, px: 1, py: 0.3, borderRadius: "6px", lineHeight: 1.3, overflowWrap: "break-word" }}>
               Only {product.stock} left
             </Box>
           )}
@@ -373,7 +375,7 @@ const ProductCard = React.memo(({
         {/* Rating */}
         {product.averageRating > 0 && (
           <Stack direction="row" spacing={0.4} sx={{ alignItems: "center", mt: 0.6 }}>
-            <Box sx={{ display: "flex", color: "#f59e0b" }}>
+            <Box sx={{ display: "flex", color: "#c9a227" }}>
               {Array.from({ length: 5 }).map((_, i) => (
                 <span key={i} style={{ fontSize: "0.78rem" }}>
                   {i < Math.round(product.averageRating) ? "★" : "☆"}
@@ -459,7 +461,7 @@ const ProductCard = React.memo(({
                 aria-label={quantityInCart <= 1 ? `Remove ${product.name} from cart` : `Decrease quantity of ${product.name}`}
                 onClick={() => handleCart(onRemoveFromCart)}
                 disabled={cartLoading}
-                sx={{ width: 44, flexShrink: 0, borderRadius: 0, color: ROSE, "&:hover": { bgcolor: "rgba(194,67,43,0.08)" } }}
+                sx={{ width: 44, flexShrink: 0, borderRadius: 0, color: ROSE, "&:hover": { bgcolor: "rgba(123, 30, 43,0.08)" } }}
               >
                 <FiMinus size={16} />
               </IconButton>
@@ -473,7 +475,7 @@ const ProductCard = React.memo(({
                 aria-label={`Increase quantity of ${product.name}`}
                 onClick={() => handleCart(onAddToCart)}
                 disabled={cartLoading || atStockCap}
-                sx={{ width: 44, flexShrink: 0, borderRadius: 0, color: ROSE, "&:hover": { bgcolor: "rgba(194,67,43,0.08)" }, "&.Mui-disabled": { color: "#d6d3d1" } }}
+                sx={{ width: 44, flexShrink: 0, borderRadius: 0, color: ROSE, "&:hover": { bgcolor: "rgba(123, 30, 43,0.08)" }, "&.Mui-disabled": { color: "#d6d3d1" } }}
               >
                 <FiPlus size={16} />
               </IconButton>
@@ -489,9 +491,9 @@ const ProductCard = React.memo(({
               sx={{
                 borderRadius: "8px", textTransform: "none", fontSize: { xs: "0.8125rem", sm: "0.8rem" }, fontWeight: 700, height: { xs: 44, sm: 40 }, lineHeight: 1, whiteSpace: "nowrap", px: 0.5,
                 "& .MuiButton-startIcon": { marginRight: "6px", marginLeft: 0 },
-                background: `linear-gradient(135deg, ${ROSE} 0%, #b8412a 100%)`,
-                boxShadow: "0 3px 10px rgba(210, 78, 51,0.25)",
-                "&:hover": { background: "linear-gradient(135deg, #b8412a 0%, #a63c27 100%)" },
+                background: `linear-gradient(135deg, ${ROSE} 0%, #6d1a27 100%)`,
+                boxShadow: "0 3px 10px rgba(123, 30, 43,0.25)",
+                "&:hover": { background: "linear-gradient(135deg, #6d1a27 0%, #5e1420 100%)" },
               }}
             >
               {cartLoading ? <CircularProgress size={14} color="inherit" /> : requiresOptionSelection ? "Select Options" : "Add to Cart"}
@@ -817,9 +819,9 @@ const ProductListing = () => {
               startIcon={<FiShoppingCart size={14} />}
               sx={{
                 textTransform: "none", borderRadius: "10px", fontWeight: 700, whiteSpace: "nowrap", flexShrink: 0, px: { xs: 1.5, sm: 2 }, minHeight: { xs: 44, sm: "auto" }, fontSize: "0.8125rem",
-                background: `linear-gradient(135deg, ${ROSE}, #b8412a)`,
-                boxShadow: "0 3px 10px rgba(210, 78, 51,0.25)",
-                "&:hover": { background: "linear-gradient(135deg, #b8412a, #a63c27)" },
+                background: `linear-gradient(135deg, ${ROSE}, #6d1a27)`,
+                boxShadow: "0 3px 10px rgba(123, 30, 43,0.25)",
+                "&:hover": { background: "linear-gradient(135deg, #6d1a27, #5e1420)" },
               }}
             >
               Cart ({totalCartItems}) · Checkout
@@ -943,9 +945,9 @@ const ProductListing = () => {
             }}
             sx={{
               textTransform: "none", borderRadius: "10px", fontWeight: 700, minHeight: { xs: 44, sm: "auto" },
-              background: `linear-gradient(135deg, ${ROSE}, #b8412a)`,
+              background: `linear-gradient(135deg, ${ROSE}, #6d1a27)`,
               boxShadow: "none",
-              "&:hover": { background: "linear-gradient(135deg, #b8412a, #a63c27)" },
+              "&:hover": { background: "linear-gradient(135deg, #6d1a27, #5e1420)" },
               "&.Mui-disabled": { bgcolor: "#e7e5e4", background: "#e7e5e4", color: "#57534e", opacity: 1 },
             }}
           >
@@ -967,7 +969,7 @@ const ProductListing = () => {
         {/* Page heading row */}
         <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 2.5 }}>
           <Stack direction="row" sx={{ alignItems: "center" }} spacing={1.25}>
-            <Box sx={{ width: 34, height: 34, borderRadius: 2, bgcolor: "rgba(210, 78, 51,0.08)", display: "flex", alignItems: "center", justifyContent: "center", color: ROSE }}>
+            <Box sx={{ width: 34, height: 34, borderRadius: 2, bgcolor: "rgba(123, 30, 43,0.08)", display: "flex", alignItems: "center", justifyContent: "center", color: ROSE }}>
               <FiGrid size={17} />
             </Box>
             <Box>
@@ -986,7 +988,7 @@ const ProductListing = () => {
         {/* Guest banner */}
         {!isAuthenticated && (
           <Alert severity="info" icon={<FiStar size={16} />}
-            sx={{ mb: 2.5, borderRadius: 2.5, bgcolor: "rgba(210, 78, 51,0.05)", border: "1px solid rgba(210, 78, 51,0.15)", color: "#b8412a", "& .MuiAlert-icon": { color: ROSE }, "& .MuiAlert-message": { fontSize: "0.875rem", overflowWrap: "anywhere" } }}>
+            sx={{ mb: 2.5, borderRadius: 2.5, bgcolor: "rgba(123, 30, 43,0.05)", border: "1px solid rgba(123, 30, 43,0.15)", color: "#6d1a27", "& .MuiAlert-icon": { color: ROSE }, "& .MuiAlert-message": { fontSize: "0.875rem", overflowWrap: "anywhere" } }}>
             Browse freely —{" "}
             <Box component="a" href="/login" sx={{ color: ROSE, fontWeight: 700, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}>
               sign in
@@ -1007,7 +1009,7 @@ const ProductListing = () => {
             {/* No filter results */}
             {filteredProducts.length === 0 && hasActiveFilters && (
               <Box sx={{ textAlign: "center", py: { xs: 6, sm: 10 }, px: { xs: 2, sm: 0 } }}>
-                <Box sx={{ width: 80, height: 80, borderRadius: "50%", bgcolor: "rgba(210, 78, 51,0.06)", display: "flex", alignItems: "center", justifyContent: "center", mx: "auto", mb: 2 }}>
+                <Box sx={{ width: 80, height: 80, borderRadius: "50%", bgcolor: "rgba(123, 30, 43,0.06)", display: "flex", alignItems: "center", justifyContent: "center", mx: "auto", mb: 2 }}>
                   <FiSearch size={32} color={ROSE} />
                 </Box>
                 <Typography variant="h6" component="h2" sx={{ fontWeight: 700, color: "#1c1917", mb: 0.5 }}>No products found</Typography>
@@ -1015,7 +1017,7 @@ const ProductListing = () => {
                   {filters.searchTerm ? `No results for "${filters.searchTerm}"` : "Try adjusting your filters"}
                 </Typography>
                 <Button variant="outlined" onClick={handleClearFilters} startIcon={<FiX size={14} />}
-                  sx={{ textTransform: "none", borderRadius: 2, borderColor: ROSE, color: ROSE, minHeight: { xs: 44, sm: "auto" }, px: 2.5, "&:hover": { bgcolor: "rgba(210, 78, 51,0.05)" } }}>
+                  sx={{ textTransform: "none", borderRadius: 2, borderColor: ROSE, color: ROSE, minHeight: { xs: 44, sm: "auto" }, px: 2.5, "&:hover": { bgcolor: "rgba(123, 30, 43,0.05)" } }}>
                   Clear filters
                 </Button>
               </Box>
@@ -1024,7 +1026,7 @@ const ProductListing = () => {
             {/* Empty store */}
             {(products?.length || 0) === 0 && !hasActiveFilters && !error && (
               <Box sx={{ textAlign: "center", py: { xs: 6, sm: 10 }, px: { xs: 2, sm: 0 } }}>
-                <Box sx={{ width: 80, height: 80, borderRadius: "50%", bgcolor: "rgba(210, 78, 51,0.06)", display: "flex", alignItems: "center", justifyContent: "center", mx: "auto", mb: 2 }}>
+                <Box sx={{ width: 80, height: 80, borderRadius: "50%", bgcolor: "rgba(123, 30, 43,0.06)", display: "flex", alignItems: "center", justifyContent: "center", mx: "auto", mb: 2 }}>
                   <FiPackage size={32} color={ROSE} />
                 </Box>
                 <Typography variant="h6" component="h2" sx={{ fontWeight: 700, color: "#1c1917", mb: 0.5 }}>No products yet</Typography>
