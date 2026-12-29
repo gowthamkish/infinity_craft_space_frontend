@@ -68,6 +68,7 @@ export default function Footer() {
     <Box component="footer" className="wp-footer">
       {/* ── Trust Bar ─────────────────────────────────────────────── */}
       <Paper
+        className="wp-trust"
         elevation={0}
         sx={{ bgcolor: "#fffdf9", borderRadius: 0, borderTop: "1px solid rgba(20,24,30,0.10)", borderBottom: "1px solid rgba(20,24,30,0.10)" }}
       >
@@ -97,10 +98,10 @@ export default function Footer() {
                     <Icon size={22} />
                   </Box>
                   <Box>
-                    <Typography variant="body2" sx={{ fontWeight: 700, color: "#232420", lineHeight: 1.3, fontSize: "0.9rem" }}>
+                    <Typography variant="body2" className="wp-trust__label" sx={{ fontWeight: 700, color: "#3b2416", lineHeight: 1.3, fontSize: "0.9rem" }}>
                       {label}
                     </Typography>
-                    <Typography variant="caption" sx={{ color: "#5b5d58", fontSize: "0.8rem", [MQ_MOBILE]: { fontSize: "0.8125rem" } }}>
+                    <Typography variant="caption" className="wp-trust__sub" sx={{ color: "#6e5540", fontSize: "0.8rem", [MQ_MOBILE]: { fontSize: "0.8125rem" } }}>
                       {sub}
                     </Typography>
                   </Box>

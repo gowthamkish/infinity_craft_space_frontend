@@ -280,15 +280,21 @@
 
   /* ── Footer (mobile): trust bar stays light, dark sections go
         deep brown instead of blue-black ─────────────────────────── */
-  .wp-footer > .MuiPaper-root {
+  .wp-footer > .MuiPaper-root, .wp-footer > .wp-trust {
     background: var(--wp-card) !important;
     border-block: 1px solid var(--wp-border) !important;
+    color: var(--wp-body) !important;
   }
-  .wp-footer > div { background: var(--wp-brown) !important; color: #f3e7d3; }
-  .wp-footer > div a { color: #f3e7d3 !important; min-height: 44px; display: inline-flex; align-items: center; }
-  .wp-footer > div .MuiTypography-root { color: #f3e7d3; }
-  .wp-footer > div h2, .wp-footer > div h3, .wp-footer > div h4,
-  .wp-footer > div .MuiTypography-subtitle1, .wp-footer > div .MuiTypography-subtitle2 {
+  /* Trust bar is light: dark-brown labels + muted-brown subtext (AA).
+     The dark-section rules below must NOT match this Paper (it is a
+     div too — that leak made the text pale cream on white). */
+  .wp-footer .wp-trust__label { color: var(--wp-brown) !important; opacity: 1 !important; }
+  .wp-footer .wp-trust__sub { color: var(--wp-muted) !important; opacity: 1 !important; }
+  .wp-footer > div:not(.MuiPaper-root) { background: var(--wp-brown) !important; color: #f3e7d3; }
+  .wp-footer > div:not(.MuiPaper-root) a { color: #f3e7d3 !important; min-height: 44px; display: inline-flex; align-items: center; }
+  .wp-footer > div:not(.MuiPaper-root) .MuiTypography-root { color: #f3e7d3; }
+  .wp-footer > div:not(.MuiPaper-root) h2, .wp-footer > div:not(.MuiPaper-root) h3, .wp-footer > div:not(.MuiPaper-root) h4,
+  .wp-footer > div:not(.MuiPaper-root) .MuiTypography-subtitle1, .wp-footer > div:not(.MuiPaper-root) .MuiTypography-subtitle2 {
     font-family: var(--wp-font-display); color: #e8c87a !important;
   }
   .wp-footer .MuiOutlinedInput-root { background: rgba(255, 243, 224, 0.08); }
@@ -323,6 +329,15 @@
     border-radius:var(--wp-radius-card);box-shadow:var(--wp-shadow-card);color:var(--wp-muted)}
 
   /* Phase B — Cart */
+  /* Full-width page containers (16px gutters, like Wishlist):
+     Cart empty card was shrinking into a narrow centred column. */
+  .m-screen{width:100%;max-width:none;margin:0;padding:16px 16px 32px;box-sizing:border-box}
+  .m-screen--wishlist{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .m-empty,.m-cart-list,.m-summary,.m-account-links,.m-account-actions{
+    width:100%;max-width:none;box-sizing:border-box}
+  .ck-container{width:100%;max-width:none;padding-inline:16px;box-sizing:border-box}
+  .account-page,.wp-orders{width:100%;max-width:none;box-sizing:border-box;
+    padding-left:16px !important;padding-right:16px !important}
   .m-cart-item{background:var(--wp-card);border:1px solid var(--wp-border);
     border-radius:var(--wp-radius-card);box-shadow:var(--wp-shadow-card)}
   .m-cart-item__media img{border-radius:14px}
