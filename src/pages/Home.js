@@ -37,7 +37,6 @@ import {
   FiPackage,
   FiGift,
   FiSmartphone,
-  FiSearch,
 } from "react-icons/fi";
 import "../styles/ember.css";
 import "./home.css";
@@ -378,20 +377,6 @@ export default function Home() {
       <div className="App hm">
         <Header />
         <PullToRefreshIndicator offset={ptr.offset} refreshing={ptr.refreshing} progress={ptr.progress} />
-
-        {/* Mobile-only compact search (desktop header search unchanged) */}
-        <form
-          className="m-home-search"
-          role="search"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const q = new FormData(e.currentTarget).get("q")?.toString().trim();
-            goShop(q ? `?q=${encodeURIComponent(q)}` : "");
-          }}
-        >
-          <FiSearch size={20} aria-hidden="true" />
-          <input name="q" type="search" placeholder="Search handmade gifts…" aria-label="Search products" />
-        </form>
 
         {/* ══ FESTIVAL BANNER ═════════════════════════════════════════════ */}
         {festival && (
