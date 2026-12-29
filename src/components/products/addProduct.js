@@ -1352,7 +1352,7 @@ const AddProduct = () => {
                       value={form.description} onChange={(e) => set("description", e.target.value)}
                       sx={{
                         width: "100%", border: "none", outline: "none", resize: "vertical",
-                        p: 1.75, fontFamily: "Poppins, sans-serif", fontSize: "0.875rem",
+                        p: 1.75, fontFamily: "Roboto, sans-serif", fontSize: "0.875rem",
                         color: "#1c1917", bgcolor: "#fff", lineHeight: 1.65,
                         display: "block", boxSizing: "border-box", minHeight: 120,
                       }} />

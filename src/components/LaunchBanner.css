@@ -55,7 +55,7 @@
   border-bottom: 5px solid var(--lb-gold-2);
   display: grid; place-items: center; padding-top: 18px;
 }
-.lb-cylinder span { font-family: "Playfair Display", Georgia, serif; font-size: 1.05rem; letter-spacing: 0.04em; color: var(--lb-gold-1); text-shadow: 0 0 12px rgba(226, 176, 74, 0.6); }
+.lb-cylinder span { font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 1.05rem; letter-spacing: 0; color: var(--lb-gold-1); text-shadow: 0 0 12px rgba(226, 176, 74, 0.6); }
 
 /* ── Copy column ── */
 .lb-copy { min-width: 0; text-align: left; }
@@ -67,7 +67,7 @@
 .lb-title {
   margin: 18px 0 8px !important;
   display: flex; flex-direction: column; gap: 2px;
-  font-family: "Playfair Display", Georgia, serif !important;
+  font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
   font-weight: 700 !important; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.01em;
   font-size: clamp(2rem, 4vw, 3.5rem) !important;
 }
@@ -90,7 +90,7 @@
   box-shadow: 0 0 26px rgba(226, 176, 74, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   backdrop-filter: blur(6px);
 }
-.lb-unit b { display: block; font-family: var(--ics-font-mono, "Poppins", sans-serif); font-size: clamp(1.7rem, 3.6vw, 2.8rem); font-weight: 700; line-height: 1.05; color: var(--lb-gold-1); font-variant-numeric: tabular-nums; }
+.lb-unit b { display: block; font-family: var(--ics-font-mono, "Roboto", sans-serif); font-size: clamp(1.7rem, 3.6vw, 2.8rem); font-weight: 700; line-height: 1.05; color: var(--lb-gold-1); font-variant-numeric: tabular-nums; }
 .lb-unit span { display: block; margin-top: 4px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.85); }
 .lb-colon { margin-top: 14px; font-size: 2rem; font-weight: 700; color: var(--lb-gold-2); animation: lb-blink 1s steps(2) infinite; }
 

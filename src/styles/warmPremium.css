@@ -12,7 +12,7 @@
      gold          #D9A441    (brown text on it 6.44:1) — badges/accents
      gold dark     #8A5A00    (5.37:1 on cream) — small gold labels/ratings
      border        #EAD9C2
-   Display font: Playfair Display, body: Poppins (loaded in index.html).
+   Font: Roboto throughout (loaded in index.html).
    Phase A: header/bottom nav/home/categories/listing/PDP/footer.
    Phase B: cart/checkout/wishlist. Phase C: account/orders/address/
    auth/stories/track/contact/policies/404. Single --wp-* token set.
@@ -34,7 +34,7 @@
     --wp-gold-tint: #f7ead0;
     --wp-border: #ead9c2;
     --wp-success: #0c7a70;
-    --wp-font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+    --wp-font-display: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --wp-shadow-card: 0 2px 6px rgba(59, 36, 22, 0.06), 0 10px 24px rgba(59, 36, 22, 0.08);
     --wp-shadow-lift: 0 4px 10px rgba(59, 36, 22, 0.08), 0 16px 36px rgba(59, 36, 22, 0.13);
     --wp-shadow-nav: 0 -6px 24px rgba(59, 36, 22, 0.12);

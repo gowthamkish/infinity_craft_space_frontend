@@ -43,7 +43,7 @@ const TEXT_2 = "#5b5d58";
 const BORDER = "rgba(20, 24, 30, 0.10)";
 const BORDER_STRONG = "rgba(20, 24, 30, 0.18)";
 const MAROON_GRAD = "linear-gradient(135deg, #7b1e2b, #6d1a27)";
-const HEAD_FONT = '"Playfair Display", Georgia, serif';
+const HEAD_FONT = '"Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 // Mobile-only sx scope (<=768px); desktop styles stay byte-identical.
 const MQ_MOBILE = "@media (max-width:768px)";
 

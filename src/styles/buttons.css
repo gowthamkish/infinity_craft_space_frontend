@@ -91,7 +91,7 @@
   --btn-px-xl:   36px;
 
   /* Typography */
-  --btn-font:        'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --btn-font:        'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --btn-font-xs:     0.75rem;    /* 12px */
   --btn-font-sm:     0.8125rem;  /* 13px */
   --btn-font-md:     0.875rem;   /* 14px */

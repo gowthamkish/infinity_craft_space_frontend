@@ -178,8 +178,8 @@
   --card-padding-sm: var(--space-4);
 
   /* ── TYPOGRAPHY ───────────────────────────────────────────── */
-  --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-family-head: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-family-head: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-family-mono: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
 
   --font-size-xs:   0.75rem;   /* 12px */

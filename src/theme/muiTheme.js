@@ -56,8 +56,8 @@ export const BRAND = {
   },
 };
 
-const HEADING_FONT = "'Playfair Display', Georgia, 'Times New Roman', serif";
-const BODY_FONT = "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+const HEADING_FONT = "'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+const BODY_FONT = "'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 
 const muiTheme = createTheme({
   palette: {
