@@ -362,7 +362,7 @@ const ProductDetail = () => {
   const [showImageModal, setShowImageModal] = useState(false);
   const [wishlistLoading, setWishlistLoading] = useState(false);
   const [addingToCart, setAddingToCart] = useState(false);
-  const { data: ratingStatsData } = useGetRatingSummaryQuery(id, { skip: !id });
+  const { data: ratingStatsData } = useGetRatingSummaryQuery(product?._id || id, { skip: !id });
   const ratingStats = ratingStatsData ?? null;
   const { isWishlisted: checkWishlisted, toggle: toggleWishlist } = useWishlist();
   const isWishlisted = !!product && checkWishlisted(product._id);
@@ -476,7 +476,7 @@ const ProductDetail = () => {
     if (!notifyEmail) return;
     setNotifyStatus("loading");
     try {
-      await notifyBackInStock({ id, email: notifyEmail }).unwrap();
+      await notifyBackInStock({ id: product?._id || id, email: notifyEmail }).unwrap();
       setNotifyStatus("success");
     } catch {
       setNotifyStatus("error");
@@ -1309,7 +1309,7 @@ const ProductDetail = () => {
             <Box sx={{ p: { xs: 2, md: 3.5 } }}>
               <TabPanel value={activeTab} index={0}>
                 <Suspense fallback={<PageLoader variant="card" label="Loading reviews…" />}>
-                  <ReviewList productId={id} productName={product.name} />
+                  <ReviewList productId={product._id} productName={product.name} />
                 </Suspense>
               </TabPanel>
 
@@ -1317,7 +1317,7 @@ const ProductDetail = () => {
                 <Box ref={qnaRef}>
                   {qnaInView && (
                     <Suspense fallback={<PageLoader variant="card" label="Loading Q&A…" />}>
-                      <ProductQnA productId={id} isAuthenticated={isAuthenticated} userName={userName} />
+                      <ProductQnA productId={product._id} isAuthenticated={isAuthenticated} userName={userName} />
                     </Suspense>
                   )}
                 </Box>
@@ -1329,7 +1329,7 @@ const ProductDetail = () => {
           <Box sx={{ mt: { xs: 4, md: 5 } }} ref={recoRef} aria-label="You may also like">
             {recoInView && (
               <Suspense fallback={<PageLoader variant="card" label="Loading recommendations…" />}>
-                <ProductRecommendations productId={id} currentProductCategory={product.category} />
+                <ProductRecommendations productId={product._id} currentProductCategory={product.category} />
               </Suspense>
             )}
           </Box>
