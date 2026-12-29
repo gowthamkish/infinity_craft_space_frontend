@@ -4,6 +4,7 @@ import TableBody from "@mui/material/TableBody";
 import TableRow from "@mui/material/TableRow";
 import TableCell from "@mui/material/TableCell";
 import Box from "@mui/material/Box";
+import TableContainer from "@mui/material/TableContainer";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import {
@@ -26,8 +27,9 @@ const OrdersTable = ({
   getStatusBadge,
 }) => {
   return (
-    <Box sx={{ display: { xs: "none", lg: "block" } }}>
-      <Table sx={{ minWidth: 650 }}>
+    <Box sx={{ display: { xs: "none", lg: "block" }, minWidth: 0, maxWidth: "100%" }}>
+     <TableContainer>
+      <Table sx={{ minWidth: 760 }}>
         <TableHead>
           <TableRow sx={{ background: "linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)" }}>
             {[
@@ -97,6 +99,7 @@ const OrdersTable = ({
           ))}
         </TableBody>
       </Table>
+     </TableContainer>
     </Box>
   );
 };

@@ -326,10 +326,13 @@
 .adm-table-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .adm-table {
   width: 100%;
+  min-width: 640px;
   border-collapse: collapse;
   font-size: var(--adm-font-sm);
 }
