@@ -5,7 +5,7 @@
    Colours come from designTokens.css (WCAG AA brand shades preserved).
    ════════════════════════════════════════════════════════════════════ */
 
-.m-bottom-nav, .m-home-search { display: none; }
+.m-bottom-nav { display: none; }
 
 @media (max-width: 768px) {
   :root {
@@ -260,21 +260,7 @@
     padding-bottom: calc(16px + env(safe-area-inset-bottom)) !important;
   }
 
-  /* Home: compact search + category tile grid */
-  .m-home-search {
-    display: flex; align-items: center; gap: 10px;
-    margin: 12px var(--m-page-pad, 16px) 0;
-    padding: 0 16px; min-height: 52px;
-    background: var(--bg-primary, #fffdf9);
-    border: 1px solid var(--border-color, #e4dfd6);
-    border-radius: 999px;
-    box-shadow: var(--m-shadow-card);
-    color: var(--text-muted, #6f7169);
-  }
-  .m-home-search input {
-    flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
-    font-size: 16px; color: var(--text-primary, #232420); min-height: 48px;
-  }
+  /* Home: category tile grid (search via header icon -> /products?focus=search) */
   /* Home "Shop by category": same clean tiles as /categories */
   .hm-section .hm-cats {
     display: grid;
