@@ -8,10 +8,11 @@ const idOf = (item) => (typeof item === "object" ? item?._id : item);
 // Self-service account deletion (Google Play requirement). The current
 // password travels in the DELETE body; the shared axios instance adds the
 // CSRF header like every other state-changing request.
-export const deleteAccountRequest = (password) => ({
+export const deleteAccountRequest = (password, confirmDelete) => ({
   url: "/api/auth/account",
   method: "delete",
-  data: { password },
+  // Google-only accounts have no password; explicit confirmation instead.
+  data: confirmDelete ? { confirmDelete: true } : { password },
 });
 
 export const accountApi = baseApi.injectEndpoints({
@@ -115,7 +116,7 @@ export const accountApi = baseApi.injectEndpoints({
     // No tag invalidation: on success the caller dispatches logout(), which
     // wipes the whole RTK Query cache via the store listener.
     deleteAccount: build.mutation({
-      query: ({ password }) => deleteAccountRequest(password),
+      query: ({ password, confirmDelete }) => deleteAccountRequest(password, confirmDelete),
     }),
   }),
 });

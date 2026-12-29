@@ -65,8 +65,20 @@ export async function initNative(router) {
     cleanups.push(() => back.remove());
 
     // Deep links: https://infinitycraftspace.com/product/123 opens in-app.
-    const open = await App.addListener("appUrlOpen", ({ url }) => {
+    const open = await App.addListener("appUrlOpen", async ({ url }) => {
       try {
+        // Google sign-in return: com.infinitycraftspace.app://auth?code=...
+        const { parseGoogleAuthDeepLink, googleCallbackRoute } =
+          await import("../utils/googleAuth");
+        const googleRoute = googleCallbackRoute(parseGoogleAuthDeepLink(url));
+        if (googleRoute) {
+          try {
+            const { Browser } = await import("@capacitor/browser");
+            await Browser.close();
+          } catch { /* already closed */ }
+          router.navigate(googleRoute);
+          return;
+        }
         const u = new URL(url);
         if (/(^|\.)infinitycraftspace\.com$/.test(u.hostname)) {
           router.navigate(`${u.pathname}${u.search}${u.hash}`);

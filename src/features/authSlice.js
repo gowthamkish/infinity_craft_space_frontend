@@ -24,6 +24,37 @@ export const loginUser = createAsyncThunk(
   },
 );
 
+// Google sign-in (web/mobile web): ID token from Google Identity Services,
+// verified server-side. Same session shape as password login.
+export const googleLogin = createAsyncThunk(
+  "auth/google",
+  async (idToken, { rejectWithValue }) => {
+    try {
+      const res = await api.post("/api/auth/google", { idToken });
+      return res.data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.error || "Google sign-in failed. Please try again.",
+      );
+    }
+  },
+);
+
+// Google sign-in (Android app): one-time code from the deep link.
+export const googleExchangeLogin = createAsyncThunk(
+  "auth/googleExchange",
+  async (code, { rejectWithValue }) => {
+    try {
+      const res = await api.post("/api/auth/google/exchange", { code });
+      return res.data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.error || "Google sign-in failed. Please try again.",
+      );
+    }
+  },
+);
+
 export const register = createAsyncThunk(
   "auth/register",
   async (details, { rejectWithValue }) => {
@@ -112,6 +143,40 @@ const authSlice = createSlice({
         state.loading = false;
         // Use the payload from rejectWithValue, fallback to error.message
         state.error = action.payload || action.error?.message || "Login failed";
+      })
+      .addCase(googleLogin.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(googleExchangeLogin.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(googleLogin.fulfilled, (state, action) => {
+        const u = action.payload.user || {};
+        state.user = u._id ? u : { ...u, _id: u.id };
+        state.loading = false;
+        state.error = null;
+        if (action.payload.accessToken) {
+          try { sessionStorage.setItem("_access_token", action.payload.accessToken); } catch { /* ignore */ }
+        }
+      })
+      .addCase(googleExchangeLogin.fulfilled, (state, action) => {
+        const u = action.payload.user || {};
+        state.user = u._id ? u : { ...u, _id: u.id };
+        state.loading = false;
+        state.error = null;
+        if (action.payload.accessToken) {
+          try { sessionStorage.setItem("_access_token", action.payload.accessToken); } catch { /* ignore */ }
+        }
+      })
+      .addCase(googleLogin.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || "Google sign-in failed. Please try again.";
+      })
+      .addCase(googleExchangeLogin.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || "Google sign-in failed. Please try again.";
       })
       .addCase(register.pending, (state) => {
         state.loading = true;

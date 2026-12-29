@@ -111,14 +111,26 @@ export default function Account() {
     setDeleteError("");
   };
 
+  const isGoogleOnly =
+    (profile?.authProvider || authUser?.authProvider) === "google";
+  const deleteReady = isGoogleOnly
+    ? deletePassword.trim().toUpperCase() === "DELETE"
+    : Boolean(deletePassword);
+
   const handleDeleteAccount = async () => {
-    if (!deletePassword) {
-      setDeleteError("Please enter your current password.");
+    if (!deleteReady) {
+      setDeleteError(
+        isGoogleOnly
+          ? "Type DELETE to confirm."
+          : "Please enter your current password.",
+      );
       return;
     }
     setDeleteError("");
     try {
-      await deleteAccount({ password: deletePassword }).unwrap();
+      await deleteAccount(
+        isGoogleOnly ? { confirmDelete: true } : { password: deletePassword },
+      ).unwrap();
     } catch (err) {
       setDeleteError(errMsg(err, "Account deletion failed. Please try again."));
       return;
@@ -782,8 +794,8 @@ export default function Account() {
               </Alert>
               {deleteError && <Alert severity="error">{deleteError}</Alert>}
               <TextField
-                label="Current password"
-                type="password"
+                label={isGoogleOnly ? "Type DELETE to confirm" : "Current password"}
+                type={isGoogleOnly ? "text" : "password"}
                 value={deletePassword}
                 onChange={(e) => setDeletePassword(e.target.value)}
                 onKeyDown={(e) => {
@@ -804,7 +816,7 @@ export default function Account() {
               variant="contained"
               color="error"
               onClick={handleDeleteAccount}
-              disabled={deletingAccount || !deletePassword}
+              disabled={deletingAccount || !deleteReady}
               startIcon={deletingAccount ? <CircularProgress size={16} color="inherit" /> : <DeleteIcon />}
             >
               {deletingAccount ? "Deleting…" : "Delete account"}

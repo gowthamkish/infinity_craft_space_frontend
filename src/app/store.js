@@ -1,7 +1,7 @@
 import { configureStore, createListenerMiddleware, isAnyOf } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
 import { baseApi } from "./baseApi";
-import authReducer, { logout, autoLogout, loginUser, register, fetchCurrentUser } from "../features/authSlice";
+import authReducer, { logout, autoLogout, loginUser, register, fetchCurrentUser, googleLogin, googleExchangeLogin } from "../features/authSlice";
 import guestWishlistReducer, { mergeGuestWishlist } from "../features/guestWishlistSlice";
 import cartReducer, { syncCartToBackend } from "../features/cartSlice";
 
@@ -90,7 +90,7 @@ const serializationMiddleware = {
 const authCacheListener = createListenerMiddleware();
 authCacheListener.startListening({
   // Guest wishlist merges into the account on login/register/session-restore.
-  matcher: isAnyOf(loginUser.fulfilled, register.fulfilled, fetchCurrentUser.fulfilled),
+  matcher: isAnyOf(loginUser.fulfilled, register.fulfilled, fetchCurrentUser.fulfilled, googleLogin.fulfilled, googleExchangeLogin.fulfilled),
   effect: (_action, listenerApi) => {
     if (listenerApi.getState().guestWishlist.items.length) {
       listenerApi.dispatch(mergeGuestWishlist());
