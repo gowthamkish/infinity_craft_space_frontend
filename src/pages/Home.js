@@ -24,6 +24,7 @@ import { usePullToRefresh } from "../hooks/usePullToRefresh";
 import { getUpcomingFestival } from "../utils/festivals";
 import { categoryPath } from "../utils/categorySlug";
 import { useNewsletterSignup } from "../hooks/useNewsletterSignup";
+import { asArray } from "../utils/queryData";
 import {
   FiShoppingCart,
   FiHeart,
@@ -305,19 +306,19 @@ export default function Home() {
   const navigate = useNavigate();
   const user = useSelector((state) => state.auth.user);
   const { data: productsPage, isLoading: loading, refetch: refetchProducts } = useGetProductsQuery(undefined, { refetchOnFocus: true });
-  const products = productsPage?.products ?? EMPTY_LIST;
+  const products = Array.isArray(productsPage?.products) ? productsPage.products : EMPTY_LIST;
   const { data: popularData, refetch: refetchPopular } = useGetPopularProductsQuery({ limit: 4 });
   // Real counts/ratings/testimonials — anything the API doesn't report
   // (missing/zero/null) is hidden, never replaced with an invented number.
   const { data: publicStats, refetch: refetchStats } = useGetPublicStatsQuery();
   const trustStats = buildTrustStats(publicStats);
-  const testimonials = publicStats?.testimonials ?? EMPTY_LIST;
+  const testimonials = asArray(publicStats?.testimonials);
   const ratingChip = ratingChipText(publicStats);
   const marqueeItems = useMemo(() => {
     const rating = marqueeRatingText(publicStats);
     return rating ? [...MARQUEE_ITEMS.slice(0, 2), rating, ...MARQUEE_ITEMS.slice(2)] : MARQUEE_ITEMS;
   }, [publicStats]);
-  const popular = (popularData ?? EMPTY_LIST).slice(0, 4);
+  const popular = asArray(popularData).slice(0, 4);
 
   const [statsRef, statsInView] = useInView(0.3);
   const newsletter = useNewsletterSignup("home");

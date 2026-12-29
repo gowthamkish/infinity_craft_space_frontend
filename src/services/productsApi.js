@@ -1,5 +1,6 @@
 import { baseApi, patchAllCached, undoAll } from "../app/baseApi";
 import { formatProductName } from "../utils/formatProductName";
+import { asArray, flattenInfinitePages, infinitePages } from "../utils/queryData";
 
 // Product names are shown in Title Case everywhere, even for rows saved before that rule existed.
 const fmt = (p) => (p && typeof p === "object" && typeof p.name === "string" ? { ...p, name: formatProductName(p.name) } : p);
@@ -9,14 +10,14 @@ const normalise = (data) =>
   Array.isArray(data)
     ? { products: data.map(fmt), page: 1, pages: 1, total: data.length }
     : {
-        products: (data?.products || []).map(fmt),
+        products: asArray(data?.products).map(fmt),
         page: data?.page ?? 1,
         pages: data?.pages ?? 1,
-        total: data?.total ?? data?.products?.length ?? 0,
+        total: data?.total ?? asArray(data?.products).length,
       };
 
 const productTags = (products = []) => [
-  ...products.map((p) => ({ type: "Product", id: p._id })),
+  ...asArray(products).filter(Boolean).map((p) => ({ type: "Product", id: p._id })),
   { type: "Product", id: "LIST" },
 ];
 
@@ -24,11 +25,11 @@ const productTags = (products = []) => [
 // regardless of which endpoint/args produced it.
 const patchProductLists = (dispatch, getState, mutate) => [
   ...patchAllCached(dispatch, getState, "getProducts", (d) => {
-    d.products = mutate(d.products);
+    if (Array.isArray(d.products)) d.products = mutate(d.products);
   }),
   ...patchAllCached(dispatch, getState, "productFeed", (d) => {
-    d.pages.forEach((p) => {
-      p.products = mutate(p.products);
+    infinitePages(d).forEach((p) => {
+      if (p && Array.isArray(p.products)) p.products = mutate(p.products);
     });
   }),
 ];
@@ -37,7 +38,7 @@ const extractProduct = (r) => fmt(r?.product || r);
 
 // The recommendation endpoints answer { success, count, data: [...] } (personalised: { products }).
 // Always hand components a plain array.
-const toList = (r) => (r?.data || r?.products || r?.recommendations || (Array.isArray(r) ? r : [])).map(fmt);
+const toList = (r) => asArray(r?.data || r?.products || r?.recommendations || r).map(fmt);
 
 export const productsApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
@@ -61,7 +62,7 @@ export const productsApi = baseApi.injectEndpoints({
         params: { ...queryArg, page: pageParam },
       }),
       transformResponse: normalise,
-      providesTags: (result) => productTags(result?.pages.flatMap((p) => p.products)),
+      providesTags: (result) => productTags(flattenInfinitePages(result, "products")),
     }),
 
     getProduct: build.query({
