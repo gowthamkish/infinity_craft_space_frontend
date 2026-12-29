@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useSelector } from "react-redux";
 import useLogout from "../../hooks/useLogout";
 import { ADMIN_NAV_ITEMS } from "./adminNav";
@@ -17,8 +17,6 @@ import {
   FiChevronLeft,
   FiChevronRight,
   FiLogOut,
-  FiX,
-  FiHome,
 } from "react-icons/fi";
 
 const PRIMARY = "#c2432b";
@@ -26,15 +24,13 @@ const PRIMARY_ALPHA = "rgba(210, 78, 51,0.12)";
 
 
 /**
- * Desktop: fixed sidebar (variant="sidebar", collapsible).
- * Mobile/tablet (<900px, where AdminLayout hides the sidebar): the same
- * nav + user/logout footer rendered inside a drawer (variant="drawer")
- * so every admin section, back-to-store and logout stay reachable.
+ * Desktop/tablet (>=900px): fixed collapsible sidebar. Below 900px
+ * AdminLayout hides it; mobile admin keeps only a logout icon in the
+ * header and relies on the dashboard Quick Actions for navigation
+ * (Gowtham's choice, 2026-12-29).
  */
-export default function AdminSidebar({ variant = "sidebar", onNavigate, onClose } = {}) {
-  const isDrawer = variant === "drawer";
-  const [collapsedState, setCollapsed] = useState(false);
-  const collapsed = isDrawer ? false : collapsedState;
+export default function AdminSidebar() {
+  const [collapsed, setCollapsed] = useState(false);
   const user = useSelector((state) => state.auth.user);
   const handleLogout = useLogout();
 
@@ -42,7 +38,7 @@ export default function AdminSidebar({ variant = "sidebar", onNavigate, onClose 
     ? user.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
     : "A";
 
-  const sidebarWidth = isDrawer ? "100%" : collapsed ? 64 : 240;
+  const sidebarWidth = collapsed ? 64 : 240;
 
   return (
     <Box
@@ -101,17 +97,16 @@ export default function AdminSidebar({ variant = "sidebar", onNavigate, onClose 
         )}
         <IconButton
           size="small"
-          onClick={isDrawer ? onClose : () => setCollapsed((c) => !c)}
+          onClick={() => setCollapsed((c) => !c)}
           sx={{
             ml: collapsed ? 0 : 0.5,
             color: "#57534e",
             flexShrink: 0,
             "&:hover": { bgcolor: PRIMARY_ALPHA, color: PRIMARY },
-            ...(isDrawer ? { minWidth: 44, minHeight: 44 } : {}),
           }}
-          aria-label={isDrawer ? "Close admin menu" : collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
-          {isDrawer ? <FiX size={20} /> : collapsed ? <FiChevronRight size={16} /> : <FiChevronLeft size={16} />}
+          {collapsed ? <FiChevronRight size={16} /> : <FiChevronLeft size={16} />}
         </IconButton>
       </Box>
 
@@ -143,7 +138,6 @@ export default function AdminSidebar({ variant = "sidebar", onNavigate, onClose 
                 <NavLink
                   key={to}
                   to={to}
-                  onClick={onNavigate}
                   end={to === "/admin/dashboard"}
                   style={{ textDecoration: "none" }}
                 >
@@ -163,7 +157,7 @@ export default function AdminSidebar({ variant = "sidebar", onNavigate, onClose 
                             color: PRIMARY,
                           },
                           transition: "background 150ms ease, color 150ms ease",
-                          minHeight: isDrawer ? 48 : 40,
+                          minHeight: 40,
                         }}
                       >
                         <ListItemIcon
@@ -195,37 +189,6 @@ export default function AdminSidebar({ variant = "sidebar", onNavigate, onClose 
           </Box>
         ))}
       </Box>
-
-      {isDrawer && (
-        <Box sx={{ px: 2, pb: 1.5, display: "flex", flexDirection: "column", gap: 1 }}>
-          <Box
-            component={Link}
-            to="/"
-            onClick={onNavigate}
-            sx={{
-              display: "flex", alignItems: "center", justifyContent: "center", gap: 1,
-              minHeight: 48, borderRadius: "12px", textDecoration: "none",
-              border: "1px solid #EAD9C2", bgcolor: "#FAF3E7", color: "#3B2416",
-              fontSize: "0.875rem", fontWeight: 600,
-            }}
-          >
-            <FiHome size={16} /> Back to store
-          </Box>
-          <Box
-            component="button"
-            type="button"
-            onClick={handleLogout}
-            sx={{
-              display: "flex", alignItems: "center", justifyContent: "center", gap: 1,
-              minHeight: 48, borderRadius: "12px", cursor: "pointer",
-              border: "1px solid rgba(194,67,43,0.45)", bgcolor: "#FFFDF8", color: "#9E3319",
-              fontSize: "0.875rem", fontWeight: 700, fontFamily: "inherit",
-            }}
-          >
-            <FiLogOut size={16} /> Logout
-          </Box>
-        </Box>
-      )}
 
       {/* User info + logout */}
       <Divider sx={{ borderColor: "#e7e5e4" }} />
@@ -268,7 +231,6 @@ export default function AdminSidebar({ variant = "sidebar", onNavigate, onClose 
             sx={{
               color: "#a8a29e",
               flexShrink: 0,
-              ...(isDrawer ? { minWidth: 44, minHeight: 44 } : {}),
               "&:hover": { bgcolor: "rgba(220,38,38,0.08)", color: "#dc2626" },
             }}
             aria-label="Logout"
