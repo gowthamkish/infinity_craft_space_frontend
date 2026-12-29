@@ -160,7 +160,7 @@ const UsersList = () => {
       <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 3 }}>
         <Box>
           <Typography variant="h5" sx={{ fontWeight: 700, display: "flex", alignItems: "center", gap: 1 }}>
-            <FiUsers size={22} style={{ color: "#c2432b" }} />
+            <FiUsers size={22} style={{ color: "#7b1e2b" }} />
             Users
           </Typography>
           <Typography variant="body2" sx={{ color: "text.secondary" }}>{users.length} registered accounts</Typography>
@@ -240,8 +240,8 @@ const UsersList = () => {
                           sx={{
                             width: 36, height: 36, fontSize: "0.85rem", fontWeight: 700,
                             background: user.isAdmin
-                              ? "linear-gradient(135deg, #f59e0b, #d97706)"
-                              : "linear-gradient(135deg, #c2432b, #b8412a)",
+                              ? "linear-gradient(135deg, #c9a227, #8a5a00)"
+                              : "linear-gradient(135deg, #7b1e2b, #6d1a27)",
                           }}
                         >
                           {initials(user)}
@@ -266,7 +266,7 @@ const UsersList = () => {
                           icon={<FiShield size={10} />}
                           label="Admin"
                           size="small"
-                          sx={{ bgcolor: "#fef3c7", color: "#92400e", fontWeight: 600, fontSize: "0.72rem" }}
+                          sx={{ bgcolor: "#fef3c7", color: "#6b4a00", fontWeight: 600, fontSize: "0.72rem" }}
                         />
                       ) : (
                         <Chip
@@ -288,7 +288,7 @@ const UsersList = () => {
                           className="adm-btn adm-btn-sm adm-btn-secondary"
                           onClick={() => openEditModal(user)}
                           title="Edit email / password"
-                          style={{ borderColor: "#c2432b", color: "#c2432b" }}
+                          style={{ borderColor: "#7b1e2b", color: "#7b1e2b" }}
                         >
                           <FiEdit2 size={12} /> Edit
                         </button>
@@ -297,8 +297,8 @@ const UsersList = () => {
                           onClick={() => handleRoleChange(user)}
                           disabled={roleActionLoading}
                           style={{
-                            borderColor: user.isAdmin ? "#f59e0b" : "#059669",
-                            color: user.isAdmin ? "#f59e0b" : "#059669",
+                            borderColor: user.isAdmin ? "#c9a227" : "#059669",
+                            color: user.isAdmin ? "#c9a227" : "#059669",
                           }}
                         >
                           {user.isAdmin ? <><FiUser size={12} />Make User</> : <><FiShield size={12} />Make Admin</>}
@@ -324,14 +324,14 @@ const UsersList = () => {
       {/* Edit user modal */}
       <Dialog open={showEditModal} onClose={() => setShowEditModal(false)} maxWidth="sm" fullWidth>
         <DialogTitle sx={{ display: "flex", alignItems: "center", gap: 1, pb: 1 }}>
-          <FiEdit2 size={16} style={{ color: "#c2432b" }} />
+          <FiEdit2 size={16} style={{ color: "#7b1e2b" }} />
           Edit User
         </DialogTitle>
         <DialogContent>
           {editUser && (
             <Stack spacing={2} sx={{ pt: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, bgcolor: "#f8fafc", borderRadius: 2, p: 1.5 }}>
-                <Avatar sx={{ width: 36, height: 36, fontSize: "0.85rem", fontWeight: 700, background: "linear-gradient(135deg, #c2432b, #b8412a)" }}>
+                <Avatar sx={{ width: 36, height: 36, fontSize: "0.85rem", fontWeight: 700, background: "linear-gradient(135deg, #7b1e2b, #6d1a27)" }}>
                   {initials(editUser)}
                 </Avatar>
                 <Box>
@@ -381,7 +381,7 @@ const UsersList = () => {
           <button className="adm-btn adm-btn-secondary" onClick={() => setShowEditModal(false)}>Cancel</button>
           <button
             className="adm-btn"
-            style={{ background: "#c2432b", color: "white" }}
+            style={{ background: "#7b1e2b", color: "white" }}
             onClick={handleEditSave}
             disabled={editLoading}
           >
@@ -400,7 +400,7 @@ const UsersList = () => {
           {deleteUser && (
             <Stack spacing={2} sx={{ pt: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, bgcolor: "#f8fafc", borderRadius: 2, p: 1.5 }}>
-                <Avatar sx={{ width: 36, height: 36, fontSize: "0.85rem", fontWeight: 700, background: "linear-gradient(135deg, #c2432b, #b8412a)" }}>
+                <Avatar sx={{ width: 36, height: 36, fontSize: "0.85rem", fontWeight: 700, background: "linear-gradient(135deg, #7b1e2b, #6d1a27)" }}>
                   {initials(deleteUser)}
                 </Avatar>
                 <Box>
@@ -434,14 +434,14 @@ const UsersList = () => {
       {/* Role change confirmation modal */}
       <Dialog open={showConfirmModal} onClose={() => setShowConfirmModal(false)} maxWidth="sm" fullWidth>
         <DialogTitle sx={{ display: "flex", alignItems: "center", gap: 1, pb: 1 }}>
-          <FiShield size={16} style={{ color: "#f59e0b" }} />
+          <FiShield size={16} style={{ color: "#c9a227" }} />
           {selectedUser?.isAdmin ? "Remove Admin Access" : "Grant Admin Access"}
         </DialogTitle>
         <DialogContent>
           {selectedUser && (
             <Stack spacing={2} sx={{ pt: 1 }}>
               <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, bgcolor: "#f8fafc", borderRadius: 2, p: 1.5 }}>
-                <Avatar sx={{ width: 36, height: 36, fontSize: "0.85rem", fontWeight: 700, background: "linear-gradient(135deg, #c2432b, #b8412a)" }}>
+                <Avatar sx={{ width: 36, height: 36, fontSize: "0.85rem", fontWeight: 700, background: "linear-gradient(135deg, #7b1e2b, #6d1a27)" }}>
                   {initials(selectedUser)}
                 </Avatar>
                 <Box>
@@ -466,7 +466,7 @@ const UsersList = () => {
           <button className="adm-btn adm-btn-secondary" onClick={() => setShowConfirmModal(false)}>Cancel</button>
           <button
             className="adm-btn"
-            style={{ background: selectedUser?.isAdmin ? "#f59e0b" : "#059669", color: "white" }}
+            style={{ background: selectedUser?.isAdmin ? "#c9a227" : "#059669", color: selectedUser?.isAdmin ? "#3b2416" : "white" }}
             onClick={confirmRoleChange}
             disabled={roleActionLoading}
           >

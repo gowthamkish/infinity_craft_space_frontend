@@ -11,9 +11,9 @@
 .navbar-main {
   background: linear-gradient(
     to right,
-    var(--rose-900, #b8412a) 0%,
+    var(--rose-900, #6d1a27) 0%,
     var(--bg-dark, #151a21) 50%,
-    var(--rose-900, #b8412a) 100%
+    var(--rose-900, #6d1a27) 100%
   ) !important;
   min-height: var(--navbar-height) !important;
   padding: var(--space-2) 0 !important;
@@ -36,9 +36,9 @@
   height: 1px;
   background: linear-gradient(
     to right,
-    rgba(210, 78, 51, 0) 0%,
-    rgba(210, 78, 51, 0.3) 50%,
-    rgba(210, 78, 51, 0) 100%
+    rgba(123, 30, 43, 0) 0%,
+    rgba(123, 30, 43, 0.3) 50%,
+    rgba(123, 30, 43, 0) 100%
   );
 }
 
@@ -47,7 +47,7 @@
   cursor: pointer;
   font-size: clamp(var(--font-size-lg), 2vw, var(--font-size-xl));
   font-weight: var(--font-weight-bold);
-  background: linear-gradient(135deg, var(--gold-300, #6fd3c5), var(--blush-400, #ff9d7a));
+  background: linear-gradient(135deg, var(--gold-300, #6fd3c5), var(--blush-400, #d98e96));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -230,7 +230,7 @@
 
 /* ── MOBILE MENU (Offcanvas) ───────────────────────────────────– */
 .nav-mobile-menu {
-  background: linear-gradient(to bottom, var(--rose-900, #b8412a) 0%, var(--bg-dark, #151a21) 100%) !important;
+  background: linear-gradient(to bottom, var(--rose-900, #6d1a27) 0%, var(--bg-dark, #151a21) 100%) !important;
   color: white;
   width: 280px !important;
   box-shadow: -8px 0 32px rgba(0, 0, 0, 0.3) !important;

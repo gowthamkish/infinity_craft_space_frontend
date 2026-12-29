@@ -72,7 +72,7 @@
 }
 
 .breadcrumb-item a:hover {
-  color: var(--rose-700, #de5637);
+  color: var(--rose-700, #a83a4a);
   text-decoration: underline;
 }
 
@@ -137,8 +137,8 @@
 
 /* Badge Styles */
 .badge-primary {
-  background: var(--rose-100, #ffe6dc);
-  color: var(--rose-700, #de5637);
+  background: var(--rose-100, #f7e6e4);
+  color: var(--rose-700, #a83a4a);
   border-radius: var(--radius-full);
   padding: var(--spacing-xs) var(--spacing-sm);
   font-size: var(--font-size-xs);
@@ -178,7 +178,7 @@
 .stock-badge.low-stock {
   background: var(--warning-subtle);
   color: var(--warning-dark);
-  border-color: rgba(230, 81, 0, 0.2);
+  border-color: rgba(138, 90, 0, 0.2);
 }
 
 .stock-badge.in-stock {
@@ -276,7 +276,7 @@
   display: inline-block;
   width: 1rem;
   height: 1rem;
-  border: 2px solid var(--rose-200, #ffcdb9);
+  border: 2px solid var(--rose-200, #f3d9d7);
   border-top-color: var(--primary);
   border-radius: 50%;
   animation: spin 1s linear infinite;

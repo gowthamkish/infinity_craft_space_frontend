@@ -4,7 +4,7 @@ import {
   Box, Typography, Button, Stack, Alert,
 } from "@mui/material";
 
-const P = "#c2432b";
+const P = "#7b1e2b";
 
 export default function CustomOrderModal({ customItems, onConfirm, onCancel }) {
   // Focus trap + restore + Escape (shared hook; MUI Dialog does this
@@ -37,7 +37,7 @@ export default function CustomOrderModal({ customItems, onConfirm, onCancel }) {
         {/* Icon */}
         <Box sx={{
           width: 64, height: 64, borderRadius: "50%", mx: "auto", mb: 2,
-          bgcolor: "rgba(210, 78, 51,0.08)",
+          bgcolor: "rgba(123, 30, 43,0.08)",
           display: "flex", alignItems: "center", justifyContent: "center",
           fontSize: "1.75rem",
         }}>
@@ -89,10 +89,10 @@ export default function CustomOrderModal({ customItems, onConfirm, onCancel }) {
           severity="warning"
           sx={{ mb: 2.5, borderRadius: "12px", alignItems: "flex-start" }}
         >
-          <Typography variant="body2" sx={{ fontWeight: 700, color: "#92400e", mb: 0.25 }}>
+          <Typography variant="body2" sx={{ fontWeight: 700, color: "#6b4a00", mb: 0.25 }}>
             Dispatch Timeline: 10–12 Business Days
           </Typography>
-          <Typography variant="caption" sx={{ color: "#b45309", lineHeight: 1.5 }}>
+          <Typography variant="caption" sx={{ color: "#8a5a00", lineHeight: 1.5 }}>
             Each piece is handcrafted to order. Once dispatched, standard delivery timelines apply. Thank you for your patience!
           </Typography>
         </Alert>
@@ -116,7 +116,7 @@ export default function CustomOrderModal({ customItems, onConfirm, onCancel }) {
             onClick={onConfirm}
             sx={{
               textTransform: "none", fontWeight: 700, borderRadius: "10px", minHeight: 48, fontSize: "0.9375rem",
-              bgcolor: P, "&:hover": { bgcolor: "#b8412a" },
+              bgcolor: P, "&:hover": { bgcolor: "#6d1a27" },
               boxShadow: "none",
             }}
           >

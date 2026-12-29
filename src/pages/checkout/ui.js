@@ -47,7 +47,7 @@ export function Thumb({ product, size = "md" }) {
 }
 
 /** Card with an optional icon header. `dark` gives the payment summary its charcoal header. */
-export function Card({ icon: Icon, tint = "ember", title, subtitle, badge, dark = false, footer, children, bodyClass = "ck-card-body", noBody = false, className = "" }) {
+export function Card({ icon: Icon, tint = "maroon", title, subtitle, badge, dark = false, footer, children, bodyClass = "ck-card-body", noBody = false, className = "" }) {
   return (
     <section className={`ck-card ${className}`.trim()}>
       {(title || Icon) && (

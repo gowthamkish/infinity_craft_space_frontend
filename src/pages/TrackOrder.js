@@ -280,7 +280,7 @@ export default function TrackOrder() {
           <Grid size={{ xs: 12, lg: 4 }}>
             {/* Shipping address */}
             <div className="to-card">
-              <div className="to-card-header to-card-header--ember">
+              <div className="to-card-header to-card-header--maroon">
                 <FiMapPin size={16} />
                 Delivery Address
               </div>

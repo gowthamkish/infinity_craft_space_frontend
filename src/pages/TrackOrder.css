@@ -9,7 +9,7 @@
 }
 
 .to-hero {
-  background: linear-gradient(135deg, #e8623d 0%, #c2432b 100%);
+  background: linear-gradient(135deg, #9b2c3d 0%, #7b1e2b 100%);
   padding: 2.5rem 1.5rem 2.75rem;
   text-align: center;
   color: #fff;
@@ -63,7 +63,7 @@
   color: #fff;
 }
 .to-card-header--dark  { background: #232420; }
-.to-card-header--ember { background: linear-gradient(135deg, #e8623d, #c2432b); }
+.to-card-header--maroon { background: linear-gradient(135deg, #9b2c3d, #7b1e2b); }
 .to-card-header--teal  { background: linear-gradient(135deg, #0c7a70, #0c7a70); }
 
 .to-card-body { padding: 1.5rem; }
@@ -108,9 +108,9 @@
   text-transform: capitalize;
 }
 
-.to-status-badge--confirmed  { background: var(--primary-subtle, rgba(210, 78, 51,0.08)); color: var(--primary, #c2432b); }
+.to-status-badge--confirmed  { background: var(--primary-subtle, rgba(123, 30, 43,0.08)); color: var(--primary, #7b1e2b); }
 .to-status-badge--processing { background: var(--secondary-subtle, rgba(15, 148, 136,0.10)); color: var(--gold-700, #0a6159); }
-.to-status-badge--shipped         { background: var(--primary-subtle, rgba(210, 78, 51,0.08)); color: var(--primary-dark, #b8412a); }
+.to-status-badge--shipped         { background: var(--primary-subtle, rgba(123, 30, 43,0.08)); color: var(--primary-dark, #6d1a27); }
 .to-status-badge--out_for_delivery{ background: var(--secondary-subtle, rgba(15, 148, 136,0.10)); color: var(--gold-800, #094d47); }
 .to-status-badge--delivered       { background: var(--success-subtle, rgba(46,125,50,0.08)); color: var(--success-dark, #1b5e20); }
 .to-status-badge--cancelled  { background: var(--error-subtle, rgba(198,40,40,0.08)); color: var(--error-dark, #8e0000); }
@@ -133,10 +133,10 @@
   cursor: pointer;
   transition: all 0.15s ease;
 }
-.to-btn:hover { border-color: #e8623d; color: #c2432b; }
+.to-btn:hover { border-color: #9b2c3d; color: #7b1e2b; }
 .to-btn:disabled { opacity: 0.6; cursor: default; }
-.to-btn--primary { background: #e8623d; border-color: #e8623d; color: #fff; }
-.to-btn--primary:hover { background: #c2432b; border-color: #c2432b; color: #fff; }
+.to-btn--primary { background: #9b2c3d; border-color: #9b2c3d; color: #fff; }
+.to-btn--primary:hover { background: #7b1e2b; border-color: #7b1e2b; color: #fff; }
 .to-btn--block { display: flex; width: 100%; }
 
 .to-refresh-btn--loading {

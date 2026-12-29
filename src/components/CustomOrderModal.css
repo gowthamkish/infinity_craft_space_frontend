@@ -49,7 +49,7 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
+  background: linear-gradient(135deg, #fde68a 0%, #c9a227 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -106,7 +106,7 @@
 }
 
 .com-item-dot {
-  color: #f59e0b;
+  color: #8a5a00;
   font-size: 0.7rem;
   flex-shrink: 0;
 }
@@ -142,13 +142,13 @@
 .com-notice strong {
   display: block;
   font-size: 0.92rem;
-  color: #92400e;
+  color: #6b4a00;
   margin-bottom: 0.25rem;
 }
 
 .com-notice-sub {
   font-size: 0.83rem;
-  color: #b45309;
+  color: #8a5a00;
   margin: 0;
   line-height: 1.5;
 }

@@ -11,7 +11,7 @@ import {
 import { BRAND } from "../theme/muiTheme";
 
 const P    = BRAND.rose[800];
-const P_BG = "rgba(210, 78, 51,0.07)";
+const P_BG = "rgba(123, 30, 43,0.07)";
 const BORDER = "rgba(0,0,0,0.08)";
 
 const SORT_OPTIONS = [
@@ -239,7 +239,7 @@ export default function ProductFilters({ products, onFiltersChange, activeFilter
               "& .MuiOutlinedInput-root": {
                 borderRadius: "10px", minHeight: { xs: 48, sm: "auto" },
                 "& fieldset": { borderColor: BORDER },
-                "&:hover fieldset": { borderColor: "rgba(210, 78, 51,0.35)" },
+                "&:hover fieldset": { borderColor: "rgba(123, 30, 43,0.35)" },
                 "&.Mui-focused fieldset": { borderColor: P },
               },
             }}
@@ -256,7 +256,7 @@ export default function ProductFilters({ products, onFiltersChange, activeFilter
               "& .MuiOutlinedInput-root": {
                 borderRadius: "10px", minHeight: { xs: 48, sm: "auto" },
                 "& fieldset": { borderColor: BORDER },
-                "&:hover fieldset": { borderColor: "rgba(210, 78, 51,0.35)" },
+                "&:hover fieldset": { borderColor: "rgba(123, 30, 43,0.35)" },
                 "&.Mui-focused fieldset": { borderColor: P },
               },
             }}
@@ -278,7 +278,7 @@ export default function ProductFilters({ products, onFiltersChange, activeFilter
         </Button>
 
         {priceActive && (
-          <Box sx={{ mt: 1, p: 1, bgcolor: P_BG, borderRadius: "8px", border: `1px solid rgba(210, 78, 51,0.18)` }}>
+          <Box sx={{ mt: 1, p: 1, bgcolor: P_BG, borderRadius: "8px", border: `1px solid rgba(123, 30, 43,0.18)` }}>
             <Stack direction="row" sx={{ alignItems: "center" }} spacing={0.5}>
               <FiTag size={11} color={P} />
               <Typography sx={{ fontSize: { xs: "0.8125rem", sm: "0.75rem" }, color: P, fontWeight: 600, overflowWrap: "anywhere" }}>

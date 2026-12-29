@@ -6,10 +6,10 @@
 const SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff3ee"/><stop offset="1" stop-color="#e3f5f2"/>
+      <stop offset="0" stop-color="#fdf3f2"/><stop offset="1" stop-color="#e3f5f2"/>
     </linearGradient>
     <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#e8623d"/><stop offset="1" stop-color="#0c7a70"/>
+      <stop offset="0" stop-color="#9b2c3d"/><stop offset="1" stop-color="#0c7a70"/>
     </linearGradient>
   </defs>
   <rect width="640" height="640" fill="url(#bg)"/>

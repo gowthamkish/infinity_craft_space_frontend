@@ -41,7 +41,7 @@ const OrdersCardList = ({
                 { icon: <FiUser color="#10b981" />, text: customer.name, bold: true,
                   badge: customer.isGuest ? "Guest" : null },
                 ...(customer.email ? [{ icon: <FiMail color="#64748b" />, text: customer.email }] : []),
-                { icon: <FiCalendar color="#f59e0b" />, text: formatDate(order.createdAt || order.orderDate) },
+                { icon: <FiCalendar color="#c9a227" />, text: formatDate(order.createdAt || order.orderDate) },
                 { icon: <FiDollarSign color="#059669" />, text: formatCurrency(order.totalAmount || order.total), bold: true, color: "#059669" },
               ]; })().map(({ icon, text, bold, color, badge }, i) => (
                 <Box key={i} sx={{ display: "flex", alignItems: "center", gap: 1 }}>

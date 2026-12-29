@@ -123,14 +123,14 @@ const IdleTimeoutManager = () => {
             position: "fixed",
             top: "20px",
             right: "20px",
-            background: "linear-gradient(135deg, #ffa726 0%, #ff9800 100%)",
+            background: "linear-gradient(135deg, #d9a441 0%, #c9a227 100%)",
             color: "white",
             p: "16px 20px",
             borderRadius: "15px",
             fontSize: "14px",
             fontWeight: "600",
             zIndex: 10000,
-            boxShadow: "0 8px 25px rgba(255, 167, 38, 0.4)",
+            boxShadow: "0 8px 25px rgba(217, 164, 65, 0.4)",
             border: "1px solid rgba(255,255,255,0.2)",
             backdropFilter: "blur(10px)",
             animation: "slideIn 0.3s ease-out",
@@ -138,7 +138,7 @@ const IdleTimeoutManager = () => {
             transition: "all 0.3s ease",
             "&:hover": {
               transform: "translateY(-2px)",
-              boxShadow: "0 12px 35px rgba(255, 167, 38, 0.5)",
+              boxShadow: "0 12px 35px rgba(217, 164, 65, 0.5)",
             },
           }}
         >
@@ -175,7 +175,7 @@ const IdleTimeoutManager = () => {
           <Box
             sx={{
               background:
-                "linear-gradient(135deg, #c2432b 0%, #0c7a70 100%)",
+                "linear-gradient(135deg, #7b1e2b 0%, #0c7a70 100%)",
               p: "25px 30px",
               borderRadius: "25px 25px 0 0",
               color: "white",
@@ -230,8 +230,8 @@ const IdleTimeoutManager = () => {
               background:
                 "linear-gradient(135deg, #fff5f5 0%, #ffebee 100%)",
               borderRadius: "20px",
-              border: "1px solid rgba(210, 78, 51, 0.1)",
-              boxShadow: "0 8px 25px rgba(210, 78, 51, 0.08)",
+              border: "1px solid rgba(123, 30, 43, 0.1)",
+              boxShadow: "0 8px 25px rgba(123, 30, 43, 0.08)",
             }}
           >
             {/* Timer Circle */}
@@ -242,9 +242,9 @@ const IdleTimeoutManager = () => {
                 width: "120px",
                 height: "120px",
                 background:
-                  "linear-gradient(135deg, #c2432b 0%, #0c7a70 100%)",
+                  "linear-gradient(135deg, #7b1e2b 0%, #0c7a70 100%)",
                 borderRadius: "50%",
-                boxShadow: "0 10px 30px rgba(210, 78, 51, 0.3)",
+                boxShadow: "0 10px 30px rgba(123, 30, 43, 0.3)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -307,7 +307,7 @@ const IdleTimeoutManager = () => {
               sx={{ fontWeight: 700, color: "#232420", mb: 3, fontSize: "1.3rem" }}
             >
               Your session will expire in{" "}
-              <Box component="span" sx={{ color: "#c2432b" }}>
+              <Box component="span" sx={{ color: "#7b1e2b" }}>
                 {countdown}
               </Box>{" "}
               seconds
@@ -330,11 +330,11 @@ const IdleTimeoutManager = () => {
                   width: `${(countdown / (IDLE_TIMEOUT_CONFIG.WARNING_TIME / 1000)) * 100}%`,
                   background:
                     countdown > 5
-                      ? "linear-gradient(90deg, #c2432b 0%, #0c7a70 100%)"
-                      : "linear-gradient(90deg, #a63c27 0%, #c2432b 100%)",
+                      ? "linear-gradient(90deg, #7b1e2b 0%, #0c7a70 100%)"
+                      : "linear-gradient(90deg, #5e1420 0%, #7b1e2b 100%)",
                   borderRadius: "15px",
                   transition: "all 1s ease",
-                  boxShadow: "0 2px 8px rgba(210, 78, 51, 0.4)",
+                  boxShadow: "0 2px 8px rgba(123, 30, 43, 0.4)",
                 }}
               />
             </Box>
@@ -376,7 +376,7 @@ const IdleTimeoutManager = () => {
                 width: "40px",
                 height: "40px",
                 background:
-                  "linear-gradient(135deg, #c2432b 0%, #0c7a70 100%)",
+                  "linear-gradient(135deg, #7b1e2b 0%, #0c7a70 100%)",
                 borderRadius: "10px",
                 color: "white",
                 display: "flex",
@@ -417,13 +417,13 @@ const IdleTimeoutManager = () => {
             startIcon={<FiLogOut />}
             sx={{
               minWidth: "140px",
-              borderColor: "#c2432b",
-              color: "#c2432b",
+              borderColor: "#7b1e2b",
+              color: "#7b1e2b",
               borderRadius: "12px",
               fontWeight: 600,
               "&:hover": {
-                borderColor: "#a63c27",
-                backgroundColor: "rgba(210, 78, 51,0.05)",
+                borderColor: "#5e1420",
+                backgroundColor: "rgba(123, 30, 43,0.05)",
               },
             }}
           >
@@ -436,13 +436,13 @@ const IdleTimeoutManager = () => {
             startIcon={<FiRefreshCw />}
             sx={{
               minWidth: "160px",
-              background: "linear-gradient(135deg, #c2432b 0%, #0c7a70 100%)",
+              background: "linear-gradient(135deg, #7b1e2b 0%, #0c7a70 100%)",
               borderRadius: "12px",
               fontWeight: 600,
               color: "white",
               "&:hover": {
                 background:
-                  "linear-gradient(135deg, #a63c27 0%, #a8882e 100%)",
+                  "linear-gradient(135deg, #5e1420 0%, #a8882e 100%)",
               },
             }}
           >
@@ -459,7 +459,7 @@ const IdleTimeoutManager = () => {
             bottom: "20px",
             right: "20px",
             background:
-              "linear-gradient(135deg, #c2432b 0%, #0c7a70 100%)",
+              "linear-gradient(135deg, #7b1e2b 0%, #0c7a70 100%)",
             color: "white",
             p: "12px 16px",
             borderRadius: "15px",
@@ -467,7 +467,7 @@ const IdleTimeoutManager = () => {
             fontWeight: "600",
             zIndex: 9999,
             fontFamily: "Poppins, system-ui, -apple-system, sans-serif",
-            boxShadow: "0 8px 25px rgba(210, 78, 51, 0.3)",
+            boxShadow: "0 8px 25px rgba(123, 30, 43, 0.3)",
             border: "1px solid rgba(255,255,255,0.2)",
             backdropFilter: "blur(10px)",
             display: "flex",

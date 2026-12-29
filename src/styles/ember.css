@@ -1,15 +1,15 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   EMBER & TEAL THEME TOKENS
+   MAROON, GOLD & TEAL THEME TOKENS
    Palette and type system adapted from the Zestro reference site
-   (warm ember orange + teal accents on a warm paper-white background).
+   (deep maroon + teal accents on a warm paper-white background).
 
    Prefixed --ics-* so nothing collides with the existing design tokens.
    ───────────────────────────────────────────────────────────────────────────── */
 :root {
   /* Brand */
-  --ics-ember:        #e8623d;
-  --ics-ember-light:  #ff7a50;
-  --ics-ember-deep:   #c2432b;
+  --ics-maroon:        #9b2c3d;
+  --ics-maroon-light:  #c65d6e;
+  --ics-maroon-deep:   #7b1e2b;
   --ics-teal:         #0c7a70;
   --ics-teal-light:   #2dd4bf;
   --ics-teal-deep:    #0a6159;
@@ -29,13 +29,13 @@
   --ics-teal-text:    #0c7a70;   /* teal that is readable on light backgrounds */
 
   /* Gradients / effects */
-  --ics-grad:         linear-gradient(135deg, var(--ics-ember), var(--ics-ember-deep));
+  --ics-grad:         linear-gradient(135deg, var(--ics-maroon), var(--ics-maroon-deep));
   --ics-grad-teal:    linear-gradient(135deg, var(--ics-teal), var(--ics-teal-deep));
-  --ics-glow:         0 0 50px rgba(232, 98, 61, 0.18);
+  --ics-glow:         0 0 50px rgba(155, 44, 61, 0.18);
   --ics-shadow-sm:    0 1px 2px rgba(35, 36, 32, 0.06), 0 4px 14px rgba(35, 36, 32, 0.05);
   --ics-shadow-md:    0 12px 32px rgba(35, 36, 32, 0.10);
   --ics-shadow-lg:    0 28px 60px rgba(35, 36, 32, 0.14);
-  --ics-shadow-ember: 0 10px 30px rgba(232, 98, 61, 0.35);
+  --ics-shadow-maroon: 0 10px 30px rgba(155, 44, 61, 0.35);
 
   /* Type */
   --ics-font-head:    "Playfair Display", Georgia, "Times New Roman", serif;

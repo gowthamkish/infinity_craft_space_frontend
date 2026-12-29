@@ -54,9 +54,9 @@ const ImgBtn = ({ label, onClick, disabled, children, danger }) => (
   </Box>
 );
 
-const P       = "#c2432b";
-const P_DARK  = "#b8412a";
-const P_LIGHT = "rgba(210, 78, 51,0.07)";
+const P       = "#7b1e2b";
+const P_DARK  = "#6d1a27";
+const P_LIGHT = "rgba(123, 30, 43,0.07)";
 const BORDER  = "rgba(0,0,0,0.08)";
 
 /* ── Shared field sx ────────────────────────────────────────────── */
@@ -64,8 +64,8 @@ const FIELD_SX = {
   "& .MuiOutlinedInput-root": {
     borderRadius: "10px",
     "& fieldset": { borderColor: BORDER },
-    "&:hover fieldset": { borderColor: "rgba(210, 78, 51,0.35)" },
-    "&.Mui-focused fieldset": { borderColor: P, boxShadow: `0 0 0 3px rgba(210, 78, 51,0.1)` },
+    "&:hover fieldset": { borderColor: "rgba(123, 30, 43,0.35)" },
+    "&.Mui-focused fieldset": { borderColor: P, boxShadow: `0 0 0 3px rgba(123, 30, 43,0.1)` },
   },
 };
 
@@ -169,8 +169,8 @@ const COLOR_PRESETS = [
 
 function ProductColorsSection({ colors, setColors, showColorPicker, setShowColorPicker, stockErrors, setStockErrors }) {
   const [collapsed,     setCollapsed]     = useState(false);
-  const [draftHex,      setDraftHex]      = useState("#d24e33");
-  const [draftHexInput, setDraftHexInput] = useState("#d24e33");
+  const [draftHex,      setDraftHex]      = useState("#8e2434");
+  const [draftHexInput, setDraftHexInput] = useState("#8e2434");
   const [draftName,     setDraftName]     = useState("");
   const [addError,      setAddError]      = useState("");
   const [dragIdx,       setDragIdx]       = useState(null);
@@ -274,7 +274,7 @@ function ProductColorsSection({ colors, setColors, showColorPicker, setShowColor
   /* ── Status chip helper ───────────────────────────────────────── */
   const getStatusChip = (color) => {
     if (!color.visibleToUsers) return { label: "Hidden", dot: "#94a3b8", bg: "#f8fafc", border: BORDER, text: "#6b7280" };
-    if (!showColorPicker)       return { label: "Hidden (master off)", dot: "#d97706", bg: "#fffbeb", border: "#fde68a", text: "#92400e" };
+    if (!showColorPicker)       return { label: "Hidden (master off)", dot: "#8a5a00", bg: "#fffbeb", border: "#fde68a", text: "#6b4a00" };
     return { label: "Visible", dot: "#10b981", bg: "#f0fdf4", border: "#bbf7d0", text: "#059669" };
   };
 
@@ -290,7 +290,7 @@ function ProductColorsSection({ colors, setColors, showColorPicker, setShowColor
           <Stack direction="row" sx={{ alignItems: "center" }} spacing={1.25}>
             <Box sx={{
               width: 34, height: 34, borderRadius: "9px", flexShrink: 0,
-              bgcolor: "rgba(210, 78, 51,0.08)",
+              bgcolor: "rgba(123, 30, 43,0.08)",
               display: "flex", alignItems: "center", justifyContent: "center",
             }}>
               <MdPalette size={17} style={{ color: P }} />
@@ -394,7 +394,7 @@ function ProductColorsSection({ colors, setColors, showColorPicker, setShowColor
                 value={draftHexInput}
                 onChange={handleHexInput}
                 onBlur={handleHexBlur}
-                placeholder="#d24e33"
+                placeholder="#8e2434"
                 sx={{
                   width: 116,
                   ...FIELD_SX,
@@ -549,7 +549,7 @@ function ProductColorsSection({ colors, setColors, showColorPicker, setShowColor
                                       width: "100%", border: `1px solid ${P}`, borderRadius: 6,
                                       outline: "none", padding: "2px 6px", fontSize: "0.875rem",
                                       fontWeight: 500, color: "#0f172a", background: "#fff",
-                                      boxShadow: `0 0 0 2px rgba(210, 78, 51,0.1)`,
+                                      boxShadow: `0 0 0 2px rgba(123, 30, 43,0.1)`,
                                     }}
                                   />
                                 ) : (
@@ -616,11 +616,11 @@ function ProductColorsSection({ colors, setColors, showColorPicker, setShowColor
                                     }}
                                     style={{
                                       width: 60, height: 32, borderRadius: 7, textAlign: "center",
-                                      border: `1.5px solid ${hasStockError ? "#f59e0b" : BORDER}`,
+                                      border: `1.5px solid ${hasStockError ? "#c9a227" : BORDER}`,
                                       outline: "none", fontSize: "0.8125rem", fontWeight: 600,
                                       color: "#0f172a", background: hasStockError ? "#fffbeb" : "#fff",
                                       padding: "0 6px",
-                                      boxShadow: hasStockError ? "0 0 0 2px rgba(245,158,11,0.15)" : "none",
+                                      boxShadow: hasStockError ? "0 0 0 2px rgba(201, 162, 39,0.15)" : "none",
                                     }}
                                   />
                                 </Tooltip>
@@ -737,7 +737,7 @@ function ProductColorsSection({ colors, setColors, showColorPicker, setShowColor
 
                     {visibleColors.length === 0 && showColorPicker ? (
                       <Box sx={{ bgcolor: "#fffbeb", border: "1px solid #fde68a", borderRadius: "8px", p: 1.5 }}>
-                        <Typography sx={{ fontSize: "0.75rem", color: "#92400e", textAlign: "center" }}>
+                        <Typography sx={{ fontSize: "0.75rem", color: "#6b4a00", textAlign: "center" }}>
                           No colors visible to customers
                         </Typography>
                       </Box>
@@ -755,7 +755,7 @@ function ProductColorsSection({ colors, setColors, showColorPicker, setShowColor
                                     width: 28, height: 28, borderRadius: "50%",
                                     bgcolor: c.hex, cursor: "pointer",
                                     border: selected ? `2.5px solid ${P}` : "2px solid rgba(0,0,0,0.1)",
-                                    boxShadow: selected ? `0 0 0 3px rgba(210, 78, 51,0.18)` : "none",
+                                    boxShadow: selected ? `0 0 0 3px rgba(123, 30, 43,0.18)` : "none",
                                     transition: "all 0.18s",
                                     "&:hover": { transform: "scale(1.15)", boxShadow: "0 2px 8px rgba(0,0,0,0.18)" },
                                   }}
@@ -1335,7 +1335,7 @@ const AddProduct = () => {
                   <Box sx={{
                     border: `1px solid ${BORDER}`, borderRadius: "12px", overflow: "hidden",
                     transition: "border-color 0.15s, box-shadow 0.15s",
-                    "&:focus-within": { borderColor: P, boxShadow: `0 0 0 3px rgba(210, 78, 51,0.1)` },
+                    "&:focus-within": { borderColor: P, boxShadow: `0 0 0 3px rgba(123, 30, 43,0.1)` },
                   }}>
                     <Stack direction="row" spacing={0.75} sx={{ px: 1.5, py: 1, borderBottom: `1px solid ${BORDER}`, bgcolor: "#f8fafc" }}>
                       <FmtBtn onClick={() => insertFormat("bold")} title="Bold"><b>B</b></FmtBtn>
@@ -1520,7 +1520,7 @@ const AddProduct = () => {
                       )}
                       {hoopSizes.length > 0 && !showHoopPicker && (
                         <Box sx={{ mt: 1.5, p: 1.25, bgcolor: "#fffbeb", border: "1px solid #fde68a", borderRadius: "8px" }}>
-                          <Typography sx={{ fontSize: "0.75rem", color: "#92400e" }}>
+                          <Typography sx={{ fontSize: "0.75rem", color: "#6b4a00" }}>
                             Sizes saved but size picker is hidden from customers. Enable the toggle above to show it.
                           </Typography>
                         </Box>
@@ -1544,11 +1544,11 @@ const AddProduct = () => {
                       bgcolor: dragOver ? P_LIGHT : "#fdfaf8",
                       transition: "all 0.2s ease",
                       mb: totalImages > 0 ? 2.5 : 0,
-                      "&:hover": { borderColor: "rgba(210, 78, 51,0.4)", bgcolor: P_LIGHT },
+                      "&:hover": { borderColor: "rgba(123, 30, 43,0.4)", bgcolor: P_LIGHT },
                     }}>
                     <Box sx={{
                       width: 56, height: 56, borderRadius: "50%", mx: "auto", mb: 2,
-                      background: `linear-gradient(135deg, rgba(210, 78, 51,0.12), rgba(210, 78, 51,0.22))`,
+                      background: `linear-gradient(135deg, rgba(123, 30, 43,0.12), rgba(123, 30, 43,0.22))`,
                       display: "flex", alignItems: "center", justifyContent: "center",
                     }}>
                       <FiCamera size={24} style={{ color: P }} />
@@ -1563,7 +1563,7 @@ const AddProduct = () => {
                       <Box sx={{
                         display: "inline-flex", alignItems: "center", gap: 0.75, mt: 2,
                         px: 2, height: 32, borderRadius: "20px",
-                        bgcolor: P_LIGHT, border: `1px solid rgba(210, 78, 51,0.2)`,
+                        bgcolor: P_LIGHT, border: `1px solid rgba(123, 30, 43,0.2)`,
                       }}>
                         <Typography sx={{ fontSize: "0.78rem", fontWeight: 600, color: P }}>Browse files</Typography>
                       </Box>
@@ -1719,7 +1719,7 @@ const AddProduct = () => {
                     display: "flex", alignItems: "center", justifyContent: "space-between",
                     bgcolor: "#f8fafc", border: `1px solid ${BORDER}`, borderRadius: "12px", px: 2, py: 1.5,
                     transition: "all 0.2s",
-                    "&:hover": { borderColor: "rgba(210, 78, 51,0.2)" },
+                    "&:hover": { borderColor: "rgba(123, 30, 43,0.2)" },
                   }}>
                     <Box>
                       <Typography sx={{ fontWeight: 700, fontSize: "0.875rem", color: "#0f172a" }}>Track inventory</Typography>
@@ -1776,25 +1776,25 @@ const AddProduct = () => {
 
                 {/* ── Customisable ──────────────────────────────────── */}
                 <SC>
-                  <SH icon={FiSettings} color="#d97706">Customisable / Made-to-Order</SH>
+                  <SH icon={FiSettings} color="#8a5a00">Customisable / Made-to-Order</SH>
 
                   <Box
                     onClick={() => set("isCustomizable", !form.isCustomizable)}
                     sx={{
                       display: "flex", alignItems: "flex-start", gap: 1.5, cursor: "pointer",
-                      bgcolor: form.isCustomizable ? "rgba(217,119,6,0.06)" : "#f8fafc",
+                      bgcolor: form.isCustomizable ? "rgba(138, 90, 0,0.06)" : "#f8fafc",
                       border: `1.5px solid ${form.isCustomizable ? "#fcd34d" : BORDER}`,
                       borderRadius: "12px", px: 2, py: 1.5,
                       transition: "all 0.2s ease",
                       mb: form.isCustomizable ? 2.5 : 0,
-                      "&:hover": { borderColor: form.isCustomizable ? "#f59e0b" : "rgba(210, 78, 51,0.2)" },
+                      "&:hover": { borderColor: form.isCustomizable ? "#c9a227" : "rgba(123, 30, 43,0.2)" },
                     }}>
                     <Checkbox checked={form.isCustomizable}
                       onChange={(e) => { e.stopPropagation(); set("isCustomizable", e.target.checked); }}
                       onClick={(e) => e.stopPropagation()} size="small"
-                      sx={{ p: 0, mt: 0.25, "&.Mui-checked": { color: "#d97706" } }} />
+                      sx={{ p: 0, mt: 0.25, "&.Mui-checked": { color: "#8a5a00" } }} />
                     <Box>
-                      <Typography sx={{ fontWeight: 700, fontSize: "0.875rem", color: form.isCustomizable ? "#92400e" : "#0f172a" }}>
+                      <Typography sx={{ fontWeight: 700, fontSize: "0.875rem", color: form.isCustomizable ? "#6b4a00" : "#0f172a" }}>
                         Mark as customisable
                       </Typography>
                       <Typography sx={{ fontSize: "0.75rem", color: "#94a3b8", mt: 0.25 }}>
@@ -1836,8 +1836,8 @@ const AddProduct = () => {
                       borderRadius: "12px", fontWeight: 700, py: 1.625, fontSize: "0.9375rem",
                       textTransform: "none", mb: 1.25,
                       background: `linear-gradient(135deg, ${P} 0%, ${P_DARK} 100%)`,
-                      boxShadow: `0 4px 16px rgba(210, 78, 51,0.3)`,
-                      "&:hover": { background: `linear-gradient(135deg, ${P_DARK} 0%, #a63c27 100%)`, boxShadow: `0 6px 20px rgba(210, 78, 51,0.4)` },
+                      boxShadow: `0 4px 16px rgba(123, 30, 43,0.3)`,
+                      "&:hover": { background: `linear-gradient(135deg, ${P_DARK} 0%, #5e1420 100%)`, boxShadow: `0 6px 20px rgba(123, 30, 43,0.4)` },
                       "&:disabled": { opacity: 0.65 },
                     }}>
                     {loading || imageUploading ? (

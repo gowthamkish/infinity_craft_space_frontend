@@ -336,7 +336,7 @@ function ReturnModal({ order, onClose, onSuccess }) {
       <DialogTitle>
         <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between" }}>
           <Stack direction="row" sx={{ alignItems: "center" }} spacing={1}>
-            <FiRotateCcw style={{ color: "#f59e0b" }} />
+            <FiRotateCcw style={{ color: "#c9a227" }} />
             <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
               Request Return / Refund
             </Typography>
@@ -357,7 +357,7 @@ function ReturnModal({ order, onClose, onSuccess }) {
             p: 1.5,
             bgcolor: "grey.50",
             borderRadius: 1,
-            borderLeft: "4px solid #f59e0b",
+            borderLeft: "4px solid #c9a227",
           }}
         >
           <strong>Order:</strong> {formatOrderId(String(order._id))}&nbsp;·&nbsp;
@@ -525,9 +525,9 @@ function ReturnModal({ order, onClose, onSuccess }) {
                 gap: 1,
                 p: 1.5,
                 borderRadius: 1.5,
-                border: "2px dashed #d97706",
+                border: "2px dashed #8a5a00",
                 bgcolor: "#fffbeb",
-                color: "#d97706",
+                color: "#8a5a00",
                 fontWeight: 600,
                 fontSize: "0.88rem",
                 cursor: "pointer",

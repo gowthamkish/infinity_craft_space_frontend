@@ -26,7 +26,7 @@ function BrandPanel({ title, subtitle, perks }) {
       sx={{
         display: { xs: "none", lg: "flex" },
         flex: "0 0 420px",
-        background: "linear-gradient(135deg, #151a21 0%, #1b2029 45%, #b8412a 100%)",
+        background: "linear-gradient(135deg, #151a21 0%, #1b2029 45%, #6d1a27 100%)",
         alignItems: "center",
         justifyContent: "center",
         p: "3rem 2.5rem",
@@ -53,7 +53,7 @@ function BrandPanel({ title, subtitle, perks }) {
           sx={{
             fontWeight: 800,
             mb: 0.75,
-            background: "linear-gradient(135deg, #fff 0%, #ff9d7a 100%)",
+            background: "linear-gradient(135deg, #fff 0%, #d98e96 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             backgroundClip: "text",
@@ -101,7 +101,7 @@ function getStrength(password) {
   if (!password) return null;
   const met = PW_RULES.filter((r) => r.test(password)).length;
   if (met <= 1) return { level: "weak",   label: "Weak",   color: "#ef4444", pct: "20%" };
-  if (met === 2) return { level: "fair",   label: "Fair",   color: "#f59e0b", pct: "40%" };
+  if (met === 2) return { level: "fair",   label: "Fair",   color: "#c9a227", pct: "40%" };
   if (met === 3) return { level: "good",   label: "Good",   color: "#3b82f6", pct: "70%" };
   return           { level: "strong", label: "Strong", color: "#10b981", pct: "100%" };
 }

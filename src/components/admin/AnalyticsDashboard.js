@@ -36,8 +36,8 @@ import {
 } from "react-icons/fi";
 
 /* ── Design tokens ─────────────────────────────────────────────── */
-const P      = "#c2432b";
-const P_DARK = "#b8412a";
+const P      = "#7b1e2b";
+const P_DARK = "#6d1a27";
 const BORDER = "rgba(0,0,0,0.07)";
 const BG     = "#f8f9fc";
 
@@ -82,7 +82,7 @@ const fmtDate = (dateStr) =>
 
 const STATUS_COLORS = {
   confirmed: "#10b981", processing: "#3b82f6", shipped: "#8b5cf6",
-  pending: "#f59e0b", cancelled: "#ef4444", delivered: "#059669",
+  pending: "#c9a227", cancelled: "#ef4444", delivered: "#059669",
 };
 
 /* ── Sub-components ────────────────────────────────────────────── */
@@ -205,7 +205,7 @@ function RevenueBarChart({ data, height = 260 }) {
 }
 
 function OrderDonutChart({ data, height = 300 }) {
-  const DEFAULT_COLORS = { confirmed: "#10b981", processing: "#3b82f6", shipped: "#8b5cf6", pending: "#f59e0b", cancelled: "#ef4444", delivered: "#059669" };
+  const DEFAULT_COLORS = { confirmed: "#10b981", processing: "#3b82f6", shipped: "#8b5cf6", pending: "#c9a227", cancelled: "#ef4444", delivered: "#059669" };
   if (!data?.length) return <EmptyState message="No order status data" />;
   const chartData = data.map((item) => ({ name: item.status || "Unknown", value: item.count || 0 }));
   return (
@@ -213,7 +213,7 @@ function OrderDonutChart({ data, height = 300 }) {
       <PieChart>
         <Pie data={chartData} cx="50%" cy="50%" innerRadius="50%" outerRadius="72%" dataKey="value" paddingAngle={3}>
           {chartData.map((entry, i) => (
-            <Cell key={entry.name} fill={DEFAULT_COLORS[entry.name] || `hsl(${i * 60}, 65%, 55%)`} />
+            <Cell key={entry.name} fill={DEFAULT_COLORS[entry.name] || ["#7b1e2b","#c9a227","#0c7a70","#8b5cf6","#3b82f6","#c65d6e"][i % 6]} />
           ))}
         </Pie>
         <Tooltip
@@ -274,8 +274,8 @@ function PredictionGroupedChart({ data, height = 360 }) {
 }
 
 function CategoryPredictionDonut({ data, height = 280 }) {
-  const CAT_COLORS = { Paintings: "#3b82f6", Sculptures: "#10b981", "Handmade Crafts": "#f59e0b",
-    "Digital Art": "#8b5cf6", Textiles: "#ef4444", Jewelry: "#e8623d", Pottery: "#14b8a6", Woodwork: "#84cc16" };
+  const CAT_COLORS = { Paintings: "#3b82f6", Sculptures: "#10b981", "Handmade Crafts": "#c9a227",
+    "Digital Art": "#8b5cf6", Textiles: "#ef4444", Jewelry: "#9b2c3d", Pottery: "#14b8a6", Woodwork: "#84cc16" };
   if (!data?.length) return <EmptyState message="No category data" />;
   const chartData = data.slice(0, 6).map((item) => ({ name: item.category || "Other", value: item.predictedQuantity || 0 }));
   return (
@@ -283,7 +283,7 @@ function CategoryPredictionDonut({ data, height = 280 }) {
       <PieChart>
         <Pie data={chartData} cx="50%" cy="50%" innerRadius="45%" outerRadius="68%" dataKey="value" paddingAngle={3}>
           {chartData.map((entry, i) => (
-            <Cell key={entry.name} fill={CAT_COLORS[entry.name] || `hsl(${i * 60}, 65%, 55%)`} />
+            <Cell key={entry.name} fill={CAT_COLORS[entry.name] || ["#7b1e2b","#c9a227","#0c7a70","#8b5cf6","#3b82f6","#c65d6e"][i % 6]} />
           ))}
         </Pie>
         <Tooltip formatter={(v, name) => [`${v} units`, name]}
@@ -299,7 +299,7 @@ const STATUS_CHIP_COLORS = {
   delivered:  { bg: "#f0fdf4", color: "#059669", border: "#bbf7d0" },
   processing: { bg: "#eff6ff", color: "#2563eb", border: "#bfdbfe" },
   shipped:    { bg: "#f5f3ff", color: "#7c3aed", border: "#ddd6fe" },
-  pending:    { bg: "#fffbeb", color: "#d97706", border: "#fde68a" },
+  pending:    { bg: "#fffbeb", color: "#8a5a00", border: "#fde68a" },
   cancelled:  { bg: "#fef2f2", color: "#dc2626", border: "#fecaca" },
 };
 
@@ -436,7 +436,7 @@ export default function AnalyticsDashboard() {
                     sub={`+${summaryData.summary?.newUsersInPeriod || 0} new this period`} />
                 </Grid>
                 <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-                  <KpiCard icon={FiPackage} label="Avg Order Value" color="#f59e0b"
+                  <KpiCard icon={FiPackage} label="Avg Order Value" color="#c9a227"
                     value={fmtCurrency(summaryData.summary?.avgOrderValue || 0)}
                     sub={`${summaryData.summary?.totalProducts || 0} products`} />
                 </Grid>
@@ -485,7 +485,7 @@ export default function AnalyticsDashboard() {
                   {/* ── Top Products + Revenue by Category ─────────────── */}
                   <Grid container spacing={2.5}>
                     <Grid size={{ xs: 12, md: 6 }}>
-                      <SectionCard title="Top Selling Products" subtitle="By quantity sold" icon={FiPackage} iconColor="#f59e0b">
+                      <SectionCard title="Top Selling Products" subtitle="By quantity sold" icon={FiPackage} iconColor="#c9a227">
                         {chartsData.charts?.topProducts?.length > 0 ? (
                           <Stack spacing={2}>
                             {chartsData.charts.topProducts.slice(0, 5).map((product, i) => {
@@ -501,7 +501,7 @@ export default function AnalyticsDashboard() {
                                         border: `1.5px solid ${i === 0 ? "#fcd34d" : "#e2e8f0"}`,
                                         display: "flex", alignItems: "center", justifyContent: "center",
                                       }}>
-                                        <Typography sx={{ fontSize: "0.65rem", fontWeight: 800, color: i === 0 ? "#d97706" : "#94a3b8" }}>
+                                        <Typography sx={{ fontSize: "0.65rem", fontWeight: 800, color: i === 0 ? "#8a5a00" : "#94a3b8" }}>
                                           {i + 1}
                                         </Typography>
                                       </Box>
@@ -517,7 +517,7 @@ export default function AnalyticsDashboard() {
                                   <LinearProgress variant="determinate" value={pct}
                                     sx={{
                                       height: 6, borderRadius: "4px", bgcolor: "#f1f5f9",
-                                      "& .MuiLinearProgress-bar": { bgcolor: i === 0 ? "#f59e0b" : P, borderRadius: "4px" },
+                                      "& .MuiLinearProgress-bar": { bgcolor: i === 0 ? "#c9a227" : P, borderRadius: "4px" },
                                     }} />
                                 </Box>
                               );
@@ -546,9 +546,9 @@ export default function AnalyticsDashboard() {
                               <Box sx={{
                                 p: 2, borderRadius: "12px", textAlign: "center",
                                 bgcolor: isWeekend ? "#f7f4ee" : "#fff",
-                                border: `1px solid ${isWeekend ? "rgba(210, 78, 51,0.12)" : BORDER}`,
+                                border: `1px solid ${isWeekend ? "rgba(123, 30, 43,0.12)" : BORDER}`,
                                 transition: "all 0.22s",
-                                "&:hover": { borderColor: P, boxShadow: `0 4px 16px rgba(210, 78, 51,0.1)` },
+                                "&:hover": { borderColor: P, boxShadow: `0 4px 16px rgba(123, 30, 43,0.1)` },
                               }}>
                                 <Typography sx={{ fontSize: "0.7rem", fontWeight: 700, color: isWeekend ? P : "#94a3b8",
                                   mb: 1, textTransform: "uppercase", letterSpacing: "0.06em" }}>
@@ -651,7 +651,7 @@ export default function AnalyticsDashboard() {
                 }}>
                   <Stack direction={{ xs: "column", sm: "row" }} sx={{ justifyContent: "space-between", alignItems: { sm: "center" } }} spacing={2}>
                     <Stack direction="row" sx={{ alignItems: "center" }} spacing={1.5}>
-                      <Box sx={{ width: 38, height: 38, borderRadius: "10px", bgcolor: "rgba(210, 78, 51,0.1)",
+                      <Box sx={{ width: 38, height: 38, borderRadius: "10px", bgcolor: "rgba(123, 30, 43,0.1)",
                         display: "flex", alignItems: "center", justifyContent: "center" }}>
                         <FiTarget size={18} style={{ color: P }} />
                       </Box>
@@ -736,7 +736,7 @@ export default function AnalyticsDashboard() {
                       <Box sx={{ bgcolor: "#fafbfc", border: `1px solid ${BORDER}`, borderRadius: "14px", overflow: "hidden" }}>
                         <Box sx={{ px: 3, py: 2, borderBottom: `1px solid ${BORDER}` }}>
                           <Stack direction="row" sx={{ alignItems: "center" }} spacing={1}>
-                            <FiPackage size={16} style={{ color: "#f59e0b" }} />
+                            <FiPackage size={16} style={{ color: "#c9a227" }} />
                             <Typography sx={{ fontWeight: 700, fontSize: "0.875rem", color: "#0f172a" }}>
                               Detailed Product Predictions
                             </Typography>
@@ -798,7 +798,7 @@ export default function AnalyticsDashboard() {
                                       border: `1px solid ${item.confidence === "High" ? "#bbf7d0" : item.confidence === "Medium" ? "#fde68a" : "#e2e8f0"}`,
                                     }}>
                                       <Typography sx={{ fontSize: "0.7rem", fontWeight: 700,
-                                        color: item.confidence === "High" ? "#059669" : item.confidence === "Medium" ? "#d97706" : "#64748b" }}>
+                                        color: item.confidence === "High" ? "#059669" : item.confidence === "Medium" ? "#8a5a00" : "#64748b" }}>
                                         {item.confidence}
                                       </Typography>
                                     </Box>

@@ -117,10 +117,10 @@ const ProductRecommendationCard = ({ product }) => {
         display: "flex",
         flexDirection: "column",
         borderRadius: "16px",
-        boxShadow: "0 4px 16px rgba(210, 78, 51,0.08)",
+        boxShadow: "0 4px 16px rgba(123, 30, 43,0.08)",
         transition: "box-shadow 0.3s ease, transform 0.3s ease",
         "&:hover": {
-          boxShadow: "0 8px 32px rgba(210, 78, 51,0.18)",
+          boxShadow: "0 8px 32px rgba(123, 30, 43,0.18)",
           transform: "translateY(-4px)",
         },
       }}
@@ -254,7 +254,7 @@ const ProductRecommendationCard = ({ product }) => {
             fontWeight: 600, minHeight: { xs: 44, sm: "auto" }, fontSize: "0.875rem", whiteSpace: "normal", lineHeight: 1.2,
             textTransform: "none",
             "&:hover": {
-              background: `linear-gradient(135deg, #a63c27 0%, #a8882e 100%)`,
+              background: `linear-gradient(135deg, #5e1420 0%, #a8882e 100%)`,
             },
           }}
         >

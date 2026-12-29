@@ -67,12 +67,12 @@ const ReviewList = lazy(() => import("../components/reviews/ReviewList"));
 const ImageCarouselModal = lazy(() => import("../components/ImageCarouselModal"));
 
 // ─── Design tokens ──────────────────────────────────────────────────────────
-const PRIMARY      = "#c2432b";
-const PRIMARY_DARK = "#b8412a";
-const PRIMARY_BG   = "rgba(210, 78, 51,0.07)";
+const PRIMARY      = "#7b1e2b";
+const PRIMARY_DARK = "#6d1a27";
+const PRIMARY_BG   = "rgba(123, 30, 43,0.07)";
 const SUCCESS      = "#065f46";
 const SUCCESS_BG   = "#d1fae5";
-const WARNING      = "#92400e";
+const WARNING      = "#6b4a00";
 const WARNING_BG   = "#fef3c7";
 const DANGER       = "#dc2626";
 const DANGER_BG    = "#fee2e2";
@@ -183,7 +183,7 @@ function PDPPreview({ product }) {
                 size="small"
                 sx={{
                   alignSelf: "flex-start", bgcolor: PRIMARY_BG, color: PRIMARY,
-                  border: "1px solid rgba(210, 78, 51,0.2)", fontWeight: 500, ...T.badge,
+                  border: "1px solid rgba(123, 30, 43,0.2)", fontWeight: 500, ...T.badge,
                 }}
               />
             )}
@@ -806,8 +806,8 @@ const ProductDetail = () => {
                     {product.category && (
                       <Chip label={product.category} size="small"
                         component={RouterLink} to={`/products?category=${encodeURIComponent(product.category)}`} clickable
-                        sx={{ bgcolor: PRIMARY_BG, color: PRIMARY, border: `1px solid rgba(210, 78, 51,0.2)`,
-                          fontWeight: 500, ...T.badge, height: { xs: 32, md: 24 }, "&:hover": { bgcolor: "rgba(210, 78, 51,0.12)", color: PRIMARY_DARK } }} />
+                        sx={{ bgcolor: PRIMARY_BG, color: PRIMARY, border: `1px solid rgba(123, 30, 43,0.2)`,
+                          fontWeight: 500, ...T.badge, height: { xs: 32, md: 24 }, "&:hover": { bgcolor: "rgba(123, 30, 43,0.12)", color: PRIMARY_DARK } }} />
                     )}
                     {product.subCategory && (
                       <Chip label={product.subCategory} size="small"
@@ -817,7 +817,7 @@ const ProductDetail = () => {
                     )}
                     {product.isCustomizable && (
                       <Chip label="✦ Customizable" size="small"
-                        sx={{ bgcolor: PRIMARY_BG, color: PRIMARY, border: `1px solid rgba(210, 78, 51,0.25)`,
+                        sx={{ bgcolor: PRIMARY_BG, color: PRIMARY, border: `1px solid rgba(123, 30, 43,0.25)`,
                           fontWeight: 500, ...T.badge }} />
                     )}
                   </Stack>
@@ -934,7 +934,7 @@ const ProductDetail = () => {
                                 sx={{
                                   width: { xs: 44, md: 32 }, height: { xs: 44, md: 32 }, borderRadius: "50%", bgcolor: c.hex,
                                   border: selectedColor?.hex === c.hex ? `3px solid ${PRIMARY}` : "2px solid rgba(0,0,0,0.12)",
-                                  boxShadow: selectedColor?.hex === c.hex ? `0 0 0 2px rgba(210, 78, 51,0.2)` : "0 1px 3px rgba(0,0,0,0.10)",
+                                  boxShadow: selectedColor?.hex === c.hex ? `0 0 0 2px rgba(123, 30, 43,0.2)` : "0 1px 3px rgba(0,0,0,0.10)",
                                   cursor: "pointer", p: 0, flexShrink: 0, transition: "all 140ms",
                                   "&:hover": { transform: "scale(1.15)", boxShadow: "0 2px 10px rgba(0,0,0,0.2)" },
                                 }} />
@@ -980,7 +980,7 @@ const ProductDetail = () => {
                                 display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px",
                                 border: `2px solid ${active ? PRIMARY : "rgba(0,0,0,0.12)"}`,
                                 bgcolor: active ? PRIMARY_BG : "#fafafa",
-                                boxShadow: active ? "0 0 0 3px rgba(210, 78, 51,0.15)" : "0 1px 4px rgba(0,0,0,0.07)",
+                                boxShadow: active ? "0 0 0 3px rgba(123, 30, 43,0.15)" : "0 1px 4px rgba(0,0,0,0.07)",
                                 transition: "all 150ms ease",
                                 "&:hover": { borderColor: PRIMARY, bgcolor: PRIMARY_BG },
                               }}
@@ -1025,10 +1025,10 @@ const ProductDetail = () => {
                               gap: "2px",
                               border: `2px solid ${selectedHoopSize === size ? PRIMARY : "rgba(0,0,0,0.12)"}`,
                               bgcolor: selectedHoopSize === size ? PRIMARY_BG : "#fafafa",
-                              boxShadow: selectedHoopSize === size ? `0 0 0 3px rgba(210, 78, 51,0.15)` : "0 1px 4px rgba(0,0,0,0.07)",
+                              boxShadow: selectedHoopSize === size ? `0 0 0 3px rgba(123, 30, 43,0.15)` : "0 1px 4px rgba(0,0,0,0.07)",
                               transition: "all 150ms ease",
                               p: 0,
-                              "&:hover": { borderColor: PRIMARY, bgcolor: PRIMARY_BG, transform: "translateY(-1px)", boxShadow: "0 4px 12px rgba(210, 78, 51,0.15)" },
+                              "&:hover": { borderColor: PRIMARY, bgcolor: PRIMARY_BG, transform: "translateY(-1px)", boxShadow: "0 4px 12px rgba(123, 30, 43,0.15)" },
                             }}
                           >
                             <Typography sx={{ fontWeight: 800, fontSize: "1.0625rem", color: selectedHoopSize === size ? PRIMARY : "text.primary", lineHeight: 1 }}>
@@ -1158,7 +1158,7 @@ const ProductDetail = () => {
                           {quantityInCart > 0 && (
                             <Chip icon={<FiShoppingCart size={11} />}
                               label={`${quantityInCart} in cart`} size="small"
-                              sx={{ bgcolor: PRIMARY_BG, color: PRIMARY, border: `1px solid rgba(210, 78, 51,0.18)`,
+                              sx={{ bgcolor: PRIMARY_BG, color: PRIMARY, border: `1px solid rgba(123, 30, 43,0.18)`,
                                 fontWeight: 600, flexShrink: 0, ...T.badge }} />
                           )}
                         </Stack>
@@ -1172,9 +1172,9 @@ const ProductDetail = () => {
                           sx={{
                             height: { xs: 48, md: 50 }, flex: { xs: 1, md: "none" }, px: { xs: 1, md: 2 }, whiteSpace: "nowrap", bgcolor: PRIMARY,
                             background: `linear-gradient(135deg, ${PRIMARY} 0%, ${PRIMARY_DARK} 100%)`,
-                            "&:hover": { background: `linear-gradient(135deg, ${PRIMARY_DARK} 0%, #a63c27 100%)`,
-                              transform: "translateY(-1px)", boxShadow: "0 6px 20px rgba(210, 78, 51,0.32)" },
-                            boxShadow: "0 4px 14px rgba(210, 78, 51,0.22)",
+                            "&:hover": { background: `linear-gradient(135deg, ${PRIMARY_DARK} 0%, #5e1420 100%)`,
+                              transform: "translateY(-1px)", boxShadow: "0 6px 20px rgba(123, 30, 43,0.32)" },
+                            boxShadow: "0 4px 14px rgba(123, 30, 43,0.22)",
                             borderRadius: "12px", fontWeight: 650, fontSize: { xs: "0.875rem", md: "0.9375rem" },
                             textTransform: "none", transition: "all 180ms",
                           }}>
@@ -1383,7 +1383,7 @@ const ProductDetail = () => {
             sx={{
               bgcolor: PRIMARY,
               background: `linear-gradient(135deg, ${PRIMARY} 0%, ${PRIMARY_DARK} 100%)`,
-              "&:hover": { background: `linear-gradient(135deg, ${PRIMARY_DARK} 0%, #a63c27 100%)` },
+              "&:hover": { background: `linear-gradient(135deg, ${PRIMARY_DARK} 0%, #5e1420 100%)` },
               borderRadius: "10px", fontWeight: 600, fontSize: "0.875rem",
               flexShrink: 0, minHeight: 44, px: 1.25, whiteSpace: "nowrap",
             }}>

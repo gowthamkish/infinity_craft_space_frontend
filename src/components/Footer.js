@@ -36,8 +36,8 @@ const QUICK_LINKS = [
 
 const TRUST_ITEMS = [
   { icon: FiTruck,  label: "Pan-India Delivery", sub: "Shipping by distance", color: "#0c7a70" },
-  { icon: FiShield, label: "Secure Payments", sub: "100% safe checkout",    color: "#e8623d" },
-  { icon: FiAward,  label: "Quality Promise", sub: "Handmade with care", color: "#e8623d" },
+  { icon: FiShield, label: "Secure Payments", sub: "100% safe checkout",    color: "#9b2c3d" },
+  { icon: FiAward,  label: "Quality Promise", sub: "Handmade with care", color: "#9b2c3d" },
 ];
 
 const SOCIAL_LINKS = [
@@ -149,7 +149,7 @@ export default function Footer() {
                 sx={{
                   display: "flex", alignItems: "center", gap: 1,
                   color: DARK_MUTED, textDecoration: "none", fontSize: "0.8125rem",
-                  "&:hover": { color: "#ff7a50" }, transition: "color 150ms ease",
+                  "&:hover": { color: "#c65d6e" }, transition: "color 150ms ease",
                   [MQ_MOBILE]: { minHeight: 44, minWidth: 0, overflowWrap: "anywhere" },
                 }}
               >
@@ -162,7 +162,7 @@ export default function Footer() {
                 sx={{
                   display: "flex", alignItems: "center", gap: 1,
                   color: DARK_MUTED, textDecoration: "none", fontSize: "0.8125rem",
-                  "&:hover": { color: "#ff7a50" }, transition: "color 150ms ease",
+                  "&:hover": { color: "#c65d6e" }, transition: "color 150ms ease",
                   [MQ_MOBILE]: { minHeight: 44 },
                 }}
               >
@@ -197,7 +197,7 @@ export default function Footer() {
                     borderRadius: 1.5,
                     p: 0.875,
                     [MQ_MOBILE]: { minWidth: 44, minHeight: 44 },
-                    "&:hover": { bgcolor: "rgba(232,98,61,0.16)", color: "#ff7a50", borderColor: "#ff7a50" },
+                    "&:hover": { bgcolor: "rgba(155, 44, 61,0.16)", color: "#c65d6e", borderColor: "#c65d6e" },
                     transition: "all 150ms ease",
                   }}
                 >
@@ -223,7 +223,7 @@ export default function Footer() {
                     color: DARK_MUTED, textDecoration: "none", fontSize: "0.8125rem",
                     py: 0.375,
                     [MQ_MOBILE]: { minHeight: 44, fontSize: "0.875rem" },
-                    "&:hover": { color: "#ff7a50", pl: 0.5 },
+                    "&:hover": { color: "#c65d6e", pl: 0.5 },
                     transition: "all 150ms ease",
                   }}
                 >
@@ -293,7 +293,7 @@ export default function Footer() {
                     color: DARK_TEXT,
                     "& fieldset": { borderColor: DARK_BORDER },
                     "&:hover fieldset": { borderColor: "rgba(255,255,255,0.2)" },
-                    "&.Mui-focused fieldset": { borderColor: "#ff7a50" },
+                    "&.Mui-focused fieldset": { borderColor: "#c65d6e" },
                   },
                   "& input::placeholder": { color: DARK_MUTED, opacity: 1 },
                 }}
@@ -305,12 +305,12 @@ export default function Footer() {
                 aria-label="Subscribe"
                 disabled={newsletter.loading}
                 sx={{
-                  bgcolor: "#b8412a",
+                  bgcolor: "#6d1a27",
                   color: "#fff",
                   borderRadius: 2,
                   fontWeight: 600,
                   textTransform: "none",
-                  "&:hover": { bgcolor: "#9f3622" },
+                  "&:hover": { bgcolor: "#5e1420" },
                   mb: 1,
                   [MQ_MOBILE]: { minHeight: 48, fontSize: "0.9375rem", fontWeight: 600 },
                 }}
@@ -376,7 +376,7 @@ export default function Footer() {
                   textDecoration: "none",
                   fontSize: "0.75rem",
                   [MQ_MOBILE]: { minHeight: 44, display: "inline-flex", alignItems: "center", fontSize: "0.8125rem" },
-                  "&:hover": { color: "#e8623d" },
+                  "&:hover": { color: "#9b2c3d" },
                   transition: "color 150ms ease",
                 }}
               >

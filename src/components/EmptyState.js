@@ -4,7 +4,7 @@ import {
   FiShoppingCart, FiSearch, FiBox, FiHeart, FiAlertCircle,
 } from "react-icons/fi";
 
-const P = "#c2432b";
+const P = "#7b1e2b";
 
 const EmptyState = ({
   icon: Icon,
@@ -30,7 +30,7 @@ const EmptyState = ({
       <Box
         sx={{
           width: 72, height: 72, borderRadius: "50%", mx: "auto", mb: 2.5,
-          bgcolor: isError ? "rgba(220,38,38,0.08)" : "rgba(210, 78, 51,0.07)",
+          bgcolor: isError ? "rgba(220,38,38,0.08)" : "rgba(123, 30, 43,0.07)",
           display: "flex", alignItems: "center", justifyContent: "center",
           color: isError ? "#dc2626" : P,
         }}
@@ -63,7 +63,7 @@ const EmptyState = ({
                   px: 2.5, py: 0.875, minHeight: { xs: 48, sm: "auto" }, width: { xs: "100%", sm: "auto" },
                   ...(isSecondary
                     ? { borderColor: "#d4d4d4", color: "#57534e", "&:hover": { borderColor: P, color: P } }
-                    : { bgcolor: P, "&:hover": { bgcolor: "#b8412a" }, boxShadow: "none" }),
+                    : { bgcolor: P, "&:hover": { bgcolor: "#6d1a27" }, boxShadow: "none" }),
                 }}
               >
                 {action.label}

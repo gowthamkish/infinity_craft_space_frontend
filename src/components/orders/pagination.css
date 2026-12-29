@@ -87,7 +87,7 @@
   background: white;
   border: 1px solid var(--border-color, #e4dfd6);
   border-radius: var(--btn-radius-sm, 8px);
-  color: var(--btn-brand, #c2432b);
+  color: var(--btn-brand, #7b1e2b);
   font-weight: var(--btn-fw, 600);
   font-size: 0.85rem;
   cursor: pointer;
@@ -96,15 +96,15 @@
 }
 
 .adm-pagination-btn:hover:not(:disabled) {
-  background: var(--btn-brand-subtle, rgba(210, 78, 51,0.08));
-  border-color: var(--btn-brand, #c2432b);
-  box-shadow: 0 2px 8px var(--btn-brand-glow, rgba(210, 78, 51,0.18));
+  background: var(--btn-brand-subtle, rgba(123, 30, 43,0.08));
+  border-color: var(--btn-brand, #7b1e2b);
+  box-shadow: 0 2px 8px var(--btn-brand-glow, rgba(123, 30, 43,0.18));
   transform: translateY(-1px);
 }
 
 .adm-pagination-btn:active:not(:disabled) {
   transform: translateY(0);
-  box-shadow: 0 1px 4px var(--btn-brand-glow, rgba(210, 78, 51,0.12));
+  box-shadow: 0 1px 4px var(--btn-brand-glow, rgba(123, 30, 43,0.12));
 }
 
 .adm-pagination-btn:disabled {
@@ -157,16 +157,16 @@
 }
 
 .adm-pagination-page-btn:hover {
-  background: var(--btn-brand-subtle, rgba(210, 78, 51,0.08));
-  border-color: var(--btn-brand, #c2432b);
-  color: var(--btn-brand, #c2432b);
+  background: var(--btn-brand-subtle, rgba(123, 30, 43,0.08));
+  border-color: var(--btn-brand, #7b1e2b);
+  color: var(--btn-brand, #7b1e2b);
 }
 
 .adm-pagination-page-btn.active {
-  background: var(--btn-brand-grad, linear-gradient(135deg, #c2432b, #b8412a));
-  border-color: var(--btn-brand-dark, #b8412a);
+  background: var(--btn-brand-grad, linear-gradient(135deg, #7b1e2b, #6d1a27));
+  border-color: var(--btn-brand-dark, #6d1a27);
   color: white;
-  box-shadow: 0 2px 8px var(--btn-brand-glow, rgba(210, 78, 51,0.25));
+  box-shadow: 0 2px 8px var(--btn-brand-glow, rgba(123, 30, 43,0.25));
 }
 
 .adm-pagination-ellipsis {
@@ -263,19 +263,19 @@
 }
 
 .adm-pagination-btn:hover:not(:disabled) {
-  background: var(--primary-subtle, rgba(210, 78, 51,0.06)) !important;
-  border-color: var(--primary, #c2432b) !important;
-  box-shadow: 0 2px 8px rgba(210, 78, 51, 0.15) !important;
+  background: var(--primary-subtle, rgba(123, 30, 43,0.06)) !important;
+  border-color: var(--primary, #7b1e2b) !important;
+  box-shadow: 0 2px 8px rgba(123, 30, 43, 0.15) !important;
 }
 .adm-pagination-page-btn:hover {
-  color: var(--primary, #c2432b) !important;
-  border-color: var(--rose-300, #ffab8c) !important;
-  background: var(--primary-subtle, rgba(210, 78, 51,0.06)) !important;
+  color: var(--primary, #7b1e2b) !important;
+  border-color: var(--rose-300, #e3a7ad) !important;
+  background: var(--primary-subtle, rgba(123, 30, 43,0.06)) !important;
 }
 .adm-pagination-page-btn.active {
-  background: var(--btn-brand-grad, linear-gradient(135deg, var(--primary, #c2432b), var(--primary-dark, #b8412a))) !important;
-  border-color: var(--primary, #c2432b) !important;
-  box-shadow: 0 2px 8px rgba(210, 78, 51, 0.25) !important;
+  background: var(--btn-brand-grad, linear-gradient(135deg, var(--primary, #7b1e2b), var(--primary-dark, #6d1a27))) !important;
+  border-color: var(--primary, #7b1e2b) !important;
+  box-shadow: 0 2px 8px rgba(123, 30, 43, 0.25) !important;
 }
 
 /* Worker D mobile polish (<=768px only) — admin orders pagination */

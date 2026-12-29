@@ -190,9 +190,9 @@ export default function Account() {
   };
 
   const tierColors = {
-    bronze: { bg: "#fef3c7", color: "#92400e" },
+    bronze: { bg: "#fef3c7", color: "#6b4a00" },
     silver: { bg: "#f1f5f9", color: "#475569" },
-    gold: { bg: "#fffbeb", color: "#b45309" },
+    gold: { bg: "#fffbeb", color: "#8a5a00" },
   };
 
   return (
@@ -354,7 +354,7 @@ export default function Account() {
                               flexShrink: 0,
                             }}
                           >
-                            <CardGiftcardIcon sx={{ color: "#c2432b", fontSize: 24 }} />
+                            <CardGiftcardIcon sx={{ color: "#7b1e2b", fontSize: 24 }} />
                           </Box>
                           <Box sx={{ flex: 1 }}>
                             <Typography variant="body2" sx={{ color: "text.secondary" }}>
@@ -388,7 +388,7 @@ export default function Account() {
                               </IconButton>
                             </Stack>
                             {credits > 0 && (
-                              <Typography variant="body2" sx={{ color: "#c2432b", mt: 0.5 }}>
+                              <Typography variant="body2" sx={{ color: "#7b1e2b", mt: 0.5 }}>
                                 ₹{credits} referral credits available
                               </Typography>
                             )}

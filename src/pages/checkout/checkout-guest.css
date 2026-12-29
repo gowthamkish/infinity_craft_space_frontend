@@ -83,7 +83,7 @@
     font-family: var(--ics-font-mono, monospace);
     font-size: 1.15rem;
     font-weight: 700;
-    color: var(--ics-ember-deep, #c2410c);
+    color: var(--ics-maroon-deep, #7b1e2b);
     white-space: nowrap;
   }
   .ck-sticky-bar .ck-btn {

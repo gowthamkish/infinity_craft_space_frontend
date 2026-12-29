@@ -252,7 +252,7 @@ pre {
 .form-control:focus,
 .form-select:focus {
   border-color: var(--border-focus);
-  box-shadow: 0 0 0 3px rgba(210, 78, 51, 0.15);
+  box-shadow: 0 0 0 3px rgba(123, 30, 43, 0.15);
   outline: none;
   background-color: var(--bg-primary);
 }
@@ -554,7 +554,7 @@ pre {
 .navbar-brand {
   font-weight: 700;
   font-size: clamp(1rem, 2vw, 1.25rem);
-  background: linear-gradient(45deg, var(--gold-300, #6fd3c5), var(--blush-400, #ff9d7a));
+  background: linear-gradient(45deg, var(--gold-300, #6fd3c5), var(--blush-400, #d98e96));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -597,8 +597,8 @@ pre {
 }
 
 .alert-info {
-  background: linear-gradient(135deg, var(--blush-100, #ffe9e0) 0%, var(--blush-50, #fff6f2) 100%);
-  color: var(--blush-800, #a63c27);
+  background: linear-gradient(135deg, var(--blush-100, #f7e6e4) 0%, var(--blush-50, #fdf6f4) 100%);
+  color: var(--blush-800, #5e1420);
   border-left: 3px solid var(--accent);
 }
 .alert-success {
@@ -608,7 +608,7 @@ pre {
 }
 .alert-warning {
   background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-  color: #92400e;
+  color: #6b4a00;
   border-left: 3px solid var(--accent);
 }
 .alert-danger {
@@ -670,11 +670,11 @@ pre {
   background: var(--bg-tertiary);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--rose-300, #ffab8c);
+  background: var(--rose-300, #e3a7ad);
   border-radius: var(--radius-full);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--rose-600, #e8623d);
+  background: var(--rose-600, #9b2c3d);
 }
 
 /* ── 14. Animations (used by components) ──────────────────── */
@@ -734,13 +734,13 @@ pre {
 
 @keyframes cartPulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(210, 78, 51, 0.4);
+    box-shadow: 0 0 0 0 rgba(123, 30, 43, 0.4);
   }
   70% {
-    box-shadow: 0 0 0 8px rgba(210, 78, 51, 0);
+    box-shadow: 0 0 0 8px rgba(123, 30, 43, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(210, 78, 51, 0);
+    box-shadow: 0 0 0 0 rgba(123, 30, 43, 0);
   }
 }
 
@@ -796,7 +796,7 @@ pre {
   padding: 0.75rem;
   background: linear-gradient(
     90deg,
-    rgba(210, 78, 51, 0.06),
+    rgba(123, 30, 43, 0.06),
     rgba(15, 148, 136, 0.04)
   );
   border-radius: var(--radius-lg);
@@ -810,7 +810,7 @@ pre {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--rose-700, #de5637), var(--rose-900, #b8412a));
+  background: linear-gradient(135deg, var(--rose-700, #a83a4a), var(--rose-900, #6d1a27));
   color: white;
   font-weight: 700;
   font-size: 1.1rem;
@@ -880,10 +880,10 @@ pre {
 .account-grid .compact-card.wishlist-gradient {
   background: linear-gradient(
     135deg,
-    rgba(210, 78, 51, 0.06) 0%,
+    rgba(123, 30, 43, 0.06) 0%,
     rgba(15, 148, 136, 0.04) 100%
   );
-  border: 1px solid rgba(210, 78, 51, 0.08);
+  border: 1px solid rgba(123, 30, 43, 0.08);
 }
 .account-grid .compact-card.address-gradient .card-header,
 .account-grid .compact-card.wishlist-gradient .card-header {
@@ -1043,22 +1043,22 @@ pre {
 .toast--warning {
   background: linear-gradient(135deg, #fef3c7, #fde68a) !important;
   border-left: 4px solid var(--accent) !important;
-  color: #92400e !important;
+  color: #6b4a00 !important;
 }
 .toast--warning .toast-header {
-  color: #b45309 !important;
+  color: #8a5a00 !important;
 }
 
 /* Variant: info / primary */
 .toast--info,
 .toast--primary {
-  background: linear-gradient(135deg, var(--blush-50, #fff6f2), var(--blush-100, #ffe9e0)) !important;
+  background: linear-gradient(135deg, var(--blush-50, #fdf6f4), var(--blush-100, #f7e6e4)) !important;
   border-left: 4px solid var(--primary) !important;
-  color: var(--rose-900, #b8412a) !important;
+  color: var(--rose-900, #6d1a27) !important;
 }
 .toast--info .toast-header,
 .toast--primary .toast-header {
-  color: var(--rose-800, #c2432b) !important;
+  color: var(--rose-800, #7b1e2b) !important;
 }
 
 /* Toast close button */
@@ -1081,7 +1081,7 @@ pre {
 }
 
 .modal-header {
-  background: linear-gradient(135deg, var(--rose-900, #b8412a), var(--rose-800, #c2432b));
+  background: linear-gradient(135deg, var(--rose-900, #6d1a27), var(--rose-800, #7b1e2b));
   color: white;
   border-bottom: none !important;
   padding: 1.125rem 1.5rem !important;

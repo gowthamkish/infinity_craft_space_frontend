@@ -9,7 +9,7 @@ import { downloadInvoice } from "../../utils/downloadInvoice";
 function Confetti({ container }) {
   useEffect(() => {
     if (!container.current) return;
-    const COLORS = ["#c2432b", "#0c7a70", "#2dd4bf", "#f59e0b", "#e8623d", "#ff7a50"];
+    const COLORS = ["#7b1e2b", "#0c7a70", "#2dd4bf", "#c9a227", "#9b2c3d", "#c65d6e"];
     const pieces = [];
     for (let i = 0; i < 60; i++) {
       const el = document.createElement("div");

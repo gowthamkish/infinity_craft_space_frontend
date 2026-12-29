@@ -116,7 +116,7 @@ class ErrorBoundary extends Component {
               boxShadow: "0 20px 60px rgba(0,0,0,0.12)", border: "none" }}>
             <CardContent sx={{ p: 5 }}>
               <Box sx={{ width: 80, height: 80, borderRadius: "50%",
-                  background: "linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%)",
+                  background: "linear-gradient(135deg, #c62828 0%, #9b2c3d 100%)",
                   display: "flex", alignItems: "center", justifyContent: "center",
                   mx: "auto", mb: 3 }}>
                 <FiAlertTriangle size={40} color="white" />

@@ -110,10 +110,10 @@ export default function ChatWidget() {
               background: `linear-gradient(135deg, ${PRIMARY}, ${PRIMARY_DARK})`,
               color: "white",
               width: 56, height: 56,
-              boxShadow: "0 4px 20px rgba(210, 78, 51,0.4)",
+              boxShadow: "0 4px 20px rgba(123, 30, 43,0.4)",
               "&:hover": {
-                background: `linear-gradient(135deg, ${PRIMARY_DARK}, #8a3322)`,
-                boxShadow: "0 6px 24px rgba(210, 78, 51,0.5)",
+                background: `linear-gradient(135deg, ${PRIMARY_DARK}, #4a0f19)`,
+                boxShadow: "0 6px 24px rgba(123, 30, 43,0.5)",
                 transform: "scale(1.06)",
               },
               transition: "all 200ms cubic-bezier(0.4,0,0.2,1)",
@@ -143,7 +143,7 @@ export default function ChatWidget() {
             borderRadius: isMobile ? 0 : "20px",
             overflow: "hidden",
             // single clean border — no border on mobile (edge-to-edge)
-            border: isMobile ? "none" : `1px solid rgba(210, 78, 51,0.15)`,
+            border: isMobile ? "none" : `1px solid rgba(123, 30, 43,0.15)`,
             // Full-screen panel tracks the dynamic viewport (browser chrome);
             // floating panel (600-768) can never overflow a landscape phone
             [MQ_MOBILE]: isMobile
@@ -238,7 +238,7 @@ export default function ChatWidget() {
               transition: "border-color 150ms",
               "&:focus-within": {
                 borderColor: PRIMARY,
-                boxShadow: `0 0 0 3px rgba(210, 78, 51,0.1)`,
+                boxShadow: `0 0 0 3px rgba(123, 30, 43,0.1)`,
               },
             }}>
               <InputBase

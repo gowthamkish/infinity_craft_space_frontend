@@ -35,7 +35,7 @@ const StatusUpdateModal = ({
   return (
     <Dialog open={show} onClose={onHide} maxWidth="sm" fullWidth PaperProps={{ sx: { m: { xs: 2, sm: 4 }, width: { xs: "calc(100% - 32px)", sm: "100%" }, maxHeight: { xs: "calc(100dvh - 32px)", sm: "calc(100% - 64px)" } } }}>
       <DialogTitle sx={{ display: "flex", alignItems: "center", justifyContent: "space-between",
-          background: "linear-gradient(135deg, #c2432b 0%, #b8412a 100%)", color: "white", py: 1.5, px: { xs: 2, sm: 2.5 } }}>
+          background: "linear-gradient(135deg, #7b1e2b 0%, #6d1a27 100%)", color: "white", py: 1.5, px: { xs: 2, sm: 2.5 } }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <Box sx={{ background: "rgba(255,255,255,0.15)", borderRadius: 1, p: 0.75, display: "flex" }}>
             <FiEdit size={16} />
@@ -51,10 +51,10 @@ const StatusUpdateModal = ({
         {/* Order summary card */}
         <Card sx={{ mb: 2.5, border: "1px solid #e2e8f0" }} elevation={0}>
           <CardContent sx={{ p: { xs: 2, sm: 2.5 }, textAlign: "center", "&:last-child": { pb: { xs: 2, sm: 2.5 } } }}>
-            <Box sx={{ width: 45, height: 45, background: "rgba(210, 78, 51,0.1)", borderRadius: "50%",
-                border: "2px solid rgba(210, 78, 51,0.3)", display: "flex", alignItems: "center",
+            <Box sx={{ width: 45, height: 45, background: "rgba(123, 30, 43,0.1)", borderRadius: "50%",
+                border: "2px solid rgba(123, 30, 43,0.3)", display: "flex", alignItems: "center",
                 justifyContent: "center", mx: "auto", mb: 1 }}>
-              <FiShoppingBag size={20} style={{ color: "#c2432b" }} />
+              <FiShoppingBag size={20} style={{ color: "#7b1e2b" }} />
             </Box>
             <Typography variant="subtitle2" sx={{ fontWeight: 700, color: "text.primary" }}>
               Order #{selectedOrder?.orderNumber || selectedOrder?._id?.slice(-6)}
@@ -70,7 +70,7 @@ const StatusUpdateModal = ({
                 {[
                   { icon: <FiUser size={14} style={{ color: "#10b981" }} />, label: "Customer",
                     value: getOrderCustomer(selectedOrder).name + (getOrderCustomer(selectedOrder).isGuest ? " (Guest)" : "") },
-                  { icon: <FiCalendar size={14} style={{ color: "#f59e0b" }} />, label: "Date",
+                  { icon: <FiCalendar size={14} style={{ color: "#c9a227" }} />, label: "Date",
                     value: formatDate(selectedOrder.createdAt || selectedOrder.orderDate)?.split(",")[0] },
                   { icon: <FiDollarSign size={14} style={{ color: "#059669" }} />, label: "Amount",
                     value: formatCurrency(selectedOrder.totalAmount || selectedOrder.total), green: true },

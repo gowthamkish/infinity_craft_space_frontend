@@ -17,19 +17,19 @@ import { BRAND } from "../../theme/muiTheme";
 
 // ─── Design tokens ────────────────────────────────────────────────────────────
 const P      = BRAND.rose[800];
-const P_DARK = BRAND.rose[900] || "#b8412a";
-const P_BG   = "rgba(210, 78, 51,0.07)";
+const P_DARK = BRAND.rose[900] || "#6d1a27";
+const P_BG   = "rgba(123, 30, 43,0.07)";
 const BORDER = "#e7e5e4";
 const BG     = "#fafaf9";
 
 const STATUS = {
   approved: { label: "Approved", bg: "#dcfce7", color: "#15803d", dot: "#22c55e" },
   rejected: { label: "Rejected", bg: "#fee2e2", color: "#dc2626", dot: "#ef4444" },
-  pending:  { label: "Pending",  bg: "#fef3c7", color: "#92400e", dot: "#f59e0b" },
+  pending:  { label: "Pending",  bg: "#fef3c7", color: "#6b4a00", dot: "#c9a227" },
 };
 const VERDICT = {
   genuine:    { label: "Genuine",    bg: "#dcfce7", color: "#15803d" },
-  suspicious: { label: "Suspicious", bg: "#fef3c7", color: "#b45309" },
+  suspicious: { label: "Suspicious", bg: "#fef3c7", color: "#8a5a00" },
   spam:       { label: "Spam",       bg: "#fee2e2", color: "#dc2626" },
 };
 
@@ -76,8 +76,8 @@ function Stars({ rating }) {
     <Stack direction="row" sx={{ gap: 0.25, alignItems: "center" }} aria-label={`${rating} out of 5 stars`}>
       {[1, 2, 3, 4, 5].map((n) => (
         <FiStar key={n} size={12}
-          fill={n <= rating ? "#f59e0b" : "none"}
-          color={n <= rating ? "#f59e0b" : "#d1d5db"}
+          fill={n <= rating ? "#c9a227" : "none"}
+          color={n <= rating ? "#c9a227" : "#d1d5db"}
           aria-hidden="true"
         />
       ))}
@@ -227,7 +227,7 @@ function DraftBox({ title, content, extra }) {
   return (
     <Box sx={{
       border: `1.5px dashed ${P}`, borderRadius: "10px", p: 2,
-      bgcolor: "rgba(210, 78, 51,0.025)", mb: 2,
+      bgcolor: "rgba(123, 30, 43,0.025)", mb: 2,
     }}>
       <Stack direction="row" sx={{ alignItems: "center", gap: 0.75, mb: 0.75 }}>
         <FiMessageSquare size={13} color={P} aria-hidden="true" />
@@ -276,7 +276,7 @@ function ReviewCard({ review, onAction, isRefreshing, selected, onSelect }) {
           borderRadius: "12px",
           opacity: isRefreshing ? 0.5 : 1,
           transition: "opacity 0.2s, border-color 0.15s",
-          bgcolor: selected ? "rgba(210, 78, 51,0.02)" : "#fff",
+          bgcolor: selected ? "rgba(123, 30, 43,0.02)" : "#fff",
           "&:focus-within": { outline: `2px solid ${P}`, outlineOffset: 2 },
         }}
       >
@@ -489,7 +489,7 @@ function QnADraftCard({ item, onAction, selected, onSelect }) {
       <Card elevation={0} sx={{
         border: `1px solid ${selected ? P : BORDER}`,
         borderRadius: "12px",
-        bgcolor: selected ? "rgba(210, 78, 51,0.02)" : "#fff",
+        bgcolor: selected ? "rgba(123, 30, 43,0.02)" : "#fff",
         transition: "border-color 0.15s",
       }}>
         {/* Header */}
@@ -515,7 +515,7 @@ function QnADraftCard({ item, onAction, selected, onSelect }) {
                     sx={{
                       height: 20, fontSize: "0.65rem", fontWeight: 700, flexShrink: 0, borderRadius: "5px",
                       bgcolor: high ? "#dcfce7" : "#fef3c7",
-                      color:   high ? "#15803d" : "#b45309",
+                      color:   high ? "#15803d" : "#8a5a00",
                     }}
                   />
                 )}
@@ -788,7 +788,7 @@ export default function ModerationQueue() {
 
   // ── Stats strip ──────────────────────────────────────────────────────────────
   const stats = [
-    { label: "Pending",  value: counts.pending || 0, color: "#f59e0b" },
+    { label: "Pending",  value: counts.pending || 0, color: "#c9a227" },
     { label: "Flagged",  value: counts.flagged  || 0, color: "#ef4444" },
     { label: "Drafts",   value: counts.drafts   || 0, color: P        },
     { label: "Q&A",      value: counts.qna      || 0, color: "#6366f1" },

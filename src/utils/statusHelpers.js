@@ -37,7 +37,7 @@ export const getStatusBadgeVariant = (status) => {
 export const getStatusColor = (status) => {
   switch (status?.toLowerCase()) {
     case "pending":
-      return "#f59e0b";
+      return "#c9a227";
     case "confirmed":
       return "#3b82f6";
     case "processing":

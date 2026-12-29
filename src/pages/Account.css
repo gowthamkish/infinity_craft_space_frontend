@@ -30,7 +30,7 @@
   font-size: 2rem;
   font-weight: 800;
   color: white;
-  box-shadow: 0 8px 24px rgba(210, 78, 51, 0.25);
+  box-shadow: 0 8px 24px rgba(123, 30, 43, 0.25);
   margin-bottom: 1rem;
 }
 
@@ -137,7 +137,7 @@
 
 .account-item:hover {
   border-color: var(--primary-light);
-  box-shadow: 0 4px 16px rgba(210, 78, 51, 0.08);
+  box-shadow: 0 4px 16px rgba(123, 30, 43, 0.08);
 }
 
 .account-item--wishlist:hover {
@@ -329,7 +329,7 @@
 }
 .acct-input:focus {
   border-color: var(--primary) !important;
-  box-shadow: 0 0 0 3px rgba(210, 78, 51, 0.12) !important;
+  box-shadow: 0 0 0 3px rgba(123, 30, 43, 0.12) !important;
   background: var(--bg-primary) !important;
 }
 
@@ -451,7 +451,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* box-shadow: 0 8px 24px rgba(210, 78, 51, 0.2); */
+  /* box-shadow: 0 8px 24px rgba(123, 30, 43, 0.2); */
   margin-bottom: 0.5rem;
 }
 
@@ -573,24 +573,24 @@
   font-family: monospace;
   font-size: 1.1rem;
   font-weight: 800;
-  color: var(--primary, #c2432b);
+  color: var(--primary, #7b1e2b);
   letter-spacing: 0.1em;
 }
 
 .account-copy-btn {
-  background: var(--primary-subtle, rgba(210, 78, 51,0.06));
+  background: var(--primary-subtle, rgba(123, 30, 43,0.06));
   border: none;
   border-radius: 8px;
   padding: 0.3rem 0.5rem;
   cursor: pointer;
-  color: var(--primary, #c2432b);
+  color: var(--primary, #7b1e2b);
   display: flex;
   align-items: center;
   transition: background 0.15s;
 }
 
 .account-copy-btn:hover {
-  background: var(--primary-subtle, rgba(210, 78, 51,0.08));
+  background: var(--primary-subtle, rgba(123, 30, 43,0.08));
 }
 
 .account-referral-credits {
@@ -617,21 +617,21 @@
 
 /* Avatar → brand purple (replaces blue/green) */
 .account-avatar {
-  background: linear-gradient(135deg, var(--primary, #c2432b), var(--primary-dark, #b8412a)) !important;
+  background: linear-gradient(135deg, var(--primary, #7b1e2b), var(--primary-dark, #6d1a27)) !important;
   box-shadow: 0 8px 24px rgba(109, 40, 217, 0.22) !important;
 }
 
 /* Card header strips → brand purple */
 .account-card-header--address {
-  background: linear-gradient(135deg, var(--rose-900, #8a3322), var(--primary-dark, #b8412a)) !important;
+  background: linear-gradient(135deg, var(--rose-900, #4a0f19), var(--primary-dark, #6d1a27)) !important;
 }
 .account-card-header--wishlist {
-  background: linear-gradient(135deg, var(--primary-dark, #b8412a), var(--primary, #c2432b)) !important;
+  background: linear-gradient(135deg, var(--primary-dark, #6d1a27), var(--primary, #7b1e2b)) !important;
 }
 
 /* Item hover → brand purple ring */
 .account-item:hover {
-  border-color: var(--rose-300, #ffab8c) !important;
+  border-color: var(--rose-300, #e3a7ad) !important;
   box-shadow: 0 4px 16px rgba(124, 58, 237, 0.1) !important;
 }
 .account-item--wishlist:hover {
@@ -642,43 +642,43 @@
 /* Edit button → brand purple */
 .acct-btn--edit {
   background: rgba(124, 58, 237, 0.1) !important;
-  color: var(--primary, #c2432b) !important;
+  color: var(--primary, #7b1e2b) !important;
   border-color: rgba(124, 58, 237, 0.2) !important;
 }
 .acct-btn--edit:hover {
-  background: var(--primary, #c2432b) !important;
+  background: var(--primary, #7b1e2b) !important;
   color: white !important;
-  border-color: var(--primary, #c2432b) !important;
+  border-color: var(--primary, #7b1e2b) !important;
 }
 
 /* Modal header → brand purple */
 .acct-modal-header {
-  background: linear-gradient(135deg, var(--rose-900, #8a3322), var(--primary-dark, #b8412a)) !important;
+  background: linear-gradient(135deg, var(--rose-900, #4a0f19), var(--primary-dark, #6d1a27)) !important;
 }
 
 /* Input focus → brand purple */
 .acct-input:focus {
-  border-color: var(--primary, #c2432b) !important;
+  border-color: var(--primary, #7b1e2b) !important;
   box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12) !important;
 }
 
 /* Save button → brand purple */
 .acct-btn--save {
-  background: linear-gradient(135deg, var(--primary, #c2432b), var(--primary-dark, #b8412a)) !important;
+  background: linear-gradient(135deg, var(--primary, #7b1e2b), var(--primary-dark, #6d1a27)) !important;
   box-shadow: 0 2px 8px rgba(109, 40, 217, 0.22) !important;
 }
 
 /* Cart button → brand purple (replaces green) */
 .acct-btn--cart {
-  background: linear-gradient(135deg, var(--primary, #c2432b), var(--primary-dark, #b8412a)) !important;
+  background: linear-gradient(135deg, var(--primary, #7b1e2b), var(--primary-dark, #6d1a27)) !important;
   box-shadow: 0 2px 8px rgba(109, 40, 217, 0.2) !important;
 }
 .acct-btn--cart:hover {
-  background: var(--rose-900, #8a3322) !important;
+  background: var(--rose-900, #4a0f19) !important;
   box-shadow: 0 4px 14px rgba(109, 40, 217, 0.28) !important;
 }
 
-/* Loyalty card — referral code already uses var(--primary, #c2432b), keep it */
+/* Loyalty card — referral code already uses var(--primary, #7b1e2b), keep it */
 
 /* Worker D mobile polish (<=768px only) */
 @media (max-width: 768px) {
