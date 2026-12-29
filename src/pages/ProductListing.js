@@ -293,6 +293,7 @@ const ProductCard = React.memo(({
             size="small"
             aria-label={isWishlisted ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
             aria-pressed={isWishlisted}
+            className="wp-heart"
             onClick={handleToggleWishlist}
             onPointerDown={(e) => e.stopPropagation()}
             disabled={wishlistLoading}
@@ -316,7 +317,7 @@ const ProductCard = React.memo(({
         {/* Status / discount badges — top left */}
         <Stack spacing={0.5} sx={{ position: "absolute", top: 8, left: 8, zIndex: 2, maxWidth: "calc(100% - 64px)", alignItems: "flex-start" }}>
           {discountPct > 0 && (
-            <Box sx={{ display: "inline-flex", alignItems: "center", bgcolor: "#dc2626", color: "#fff", fontSize: { xs: "0.75rem", sm: "0.68rem" }, fontWeight: 700, px: 1, py: 0.3, borderRadius: "6px", lineHeight: 1.3, overflowWrap: "break-word", letterSpacing: "0.03em" }}>
+            <Box className="wp-badge-off" sx={{ display: "inline-flex", alignItems: "center", bgcolor: "#dc2626", color: "#fff", fontSize: { xs: "0.75rem", sm: "0.68rem" }, fontWeight: 700, px: 1, py: 0.3, borderRadius: "6px", lineHeight: 1.3, overflowWrap: "break-word", letterSpacing: "0.03em" }}>
               {discountPct}% OFF
             </Box>
           )}

@@ -145,6 +145,7 @@ function Header() {
   return (
     <>
       <AppBar
+        className="wp-header"
         position="sticky"
         elevation={0}
         sx={{

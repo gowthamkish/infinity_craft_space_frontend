@@ -1,0 +1,292 @@
+/* ════════════════════════════════════════════════════════════════════
+   WARM PREMIUM REDESIGN — Phase A (mobile <=768px ONLY)
+   Cream / terracotta / deep brown / gold. Desktop (>768px) untouched:
+   every rule lives inside the media query below.
+   Palette (all text pairs WCAG AA on their backgrounds):
+     cream bg      #FAF3E7    card        #FFFDF8
+     terracotta    #C2432B    (white text 5.08:1)
+     terra deep    #9E3319    (white text 7.14:1)
+     deep brown    #3B2416    (13.13:1 on cream) — headings
+     body brown    #4A3423    (10.54:1 on cream)
+     muted brown   #6E5540    (6.27:1 on cream)
+     gold          #D9A441    (brown text on it 6.44:1) — badges/accents
+     gold dark     #8A5A00    (5.37:1 on cream) — small gold labels/ratings
+     border        #EAD9C2
+   Display font: Cinzel (already loaded in index.html), body: Inter.
+   Phase B (cart/checkout/wishlist) and C (account/orders/auth/stories)
+   will consume the same --wp-* tokens.
+   ════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  :root {
+    --wp-cream: #faf3e7;
+    --wp-cream-2: #f3e7d3;
+    --wp-card: #fffdf8;
+    --wp-terra: #c2432b;
+    --wp-terra-deep: #9e3319;
+    --wp-terra-tint: #fbe9dd;
+    --wp-brown: #3b2416;
+    --wp-body: #4a3423;
+    --wp-muted: #6e5540;
+    --wp-gold: #d9a441;
+    --wp-gold-dark: #8a5a00;
+    --wp-gold-tint: #f7ead0;
+    --wp-border: #ead9c2;
+    --wp-success: #0c7a70;
+    --wp-font-display: "Cinzel", "Playfair Display", Georgia, serif;
+    --wp-shadow-card: 0 2px 6px rgba(59, 36, 22, 0.06), 0 10px 24px rgba(59, 36, 22, 0.08);
+    --wp-shadow-lift: 0 4px 10px rgba(59, 36, 22, 0.08), 0 16px 36px rgba(59, 36, 22, 0.13);
+    --wp-shadow-nav: 0 -6px 24px rgba(59, 36, 22, 0.12);
+    --wp-grad-terra: linear-gradient(135deg, #d6542f 0%, #c2432b 55%, #9e3319 100%);
+    --wp-grad-gold: linear-gradient(90deg, transparent, #d9a441, transparent);
+    --wp-radius-card: 18px;
+    --wp-radius-btn: 14px;
+  }
+
+  /* ── Base ─────────────────────────────────────────────────────── */
+  body { background: var(--wp-cream); color: var(--wp-body); }
+  main { background: var(--wp-cream); }
+  ::selection { background: var(--wp-gold-tint); color: var(--wp-brown); }
+
+  /* ── Header ───────────────────────────────────────────────────── */
+  .wp-header {
+    background: rgba(250, 243, 231, 0.92) !important;
+    border-bottom: 1px solid var(--wp-border) !important;
+    box-shadow: 0 6px 24px rgba(59, 36, 22, 0.07) !important;
+    color: var(--wp-brown) !important;
+  }
+  .wp-header .MuiIconButton-root { color: var(--wp-brown); min-width: 44px; min-height: 44px; }
+  .wp-header .MuiBadge-badge { background: var(--wp-terra); color: #fff; font-weight: 700; }
+  .wp-header img { border-radius: 10px; box-shadow: 0 2px 8px rgba(59, 36, 22, 0.18); }
+
+  /* ── Bottom navigation ────────────────────────────────────────── */
+  .m-bottom-nav {
+    background: rgba(255, 253, 248, 0.97);
+    border-top: 1px solid var(--wp-border);
+    box-shadow: var(--wp-shadow-nav);
+  }
+  .m-bottom-nav::before {
+    content: ""; position: absolute; top: -1px; left: 12%; right: 12%; height: 2px;
+    background: var(--wp-grad-gold); border-radius: 999px; pointer-events: none;
+  }
+  .m-bottom-nav__tab { color: var(--wp-muted); position: relative; }
+  .m-bottom-nav__tab.is-active { color: var(--wp-terra-deep); }
+  .m-bottom-nav__tab.is-active .m-bottom-nav__icon {
+    background: var(--wp-terra-tint);
+    border-radius: 999px; padding: 3px 14px; margin: -3px 0;
+  }
+  .m-bottom-nav__badge { background: var(--wp-terra); }
+  .m-bottom-nav__tab:focus-visible { outline-color: var(--wp-terra); }
+
+  /* ── Shared mobile screens / titles / buttons ─────────────────── */
+  .m-screen { background: var(--wp-cream); }
+  .m-screen__title {
+    font-family: var(--wp-font-display); font-weight: 700;
+    color: var(--wp-brown); letter-spacing: 0.01em;
+  }
+  .m-btn-primary {
+    background: var(--wp-grad-terra); color: #fff;
+    border-radius: var(--wp-radius-btn); min-height: 48px;
+    box-shadow: 0 8px 20px rgba(194, 67, 43, 0.32);
+    font-weight: 700;
+  }
+  .m-btn-primary:active { box-shadow: 0 4px 12px rgba(194, 67, 43, 0.30); }
+  .m-chip {
+    background: var(--wp-card); border: 1px solid var(--wp-border);
+    color: var(--wp-body); border-radius: 999px; min-height: 40px;
+  }
+  .m-empty { color: var(--wp-muted); }
+
+  /* ── Home ─────────────────────────────────────────────────────── */
+  .hm { background: var(--wp-cream); color: var(--wp-body); }
+  .hm h1, .hm h2, .hm h3, .hm h4 {
+    font-family: var(--wp-font-display); color: var(--wp-brown);
+    letter-spacing: 0.005em;
+  }
+  .hm-section--alt { background: var(--wp-cream-2); border-block: 1px solid var(--wp-border); }
+  .hm-eyebrow {
+    background: var(--wp-gold-tint); border-color: var(--wp-gold);
+    color: var(--wp-gold-dark); font-weight: 700;
+  }
+  .hm-eyebrow::before { background: var(--wp-gold); box-shadow: 0 0 10px var(--wp-gold); }
+  .hm-grad-text {
+    background: linear-gradient(120deg, #d6542f, #9e3319 60%, #8a5a00);
+    -webkit-background-clip: text; background-clip: text;
+  }
+  .hm-btn { border-radius: var(--wp-radius-btn); min-height: 48px; }
+  .hm-btn--primary {
+    background: var(--wp-grad-terra); color: #fff;
+    box-shadow: 0 10px 26px rgba(194, 67, 43, 0.36), inset 0 1px rgba(255, 255, 255, 0.25);
+  }
+  .hm-btn--ghost {
+    background: var(--wp-card); color: var(--wp-brown);
+    border: 1.5px solid var(--wp-gold);
+  }
+  .hm-btn--teal { background: var(--wp-grad-terra); box-shadow: 0 10px 26px rgba(194, 67, 43, 0.32); }
+  .hm-link { color: var(--wp-terra-deep); }
+  .hm-festival {
+    background: linear-gradient(90deg, var(--wp-terra-tint), var(--wp-gold-tint));
+    border-bottom: 1px solid var(--wp-border); color: var(--wp-brown);
+  }
+  .hm-hero { background: radial-gradient(120% 90% at 50% 0%, #fdf8ee 0%, var(--wp-cream) 70%); }
+  .hm-orb--1 { background: radial-gradient(circle, rgba(217, 164, 65, 0.34), transparent 70%); }
+  .hm-orb--2 { background: radial-gradient(circle, rgba(194, 67, 43, 0.24), transparent 70%); }
+  .hm-chip, .hm-chip--a, .hm-chip--b, .hm-chip--c, .hm-chip--teal {
+    background: var(--wp-card); border: 1px solid var(--wp-border); color: var(--wp-body);
+  }
+  .hm-badge, .hm-badge--teal, .hm-badge--warn {
+    background: var(--wp-gold); color: var(--wp-brown); font-weight: 800;
+  }
+  .hm-card, .hm-panel, .hm-review {
+    background: var(--wp-card); border: 1px solid var(--wp-border);
+    border-radius: var(--wp-radius-card); box-shadow: var(--wp-shadow-card);
+  }
+  .hm-stars { color: var(--wp-gold-dark); }
+  .hm-stat-num { font-family: var(--wp-font-display); color: var(--wp-brown); }
+  .hm-stat-lbl, .hm-review-loc { color: var(--wp-muted); }
+  .hm-divider { background: var(--wp-grad-gold); border: none; height: 2px; }
+  .hm-marquee-wrap { background: var(--wp-brown); color: #fff3e0; }
+  .hm-cta { background: linear-gradient(150deg, #4a2c18, var(--wp-brown)); color: #fff3e0; border-radius: 24px; }
+  .hm-cta h2, .hm-cta h3 { color: #fff3e0; }
+  .hm-occ { background: var(--wp-card); border: 1px solid var(--wp-border); border-radius: var(--wp-radius-card); }
+  .hm-step-num { background: var(--wp-gold-tint); color: var(--wp-gold-dark); font-family: var(--wp-font-display); }
+
+  /* Home search */
+  .m-home-search {
+    background: var(--wp-card); border: 1.5px solid var(--wp-border);
+    border-radius: 999px; box-shadow: var(--wp-shadow-card);
+    min-height: 52px;
+  }
+  .m-home-search input { color: var(--wp-brown); font-size: 16px; }
+  .m-home-search input::placeholder { color: var(--wp-muted); }
+  .m-home-search:focus-within { border-color: var(--wp-gold); box-shadow: 0 0 0 3px var(--wp-gold-tint); }
+
+  /* ── Category tiles (Home + Categories) ───────────────────────── */
+  .m-cat-tile__media, .hm-cats .hm-cat img {
+    border-radius: var(--wp-radius-card);
+    border: 1px solid var(--wp-border);
+    box-shadow: var(--wp-shadow-card);
+  }
+  .m-cat-tile__label, .hm-cats .hm-cat-name {
+    color: var(--wp-brown); font-weight: 700;
+  }
+  .m-cat-tile:focus-visible { outline: 2px solid var(--wp-terra); outline-offset: 3px; border-radius: var(--wp-radius-card); }
+
+  /* ── Product cards (home rails, wishlist grid, listing MUI cards) ── */
+  .hm-pcard, .m-prod-card {
+    background: var(--wp-card); border: 1px solid var(--wp-border);
+    border-radius: var(--wp-radius-card); box-shadow: var(--wp-shadow-card);
+    overflow: hidden;
+  }
+  .hm-ptitle, .m-prod-card__name { color: var(--wp-brown); font-weight: 700; }
+  .hm-pcat { color: var(--wp-gold-dark); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 11px; }
+  .hm-price, .m-prod-card__price { color: var(--wp-terra-deep); font-weight: 800; }
+  .hm-soldout { background: var(--wp-brown); color: #fff3e0; }
+  main .MuiCard-root {
+    background: var(--wp-card); border: 1px solid var(--wp-border);
+    border-radius: var(--wp-radius-card); box-shadow: var(--wp-shadow-card);
+  }
+  .wp-badge-off {
+    background: var(--wp-gold) !important; color: var(--wp-brown) !important;
+    font-weight: 800 !important; border-radius: 999px !important;
+    box-shadow: 0 4px 12px rgba(138, 90, 0, 0.35);
+  }
+  .wp-heart {
+    background: rgba(255, 253, 248, 0.95) !important;
+    border: 1.5px solid var(--wp-border) !important;
+    box-shadow: var(--wp-shadow-card);
+    min-width: 44px; min-height: 44px;
+  }
+  .wp-heart[aria-pressed="true"] {
+    color: var(--wp-terra) !important; border-color: var(--wp-terra) !important;
+    background: var(--wp-terra-tint) !important;
+  }
+
+  /* ── Listing: search, chips, filters ──────────────────────────── */
+  .cc-pill, .cc-item {
+    background: var(--wp-card); border: 1.5px solid var(--wp-border);
+    color: var(--wp-body); border-radius: 999px; min-height: 44px;
+    font-weight: 600;
+  }
+  .cc-pill.is-active, .cc-item.is-active {
+    background: var(--wp-grad-terra); border-color: transparent; color: #fff;
+    box-shadow: 0 6px 16px rgba(194, 67, 43, 0.30);
+  }
+  .cc-circle { border: 2px solid var(--wp-border); background: var(--wp-card); }
+  .cc-item.is-active .cc-circle, .cc-circle--all { border-color: var(--wp-gold); }
+  .cc-label { color: var(--wp-brown); font-weight: 700; }
+  .cc-count { background: var(--wp-gold-tint); color: var(--wp-gold-dark); font-weight: 800; }
+  .m-filter-sheet {
+    background: var(--wp-cream); border-radius: 24px 24px 0 0;
+    border-top: 2px solid var(--wp-gold);
+  }
+  main .MuiOutlinedInput-root {
+    background: var(--wp-card); border-radius: var(--wp-radius-btn);
+  }
+  main .MuiOutlinedInput-notchedOutline { border-color: var(--wp-border); }
+  main .Mui-focused .MuiOutlinedInput-notchedOutline { border-color: var(--wp-gold) !important; border-width: 2px; }
+  main .MuiChip-root {
+    background: var(--wp-terra-tint); color: var(--wp-terra-deep);
+    font-weight: 700; min-height: 36px;
+  }
+  main .MuiRating-iconFilled { color: var(--wp-gold); }
+  main .MuiRating-iconEmpty { color: var(--wp-border); }
+
+  /* ── Buttons (MUI, core screens) ──────────────────────────────── */
+  main .MuiButton-containedPrimary {
+    background: var(--wp-grad-terra); color: #fff; border-radius: var(--wp-radius-btn);
+    box-shadow: 0 8px 20px rgba(194, 67, 43, 0.30); font-weight: 700;
+  }
+  main .MuiButton-outlinedPrimary {
+    border: 1.5px solid var(--wp-terra); color: var(--wp-terra-deep);
+    background: var(--wp-card); border-radius: var(--wp-radius-btn); font-weight: 700;
+  }
+  main .MuiButton-root { min-height: 44px; text-transform: none; }
+
+  /* ── PDP ──────────────────────────────────────────────────────── */
+  .gallery-img { border-radius: 0 0 24px 24px; }
+  .gallery-arrow {
+    background: rgba(255, 253, 248, 0.94) !important; color: var(--wp-brown) !important;
+    border: 1px solid var(--wp-border); box-shadow: var(--wp-shadow-card);
+    min-width: 44px; min-height: 44px;
+  }
+  .wp-pdp-sticky {
+    background: rgba(255, 253, 248, 0.97) !important;
+    border-top: 1px solid var(--wp-border) !important;
+    box-shadow: var(--wp-shadow-nav) !important;
+  }
+  .wp-pdp-sticky .MuiButton-contained {
+    background: var(--wp-grad-terra); border-radius: var(--wp-radius-btn);
+    box-shadow: 0 8px 20px rgba(194, 67, 43, 0.32);
+  }
+  .wp-pdp-sticky .MuiButton-outlined {
+    border: 1.5px solid var(--wp-gold); color: var(--wp-brown);
+    background: var(--wp-gold-tint); border-radius: var(--wp-radius-btn);
+  }
+
+  /* ── Footer (mobile): trust bar stays light, dark sections go
+        deep brown instead of blue-black ─────────────────────────── */
+  .wp-footer > .MuiPaper-root {
+    background: var(--wp-card) !important;
+    border-block: 1px solid var(--wp-border) !important;
+  }
+  .wp-footer > div { background: var(--wp-brown) !important; color: #f3e7d3; }
+  .wp-footer > div a { color: #f3e7d3 !important; min-height: 44px; display: inline-flex; align-items: center; }
+  .wp-footer > div .MuiTypography-root { color: #f3e7d3; }
+  .wp-footer > div h2, .wp-footer > div h3, .wp-footer > div h4,
+  .wp-footer > div .MuiTypography-subtitle1, .wp-footer > div .MuiTypography-subtitle2 {
+    font-family: var(--wp-font-display); color: #e8c87a !important;
+  }
+  .wp-footer .MuiOutlinedInput-root { background: rgba(255, 243, 224, 0.08); }
+  .wp-footer input { color: #fff3e0; }
+  .wp-footer input::placeholder { color: #d8c3a5; }
+
+  /* ── Skeletons / focus / motion ───────────────────────────────── */
+  .m-skel-card, .hm-skel { background: var(--wp-cream-2); border-radius: var(--wp-radius-card); }
+  main :focus-visible, .wp-header :focus-visible, .wp-footer :focus-visible {
+    outline: 2px solid var(--wp-terra); outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hm-eyebrow::before { animation: none; }
+  }
+}
