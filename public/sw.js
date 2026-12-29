@@ -9,7 +9,7 @@
 //    so auth, cart and payment always hit the network.
 //
 // Bump VERSION to force old caches to be cleared.
-const VERSION = "v2";
+const VERSION = "v3"; // v3: purge runtime caches poisoned with SPA-fallback HTML for deleted chunks
 const SHELL_CACHE = `ics-shell-${VERSION}`;
 const RUNTIME_CACHE = `ics-runtime-${VERSION}`;
 const OFFLINE_URL = "/offline.html";
@@ -80,17 +80,21 @@ self.addEventListener("fetch", (event) => {
   // Hashed build assets — immutable, cache-first
   if (url.pathname.startsWith("/assets/")) {
     event.respondWith(
-      caches.match(request).then(
-        (cached) =>
-          cached ||
-          fetch(request).then((response) => {
-            if (isCacheable(response)) {
-              const copy = response.clone();
-              caches.open(RUNTIME_CACHE).then((c) => c.put(request, copy));
-            }
-            return response;
-          }),
-      ),
+      caches.match(request).then(async (cached) => {
+        // A deleted hashed chunk falls through to the SPA rewrite and
+        // returns index.html (200, text/html). Never serve or cache that
+        // as JS/CSS — it crashes the route with a MIME-type error and
+        // poisoned caches keep crashing after reload.
+        const cachedType = cached?.headers.get("content-type") || "";
+        if (cached && !cachedType.includes("text/html")) return cached;
+        const response = await fetch(request);
+        const type = response.headers.get("content-type") || "";
+        if (isCacheable(response) && !type.includes("text/html")) {
+          const copy = response.clone();
+          caches.open(RUNTIME_CACHE).then((c) => c.put(request, copy));
+        }
+        return response;
+      }),
     );
     return;
   }
