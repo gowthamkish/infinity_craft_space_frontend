@@ -453,7 +453,7 @@ const ProductDetail = () => {
 
   const handleBuyNow = async () => {
     // All available stock already in cart: adding again would overshoot stock.
-    const inCart = cartItems.filter((i) => i.product._id === product?._id).reduce((n, i) => n + i.quantity, 0);
+    const inCart = cartItems.filter((i) => i.product?._id === product?._id).reduce((n, i) => n + i.quantity, 0);
     if (!(product?.trackInventory !== false && product?.stock > 0 && inCart >= product.stock)) {
       await handleAddToCart();
     }
@@ -504,7 +504,8 @@ const ProductDetail = () => {
   };
 
   const getImages = () => {
-    if (product?.images?.length > 0) return product.images;
+    const imgs = (product?.images || []).filter((im) => im?.url);
+    if (imgs.length > 0) return imgs;
     if (product?.image?.url) return [product.image];
     return [];
   };
@@ -584,7 +585,7 @@ const ProductDetail = () => {
   }
 
   const images = getImages();
-  const quantityInCart = cartItems.filter((item) => item.product._id === product._id).reduce((n, item) => n + item.quantity, 0);
+  const quantityInCart = cartItems.filter((item) => item.product?._id === product._id).reduce((n, item) => n + item.quantity, 0);
   const isOutOfStock = product.trackInventory !== false && product.stock <= 0;
   // Every available unit is already in the cart — "Add More" would be a lie.
   const allStockInCart = product.trackInventory !== false && product.stock > 0 && quantityInCart >= product.stock;

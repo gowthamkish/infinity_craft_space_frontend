@@ -12,7 +12,7 @@ const RELOAD_WINDOW_MS = 60_000;
 
 export const isChunkLoadError = (error) => {
   const message = `${error?.name || ""} ${error?.message || error || ""}`;
-  return /ChunkLoadError|Loading chunk|Failed to fetch dynamically imported module|error loading dynamically imported module|Importing a module script failed/i.test(
+  return /ChunkLoadError|Loading chunk|Failed to fetch dynamically imported module|error loading dynamically imported module|Importing a module script failed|Failed to load module script|not a valid JavaScript MIME type|Expected a JavaScript module script/i.test(
     message,
   );
 };

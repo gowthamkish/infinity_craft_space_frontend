@@ -6,6 +6,9 @@ describe("isChunkLoadError", () => {
     expect(isChunkLoadError(new Error("Failed to fetch dynamically imported module: https://x/assets/Cart-abc.js"))).toBe(true);
     expect(isChunkLoadError(new Error("error loading dynamically imported module"))).toBe(true);
     expect(isChunkLoadError(new Error("Importing a module script failed."))).toBe(true);
+    // SPA fallback serves index.html (200, text/html) for a deleted chunk:
+    expect(isChunkLoadError(new TypeError("Failed to load module script: Expected a JavaScript module script but the server responded with a MIME type of \"text/html\"."))).toBe(true);
+    expect(isChunkLoadError(new Error("'text/html' is not a valid JavaScript MIME type."))).toBe(true);
     const chunkError = new Error("Loading chunk 42 failed.");
     chunkError.name = "ChunkLoadError";
     expect(isChunkLoadError(chunkError)).toBe(true);
