@@ -30,6 +30,7 @@ import { useProductPrefetch, preloadImageCarouselModal } from "../utils/prefetch
 import { categoryPath, resolveCategorySlug } from "../utils/categorySlug";
 import PullToRefreshIndicator from "../components/PullToRefreshIndicator";
 import { usePullToRefresh } from "../hooks/usePullToRefresh";
+import { asArray, flattenInfinitePages, infinitePages } from "../utils/queryData";
 
 const Header             = lazy(() => import("../components/Header"));
 const ImageCarouselModal = lazy(() => import("../components/ImageCarouselModal"));
@@ -81,7 +82,7 @@ function CategoryCircles({ categories, products, selectedSet, expandedId, onSele
         <span className="cc-label">All</span>
       </button>
       {categories.map((cat) => {
-        const names = [cat.name, ...(cat.subcategories?.filter((s) => s.isActive !== false).map((s) => s.name) || [])];
+        const names = [cat.name, ...asArray(cat.subcategories).filter((s) => s?.isActive !== false).map((s) => s.name)];
         const count = names.filter((n) => selectedSet.has(n)).length;
         const raw = names.map((n) => imageByName.get(n.toLowerCase())).find(Boolean);
         const src = raw ? buildCloudinaryUrl(raw, 160) || raw : PLACEHOLDER_SRC;
@@ -563,7 +564,7 @@ const ProductListing = () => {
   }, [searchInput, filters.searchTerm]);
 
   const { data: publicCategories = [], isLoading: categoriesLoading, refetch: refetchCategories } = useGetPublicCategoriesQuery();
-  const activeCategories = useMemo(() => publicCategories.filter((c) => c.isActive !== false), [publicCategories]);
+  const activeCategories = useMemo(() => asArray(publicCategories).filter((c) => c?.isActive !== false), [publicCategories]);
 
   // Category landing route /category/:slug — same listing, category preset
   // from the slug once the category tree loads. Applied once per slug so
@@ -605,8 +606,8 @@ const ProductListing = () => {
     skip: Boolean(categorySlugParam && categoriesLoading && !resolvedCategory),
   });
   const loading = isLoading || (isFetching && !productPages);
-  const products = useMemo(() => productPages?.pages.flatMap((p) => p.products) ?? [], [productPages]);
-  const totalProducts = productPages?.pages[0]?.total;
+  const products = useMemo(() => flattenInfinitePages(productPages, "products"), [productPages]);
+  const totalProducts = infinitePages(productPages)[0]?.total;
   const error = productsError ? errMsg(productsError, "Failed to fetch products") : null;
   const sentinelRef = useRef(null);
 
@@ -680,8 +681,8 @@ const ProductListing = () => {
   const selectedCategorySet = useMemo(() => new Set(filters.categories), [filters.categories]);
 
   const expandedCat = useMemo(() => activeCategories.find((c) => c._id === expandedCatId) || null, [activeCategories, expandedCatId]);
-  const expandedSubs = useMemo(() => expandedCat?.subcategories?.filter((s) => s.isActive !== false) || [], [expandedCat]);
-  const namesOf = (cat) => [cat.name, ...(cat.subcategories?.map((s) => s.name) || [])];
+  const expandedSubs = useMemo(() => asArray(expandedCat?.subcategories).filter((s) => s?.isActive !== false), [expandedCat]);
+  const namesOf = (cat) => [cat.name, ...asArray(cat?.subcategories).map((s) => s?.name).filter(Boolean)];
 
   // Single-select: the backend filters by one category / one subcategory,
   // so selecting a category replaces any previous selection.
@@ -689,7 +690,7 @@ const ProductListing = () => {
   // reveal its pills; tapping the open circle again collapses it and clears that category.
   const handleCircleSelect = (cat) => {
     const own = new Set(namesOf(cat));
-    const hasSubs = cat.subcategories?.some((s) => s.isActive !== false);
+    const hasSubs = asArray(cat.subcategories).some((s) => s?.isActive !== false);
     const selected = filters.categories.some((n) => own.has(n));
     if (!hasSubs) { setExpandedCatId(null); handleFiltersChange({ ...filters, categories: selected ? [] : [cat.name] }); return; }
     if (expandedCatId === cat._id) { setExpandedCatId(null); handleFiltersChange({ ...filters, categories: [] }); return; }

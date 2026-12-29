@@ -39,6 +39,7 @@ import { productPath } from "../utils/productLink";
 import { effectiveKeywords, effectiveMetaDescription } from "../utils/seoFallback";
 import { useRecentlyViewed } from "../hooks/useRecentlyViewed";
 import { useLazySection } from "../hooks/useLazySection";
+import { findCachedProduct } from "../utils/queryData";
 import DeliveryEstimator from "../components/DeliveryEstimator";
 import { ToastContext } from "../context/ToastContext";
 
@@ -340,25 +341,11 @@ const ProductDetail = () => {
   // Instant-preview source: the same product as already cached by a listing /
   // home grid query (productFeed pages, getProducts, recommendation lists).
   // Only used while the detail fetch is in flight; never for buying logic.
-  const previewProduct = useSelector((state) => {
-    if (!id || product) return null;
-    for (const query of Object.values(state.api?.queries || {})) {
-      const data = query?.data;
-      if (!data) continue;
-      const lists = data.pages
-        ? data.pages.map((page) => page?.products || [])
-        : data.products
-          ? [data.products]
-          : Array.isArray(data)
-            ? [data]
-            : [];
-      for (const list of lists) {
-        const hit = list.find((p) => p && (p._id === id || p.slug === id));
-        if (hit) return hit;
-      }
-    }
-    return null;
-  });
+  // NOTE: normal paginated responses carry pages:<count>, infinite feeds
+  // carry pages:[...] — findCachedProduct guards both shapes.
+  const previewProduct = useSelector((state) =>
+    id && !product ? findCachedProduct(state.api?.queries, id) : null,
+  );
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [showImageModal, setShowImageModal] = useState(false);
   const [wishlistLoading, setWishlistLoading] = useState(false);

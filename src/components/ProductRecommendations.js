@@ -19,6 +19,7 @@ import { StarRating } from "./reviews/StarRating";
 import { BRAND } from "../theme/muiTheme";
 import { Link } from "react-router-dom";
 import { productPath } from "../utils/productLink";
+import { asArray } from "../utils/queryData";
 
 const EMPTY_LIST = [];
 
@@ -42,7 +43,7 @@ const ProductRecommendations = ({
 
   const loading = active.isLoading || (type === "similar" && !productId);
   const error = active.isError ? "Failed to load recommendations" : null;
-  const products = active.data ?? EMPTY_LIST;
+  const products = Array.isArray(active.data) ? active.data : EMPTY_LIST;
 
   if (loading) {
     return (

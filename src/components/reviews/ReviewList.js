@@ -20,6 +20,7 @@ import { useGetProductReviewsInfiniteQuery, useGetCanReviewQuery } from "../../s
 import { RatingSummary } from "./StarRating";
 import ReviewCard from "./ReviewCard";
 import AddReviewForm from "./AddReviewForm";
+import { flattenInfinitePages, infinitePages } from "../../utils/queryData";
 import "./reviews.css";
 
 const SORT_OPTIONS = [
@@ -65,7 +66,7 @@ const ReviewList = ({ productId, productName }) => {
     setImageModalOpen(true);
   };
 
-  const rawReviews = useMemo(() => reviewPages?.pages.flatMap((p) => p.reviews) ?? [], [reviewPages]);
+  const rawReviews = useMemo(() => flattenInfinitePages(reviewPages, "reviews"), [reviewPages]);
   const reviews =
     sortBy === "verified"
       ? [...rawReviews].sort((a, b) => {
@@ -78,8 +79,9 @@ const ReviewList = ({ productId, productName }) => {
         })
       : rawReviews;
 
-  const ratingStats = reviewPages?.pages[0]?.ratingStats || {};
-  const pagination = reviewPages?.pages[reviewPages.pages.length - 1]?.pagination;
+  const reviewPageList = infinitePages(reviewPages);
+  const ratingStats = reviewPageList[0]?.ratingStats || {};
+  const pagination = reviewPageList[reviewPageList.length - 1]?.pagination;
 
   return (
     <Box>

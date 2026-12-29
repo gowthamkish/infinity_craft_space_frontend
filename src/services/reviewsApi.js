@@ -1,4 +1,5 @@
 import { baseApi, patchAllCached, undoAll } from "../app/baseApi";
+import { asArray, infinitePages } from "../utils/queryData";
 
 const EMPTY_PAGE = {
   reviews: [],
@@ -59,8 +60,8 @@ export const reviewsApi = baseApi.injectEndpoints({
       query: (reviewId) => ({ url: `/api/reviews/${reviewId}/helpful`, method: "post" }),
       async onQueryStarted(reviewId, { dispatch, getState, queryFulfilled }) {
         const forEachReview = (draft, fn) =>
-          draft.pages.forEach((page) => {
-            const r = page.reviews.find((x) => x._id === reviewId);
+          infinitePages(draft).forEach((page) => {
+            const r = asArray(page?.reviews).find((x) => x?._id === reviewId);
             if (r) fn(r);
           });
 
