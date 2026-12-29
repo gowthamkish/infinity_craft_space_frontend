@@ -379,7 +379,7 @@
     border-radius:14px}
   .ck-addr:has(input:checked),.ck-method:has(input:checked),.ck-ship:has(input:checked){
     border-color:var(--wp-maroon);background:var(--wp-maroon-tint)}
-  .ck-coupon{background:var(--wp-gold-tint);border:1.5px dashed var(--wp-gold);border-radius:14px}
+  .ck-coupon{background:transparent;border:none;border-radius:0;padding:0}
   .ck-coupon-applied{color:var(--wp-success);font-weight:700}
   .ck-item-name,.ck-sum-item-name,.ck-rec-name{color:var(--wp-brown)}
   .ck-item-price,.ck-sum-item-price,.ck-total,.ck-sticky-total{color:var(--wp-maroon-deep);font-weight:800}
