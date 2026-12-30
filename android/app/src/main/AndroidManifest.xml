@@ -22,13 +22,16 @@
             </intent-filter>
             <!-- Deep links: https://infinitycraftspace.com/... opens in app.
                  autoVerify requires /.well-known/assetlinks.json on the site
-                 with the release signing fingerprint (see docs/mobile-app.md). -->
+                 with the release signing fingerprint (see docs/mobile-app.md).
+                 www is intentionally NOT claimed: it 308-redirects to the apex
+                 and cannot serve assetlinks.json directly, which failed Play
+                 Console domain verification. www links redirect to apex in
+                 the browser, then open the app from there. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="infinitycraftspace.com" />
-                <data android:scheme="https" android:host="www.infinitycraftspace.com" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
