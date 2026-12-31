@@ -77,3 +77,22 @@ export function getUpcomingFestival(now = new Date(), windowDays = 45) {
   const next = all[0];
   return next && next.days <= windowDays ? next : null;
 }
+
+/**
+ * Happy New Year banner window: 27 Dec – 7 Jan every year.
+ * Starts after Christmas so the two banners never compete, and expires
+ * automatically after 7 Jan — never a stale greeting. Returns the year
+ * being welcomed and whether we are before ("eve") or on/after ("new")
+ * 1 January, or null outside the window.
+ */
+export function getNewYearBanner(now = new Date()) {
+  const month = now.getMonth(); // 0-based
+  const day = now.getDate();
+  if (month === 11 && day >= 27) {
+    return { year: now.getFullYear() + 1, phase: "eve" };
+  }
+  if (month === 0 && day <= 7) {
+    return { year: now.getFullYear(), phase: "new" };
+  }
+  return null;
+}

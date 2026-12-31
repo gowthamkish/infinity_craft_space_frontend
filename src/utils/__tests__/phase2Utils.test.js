@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { getUpcomingFestival, nextOccurrence, nthWeekdayOfMonth, COMPUTABLE_FESTIVALS, DATED_FESTIVALS } from "../festivals";
+import { getUpcomingFestival, getNewYearBanner, nextOccurrence, nthWeekdayOfMonth, COMPUTABLE_FESTIVALS, DATED_FESTIVALS } from "../festivals";
 import { slugifyCategory, categoryPath, resolveCategorySlug } from "../categorySlug";
 import { dampedOffset, pullProgress, shouldTrigger, canStartPull, PTR_THRESHOLD, PTR_MAX_PULL } from "../pullToRefresh";
 import { sanitiseRecentlyViewed, mergeLiveProduct, shouldPruneRecentlyViewed } from "../recentlyViewed";
@@ -38,6 +38,19 @@ describe("festival dates", () => {
     expect(nextOccurrence(diwali, new Date(2026, 9, 21))).toBeNull();
     // Far from any computable festival and past all dated ones → hidden.
     expect(getUpcomingFestival(new Date(2027, 2, 1))).toBeNull();
+  });
+
+  it("shows the New Year banner 27 Dec – 7 Jan, then auto-expires", () => {
+    expect(getNewYearBanner(new Date(2026, 11, 25))).toBeNull(); // Christmas
+    expect(getNewYearBanner(new Date(2026, 11, 26))).toBeNull();
+    expect(getNewYearBanner(new Date(2026, 11, 27))).toEqual({ year: 2027, phase: "eve" });
+    expect(getNewYearBanner(new Date(2026, 11, 31, 19, 43))).toEqual({ year: 2027, phase: "eve" });
+    expect(getNewYearBanner(new Date(2027, 0, 1))).toEqual({ year: 2027, phase: "new" });
+    expect(getNewYearBanner(new Date(2027, 0, 7, 23, 59))).toEqual({ year: 2027, phase: "new" });
+    expect(getNewYearBanner(new Date(2027, 0, 8))).toBeNull(); // expired, not stale
+    expect(getNewYearBanner(new Date(2027, 5, 15))).toBeNull();
+    // Evergreen: same window next year welcomes 2028.
+    expect(getNewYearBanner(new Date(2027, 11, 31))).toEqual({ year: 2028, phase: "eve" });
   });
 
   it("still surfaces a dated festival inside the window", () => {
