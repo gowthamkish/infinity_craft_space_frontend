@@ -155,7 +155,7 @@ function CampaignView({ initial, onDeleted, onChanged }) {
   };
 
   return (
-    <Paper variant="outlined" sx={{ p: 3 }}>
+    <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
       <Box sx={{ display: "flex", gap: 2, alignItems: "flex-start", flexWrap: "wrap" }}>
         <Box sx={{ flex: 1, minWidth: 260 }}>
           <TextField variant="standard" fullWidth value={c.title} onChange={(e) => edit((n) => { n.title = e.target.value; })} inputProps={{ style: { fontSize: 22, fontWeight: 700 } }} />
@@ -261,7 +261,7 @@ function AbandonedCarts() {
   const draftOf = (id) => out?.drafts.find((d) => d.cartId === id);
 
   return (
-    <Paper variant="outlined" sx={{ p: 3 }}>
+    <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
       <Box sx={{ display: "flex", gap: 2, alignItems: "center", flexWrap: "wrap", mb: 1 }}>
         <Box sx={{ flex: 1 }}>
           <Typography variant="h6" sx={{ fontWeight: 700 }}>Abandoned-cart reminders</Typography>
@@ -383,7 +383,7 @@ export default function MarketingHub() {
           </Paper>
 
           {open?.status === "running" && (
-            <Paper variant="outlined" sx={{ p: 3 }}>
+            <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
               <Box sx={{ display: "flex", gap: 2, alignItems: "center" }}><CircularProgress size={24} /><Box><Typography sx={{ fontWeight: 600 }}>Working on: {open.brief}</Typography><Typography variant="body2" color="text.secondary">This takes one to two minutes.</Typography></Box></Box>
               <Box sx={{ mt: 2 }}>{open.steps.map((s, i) => <Typography key={i} variant="body2" color="text.secondary">✓ {STEP_LABEL[s.tool] || s.tool}{s.note && s.note !== "ok" ? ` — ${s.note}` : ""}</Typography>)}</Box>
             </Paper>
@@ -397,7 +397,7 @@ export default function MarketingHub() {
       {tab === 1 && <AbandonedCarts />}
 
       {tab === 2 && (
-        <Paper variant="outlined" sx={{ p: 3 }}>
+        <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
           <Typography variant="h6" sx={{ fontWeight: 700 }}>Your audiences</Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>Groups of customers worked out from your orders, carts and newsletter. “Opted in” means they agreed to marketing emails.</Typography>
           <SegmentList segments={segs || []} baseUrl="/api/marketing/segments" loading={!segs} />

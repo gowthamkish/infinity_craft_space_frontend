@@ -61,6 +61,10 @@ const BORDER  = "rgba(0,0,0,0.08)";
 
 /* ── Shared field sx ────────────────────────────────────────────── */
 const FIELD_SX = {
+  "@media (max-width:768px)": {
+    "& .MuiOutlinedInput-root": { minHeight: 48 },
+    "& input, & .MuiSelect-select": { fontSize: 16 },
+  },
   "& .MuiOutlinedInput-root": {
     borderRadius: "10px",
     "& fieldset": { borderColor: BORDER },
@@ -85,7 +89,7 @@ function SC({ children, sx }) {
       border: `1px solid ${BORDER}`, borderRadius: "16px",
       bgcolor: "#fff", overflow: "visible", ...sx,
     }}>
-      <CardContent sx={{ p: 3, "&:last-child": { pb: 3 } }}>
+      <CardContent sx={{ p: { xs: 2, sm: 3 }, "&:last-child": { pb: { xs: 2, sm: 3 } } }}>
         {children}
       </CardContent>
     </Card>
@@ -95,7 +99,7 @@ function SC({ children, sx }) {
 /* ── Section header ─────────────────────────────────────────────── */
 function SH({ icon: Icon, color = P, children, badge }) {
   return (
-    <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 2.5 }}>
+    <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: { xs: 2, sm: 2.5 }, gap: 1, minWidth: 0 }}>
       <Stack direction="row" sx={{ alignItems: "center" }} spacing={1.25}>
         <Box sx={{
           width: 34, height: 34, borderRadius: "9px", flexShrink: 0,
@@ -283,10 +287,10 @@ function ProductColorsSection({ colors, setColors, showColorPicker, setShowColor
 
   return (
     <Card elevation={0} sx={{ border: `1px solid ${BORDER}`, borderRadius: "16px", bgcolor: "#fff", overflow: "visible" }}>
-      <CardContent sx={{ p: 3, "&:last-child": { pb: collapsed ? 3 : 3 } }}>
+      <CardContent sx={{ p: { xs: 2, sm: 3 }, "&:last-child": { pb: { xs: 2, sm: 3 } } }}>
 
         {/* ── Section header row ─────────────────────────────────── */}
-        <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: collapsed ? 0 : 0.75 }}>
+        <Stack direction={{ xs: "column", sm: "row" }} sx={{ alignItems: { xs: "stretch", sm: "center" }, justifyContent: "space-between", gap: { xs: 1.25, sm: 0 }, mb: collapsed ? 0 : 0.75 }}>
           <Stack direction="row" sx={{ alignItems: "center" }} spacing={1.25}>
             <Box sx={{
               width: 34, height: 34, borderRadius: "9px", flexShrink: 0,
@@ -307,10 +311,10 @@ function ProductColorsSection({ colors, setColors, showColorPicker, setShowColor
             </Box>
           </Stack>
 
-          <Stack direction="row" sx={{ alignItems: "center" }} spacing={1.5}>
+          <Stack direction="row" sx={{ alignItems: "center", justifyContent: { xs: "space-between", sm: "flex-end" }, width: { xs: "100%", sm: "auto" } }} spacing={1.5}>
             {/* Master visibility toggle */}
             <Stack direction="row" sx={{ alignItems: "center" }} spacing={0.75}>
-              <Typography sx={{ fontSize: "0.8125rem", color: "#374151", fontWeight: 500 }}>
+              <Typography sx={{ fontSize: "0.8125rem", color: "#374151", fontWeight: 500, lineHeight: 1.3 }}>
                 Show color picker to customers
               </Typography>
               <Switch
@@ -344,7 +348,7 @@ function ProductColorsSection({ colors, setColors, showColorPicker, setShowColor
             </Typography>
 
             {/* ── Add color row ───────────────────────────────────── */}
-            <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25} sx={{ alignItems: "flex-start", mb: 1.5 }}>
+            <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", flexWrap: "wrap", mb: 1.5 }}>
 
               {/* Swatch + native picker */}
               <Box sx={{ flexShrink: 0 }}>
@@ -352,7 +356,7 @@ function ProductColorsSection({ colors, setColors, showColorPicker, setShowColor
                   <Box
                     onClick={(e) => setPaletteAnchor(e.currentTarget)}
                     sx={{
-                      width: 40, height: 40, borderRadius: "8px",
+                      width: { xs: 48, sm: 40 }, height: { xs: 48, sm: 40 }, borderRadius: "8px",
                       bgcolor: draftHex, border: `2px solid ${BORDER}`,
                       cursor: "pointer", flexShrink: 0,
                       boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
@@ -396,18 +400,18 @@ function ProductColorsSection({ colors, setColors, showColorPicker, setShowColor
                 onBlur={handleHexBlur}
                 placeholder="#8e2434"
                 sx={{
-                  width: 116,
+                  width: { xs: "auto", sm: 116 }, flex: { xs: "1 1 110px", sm: "none" }, minWidth: 0,
                   ...FIELD_SX,
-                  "& input": { fontFamily: "monospace", fontSize: "0.875rem", height: "auto" },
+                  "& input": { fontFamily: "monospace", fontSize: { xs: 16, sm: "0.875rem" }, height: "auto" },
                   "& .MuiOutlinedInput-root": {
                     ...FIELD_SX["& .MuiOutlinedInput-root"],
-                    height: 40,
+                    height: { xs: 48, sm: 40 },
                   },
                 }}
               />
 
               {/* Color name input */}
-              <Box sx={{ flex: 1, minWidth: 0, position: "relative" }}>
+              <Box sx={{ flex: { xs: "1 1 100%", sm: 1 }, order: { xs: 4, sm: 0 }, minWidth: 0, position: "relative" }}>
                 <TextField
                   fullWidth size="small"
                   value={draftName}
@@ -445,7 +449,7 @@ function ProductColorsSection({ colors, setColors, showColorPicker, setShowColor
                     disabled={atMax}
                     startIcon={<FiPlus size={14} />}
                     sx={{
-                      height: 40, borderRadius: "8px", textTransform: "none",
+                      height: { xs: 48, sm: 40 }, borderRadius: "8px", textTransform: "none",
                       fontWeight: 600, fontSize: "0.8125rem", flexShrink: 0,
                       border: `1.5px solid ${P}`, color: P, bgcolor: "transparent",
                       "&:hover": { bgcolor: P_LIGHT },
@@ -1203,10 +1207,10 @@ const AddProduct = () => {
   /* ── Render ────────────────────────────────────────────────────── */
   return (
     <AdminLayout>
-      <Box sx={{ width: "100%", bgcolor: "#f8f9fc", minHeight: "100vh", p: { xs: 2, md: 3 } }}>
+      <Box sx={{ width: "100%", bgcolor: "#f8f9fc", minHeight: "100vh", p: { xs: 1.5, sm: 2, md: 3 }, pb: { xs: "calc(96px + env(safe-area-inset-bottom))", md: 3 }, boxSizing: "border-box" }}>
 
         {/* ── Page header ─────────────────────────────────────────── */}
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 1 }}>
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 1, overflowX: "auto", whiteSpace: "nowrap", pb: 0.5, "& > *": { flexShrink: 0 } }}>
           <Box sx={{ fontSize: "0.78rem", color: "#94a3b8", display: "flex", alignItems: "center", gap: 0.5, cursor: "pointer" }}
             onClick={() => navigate("/")}>
             <FiHome size={13} /> Home
@@ -1222,20 +1226,21 @@ const AddProduct = () => {
           </Box>
         </Stack>
 
-        <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 3, gap: 2 }}>
-          <Stack direction="row" spacing={2} sx={{ alignItems: "center", minWidth: 0 }}>
+        <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: { xs: 2, md: 3 }, gap: { xs: 1.25, md: 2 }, flexWrap: { xs: "wrap", md: "nowrap" } }}>
+          <Stack direction="row" spacing={2} sx={{ alignItems: "center", minWidth: 0, "@media (max-width:768px)": { display: "contents" } }}>
             <Button variant="outlined" size="small" startIcon={<FiArrowLeft size={13} />}
               onClick={() => navigate("/admin/products")}
               sx={{
                 borderRadius: "10px", textTransform: "none", fontWeight: 600, flexShrink: 0,
-                borderColor: BORDER, color: "#64748b", height: 36,
+                order: { xs: 2, md: 0 },
+                borderColor: BORDER, color: "#64748b", height: { xs: 44, md: 36 },
                 "&:hover": { borderColor: P, color: P, bgcolor: P_LIGHT },
               }}>
               Products
             </Button>
-            <Box sx={{ height: 24, width: "1px", bgcolor: BORDER, flexShrink: 0 }} />
-            <Box sx={{ minWidth: 0 }}>
-              <Typography sx={{ fontWeight: 800, fontSize: "1.25rem", color: "#0f172a", lineHeight: 1.2 }}>
+            <Box sx={{ height: 24, width: "1px", bgcolor: BORDER, flexShrink: 0, display: { xs: "none", md: "block" } }} />
+            <Box sx={{ minWidth: 0, order: { xs: 1, md: 0 }, flexBasis: { xs: "100%", md: "auto" } }}>
+              <Typography sx={{ fontWeight: 800, fontSize: { xs: "1.125rem", md: "1.25rem" }, color: "#0f172a", lineHeight: 1.2 }}>
                 {editingId ? "Edit Product" : "Add New Product"}
               </Typography>
               <Typography sx={{ fontSize: "0.8125rem", color: "#94a3b8", mt: 0.25 }}>
@@ -1248,7 +1253,8 @@ const AddProduct = () => {
               onClick={() => setAiDialogOpen(true)}
               sx={{
                 borderRadius: "10px", textTransform: "none", fontWeight: 700, flexShrink: 0,
-                borderColor: P, color: P, height: 36,
+                order: { xs: 3, md: 0 }, ml: { xs: "auto", md: 0 },
+                borderColor: P, color: P, height: { xs: 44, md: 36 },
                 "&:hover": { bgcolor: P_LIGHT, borderColor: P_DARK },
               }}>
               AI Fill
@@ -1281,11 +1287,11 @@ const AddProduct = () => {
         )}
 
         <Box component="form" onSubmit={handleSubmit}>
-          <Grid container spacing={3} sx={{ alignItems: "flex-start" }}>
+          <Grid container spacing={{ xs: 2, md: 3 }} sx={{ alignItems: "flex-start" }}>
 
             {/* ════ LEFT COLUMN (8/12) ════════════════════════════════ */}
             <Grid size={{ xs: 12, lg: 8 }}>
-              <Stack spacing={3}>
+              <Stack spacing={{ xs: 2, md: 3 }}>
 
                 {/* ── Basic Information ─────────────────────────────── */}
                 <SC>
@@ -1337,7 +1343,7 @@ const AddProduct = () => {
                     transition: "border-color 0.15s, box-shadow 0.15s",
                     "&:focus-within": { borderColor: P, boxShadow: `0 0 0 3px rgba(123, 30, 43,0.1)` },
                   }}>
-                    <Stack direction="row" spacing={0.75} sx={{ px: 1.5, py: 1, borderBottom: `1px solid ${BORDER}`, bgcolor: "#f8fafc" }}>
+                    <Stack direction="row" spacing={0.75} sx={{ px: 1.5, py: 1, flexWrap: "wrap", borderBottom: `1px solid ${BORDER}`, bgcolor: "#f8fafc" }}>
                       <FmtBtn onClick={() => insertFormat("bold")} title="Bold"><b>B</b></FmtBtn>
                       <FmtBtn onClick={() => insertFormat("italic")} title="Italic"><i>I</i></FmtBtn>
                       <FmtBtn onClick={() => insertFormat("underline")} title="Underline"><u>U</u></FmtBtn>
@@ -1352,7 +1358,7 @@ const AddProduct = () => {
                       value={form.description} onChange={(e) => set("description", e.target.value)}
                       sx={{
                         width: "100%", border: "none", outline: "none", resize: "vertical",
-                        p: 1.75, fontFamily: "Roboto, sans-serif", fontSize: "0.875rem",
+                        p: 1.75, fontFamily: "Roboto, sans-serif", fontSize: { xs: 16, sm: "0.875rem" },
                         color: "#1c1917", bgcolor: "#fff", lineHeight: 1.65,
                         display: "block", boxSizing: "border-box", minHeight: 120,
                       }} />
@@ -1372,8 +1378,8 @@ const AddProduct = () => {
                 {/* ── String Lengths & Prices (Artificial flower → Jasmine / Mullai string) ── */}
                 {isStringCategory && (
                   <Card elevation={0} sx={{ border: `1px solid ${BORDER}`, borderRadius: "16px", bgcolor: "#fff", overflow: "visible" }}>
-                    <CardContent sx={{ p: 3, "&:last-child": { pb: 3 } }}>
-                      <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 2 }}>
+                    <CardContent sx={{ p: { xs: 2, sm: 3 }, "&:last-child": { pb: { xs: 2, sm: 3 } } }}>
+                      <Stack direction={{ xs: "column", sm: "row" }} sx={{ alignItems: { xs: "stretch", sm: "center" }, justifyContent: "space-between", gap: { xs: 1.25, sm: 0 }, mb: 2 }}>
                         <Box>
                           <Typography sx={{ fontWeight: 700, fontSize: "0.9375rem", color: "#0f172a", lineHeight: 1.1 }}>
                             String Lengths &amp; Prices
@@ -1453,8 +1459,8 @@ const AddProduct = () => {
                 {/* ── Hoop Size Options (Embroidery Hoop category only) ── */}
                 {isHoopCategory && (
                   <Card elevation={0} sx={{ border: `1px solid ${BORDER}`, borderRadius: "16px", bgcolor: "#fff", overflow: "visible" }}>
-                    <CardContent sx={{ p: 3, "&:last-child": { pb: 3 } }}>
-                      <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 2 }}>
+                    <CardContent sx={{ p: { xs: 2, sm: 3 }, "&:last-child": { pb: { xs: 2, sm: 3 } } }}>
+                      <Stack direction={{ xs: "column", sm: "row" }} sx={{ alignItems: { xs: "stretch", sm: "center" }, justifyContent: "space-between", gap: { xs: 1.25, sm: 0 }, mb: 2 }}>
                         <Stack direction="row" sx={{ alignItems: "center" }} spacing={1.25}>
                           <Box sx={{
                             width: 34, height: 34, borderRadius: "9px", bgcolor: `${P}12`,
@@ -1540,7 +1546,7 @@ const AddProduct = () => {
                     onClick={() => fileInputRef.current?.click()}
                     sx={{
                       border: `2px dashed ${dragOver ? P : BORDER}`,
-                      borderRadius: "14px", p: { xs: 4, sm: 6 }, textAlign: "center", cursor: "pointer",
+                      borderRadius: "14px", p: { xs: 3, sm: 6 }, textAlign: "center", cursor: "pointer",
                       bgcolor: dragOver ? P_LIGHT : "#fdfaf8",
                       transition: "all 0.2s ease",
                       mb: totalImages > 0 ? 2.5 : 0,
@@ -1657,14 +1663,14 @@ const AddProduct = () => {
 
             {/* ════ RIGHT COLUMN (4/12) ════════════════════════════════ */}
             <Grid size={{ xs: 12, lg: 4 }}>
-              <Stack spacing={3}>
+              <Stack spacing={{ xs: 2, md: 3 }}>
 
                 {/* ── Pricing & Stock ───────────────────────────────── */}
                 <SC>
                   <SH icon={FiDollarSign} color="#10b981">Pricing &amp; Stock</SH>
 
                   <Grid container spacing={2} sx={{ mb: 2 }}>
-                    <Grid size={{ xs: 12, sm: 6, lg: 12 }}>
+                    <Grid size={{ xs: 6, lg: 12 }}>
                       <FL required>Price (₹)</FL>
                       <TextField fullWidth size="small" type="number" placeholder="0.00"
                         value={form.price} onChange={(e) => set("price", e.target.value)} required={!(isStringCategory && stringSizes.length > 0)}
@@ -1674,7 +1680,7 @@ const AddProduct = () => {
                         }}
                         sx={FIELD_SX} />
                     </Grid>
-                    <Grid size={{ xs: 12, sm: 6, lg: 12 }}>
+                    <Grid size={{ xs: 6, lg: 12 }}>
                       <FL hint="Will appear as a crossed-out price on the product page">Compare at price</FL>
                       <TextField fullWidth size="small" type="number" placeholder="0.00"
                         value={form.compareAtPrice} onChange={(e) => set("compareAtPrice", e.target.value)}
@@ -1700,13 +1706,13 @@ const AddProduct = () => {
                   <Divider sx={{ my: 2, borderColor: BORDER }} />
 
                   <Grid container spacing={2} sx={{ mb: 2 }}>
-                    <Grid size={{ xs: 12, sm: 6, lg: 12 }}>
+                    <Grid size={{ xs: 6, lg: 12 }}>
                       <FL>Stock quantity</FL>
                       <TextField fullWidth size="small" type="number" placeholder="0"
                         value={form.stock} onChange={(e) => set("stock", e.target.value)}
                         slotProps={{ htmlInput: { min: 0 } }} sx={FIELD_SX} />
                     </Grid>
-                    <Grid size={{ xs: 12, sm: 6, lg: 12 }}>
+                    <Grid size={{ xs: 6, lg: 12 }}>
                       <FL hint='Shows "Only X left!" warning on product page when stock drops below this'>Low stock alert</FL>
                       <TextField fullWidth size="small" type="number" placeholder="5"
                         value={form.lowStockThreshold} onChange={(e) => set("lowStockThreshold", e.target.value)}
@@ -1825,16 +1831,21 @@ const AddProduct = () => {
 
                 {/* ── Action buttons ────────────────────────────────── */}
                 <Box sx={{
-                  bgcolor: "#fff", border: `1px solid ${BORDER}`, borderRadius: "16px", p: 2.5,
-                  position: { lg: "sticky" }, bottom: { lg: 24 },
-                  boxShadow: { lg: "0 -4px 24px rgba(0,0,0,0.06)" },
+                  bgcolor: "#fff", border: `1px solid ${BORDER}`, borderRadius: { xs: 0, md: "16px" },
+                  p: { xs: 1.5, md: 2.5 },
+                  pb: { xs: "calc(12px + env(safe-area-inset-bottom))", md: 2.5 },
+                  position: { xs: "fixed", md: "static", lg: "sticky" },
+                  left: { xs: 0, md: "auto" }, right: { xs: 0, md: "auto" },
+                  bottom: { xs: 0, lg: 24 }, zIndex: { xs: 1100, md: "auto" },
+                  display: { xs: "flex", md: "block" }, gap: { xs: 1.25, md: 0 },
+                  boxShadow: { xs: "0 -4px 24px rgba(0,0,0,0.12)", lg: "0 -4px 24px rgba(0,0,0,0.06)" },
                 }}>
                   <Button type="submit" variant="contained" fullWidth
                     disabled={loading || imageUploading}
                     startIcon={!loading && !imageUploading ? <FiSave size={16} /> : undefined}
                     sx={{
-                      borderRadius: "12px", fontWeight: 700, py: 1.625, fontSize: "0.9375rem",
-                      textTransform: "none", mb: 1.25,
+                      borderRadius: "12px", fontWeight: 700, py: { xs: 0, md: 1.625 }, height: { xs: 48, md: "auto" }, fontSize: "0.9375rem",
+                      textTransform: "none", mb: { xs: 0, md: 1.25 }, flex: { xs: 2, md: "none" }, order: { xs: 2, md: 0 }, whiteSpace: "nowrap",
                       background: `linear-gradient(135deg, ${P} 0%, ${P_DARK} 100%)`,
                       boxShadow: `0 4px 16px rgba(123, 30, 43,0.3)`,
                       "&:hover": { background: `linear-gradient(135deg, ${P_DARK} 0%, #5e1420 100%)`, boxShadow: `0 6px 20px rgba(123, 30, 43,0.4)` },
@@ -1850,7 +1861,7 @@ const AddProduct = () => {
                   <Button type="button" variant="outlined" fullWidth startIcon={<FiArrowLeft size={15} />}
                     onClick={() => navigate("/admin/products")} disabled={loading || imageUploading}
                     sx={{
-                      borderRadius: "12px", fontWeight: 600, py: 1.375, fontSize: "0.875rem",
+                      borderRadius: "12px", fontWeight: 600, py: { xs: 0, md: 1.375 }, height: { xs: 48, md: "auto" }, fontSize: "0.875rem", flex: { xs: 1, md: "none" }, order: { xs: 1, md: 0 },
                       textTransform: "none", borderColor: BORDER, color: "#64748b",
                       "&:hover": { borderColor: P, color: P, bgcolor: P_LIGHT },
                     }}>
@@ -1858,8 +1869,8 @@ const AddProduct = () => {
                   </Button>
 
                   {/* Quick tips */}
-                  <Divider sx={{ my: 2, borderColor: BORDER }} />
-                  <Stack spacing={1}>
+                  <Divider sx={{ my: 2, borderColor: BORDER, display: { xs: "none", md: "block" } }} />
+                  <Stack spacing={1} sx={{ display: { xs: "none", md: "flex" } }}>
                     {[
                       "Required: name, price, and category",
                       "First image becomes the primary listing photo",
