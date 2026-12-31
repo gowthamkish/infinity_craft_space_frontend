@@ -21,7 +21,8 @@ import InstagramFeed from "../components/home/InstagramFeed";
 import RecentlyViewed from "../components/RecentlyViewed";
 import PullToRefreshIndicator from "../components/PullToRefreshIndicator";
 import { usePullToRefresh } from "../hooks/usePullToRefresh";
-import { getUpcomingFestival } from "../utils/festivals";
+import { getUpcomingFestival, getNewYearBanner } from "../utils/festivals";
+import NewYearBanner from "../components/home/NewYearBanner";
 import { categoryPath } from "../utils/categorySlug";
 import { useNewsletterSignup } from "../hooks/useNewsletterSignup";
 import { asArray } from "../utils/queryData";
@@ -359,7 +360,7 @@ export default function Home() {
       }));
   }, [heroPicks, featured]);
 
-  const festival = getUpcomingFestival();
+  const festival = getNewYearBanner() ? null : getUpcomingFestival();
   const goShop = (query = "") => navigate(`/products${query}`);
 
   // Mobile pull-to-refresh: refetch the real home queries.
@@ -381,6 +382,9 @@ export default function Home() {
       <div className="App hm">
         <Header />
         <PullToRefreshIndicator offset={ptr.offset} refreshing={ptr.refreshing} progress={ptr.progress} />
+
+        {/* ══ NEW YEAR BANNER (27 Dec – 7 Jan, auto-expires) ═══════════ */}
+        <NewYearBanner />
 
         {/* ══ FESTIVAL BANNER ═════════════════════════════════════════════ */}
         {festival && (
