@@ -25,6 +25,8 @@ import { getUpcomingFestival } from "../utils/festivals";
 import { categoryPath } from "../utils/categorySlug";
 import { useNewsletterSignup } from "../hooks/useNewsletterSignup";
 import { asArray } from "../utils/queryData";
+import { STORE_FAQS, CUSTOM_ORDER_HOWTO } from "../utils/storeFaq";
+import { faqJsonLd } from "../utils/productFaq";
 import {
   FiShoppingCart,
   FiHeart,
@@ -374,6 +376,7 @@ export default function Home() {
         canonical={SEO_CONFIG.SITE_URL}
         type="website"
         image={SEO_CONFIG.DEFAULT_IMAGE}
+        additionalStructuredData={[faqJsonLd(STORE_FAQS), CUSTOM_ORDER_HOWTO]}
       />
       <div className="App hm">
         <Header />
@@ -694,6 +697,30 @@ export default function Home() {
 
           {/* ══ INSTAGRAM — curated feed with "shop the look" tags (renders nothing until posts are added) */}
           <InstagramFeed />
+
+          {/* ══ FAQ — answer-first, same Q&A as FAQPage JSON-LD + llms.txt ══ */}
+          <section className="hm-section hm-section--alt" aria-label="Frequently asked questions">
+            <div className="hm-container">
+              <SectionHead
+                eyebrow="Good to know"
+                title="Frequently asked questions"
+                sub="Shipping, returns, guest checkout and personalisation — answered up front."
+              />
+              <div className="hm-faqs">
+                {STORE_FAQS.map((faq) => (
+                  <details key={faq.q} className="hm-faq">
+                    <summary>{faq.q}</summary>
+                    <p>{faq.a}</p>
+                  </details>
+                ))}
+              </div>
+              <p className="hm-faq-more">
+                Still need help? <Link to="/contact-us" className="hm-link">Contact us</Link>
+                {" · "}
+                <Link to="/return-policy" className="hm-link">Return policy</Link>
+              </p>
+            </div>
+          </section>
 
           {/* ══ CTA ════════════════════════════════════════════════════════ */}
           <section className="hm-section">
