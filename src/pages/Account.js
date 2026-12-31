@@ -37,6 +37,7 @@ import CardGiftcardIcon from "@mui/icons-material/CardGiftcard";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
 
+import { BrandLoader } from "../components/Loader";
 import {
   useGetAddressesQuery,
   useGetWishlistQuery,
@@ -227,7 +228,7 @@ export default function Account() {
               gap: 2,
             }}
           >
-            <CircularProgress size={56} />
+            <BrandLoader size="lg" label="Loading your account" />
             <Typography variant="h6" sx={{ color: "text.secondary" }}>
               Loading your account…
             </Typography>

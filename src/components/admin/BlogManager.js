@@ -12,6 +12,7 @@ import AdminLayout from "./AdminLayout";
 import BlogAgentPanel from "./BlogAgentPanel";
 import { ToastContext } from "../../context/ToastContext";
 import { errMsg } from "../../app/baseApi";
+import { DotsLoader } from "../Loader";
 import {
   useGetAdminBlogPostsQuery,
   useUpdateBlogPostMutation,
@@ -63,7 +64,7 @@ export default function BlogManager() {
       <BlogAgentPanel />
 
       {isLoading ? (
-        <Typography color="text.secondary">Loading…</Typography>
+        <Typography color="text.secondary" role="status">Loading <DotsLoader size="sm" /></Typography>
       ) : isError ? (
         <Typography color="error">Couldn't load posts.</Typography>
       ) : posts.length === 0 ? (

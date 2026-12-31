@@ -9,6 +9,7 @@ import {
   clearGoogleCodeVerifier,
 } from "../utils/googleAuth";
 import SEOHead, { SEO_CONFIG } from "../components/SEOHead";
+import { BrandLoader } from "../components/Loader";
 
 // Landing route for the Android Google flow deep link
 // (com.infinitycraftspace.app://auth?code=... -> here). Exchanges the
@@ -99,7 +100,7 @@ export default function GoogleAuthCallback() {
           </>
         ) : (
           <>
-            <CircularProgress />
+            <BrandLoader size="lg" label="Signing you in with Google" />
             <Typography color="text.secondary">
               Signing you in with Google…
             </Typography>

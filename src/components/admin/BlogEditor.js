@@ -21,6 +21,7 @@ import {
   useUploadBlogImageMutation,
 } from "../../services/blogApi";
 import "../../pages/blog.css";
+import { DotsLoader } from "../Loader";
 
 const EMPTY = { title: "", slug: "", excerpt: "", content: "", tags: "", authorName: "Infinity Craft Space", metaTitle: "", metaDescription: "", coverImage: null, status: "draft" };
 const MAX_IMAGE_MB = 8;
@@ -154,7 +155,7 @@ export default function BlogEditor() {
 
       {error && <Alert severity="error" sx={{ mb: 2 }} onClose={() => setError("")}>{error}</Alert>}
       {linkWarning && <Alert severity="warning" sx={{ mb: 2 }} onClose={() => setLinkWarning("")}>{linkWarning}</Alert>}
-      {!isNew && isLoading ? <Typography color="text.secondary">Loading…</Typography> : (
+      {!isNew && isLoading ? <Typography color="text.secondary" role="status">Loading <DotsLoader size="sm" /></Typography> : (
         <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", lg: "1fr 1fr" }, alignItems: "start" }}>
           <Paper variant="outlined" sx={{ p: 2.5, display: "grid", gap: 2 }}>
             <TextField label="Title" value={form.title} onChange={onTitle} inputProps={{ maxLength: 140 }} required fullWidth />

@@ -22,6 +22,7 @@ import ReviewCard from "./ReviewCard";
 import AddReviewForm from "./AddReviewForm";
 import { flattenInfinitePages, infinitePages } from "../../utils/queryData";
 import "./reviews.css";
+import { BrandLoader } from "../Loader";
 
 const SORT_OPTIONS = [
   { value: "verified", label: "Verified Purchases First" },
@@ -179,7 +180,7 @@ const ReviewList = ({ productId, productName }) => {
       {/* Loading */}
       {loading && reviews.length === 0 && (
         <Stack sx={{ alignItems: "center", gap: 2, py: 5 }}>
-          <CircularProgress size={32} />
+          <BrandLoader label="Loading reviews" />
           <Typography variant="body2" sx={{ color: "text.secondary" }}>
             Loading reviews…
           </Typography>
