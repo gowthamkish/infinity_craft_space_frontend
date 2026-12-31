@@ -147,7 +147,7 @@
   display: flex; align-items: center; justify-content: center;
   gap: 18px; flex-wrap: wrap;
   max-width: var(--ics-maxw); margin: 0 auto;
-  padding: 18px 64px 18px var(--ics-gutter);
+  padding: 18px var(--ics-gutter);
   text-align: left;
 }
 .hm-newyear-badge {
@@ -177,19 +177,11 @@
   transition: transform .25s ease, box-shadow .25s ease;
 }
 .hm-newyear-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, .34), inset 0 1px rgba(255, 255, 255, .55); }
-.hm-newyear-close {
-  position: absolute; top: 8px; right: 8px; z-index: 2;
-  display: grid; place-items: center;
-  width: 44px; height: 44px; border-radius: 50%;
-  border: 1px solid rgba(250, 243, 231, .35);
-  background: rgba(94, 20, 32, .45); color: #faf3e7;
-}
-.hm-newyear-close:hover { background: rgba(94, 20, 32, .75); }
 .hm-newyear :focus-visible { outline: 2px solid #f3d27a; outline-offset: 3px; }
 @media (max-width: 768px) {
   .hm-newyear-inner {
     flex-direction: column; gap: 10px; text-align: center;
-    padding: 16px 52px 18px 16px;
+    padding: 16px 16px 18px;
   }
   .hm-newyear-badge { width: 42px; height: 42px; }
   .hm-newyear-title { font-size: 22px !important; }

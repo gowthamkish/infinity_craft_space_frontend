@@ -1,6 +1,5 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FiArrowRight, FiGift, FiX } from "react-icons/fi";
+import { FiArrowRight, FiGift } from "react-icons/fi";
 import { getNewYearBanner } from "../../utils/festivals";
 
 // CSS-only confetti pieces (no images). Positions/delays are fixed so the
@@ -16,34 +15,15 @@ const CONFETTI = [
   { left: "94%", delay: "0.7s", tone: "gold", shape: "dot" },
 ];
 
-const dismissKey = (year) => `ics_new_year_banner_dismissed_${year}`;
-
 /**
  * Attractive Happy New Year banner for the home page.
  * Shows 27 Dec – 7 Jan (see getNewYearBanner), then auto-expires.
- * Dismissal is remembered per year, so next year's banner still appears.
+ * Always visible during that window — no close/dismiss button.
  */
 export default function NewYearBanner() {
   const banner = getNewYearBanner();
-  const [dismissed, setDismissed] = useState(() => {
-    if (!banner) return true;
-    try {
-      return window.localStorage.getItem(dismissKey(banner.year)) === "1";
-    } catch {
-      return false; // storage unavailable (private mode) — still show
-    }
-  });
 
-  if (!banner || dismissed) return null;
-
-  const dismiss = () => {
-    setDismissed(true);
-    try {
-      window.localStorage.setItem(dismissKey(banner.year), "1");
-    } catch {
-      /* dismissal still applies for this visit */
-    }
-  };
+  if (!banner) return null;
 
   return (
     <section className="hm-newyear" aria-label={`Happy New Year ${banner.year}`}>
@@ -73,14 +53,6 @@ export default function NewYearBanner() {
           Shop handmade gifts <FiArrowRight size={15} aria-hidden="true" />
         </Link>
       </div>
-      <button
-        type="button"
-        className="hm-newyear-close"
-        onClick={dismiss}
-        aria-label="Dismiss New Year banner"
-      >
-        <FiX size={18} aria-hidden="true" />
-      </button>
     </section>
   );
 }
