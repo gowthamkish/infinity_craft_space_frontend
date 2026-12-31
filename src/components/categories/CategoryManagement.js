@@ -420,7 +420,7 @@ const CategoryManagement = () => {
         <form onSubmit={handleCategorySubmit}>
           {/* Header */}
           <Box sx={{ px: 3, pt: 3, pb: 2 }}>
-            <Stack direction="row" sx={{ alignItems: "flex-start", justifyContent: "space-between" }}>
+            <Stack direction="row" sx={{ alignItems: "flex-start", justifyContent: "space-between", gap: 1.5, minWidth: 0, "& > *": { minWidth: 0 } }}>
               <Stack direction="row" sx={{ alignItems: "center" }} spacing={1.5}>
                 <Box sx={{
                   width: 40, height: 40, borderRadius: 2,
@@ -449,7 +449,7 @@ const CategoryManagement = () => {
 
           <Divider />
 
-          <DialogContent sx={{ px: 3, py: 2.5 }}>
+          <DialogContent sx={{ px: { xs: 2, sm: 3 }, py: 2.5 }}>
             <Stack spacing={2.5}>
               <Box>
                 <Typography variant="caption" sx={{ display: "block", mb: 0.75, fontWeight: 600, fontSize: "0.8rem", color: "#374151" }}>
@@ -478,7 +478,7 @@ const CategoryManagement = () => {
 
           <Divider />
 
-          <DialogActions sx={{ px: 3, py: 2, gap: 1 }}>
+          <DialogActions sx={{ px: { xs: 2, sm: 3 }, py: 2, gap: 1, flexWrap: "wrap" }}>
             <Button type="button" variant="outlined" onClick={handleCloseCategoryModal}
               sx={{ borderRadius: 2, textTransform: "none", fontWeight: 600, borderColor: "#e2e8f0", color: "#6b7280", "&:hover": { borderColor: "#cbd5e1", bgcolor: "#f8fafc" } }}>
               Cancel
@@ -512,7 +512,7 @@ const CategoryManagement = () => {
       >
         <form onSubmit={handleSubcategorySubmit}>
           <Box sx={{ px: 3, pt: 3, pb: 2 }}>
-            <Stack direction="row" sx={{ alignItems: "flex-start", justifyContent: "space-between" }}>
+            <Stack direction="row" sx={{ alignItems: "flex-start", justifyContent: "space-between", gap: 1.5, minWidth: 0, "& > *": { minWidth: 0 } }}>
               <Stack direction="row" sx={{ alignItems: "center" }} spacing={1.5}>
                 <Box sx={{
                   width: 40, height: 40, borderRadius: 2,
@@ -547,7 +547,7 @@ const CategoryManagement = () => {
 
           <Divider />
 
-          <DialogContent sx={{ px: 3, py: 2.5 }}>
+          <DialogContent sx={{ px: { xs: 2, sm: 3 }, py: 2.5 }}>
             <Stack spacing={2.5}>
               <Box>
                 <Typography variant="caption" sx={{ display: "block", mb: 0.75, fontWeight: 600, fontSize: "0.8rem", color: "#374151" }}>
@@ -576,7 +576,7 @@ const CategoryManagement = () => {
 
           <Divider />
 
-          <DialogActions sx={{ px: 3, py: 2, gap: 1 }}>
+          <DialogActions sx={{ px: { xs: 2, sm: 3 }, py: 2, gap: 1, flexWrap: "wrap" }}>
             <Button type="button" variant="outlined" onClick={handleCloseSubcategoryModal}
               sx={{ borderRadius: 2, textTransform: "none", fontWeight: 600, borderColor: "#e2e8f0", color: "#6b7280", "&:hover": { borderColor: "#cbd5e1", bgcolor: "#f8fafc" } }}>
               Cancel
@@ -609,7 +609,7 @@ const CategoryManagement = () => {
         PaperProps={{ sx: { borderRadius: 3 } }}
       >
         <Box sx={{ px: 3, pt: 3, pb: 2 }}>
-          <Stack direction="row" sx={{ alignItems: "flex-start", justifyContent: "space-between" }}>
+          <Stack direction="row" sx={{ alignItems: "flex-start", justifyContent: "space-between", gap: 1.5, minWidth: 0, "& > *": { minWidth: 0 } }}>
             <Stack direction="row" sx={{ alignItems: "center" }} spacing={1.5}>
               <Box sx={{
                 width: 40, height: 40, borderRadius: 2,
@@ -638,7 +638,7 @@ const CategoryManagement = () => {
 
         <Divider />
 
-        <DialogContent sx={{ px: 3, py: 2.5 }}>
+        <DialogContent sx={{ px: { xs: 2, sm: 3 }, py: 2.5 }}>
           <Typography variant="body2" sx={{ color: "#374151", mb: deleteItem.type === "category" ? 2 : 0 }}>
             Are you sure you want to delete the {deleteItem.type}{" "}
             <Box component="span" fontWeight={700} color="#1c1917">"{deleteItem.name}"</Box>?
@@ -655,7 +655,7 @@ const CategoryManagement = () => {
 
         <Divider />
 
-        <DialogActions sx={{ px: 3, py: 2, gap: 1 }}>
+        <DialogActions sx={{ px: { xs: 2, sm: 3 }, py: 2, gap: 1, flexWrap: "wrap" }}>
           <Button variant="outlined" onClick={() => setShowDeleteModal(false)}
             sx={{ borderRadius: 2, textTransform: "none", fontWeight: 600, borderColor: "#e2e8f0", color: "#6b7280", "&:hover": { borderColor: "#cbd5e1", bgcolor: "#f8fafc" } }}>
             Cancel

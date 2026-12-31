@@ -80,8 +80,10 @@ export default function ChatWidget() {
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); }
   };
 
-  // Keep checkout clear of the FAB/panel so it never covers form fields or CTAs.
+  // Keep checkout and admin clear of the FAB/panel so it never covers
+  // form fields or CTAs (admin product form, 2026-12-31 screenshots).
   if (pathname === "/checkout" || pathname.startsWith("/checkout/")) return null;
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return null;
 
   const PRIMARY      = theme.palette.primary.main;
   const PRIMARY_DARK = theme.palette.primary.dark;
