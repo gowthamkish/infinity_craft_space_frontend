@@ -3,16 +3,12 @@
   position: fixed;
   top: env(safe-area-inset-top, 0px);
   left: 0;
-  height: 3px;
+  height: 3.5px;
   width: 0;
   z-index: 10000; /* above sticky header (z ~1100) and listing bars */
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    var(--primary, #7b1e2b),
-    var(--primary-dark, #6d1a27)
-  );
-  box-shadow: 0 1px 6px var(--primary-glow, rgba(123, 30, 43, 0.35));
+  background: linear-gradient(90deg, #5e1420, #7b1e2b 45%, #c9a227 85%, #d9a441);
+  box-shadow: 0 1px 8px rgba(201, 162, 39, 0.55), 0 0 2px rgba(123, 30, 43, 0.4);
   border-radius: 0 3px 3px 0;
   /* Trickle toward 85% and hold there until the route commits. */
   animation: route-progress-trickle 6s cubic-bezier(0.1, 0.7, 0.1, 1) forwards;

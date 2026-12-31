@@ -505,7 +505,7 @@ const muiTheme = createTheme({
     MuiLinearProgress: {
       styleOverrides: {
         root: { borderRadius: 9999, height: 6, backgroundColor: BRAND.charcoal[100] },
-        barColorPrimary: { backgroundColor: BRAND.rose[600] },
+        barColorPrimary: { background: "linear-gradient(90deg, #7b1e2b, #c9a227)" },
         bar: { borderRadius: 9999 },
       },
     },
@@ -587,9 +587,9 @@ const muiTheme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 8,
-          backgroundColor: BRAND.charcoal[100],
+          backgroundColor: "#efe0d2",
           "&::after": {
-            background: `linear-gradient(90deg, transparent, ${alpha(BRAND.rose[800], 0.06)}, transparent)`,
+            background: "linear-gradient(90deg, transparent, rgba(201,162,39,0.28), transparent)",
           },
         },
       },

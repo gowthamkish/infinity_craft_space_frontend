@@ -1,9 +1,9 @@
 /* Skeleton Loader Patterns */
 
 .skeleton-loader {
-  background: linear-gradient(90deg, var(--charcoal-200, #e4dfd6) 25%, var(--charcoal-100, #efebe3) 50%, var(--charcoal-200, #e4dfd6) 75%);
+  background: linear-gradient(90deg, #efe0d2 25%, #faf3e7 42%, rgba(201,162,39,0.22) 50%, #faf3e7 58%, #efe0d2 75%);
   background-size: 200% 100%;
-  animation: skeleton-loading 2s infinite;
+  animation: skeleton-loading 1.6s ease-in-out infinite;
   border-radius: var(--radius-md);
 }
 
@@ -123,4 +123,8 @@
   50% {
     opacity: 0.5;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-loader, .skeleton-pulse { animation: none !important; }
 }

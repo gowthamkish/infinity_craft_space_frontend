@@ -38,6 +38,7 @@ import api from "../api/axios";
 import { useGetMyOrdersQuery, useCancelOrderMutation } from "../services/ordersApi";
 import SEOHead, { SEO_CONFIG } from "../components/SEOHead";
 import { ToastContext } from "../context/ToastContext";
+import { BrandLoader } from "../components/Loader";
 import { downloadInvoice, canDownloadInvoice } from "../utils/downloadInvoice";
 import { getStatusBadgeVariant } from "../utils/statusHelpers";
 import { formatDate, formatOrderId } from "../utils/formatters";
@@ -703,7 +704,7 @@ export default function Orders() {
             gap: 2,
           }}
         >
-          <CircularProgress size={48} />
+          <BrandLoader size="lg" label="Loading your orders" />
           <Typography variant="h6">Loading your orders…</Typography>
           <Typography sx={{ color: "text.secondary" }}>
             Please wait while we fetch your order history

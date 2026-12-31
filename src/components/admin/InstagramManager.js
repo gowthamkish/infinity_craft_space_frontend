@@ -20,6 +20,7 @@ import AdminLayout from "./AdminLayout";
 import { ToastContext } from "../../context/ToastContext";
 import { errMsg } from "../../app/baseApi";
 import { IG_PROFILE_URL, IG_HANDLE } from "../home/InstagramFeed";
+import { DotsLoader } from "../Loader";
 import {
   useGetAdminInstagramPostsQuery,
   useCreateInstagramPostMutation,
@@ -207,7 +208,7 @@ export default function InstagramManager() {
         <Button variant="contained" startIcon={<FiPlus />} onClick={() => setEditing({})} sx={{ textTransform: "none" }}>Add post</Button>
       </Box>
 
-      {isLoading ? <Typography color="text.secondary">Loading…</Typography>
+      {isLoading ? <Typography color="text.secondary" role="status">Loading <DotsLoader size="sm" /></Typography>
         : isError ? <Typography color="error">Couldn't load posts.</Typography>
         : posts.length === 0 ? (
           <Paper variant="outlined" sx={{ p: 5, textAlign: "center" }}>
