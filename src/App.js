@@ -5,7 +5,8 @@ import "./styles/premiumMobile.css";
 import "./styles/mobileTypography.css";
 import "./styles/warmPremium.css";
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
-import { ThemeProvider, CssBaseline } from "@mui/material";
+import { ThemeProvider } from "@mui/material/styles";
+import CssBaseline from "@mui/material/CssBaseline";
 import muiTheme from "./theme/muiTheme";
 import {
   useEffect,
@@ -32,7 +33,7 @@ import {
   useGetStatusUpdatesQuery,
   useAckStatusUpdatesMutation,
 } from "./services/ordersApi";
-import { Analytics } from "@vercel/analytics/react";
+const Analytics = lazy(() => import("@vercel/analytics/react").then((m) => ({ default: m.Analytics })));
 import { trackPageView, isSensitivePath, stripUrlQuery } from "./utils/analytics";
 
 // Manual GA page views (automatic collection is off in head-bootstrap.js):
@@ -198,7 +199,7 @@ function App() {
       if (typeof window.requestIdleCallback === "function") {
         idleHandle = window.requestIdleCallback(ready, { timeout: 2000 });
       } else ready();
-    }, 3000);
+    }, 8000);
     return () => {
       events.forEach((e) => window.removeEventListener(e, ready));
       clearTimeout(timer);
@@ -391,7 +392,7 @@ function App() {
     <ThemeProvider theme={muiTheme}>
       <CssBaseline enableColorScheme={false} />
       {deferredReady && (
-      <Analytics
+      <Suspense fallback={null}><Analytics
         beforeSend={(event) => {
           try {
             const path = new URL(event.url).pathname;
@@ -401,7 +402,7 @@ function App() {
             return event;
           }
         }}
-      />
+      /></Suspense>
       )}
       <div className="App">
         <ErrorBoundary>

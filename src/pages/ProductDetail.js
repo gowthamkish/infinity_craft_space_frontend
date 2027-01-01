@@ -28,7 +28,7 @@ import { useGetRatingSummaryQuery } from "../services/reviewsApi";
 import useWishlist from "../hooks/useWishlist";
 import { errMsg } from "../app/baseApi";
 import { onImgError } from "../utils/imageFallback";
-import { buildCloudinaryUrl } from "../components/OptimizedImage";
+import { buildCloudinaryUrl } from "../utils/cloudinary";
 import SEOHead, {
   generateProductStructuredData,
   generateBreadcrumbStructuredData,

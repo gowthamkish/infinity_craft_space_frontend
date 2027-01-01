@@ -10,7 +10,7 @@ import {
   syncCartToBackend,
 } from "../features/cartSlice";
 import { productPath } from "../utils/productLink";
-import { buildCloudinaryUrl } from "../components/OptimizedImage";
+import { buildCloudinaryUrl } from "../utils/cloudinary";
 import { PLACEHOLDER_SRC, onImgError } from "../utils/imageFallback";
 import CouponInput from "../components/CouponInput";
 import { couponDiscount, loadAppliedCoupon, saveAppliedCoupon, clearAppliedCoupon } from "../utils/coupon";

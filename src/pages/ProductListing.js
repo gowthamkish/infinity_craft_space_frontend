@@ -10,7 +10,7 @@ import { useGetPublicCategoriesQuery } from "../services/categoriesApi";
 import useWishlist from "../hooks/useWishlist";
 import { errMsg } from "../app/baseApi";
 import { onImgError, PLACEHOLDER_SRC } from "../utils/imageFallback";
-import { buildCloudinaryUrl } from "../components/OptimizedImage";
+import { buildCloudinaryUrl } from "../utils/cloudinary";
 import "./categoryCircles.css";
 import {
   Box, Typography, TextField, InputAdornment, IconButton, Button,

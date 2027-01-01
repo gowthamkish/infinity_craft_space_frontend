@@ -4,7 +4,7 @@ import { useDispatch } from "react-redux";
 import { FiInstagram, FiShoppingBag, FiX, FiCheck, FiShoppingCart, FiExternalLink } from "react-icons/fi";
 import { useGetInstagramFeedQuery } from "../../services/instagramApi";
 import { optimisticAddToCart } from "../../features/cartSlice";
-import { buildCloudinaryUrl } from "../OptimizedImage";
+import { buildCloudinaryUrl } from "../../utils/cloudinary";
 import { PLACEHOLDER_SRC, onImgError } from "../../utils/imageFallback";
 import { productPath } from "../../utils/productLink";
 import "./instagram.css";

@@ -11,7 +11,7 @@
   // any JS bundle or API call. Home page only.
   if (location.pathname === "/") {
     var base =
-      "https://res.cloudinary.com/dr6wxx5gi/image/upload/f_auto,q_auto,w_520,c_limit/infinity_craft_products/";
+      "https://res.cloudinary.com/dr6wxx5gi/image/upload/f_auto,q_auto,w_400,c_limit/infinity_craft_products/";
     var pool = [
       ["Pearl Hairband", "product_1794923974688_0.jpg"],
       ["Lotus Jadabilla", "product_1794923721130_0.png"],
@@ -37,6 +37,8 @@
     l.rel = "preload";
     l.as = "image";
     l.href = picks[0].src;
+    l.imageSrcset = picks[0].src.replace("w_400", "w_280") + " 280w, " + picks[0].src + " 400w";
+    l.imageSizes = "(max-width: 600px) 45vw, 320px";
     l.fetchPriority = "high";
     document.head.appendChild(l);
   }

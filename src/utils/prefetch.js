@@ -109,7 +109,10 @@ export function scheduleIdlePrefetch() {
     }
   };
 
-  idle(() => {
+  // First wave only after interaction or 12 s: preloading listing/PDP/
+  // checkout/login during initial load inflated Lighthouse TBT/unused JS
+  // on the home page, where none of those chunks are needed yet.
+  const start = () => idle(() => {
     preloadRouteChunk("productListing");
     preloadRouteChunk("productDetail");
     if (!slow) {
@@ -123,7 +126,12 @@ export function scheduleIdlePrefetch() {
       }, 3000);
       timers.push(() => clearTimeout(t));
     }
-  }, 3000);
+  }, 4000);
+  const events = ["pointerdown", "keydown", "touchstart"];
+  const onInteract = () => { events.forEach((e) => window.removeEventListener(e, onInteract)); clearTimeout(fallback); start(); };
+  events.forEach((e) => window.addEventListener(e, onInteract, { once: true, passive: true }));
+  const fallback = setTimeout(onInteract, 12000);
+  timers.push(() => { clearTimeout(fallback); events.forEach((e) => window.removeEventListener(e, onInteract)); });
 
   return () => {
     cancelled = true;

@@ -8,7 +8,7 @@ import useWishlist from "../hooks/useWishlist";
 import { ToastContext } from "../context/ToastContext";
 import { optimisticAddToCart } from "../features/cartSlice";
 import { productPath } from "../utils/productLink";
-import { buildCloudinaryUrl } from "../components/OptimizedImage";
+import { buildCloudinaryUrl } from "../utils/cloudinary";
 import { PLACEHOLDER_SRC, onImgError } from "../utils/imageFallback";
 
 const inr = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;

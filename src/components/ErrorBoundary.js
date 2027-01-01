@@ -1,18 +1,4 @@
 import React, { Component } from "react";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Alert from "@mui/material/Alert";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import Typography from "@mui/material/Typography";
-import Stack from "@mui/material/Stack";
-import {
-  FiAlertTriangle,
-  FiRefreshCw,
-  FiHome,
-  FiChevronDown,
-  FiChevronUp,
-} from "react-icons/fi";
 import { isChunkLoadError, reloadOnceForChunkError, purgeAppCaches } from "../utils/lazyWithRetry";
 
 /**
@@ -108,89 +94,31 @@ class ErrorBoundary extends Component {
         return fallback;
       }
 
-      // Default error UI based on level
+      // Plain HTML/CSS fallback: ErrorBoundary is in the entry bundle, so
+      // importing MUI + icons here taxed every first load (Lighthouse TBT)
+      // for a screen almost nobody sees.
+      const btn={padding:"10px 18px",borderRadius:8,border:"1px solid #7b1e2b",background:"#fff",color:"#7b1e2b",fontWeight:600,cursor:"pointer"};
       if (level === "component") {
-        return (
-          <Alert severity="error" sx={{ m: 1, borderRadius: 2 }}
-            action={
-              <Button color="error" size="small" onClick={this.handleRetry}
-                startIcon={<FiRefreshCw size={14} />}>
-                Retry
-              </Button>
-            }
-          >
-            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-              <FiAlertTriangle size={18} />
-              Something went wrong loading this section.
-            </Box>
-          </Alert>
-        );
+        return (<div role="alert" style={{margin:8,padding:"12px 16px",borderRadius:8,background:"#fdecea",color:"#7b1e2b",display:"flex",gap:12,alignItems:"center",justifyContent:"space-between"}}>
+          <span>Something went wrong loading this section.</span>
+          <button type="button" style={btn} onClick={this.handleRetry}>Retry</button></div>);
       }
-
-      return (
-        <Box sx={{ display: "flex", flexDirection: "column", justifyContent: "center",
-            alignItems: "center", minHeight: "70vh", p: 4 }}>
-          <Card sx={{ maxWidth: 600, width: "100%", textAlign: "center",
-              boxShadow: "0 20px 60px rgba(0,0,0,0.12)", border: "none" }}>
-            <CardContent sx={{ p: 5 }}>
-              <Box sx={{ width: 80, height: 80, borderRadius: "50%",
-                  background: "linear-gradient(135deg, #c62828 0%, #9b2c3d 100%)",
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  mx: "auto", mb: 3 }}>
-                <FiAlertTriangle size={40} color="white" />
-              </Box>
-
-              <Typography variant="h5" sx={{ fontWeight: 700, mb: 1.5, color: "#1e293b" }}>
-                Oops! Something went wrong
-              </Typography>
-
-              <Typography sx={{ color: "text.secondary", mb: 4 }}>
-                We're sorry, but something unexpected happened. Don't worry, our
-                team has been notified and we're working to fix it.
-              </Typography>
-
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ justifyContent: "center", mb: 3 }}>
-                <Button variant="contained" color="primary" onClick={this.handleRetry}
-                  startIcon={<FiRefreshCw size={18} />}>
-                  Try Again
-                </Button>
-                <Button variant="outlined" color="inherit" onClick={this.handleGoHome}
-                  startIcon={<FiHome size={18} />}>
-                  Go to Home
-                </Button>
-                <Button variant="outlined" color="inherit" onClick={this.handleRefreshPage}
-                  startIcon={<FiRefreshCw size={18} />}>
-                  Refresh Page
-                </Button>
-              </Stack>
-
-              {error && (
-                <Typography sx={{ color: "text.secondary", fontSize: "0.75rem", mb: 2, overflowWrap: "anywhere" }}>
-                  {error.name || "Error"}: {String(error.message || error).slice(0, 160)}
-                </Typography>
-              )}
-
-              {process.env.NODE_ENV === "development" && error && (
-                <Box sx={{ mt: 3 }}>
-                  <Button variant="text" onClick={this.toggleDetails} size="small"
-                    sx={{ color: "text.secondary", fontSize: "0.875rem" }}
-                    startIcon={showDetails ? <FiChevronUp size={16} /> : <FiChevronDown size={16} />}>
-                    {showDetails ? "Hide Error Details" : "Show Error Details"}
-                  </Button>
-                  {showDetails && (
-                    <Alert severity="info" sx={{ mt: 2, textAlign: "left",
-                        maxHeight: 200, overflow: "auto",
-                        "& pre": { fontSize: "0.75rem", fontFamily: "monospace", whiteSpace: "pre-wrap", m: 0 } }}>
-                      <pre>{error.toString()}</pre>
-                      {errorInfo && <pre>{errorInfo.componentStack}</pre>}
-                    </Alert>
-                  )}
-                </Box>
-              )}
-            </CardContent>
-          </Card>
-        </Box>
-      );
+      return (<div style={{display:"flex",justifyContent:"center",alignItems:"center",minHeight:"70vh",padding:32}}>
+        <div style={{maxWidth:600,width:"100%",textAlign:"center",boxShadow:"0 20px 60px rgba(0,0,0,.12)",borderRadius:12,padding:40,background:"#fff"}}>
+          <div aria-hidden="true" style={{width:80,height:80,borderRadius:"50%",background:"linear-gradient(135deg,#c62828,#9b2c3d)",color:"#fff",fontSize:40,lineHeight:"80px",margin:"0 auto 24px"}}>!</div>
+          <h2 style={{margin:"0 0 12px",color:"#1e293b"}}>Oops! Something went wrong</h2>
+          <p style={{color:"#64748b",margin:"0 0 32px"}}>We\'re sorry, but something unexpected happened. Don\'t worry, our team has been notified and we\'re working to fix it.</p>
+          <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap",marginBottom:24}}>
+            <button type="button" style={{...btn,background:"#7b1e2b",color:"#fff"}} onClick={this.handleRetry}>Try Again</button>
+            <button type="button" style={btn} onClick={this.handleGoHome}>Go to Home</button>
+            <button type="button" style={btn} onClick={this.handleRefreshPage}>Refresh Page</button>
+          </div>
+          {error && <p style={{color:"#64748b",fontSize:12,overflowWrap:"anywhere"}}>{error.name||"Error"}: {String(error.message||error).slice(0,160)}</p>}
+          {process.env.NODE_ENV==="development" && error && (<div>
+            <button type="button" style={{...btn,border:"none"}} onClick={this.toggleDetails}>{showDetails?"Hide Error Details":"Show Error Details"}</button>
+            {showDetails && <pre style={{textAlign:"left",maxHeight:200,overflow:"auto",fontSize:12,whiteSpace:"pre-wrap"}}>{error.toString()}{errorInfo?.componentStack||""}</pre>}
+          </div>)}
+        </div></div>);
     }
 
     return children;
