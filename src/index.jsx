@@ -64,10 +64,6 @@ if (import.meta.env.PROD && !IS_NATIVE_APP && "serviceWorker" in navigator) {
       const registration = await navigator.serviceWorker.register("/sw.js", {
         updateViaCache: "none",
       });
-      console.log(
-        "Service Worker registered successfully:",
-        registration.scope,
-      );
 
       // Listen for updates
       registration.addEventListener("updatefound", () => {

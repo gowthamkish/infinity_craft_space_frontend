@@ -13,7 +13,7 @@ export function BrandLoader({ size = "md", label = "Loading" }) {
         <circle className="loader-brand__arc loader-brand__arc--maroon" cx="50" cy="50" r="44" />
         <circle className="loader-brand__arc loader-brand__arc--gold" cx="50" cy="50" r="44" />
       </svg>
-      <img className="loader-brand__logo" src="/icons/icon-192.png" alt="" aria-hidden="true" width="48" height="48" />
+      <img className="loader-brand__logo" src="/ICS_Logo_160.jpeg" alt="" aria-hidden="true" width="48" height="48" />
       <span className="loader-brand__spark" aria-hidden="true" />
     </div>
   );

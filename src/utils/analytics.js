@@ -44,10 +44,18 @@ function ensureGtagScript() {
   if (gaScriptInjected || typeof document === "undefined") return;
   if (isSensitivePath(currentPath())) return; // never load GA on sensitive routes
   gaScriptInjected = true;
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-  document.head.appendChild(script);
+  const inject = () => {
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+    document.head.appendChild(script);
+  };
+  // Events queue in dataLayer meanwhile; keep gtag.js off the critical path.
+  if (typeof window !== "undefined" && typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(inject, { timeout: 3000 });
+  } else {
+    setTimeout(inject, 1500);
+  }
 }
 
 const isGtagAvailable = () =>

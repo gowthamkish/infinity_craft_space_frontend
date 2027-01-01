@@ -50,7 +50,7 @@ function BrandPanel({ title, subtitle, perks }) {
       <Box sx={{ position: "relative", zIndex: 1, color: "white" }}>
         <Box
           component="img"
-          src="/ICS_Logo.jpeg"
+          src="/ICS_Logo_160.jpeg"
           alt="Infinity Craft Space"
           sx={{
             width: 80,
