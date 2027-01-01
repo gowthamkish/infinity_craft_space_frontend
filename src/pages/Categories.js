@@ -4,7 +4,7 @@ import Header from "../components/Header";
 import SEOHead, { SEO_CONFIG } from "../components/SEOHead";
 import { useGetPublicCategoriesQuery } from "../services/categoriesApi";
 import { useGetProductsQuery } from "../services/productsApi";
-import { buildCloudinaryUrl } from "../components/OptimizedImage";
+import { buildCloudinaryUrl } from "../utils/cloudinary";
 import { PLACEHOLDER_SRC, onImgError } from "../utils/imageFallback";
 import { categoryPath } from "../utils/categorySlug";
 import PullToRefreshIndicator from "../components/PullToRefreshIndicator";

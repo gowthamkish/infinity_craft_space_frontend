@@ -13,12 +13,15 @@ import {
 } from "../utils/publicStats";
 import useWishlist from "../hooks/useWishlist";
 import { ToastContext } from "../context/ToastContext";
-import { buildCloudinaryUrl } from "../components/OptimizedImage";
+import { buildCloudinaryUrl, cloudinarySrcSet } from "../utils/cloudinary";
 import { PLACEHOLDER_SRC, onImgError } from "../utils/imageFallback";
 import { optimisticAddToCart } from "../features/cartSlice";
 import { productPath } from "../utils/productLink";
-import InstagramFeed from "../components/home/InstagramFeed";
-import RecentlyViewed from "../components/RecentlyViewed";
+import { Suspense } from "react";
+import { lazyWithRetry as lazy } from "../utils/lazyWithRetry";
+// Below-fold sections: lazy so their JS/CSS stay out of first load.
+const InstagramFeed = lazy(() => import("../components/home/InstagramFeed"));
+const RecentlyViewed = lazy(() => import("../components/RecentlyViewed"));
 import PullToRefreshIndicator from "../components/PullToRefreshIndicator";
 import { usePullToRefresh } from "../hooks/usePullToRefresh";
 import { getUpcomingFestival, getNewYearBanner } from "../utils/festivals";
@@ -192,7 +195,7 @@ function ProductCard({ product, delay = 0 }) {
   const toast = useContext(ToastContext);
 
   const imgSrc =
-    buildCloudinaryUrl(product.images?.[0]?.url || product.image?.url || product.image, 520) ||
+    buildCloudinaryUrl(product.images?.[0]?.url || product.image?.url || product.image, 400) ||
     PLACEHOLDER_SRC;
 
   const isOutOfStock = product.trackInventory && product.stock === 0;
@@ -239,7 +242,7 @@ function ProductCard({ product, delay = 0 }) {
   return (
     <Reveal as="article" delay={delay} className="hm-pcard" onClick={() => navigate(detailPath)}>
       <div className="hm-pmedia">
-        <img src={imgSrc} width="400" height="400" alt={product.name} loading="lazy" decoding="async" onError={onImgError} />
+        <img src={imgSrc} srcSet={cloudinarySrcSet(product.images?.[0]?.url || product.image?.url || product.image, [240, 320, 400])} sizes="(max-width: 600px) 45vw, 280px" width="400" height="400" alt={product.name} loading="lazy" decoding="async" onError={onImgError} />
 
         <div className="hm-badges">
           {discountPct > 0 && <span className="hm-badge">{discountPct}% OFF</span>}
@@ -356,7 +359,7 @@ export default function Home() {
       .slice(0, 4)
       .map((p) => ({
         name: p.name,
-        src: buildCloudinaryUrl(p.images?.[0]?.url || p.image?.url || p.image, 520),
+        src: buildCloudinaryUrl(p.images?.[0]?.url || p.image?.url || p.image, 400),
       }));
   }, [heroPicks, featured]);
 
@@ -454,7 +457,7 @@ export default function Home() {
                       <div key={i} className={`hm-frame-tile ${src ? "" : "hm-frame-tile--empty"}`}>
                         {src ? (
                           <>
-                            <img src={src} width="400" height="424" alt={p.name} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} decoding="async" onError={onImgError} />
+                            <img src={src} srcSet={src.includes("w_400") ? `${src.replace("w_400", "w_280")} 280w, ${src} 400w` : undefined} sizes="(max-width: 600px) 45vw, 320px" width="400" height="424" alt={p.name} loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} decoding="async" onError={onImgError} />
                             <span className="hm-frame-tag">{p.name}</span>
                           </>
                         ) : (
@@ -497,7 +500,7 @@ export default function Home() {
                 />
                 <div className="hm-cats">
                   {categories.map((cat, i) => {
-                    const src = cat.img && buildCloudinaryUrl(cat.img, 640);
+                    const src = cat.img && buildCloudinaryUrl(cat.img, 400);
                     return (
                       <Reveal
                         key={cat.name}
@@ -527,7 +530,7 @@ export default function Home() {
           )}
 
           {/* Recently viewed (mobile only, real validated products) */}
-          <RecentlyViewed />
+          <Suspense fallback={null}><RecentlyViewed /></Suspense>
 
           {/* ══ BESTSELLERS ════════════════════════════════════════════════ */}
           <section className="hm-section hm-section--alt">
@@ -700,7 +703,7 @@ export default function Home() {
           )}
 
           {/* ══ INSTAGRAM — curated feed with "shop the look" tags (renders nothing until posts are added) */}
-          <InstagramFeed />
+          <Suspense fallback={null}><InstagramFeed /></Suspense>
 
           {/* ══ FAQ — answer-first, same Q&A as FAQPage JSON-LD + llms.txt ══ */}
           <section className="hm-section hm-section--alt" aria-label="Frequently asked questions">

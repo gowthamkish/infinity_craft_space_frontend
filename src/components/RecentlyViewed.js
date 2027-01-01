@@ -5,7 +5,7 @@ import { useRecentlyViewed } from "../hooks/useRecentlyViewed";
 import { useGetProductQuery } from "../services/productsApi";
 import { sanitiseRecentlyViewed, mergeLiveProduct, shouldPruneRecentlyViewed } from "../utils/recentlyViewed";
 import { productPath } from "../utils/productLink";
-import { buildCloudinaryUrl } from "./OptimizedImage";
+import { buildCloudinaryUrl } from "../utils/cloudinary";
 import { PLACEHOLDER_SRC, onImgError } from "../utils/imageFallback";
 
 // Recently-viewed rail (mobile home). Entries are recorded on the PDP;
