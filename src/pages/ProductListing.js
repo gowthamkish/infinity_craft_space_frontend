@@ -85,7 +85,7 @@ function CategoryCircles({ categories, products, selectedSet, expandedId, onSele
         const names = [cat.name, ...asArray(cat.subcategories).filter((s) => s?.isActive !== false).map((s) => s.name)];
         const count = names.filter((n) => selectedSet.has(n)).length;
         const raw = names.map((n) => imageByName.get(n.toLowerCase())).find(Boolean);
-        const src = raw ? buildCloudinaryUrl(raw, 160) || raw : PLACEHOLDER_SRC;
+        const src = raw ? buildCloudinaryUrl(raw, 112) || raw : PLACEHOLDER_SRC;
         return (
           <button key={cat._id} type="button" className={`cc-item ${count ? "is-active" : ""}`} aria-pressed={count > 0} aria-expanded={expandedId === cat._id} onClick={() => onSelect(cat)}>
             <span className="cc-circle">
@@ -194,9 +194,9 @@ const ProductCard = React.memo(({
   // auto-format Cloudinary rendition with a srcset instead of the full-size original.
   const imgRef = useRef(null);
   const [imgLoaded, setImgLoaded] = useState(false);
-  const imageUrl = buildCloudinaryUrl(rawImageUrl, 450);
+  const imageUrl = buildCloudinaryUrl(rawImageUrl, 360);
   const imageSrcSet = rawImageUrl && imageUrl !== rawImageUrl
-    ? [300, 450, 600].map((w) => `${buildCloudinaryUrl(rawImageUrl, w)} ${w}w`).join(", ")
+    ? [240, 360, 480, 640].map((w) => `${buildCloudinaryUrl(rawImageUrl, w)} ${w}w`).join(", ")
     : undefined;
   useEffect(() => {
     // Cached images can finish before React attaches onLoad
@@ -253,7 +253,7 @@ const ProductCard = React.memo(({
             src={imageUrl}
             alt={product.name}
             srcSet={imageSrcSet}
-            sizes="(max-width: 600px) 50vw, (max-width: 900px) 33vw, (max-width: 1200px) 25vw, 20vw"
+            sizes="(max-width: 600px) calc(50vw - 20px), (max-width: 900px) 33vw, (max-width: 1200px) 25vw, 240px"
             width="450"
             height="450"
             loading={priority ? "eager" : "lazy"}
@@ -1042,7 +1042,7 @@ const ProductListing = () => {
                   {filteredProducts.map((product, idx) => (
                     <ProductCard
                       key={product._id}
-                      priority={idx < 4}
+                      priority={idx < 2}
                       product={product}
                       quantityInCart={getQty(product._id)}
                       onAddToCart={handleAddToCart}

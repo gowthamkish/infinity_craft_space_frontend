@@ -92,10 +92,15 @@ export const fetchCurrentUser = createAsyncThunk(
       const res = await api.get("/api/auth/profile");
       return res.data;
     } catch (error) {
-      console.error(
-        "Failed to fetch current user:",
-        error.response?.data || error.message,
-      );
+      // Guests get a 401 here on every page load — expected, not an error.
+      // Logging it put a console error on every anonymous visit
+      // (Lighthouse Best Practices).
+      if (error.response?.status !== 401) {
+        console.error(
+          "Failed to fetch current user:",
+          error.response?.data || error.message,
+        );
+      }
       return rejectWithValue(
         error.response?.data?.error || error.message || "Failed to fetch user",
       );

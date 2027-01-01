@@ -87,24 +87,10 @@ export default defineConfig({
           // Browsers download chunks in parallel; splitting means a change
           // to one group doesn't bust the cache of the others.
 
-          // Heavy spreadsheet lib — only needed on /admin/bulkImport
-          if (id.includes("node_modules/xlsx")) return "xlsx";
-
-          // MUI icon glyphs — 174 MB source, tree-shaken but still large
-          if (id.includes("@mui/icons-material")) return "mui-icons";
-
-          // MUI core + emotion (styling engine)
-          if (
-            id.includes("@mui/material") ||
-            id.includes("@emotion/react") ||
-            id.includes("@emotion/styled") ||
-            id.includes("@mui/system") ||
-            id.includes("@mui/base")
-          )
-            return "mui";
-
-          // Charting — only used in /admin/analytics
-          if (id.includes("recharts") || id.includes("d3-")) return "charts";
+          // NOTE: do NOT force @mui/material or @mui/icons-material into
+          // manual chunks — that made every route preload the full MUI +
+          // every icon used anywhere in the app (~500 kB raw on /products,
+          // Lighthouse TBT 1,090 ms). Let Rollup split MUI per route.
 
           // State management
           if (id.includes("@reduxjs/toolkit") || id.includes("react-redux"))

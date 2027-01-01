@@ -26,7 +26,7 @@ const IOSInstallModal = ({ open, onClose }) => (
       <Box sx={{ textAlign: "center", mb: 2.5 }}>
         <Box
           component="img"
-          src="/ICS_Logo.jpeg"
+          src="/ICS_Logo_160.jpeg"
           alt="App Icon"
           sx={{ width: 80, height: 80, borderRadius: "16px", objectFit: "cover", mb: 1.5 }}
         />

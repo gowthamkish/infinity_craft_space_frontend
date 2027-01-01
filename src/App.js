@@ -183,6 +183,29 @@ function App() {
     return scheduleIdlePrefetch();
   }, [launchLocked]);
 
+  // Chat widget + Vercel Analytics are not needed for first paint; mounting
+  // them immediately cost main-thread time (Lighthouse TBT) and downloaded
+  // the 456 kB chat avatar during load. Mount on first interaction, or
+  // after a few idle seconds, whichever comes first.
+  const [deferredReady, setDeferredReady] = useState(false);
+  useEffect(() => {
+    if (deferredReady) return undefined;
+    const ready = () => setDeferredReady(true);
+    const events = ["pointerdown", "keydown", "touchstart", "scroll"];
+    events.forEach((e) => window.addEventListener(e, ready, { once: true, passive: true }));
+    let idleHandle;
+    const timer = setTimeout(() => {
+      if (typeof window.requestIdleCallback === "function") {
+        idleHandle = window.requestIdleCallback(ready, { timeout: 2000 });
+      } else ready();
+    }, 3000);
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, ready));
+      clearTimeout(timer);
+      if (idleHandle) window.cancelIdleCallback?.(idleHandle);
+    };
+  }, [deferredReady]);
+
   // index.jsx dispatches fetchCurrentUser before React mounts — no need to repeat it here.
 
   // ── Helpers ────────────────────────────────────────────────────────────────
@@ -367,6 +390,7 @@ function App() {
   return (
     <ThemeProvider theme={muiTheme}>
       <CssBaseline enableColorScheme={false} />
+      {deferredReady && (
       <Analytics
         beforeSend={(event) => {
           try {
@@ -378,6 +402,7 @@ function App() {
           }
         }}
       />
+      )}
       <div className="App">
         <ErrorBoundary>
           <HelmetProvider>
@@ -1048,7 +1073,7 @@ function App() {
                   </Suspense>
                 )}
                 {/* AI chat assistant — loads after page is interactive */}
-                {!launchLocked && (
+                {!launchLocked && deferredReady && (
                   <Suspense fallback={null}>
                     <ChatWidget />
                   </Suspense>
